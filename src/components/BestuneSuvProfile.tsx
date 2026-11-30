@@ -23,7 +23,7 @@ const copy = {
     nav: (name: string) => `${name} хуудасны хэсгүүд`,
     overview: "Тойм",
     exterior: "Гадна хийц",
-    colours: "Брошурт танилцуулсан өнгөнүүд",
+    colours: "Өнгөнүүд",
     colourNote: "Бэлэн өнгө, тоноглолыг шоурумаас лавлаарай.",
     interior: "Салон",
     performance: "Хөдөлгүүр, явалт",
@@ -44,7 +44,7 @@ const copy = {
     nav: (name: string) => `${name} page sections`,
     overview: "Overview",
     exterior: "Exterior",
-    colours: "Colours shown in the brochure",
+    colours: "Colours",
     colourNote: "Check current colours and equipment with the showroom.",
     interior: "Cabin",
     performance: "Performance",
@@ -74,7 +74,7 @@ function Measures({ measures, locale, className }: {
 export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
   brand: Brand; model: CatalogModel; locale: Locale; showroom: string; data: BestuneSuvData;
 }) {
-  const { slug, description, photos, equipment, reference } = data;
+  const { slug, description, photos, equipment } = data;
   const story = data.story[locale];
   const labels = copy[locale];
   const phone = brandPhone(brand);
@@ -175,14 +175,8 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
           {values.map((value, index) => <td key={equipment.columns[index]}>{equipmentValue(value)}</td>)}
         </tr>)}</tbody>
       </table>
-      <details className={styles.reference}>
-        <summary>{reference.title[locale]}</summary>
-        <p>{reference.summary[locale]}</p>
-        <a href={reference.url} className="text-link" target="_blank" rel="noopener">{reference.name}<Icon name="arrowUpRight" size={16} /></a>
-      </details>
     </section>
     <BestuneModelGallery id={sectionId("gallery")} locale={locale} photos={photos.gallery.map(photo => ({ ...photo, alt: photo.alt[locale] }))} />
-    <p className={`container ${styles.credit}`}><a href={reference.url} target="_blank" rel="noopener">{reference.credit[locale]}</a></p>
     <section className={styles.surface} aria-labelledby={sectionId("related")}>
       <div className={`container ${styles.related}`}>
         <h2 id={sectionId("related")}>{labels.related}</h2>

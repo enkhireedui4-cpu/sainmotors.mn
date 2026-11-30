@@ -93,7 +93,7 @@ test("T77 opens from the showroom in both languages with local specifications an
       assert.equal(await film.evaluate(video => !video.paused && video.videoWidth === 1280), true);
       await pause.click();
       await play.waitFor();
-      await profile.locator('a[href="#t77-specifications"]').click();
+      await profile.locator('nav a[href="#t77-specifications"]').click();
       assert.ok(page.url().endsWith("#t77-specifications"));
       assert.equal(await profile.locator("#t77-exterior figure").count(), 3);
       assert.equal(await profile.locator("#t77-interior figure").count(), 6);
@@ -106,11 +106,9 @@ test("T77 opens from the showroom in both languages with local specifications an
       await b70.getByRole("status").getByText(locale === "mn" ? "Тун удахгүй" : "Coming soon").waitFor();
       assert.equal(await profile.locator("#t77-support li").count(), 3);
       assert.ok(await profile.locator("#t77-technology img").count());
-      await profile.locator("details summary").click();
-      assert.match(await profile.locator("details[open]").innerText(), /25,390/);
-      assert.match(await profile.locator("details[open]").innerText(), /27,990/);
-      assert.equal(await profile.locator("#t77-versions a[href$='.pdf']").count(), 2);
-      assert.equal(await profile.locator("#t77-spain-specifications table tbody tr").count(), 5);
+      // Foreign-market prices, versions and specifications are not shown.
+      assert.equal(await profile.locator("#t77-versions, #t77-spain-specifications").count(), 0);
+      assert.doesNotMatch(await profile.innerText(), /Испани|Spain|Kngloo/);
       const colors = profile.locator("#t77-colors");
       assert.equal(await colors.locator("button").count(), 4);
       await colors.getByRole("button", { name: "Quantum Red" }).click();
@@ -180,9 +178,8 @@ test("T90 uses the Mongolian T90 specifications in both layouts and routes a tes
         [locale === "mn" ? "Тоноглол" : "Equipment", "Luxury", "Honorable"]);
       assert.equal(await specs.getByRole("link", { name: locale === "mn" ? "Брошур үзэх" : "View brochure" }).getAttribute("href"),
         "/brochures/bestune-t90/brochure.pdf");
-      assert.equal(await specs.locator("details").getAttribute("open"), null);
-      await specs.locator("summary").click();
-      assert.match(await specs.locator("details").innerText(), /585/);
+      assert.equal(await specs.locator("details").count(), 0);
+      assert.doesNotMatch(await profile.innerText(), /Итали|Italian|FAWCAR/);
       const gallery = profile.locator("#t90-gallery");
       assert.equal(await gallery.locator("li img").count(), 8);
       await gallery.locator("li button").first().click();

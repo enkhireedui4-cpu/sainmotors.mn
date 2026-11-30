@@ -51,7 +51,7 @@ export const t77Interior: readonly Feature[] = [
   {
     image: "transmission",
     title: { mn: "Автомат хурдны хайрцаг", en: "Automatic transmission" },
-    body: { mn: "Испанийн Premium хувилбарт 1.5 TGDI хөдөлгүүрийг 7 шатлалт хос авцуулах хурдны хайрцагтай хослуулсан.", en: "The Spanish Premium pairs a 1.5 TGDI engine with a seven-speed dual-clutch gearbox." },
+    body: { mn: "1.5 TGDI хөдөлгүүрийг 7 шатлалт хос авцуулах хурдны хайрцагтай хослуулсан.", en: "A 1.5 TGDI engine is paired with a seven-speed dual-clutch gearbox." },
   },
   {
     image: "cabin",

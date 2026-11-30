@@ -4,7 +4,7 @@ import { catalogBrochureHref, type CatalogModel } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy } from "@/content/brochure-copy";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
-import { BestuneT77FeatureSections, BestuneT77MarketSpecifications, BestuneT77PriceReference, BestuneT77Support } from "./BestuneT77Details";
+import { BestuneT77FeatureSections, BestuneT77Support } from "./BestuneT77Details";
 import { BestuneModelEnquiry } from "./BestuneModelEnquiry";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BestuneT77Film } from "./BestuneT77Film";
@@ -25,7 +25,7 @@ const content = {
     film: "BESTUNE T77 танилцуулга видео",
     overview: "BESTUNE T77-ийн тухай",
     description: "T77 нь өнцөглөг кузов, уужим салон, жолоочид ойрхон байрласан удирдлагатай, хотын өдөр тутмын хэрэглээнд зориулсан SUV юм.",
-    sections: [["colors", "Өнгө"], ["exterior", "Гадна хийц"], ["interior", "Салон"], ["technology", "Технологи"], ["versions", "Хувилбарууд"], ["specifications", "Үзүүлэлт"], ["gallery", "Зургийн цомог"], ["support", "Үйлчилгээ"], ["enquiry", "Лавлагаа"]],
+    sections: [["colors", "Өнгө"], ["exterior", "Гадна хийц"], ["interior", "Салон"], ["technology", "Технологи"], ["specifications", "Үзүүлэлт"], ["gallery", "Зургийн цомог"], ["support", "Үйлчилгээ"], ["enquiry", "Лавлагаа"]],
   },
   en: {
     range: "BESTUNE models",
@@ -35,7 +35,7 @@ const content = {
     film: "BESTUNE T77 introduction video",
     overview: "About the BESTUNE T77",
     description: "The T77 is an everyday SUV with angular bodywork, a spacious cabin and controls that are easy to reach from the driver’s seat.",
-    sections: [["colors", "Colours"], ["exterior", "Exterior"], ["interior", "Cabin"], ["technology", "Technology"], ["versions", "Versions"], ["specifications", "Specifications"], ["gallery", "Gallery"], ["support", "Support"], ["enquiry", "Enquiry"]],
+    sections: [["colors", "Colours"], ["exterior", "Exterior"], ["interior", "Cabin"], ["technology", "Technology"], ["specifications", "Specifications"], ["gallery", "Gallery"], ["support", "Support"], ["enquiry", "Enquiry"]],
   },
 };
 
@@ -71,7 +71,7 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
             <p>{copy.intro}</p>
             <div className={styles.actions}>
               <a href="#t77-enquiry" className="button button--primary">{copy.drive}<Icon name="arrowRight" size={17} /></a>
-              <a href="#t77-versions" className={styles.specLink}>{locale === "mn" ? "Хувилбарууд" : "Versions"}<Icon name="arrowRight" size={17} /></a>
+              <a href="#t77-specifications" className={styles.specLink}>{locale === "mn" ? "Үзүүлэлт" : "Specifications"}<Icon name="arrowRight" size={17} /></a>
             </div>
           </div>
         </div>
@@ -79,7 +79,6 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
       </div>
     </section>
     <VehiclePricing locale={locale} phone={phone} enquiryHref="#t77-enquiry" />
-    <BestuneT77PriceReference locale={locale} />
     <nav className={styles.sectionNav} aria-label={locale === "mn" ? "T77 хуудасны хэсгүүд" : "T77 page sections"}>
       <div className="container">{copy.sections.map(([id, label]) => <a key={id} href={"#t77-" + id}>{label}</a>)}</div>
     </nav>
@@ -88,10 +87,9 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
     </section>
     <BestuneT77Colors locale={locale} />
     <BestuneT77FeatureSections locale={locale} />
-    <BestuneT77MarketSpecifications locale={locale} />
     <section id="t77-specifications" className={`container ${styles.specifications}`} aria-labelledby="t77-specifications-title">
       <div className={styles.sectionHeading}>
-        <h2 id="t77-specifications-title">{locale === "mn" ? "Монголын Luxury хувилбар" : "Luxury version in Mongolia"}</h2>
+        <h2 id="t77-specifications-title">{locale === "mn" ? "Luxury хувилбар" : "Luxury version"}</h2>
         <a href={brochure} target="_blank" rel="noopener" className="text-link">
           {catalogue.viewBrochure}<Icon name="arrowUpRight" size={17} />
         </a>

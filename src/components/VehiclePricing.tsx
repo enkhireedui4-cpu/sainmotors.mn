@@ -32,9 +32,7 @@ export function VehiclePricing({ locale, phone, prices = [], enquiryHref }: Prop
                 </div>
               ))}
             </dl>
-          ) : (
-            <p>{mn ? "Одоогийн үнэ, нөөцийг борлуулалтын зөвлөхөөс лавлаарай." : "Ask our sales team for current pricing and stock."}</p>
-          )}
+          ) : null}
         </div>
         <div className="vehicle-pricing__actions">
           <a className="button button--primary" href={enquiryHref ?? phone.href}>

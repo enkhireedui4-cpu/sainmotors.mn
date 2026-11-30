@@ -1,36 +1,11 @@
 import Image from "next/image";
-import { t77Exterior, t77Images, t77Interior, t77Reference, t77SpainFacts, t77SpainVersions } from "@/content/bestune-t77";
+import { t77Exterior, t77Images, t77Interior } from "@/content/bestune-t77";
 import { brandCatalogueModels, catalogModelHref, catalogVehiclePhoto } from "@/content/brochures";
 import { enquiryHref } from "@/lib/enquiries";
 import type { Locale } from "@/lib/i18n";
 import { BrochureModelAction } from "./BrochureModelAction";
 import { Icon } from "./Icon";
 import styles from "./bestune-t77.module.css";
-
-export function BestuneT77PriceReference({ locale }: { locale: Locale }) {
-  const mn = locale === "mn";
-  const euros = new Intl.NumberFormat(locale === "mn" ? "mn-MN" : "en", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-  return <><details className={`container ${styles.priceReference}`}>
-    <summary>{mn ? "Испани дахь үнэ ба нөхцөл · Kngloo" : "Spain pricing and terms · Kngloo"}<Icon name="plus" size={18} /></summary>
-    <dl>
-      {t77SpainVersions.map(version => <div key={version.id}>
-        <dt>{version.name[locale]}</dt><dd>{mn ? "Эхлэх үнэ" : "From"} {euros.format(version.price)}</dd>
-      </div>)}
-    </dl>
-    <p>{mn
-      ? "НӨАТ багтсан. Бүртгэл, бэлтгэл, тээвэр болон нэмэлт тоноглолын төлбөрийг тусад нь тооцно. Kngloo-ийн мэдээллээр 2026 оны 12-р сарын 31 хүртэл хүчинтэй."
-      : "VAT is included. Registration, preparation, transport and selected options are charged separately. Kngloo lists these prices as valid through 31 December 2026."}</p>
-    <a href={t77Reference + "#precios"} className="text-link" target="_blank" rel="noopener">
-      {mn ? "Испанийн үнийн эх сурвалж" : "Source for Spain pricing"}<Icon name="arrowUpRight" size={16} />
-    </a>
-  </details>
-  <section className={`container ${styles.spainSnapshot}`} aria-labelledby="t77-spain-snapshot">
-    <h2 id="t77-spain-snapshot">{mn ? "Premium · Испанийн үзүүлэлт" : "Premium · Spain specifications"}</h2>
-    <dl className={styles.facts}>
-      {t77SpainFacts.slice(0, 3).map(item => <div key={item.label.en}><dt>{item.label[locale]}</dt><dd>{item.value}</dd></div>)}
-    </dl>
-  </section></>;
-}
 
 export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
   const mn = locale === "mn";
@@ -54,64 +29,11 @@ export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
         <div>
           <h2 id="t77-technology-heading">{mn ? "Жолоодлогын технологи" : "Driving technology"}</h2>
           <p>{mn
-            ? "Испанийн Premium хувилбар 12.3 инчийн дэлгэц, автомат хурдны хайрцагтай. Аюулгүй байдал, жолоочид туслах системийн бүрэн жагсаалтыг техникийн хуудсаас үзнэ үү."
-            : "The Spanish Premium features a 12.3-inch display and an automatic transmission. Its specification sheet lists the safety and driver-assistance equipment."}</p>
-          <a className="text-link" href="#t77-spain-specifications">{mn ? "Техникийн мэдээлэл" : "Technical details"}<Icon name="arrowRight" size={17} /></a>
+            ? "Аюулгүй байдал, жолоочид туслах системийн мэдээллийг техникийн үзүүлэлтээс үзнэ үү."
+            : "See the specifications for safety and driver-assistance details."}</p>
+          <a className="text-link" href="#t77-specifications">{mn ? "Техникийн мэдээлэл" : "Technical details"}<Icon name="arrowRight" size={17} /></a>
         </div>
       </div>
-    </section>
-  </>;
-}
-
-export function BestuneT77MarketSpecifications({ locale }: { locale: Locale }) {
-  const mn = locale === "mn";
-  const [petrol, lpg] = t77SpainVersions;
-  const rows = [
-    { name: mn ? "Түлш" : "Fuel type", values: [petrol.fuel[locale], lpg.fuel[locale]] },
-    { name: mn ? "Бензиний зарцуулалт · WLTC" : "Petrol consumption · WLTC", values: [petrol.consumption, "—"] },
-    { name: mn ? "LPG зарцуулалт · NEDC" : "LPG consumption · NEDC", values: ["—", lpg.consumption] },
-    { name: mn ? "Түлшний сав" : "Tank capacity", values: [petrol.tank, lpg.tank] },
-    { name: mn ? "Өөрийн жин" : "Kerb weight", values: [petrol.weight, lpg.weight] },
-  ];
-  return <>
-    <section id="t77-versions" className={`container ${styles.section}`} aria-labelledby="t77-versions-heading">
-      <h2 id="t77-versions-heading">{mn ? "Испанийн Premium хувилбарууд" : "Premium versions in Spain"}</h2>
-      <p className={styles.sectionIntro}>{mn
-        ? "Kngloo-ийн бензин болон бензин / LPG хувилбарууд 1.5 TGDI хөдөлгүүр, 7 шатлалт автомат хурдны хайрцагтай."
-        : "Kngloo offers petrol and dual-fuel petrol/LPG versions. Both pair a 1.5 TGDI engine with a seven-speed automatic transmission."}</p>
-      <div className={styles.versions}>
-        {t77SpainVersions.map(version => <article key={version.id}>
-          <h3>{version.name[locale]}</h3>
-          <dl>
-            <div><dt>{mn ? "Хүчин чадал" : "Power"}</dt><dd>160 CV / 118 kW</dd></div>
-            <div><dt>{mn ? "Хурдны хайрцаг" : "Transmission"}</dt><dd>7DCT</dd></div>
-            <div><dt>{mn ? "Түлшний зарцуулалт" : "Fuel consumption"} · {version.cycle}</dt><dd>{version.consumption}</dd></div>
-          </dl>
-          <a className="text-link" href={version.pdf} target="_blank" rel="noopener">
-            {mn ? "Үзүүлэлт үзэх · Испани PDF" : "View specifications · Spanish PDF"}<Icon name="arrowUpRight" size={17} />
-          </a>
-        </article>)}
-      </div>
-    </section>
-    <section id="t77-spain-specifications" className={`container ${styles.section}`} aria-labelledby="t77-spain-heading">
-      <h2 id="t77-spain-heading">{mn ? "Дэлгэрэнгүй үзүүлэлт · Испани" : "Detailed specifications · Spain"}</h2>
-      <dl className={styles.sharedSpecs}>
-        {t77SpainFacts.map(item => <div key={item.label.en}><dt>{item.label[locale]}</dt><dd>{item.value}</dd></div>)}
-      </dl>
-      <div className={styles.tableWrap}>
-        <table>
-          <caption>{mn ? "Бензин болон LPG хувилбарын харьцуулалт" : "Petrol and LPG comparison"}</caption>
-          <thead><tr><th scope="col">{mn ? "Үзүүлэлт" : "Specification"}</th>
-            {t77SpainVersions.map(version => <th key={version.id} scope="col">{version.name[locale]}</th>)}
-          </tr></thead>
-          <tbody>{rows.map(row => <tr key={row.name}><th scope="row">{row.name}</th>
-            {row.values.map((value, index) => <td key={t77SpainVersions[index].id}>{value}</td>)}
-          </tr>)}</tbody>
-        </table>
-      </div>
-      <p className={styles.muted}>{mn
-        ? "Зарцуулалтыг тухайн түлш, туршилтын горимоор хэмжсэн. Бодит хэрэглээ жолоодлогын нөхцөлөөс хамаарна."
-        : "Consumption figures use the test cycle and fuel specified for each version. Actual consumption varies with driving conditions."}</p>
     </section>
   </>;
 }
