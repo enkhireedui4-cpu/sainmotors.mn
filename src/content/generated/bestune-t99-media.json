@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "src": "/bestune-t99/hero.webp",
+    "width": 1331,
+    "height": 527
+  },
+  "profile": {
+    "src": "/bestune-t99/profile.webp",
+    "width": 499,
+    "height": 201
+  },
+  "grille": {
+    "src": "/bestune-t99/grille.webp",
+    "width": 1024,
+    "height": 659
+  },
+  "cabin": {
+    "src": "/bestune-t99/cabin.webp",
+    "width": 1024,
+    "height": 515
+  },
+  "console": {
+    "src": "/bestune-t99/console.webp",
+    "width": 1024,
+    "height": 630
+  },
+  "roof": {
+    "src": "/bestune-t99/roof.webp",
+    "width": 1024,
+    "height": 751
+  },
+  "driving": {
+    "src": "/bestune-t99/driving.webp",
+    "width": 1200,
+    "height": 485
+  },
+  "front-quarter": {
+    "src": "/bestune-t99/front-quarter.webp",
+    "width": 1024,
+    "height": 755
+  },
+  "rear-quarter": {
+    "src": "/bestune-t99/rear-quarter.webp",
+    "width": 1024,
+    "height": 755
+  },
+  "side": {
+    "src": "/bestune-t99/side.webp",
+    "width": 1024,
+    "height": 755
+  },
+  "front": {
+    "src": "/bestune-t99/front.webp",
+    "width": 1018,
+    "height": 754
+  },
+  "wheel": {
+    "src": "/bestune-t99/wheel.webp",
+    "width": 1024,
+    "height": 702
+  },
+  "blue-rear": {
+    "src": "/bestune-t99/blue-rear.webp",
+    "width": 1024,
+    "height": 707
+  },
+  "cargo": {
+    "src": "/bestune-t99/cargo.webp",
+    "width": 1024,
+    "height": 712
+  },
+  "rear-seats": {
+    "src": "/bestune-t99/rear-seats.webp",
+    "width": 1024,
+    "height": 755
+  }
+}

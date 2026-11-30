@@ -4,10 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { BrandLink } from "@/components/BrandLink";
 import sitemap from "@/app/sitemap";
 import { getBrands, getInternalBrands } from "@/content";
+import { brandCatalogueModels, catalogModels, catalogModelHref } from "@/content/brochures";
 import { brandHref } from "@/lib/routes";
 
 describe("brand destinations", () => {
-  it("keeps eleven choices while exposing Jetour, Chery, BYD and RELY destinations", () => {
+  it("keeps eleven choices while exposing Jetour, Chery, BYD, RELY and Hongqi destinations", () => {
     expect(getBrands()).toHaveLength(11);
     expect(getInternalBrands()).toHaveLength(9);
     expect(getInternalBrands().map(b => b.slug)).not.toContain("jetour");
@@ -17,7 +18,8 @@ describe("brand destinations", () => {
       expect(brandHref(locale, "chery")).toBe("https://chery.mn/");
       expect(brandHref(locale, "rely")).toBe(`/${locale}/brands/rely/`);
       expect(brandHref(locale, "byd")).toBe(`/${locale}/brands/byd/`);
-      for (const slug of ["soueast", "riddara", "aito", "212", "bestune", "maxus", "hongqi", "unknown"]) {
+      expect(brandHref(locale, "hongqi")).toBe(`/${locale}/brands/hongqi/`);
+      for (const slug of ["soueast", "riddara", "aito", "212", "bestune", "maxus", "unknown"]) {
         expect(brandHref(locale, slug)).toBeUndefined();
       }
     }
@@ -44,11 +46,11 @@ describe("brand navigation availability", () => {
     expect(html).toBe('<a class="brand-logo" title="SOUEAST">SOUEAST</a>');
   });
 
-  it("renders all eleven brand names with four ready destinations in both languages", () => {
+  it("renders all eleven brand names with five ready destinations in both languages", () => {
     for (const locale of ["mn", "en"] as const) {
       const html = renderToStaticMarkup(createElement("ul", null, getBrands().map(brand => createElement("li", { key: brand.slug }, createElement(BrandLink, { locale, slug: brand.slug }, brand.name)))));
       expect(html.match(/<li>/g)).toHaveLength(11);
-      expect(html.match(/ href=/g)).toHaveLength(4);
+      expect(html.match(/ href=/g)).toHaveLength(5);
       expect(html).toContain('href="https://jetour.mn/"');
       expect(html).toContain('href="https://chery.mn/"');
       expect(html).toMatch(new RegExp(`href="/${locale}/brands/rely/?"`));
@@ -56,11 +58,24 @@ describe("brand navigation availability", () => {
     }
   });
 
-  it("lists the BYD and RELY pages and localized BYD model pages in the sitemap", () => {
+  it("lists ready internal brand catalogues and keeps external and forthcoming brands out", () => {
+    const ready = ["212", "aito", "bestune", "maxus", "riddara", "soueast"];
+    expect(ready.map(slug => brandCatalogueModels(slug).length)).toEqual([6, 3, 5, 5, 3, 3]);
+    for (const slug of ["jetour", "chery", "hongqi", "unknown"]) expect(brandCatalogueModels(slug)).toEqual([]);
     const urls = sitemap().map(entry => entry.url).filter(url => url.includes("/brands/") && !url.endsWith("/brands/"));
-    expect(urls.map(url => new URL(url).pathname).sort()).toEqual([
-      "/en/brands/byd/", "/en/brands/byd/atto-3/", "/en/brands/byd/sealion-6/", "/en/brands/byd/shark-6/", "/en/brands/byd/ti-7/", "/en/brands/rely/",
-      "/mn/brands/byd/", "/mn/brands/byd/atto-3/", "/mn/brands/byd/sealion-6/", "/mn/brands/byd/shark-6/", "/mn/brands/byd/ti-7/", "/mn/brands/rely/",
-    ]);
+    const paths = [
+      "byd", "byd/atto-3", "byd/sealion-6", "byd/shark-6", "byd/ti-7", "rely", "hongqi", ...ready,
+      "bestune/t77", "bestune/t90", "bestune/t99", "bestune/b70", "bestune/nat",
+    ];
+    expect(urls.map(url => new URL(url).pathname).sort()).toEqual(
+      ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),
+    );
+    // Only finished model profiles get a "view model" link; the rest show "coming soon".
+    for (const id of ["soueast-s06", "maxus-s80", "212-highland", "bestune-b70", "bestune-nat"]) {
+      expect(catalogModelHref("mn", catalogModels.find(model => model.id === id)!)).toBeUndefined();
+    }
+    const t77 = catalogModels.find(model => model.id === "bestune-t77")!;
+    expect(catalogModelHref("mn", t77)).toBe("/mn/brands/bestune/t77/");
+    expect(sitemap().some(entry => entry.url.includes("/brochures/models/bestune-"))).toBe(false);
   });
 });

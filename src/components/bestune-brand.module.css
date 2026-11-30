@@ -1,0 +1,185 @@
+.page {
+  color: var(--sm-white);
+  background: var(--sm-ink);
+}
+
+.hero {
+  border-bottom: 1px solid #303235;
+  background: #17191b;
+  padding-block: clamp(16px, 2.5vw, 40px);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(15rem, .86fr) minmax(0, 1.47fr);
+  overflow: hidden;
+  border-radius: var(--sm-radius-card);
+  background: #212326;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  padding: clamp(18px, 3vw, 48px);
+}
+
+.back,
+.contact a,
+.actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+}
+
+.back {
+  margin-top: -6px;
+  color: var(--sm-on-dark-muted);
+  font-size: .875rem;
+}
+
+.intro h1 {
+  font-size: clamp(2.3rem, 4.25vw, 4.5rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+}
+
+.intro p {
+  max-width: 36ch;
+  color: #e0e1e2;
+  line-height: 1.6;
+}
+
+.banner {
+  min-height: 100%;
+  aspect-ratio: 2.14;
+  background: #303235;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 56%;
+}
+
+.lineup {
+  padding-block: clamp(26px, 3.5vw, 52px);
+}
+
+.lineup h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.65rem, 2.35vw, 2.35rem);
+  line-height: 1.12;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 18px);
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #313437;
+  border-radius: 10px;
+  background: #1c1e20;
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.62;
+  min-height: 0;
+  background: #242729;
+  overflow: hidden;
+}
+
+.media img { display: block; object-fit: contain; width: 100%; height: 100%; min-height: 0; }
+.media[data-layout="cutout"] img { padding: 10px; }
+.card[data-model="bestune-b70"] img { transform: scale(1.22); }
+.media[data-layout="photo"] img {
+  object-fit: cover;
+  object-position: 52% 50%;
+  transform: scale(1.4);
+}
+
+.info { padding: 12px 13px 10px; }
+
+.info h3 {
+  margin-bottom: 3px;
+  font-size: clamp(1.18rem, 1.65vw, 1.48rem);
+  letter-spacing: -.02em;
+}
+
+.info p { color: var(--sm-on-dark-muted); font-size: .875rem; }
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: 0 9px;
+  margin: auto 13px 0;
+  border-top: 1px solid #383a3e;
+}
+
+.actions :is(a, button) { font-size: .8125rem; }
+.details { font-weight: 650; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.actions > a:not(.details) { color: var(--sm-on-dark-muted); }
+.actions :is(a, button) svg { flex: none; }
+.details svg { color: #ff5961; }
+.status { grid-row: 2; grid-column: 1 / -1; color: var(--sm-on-dark-muted); font-size: .8125rem; padding-bottom: 8px; }
+
+.back:hover,
+.actions :is(a, button):hover,
+.contact a:hover {
+  color: var(--sm-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid #ff5b64;
+  outline-offset: 2px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 16px;
+  color: var(--sm-on-dark-muted);
+  font-size: .9rem;
+}
+
+@media (min-width: 1101px) and (max-width: 1380px) {
+  .actions { grid-template-columns: minmax(0, 1fr); }
+  .actions > a:not(.details) { border-top: 1px solid #383a3e; width: 100%; }
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 740px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 12px; }
+  .banner { aspect-ratio: 1.9; }
+  .banner img { object-position: 53% 56%; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info { padding: 9px 10px; }
+  .actions { grid-template-columns: minmax(0, 1fr); margin-inline: 10px; }
+  .actions > a:not(.details) { border-top: 1px solid #383a3e; width: 100%; }
+  .media[data-layout="cutout"] img { padding: 6px; }
+}

@@ -92,6 +92,7 @@
   line-height: 1.6;
 }
 .discovery-card > a p { margin-bottom: 1.25rem; }
+.discovery-card__status { margin-top: auto; padding-top: 1.25rem; color: var(--sm-on-dark-muted); font-size: .8125rem; }
 
 .discovery-card__action {
   display: inline-flex;

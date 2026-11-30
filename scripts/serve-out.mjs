@@ -80,6 +80,12 @@ http
       res.writeHead(301, { Location: `https://${externalBrand}.mn/${url.search}` });
       return res.end();
     }
+    const legacyBestune = pathname.match(/^\/(en|mn)\/brochures\/models\/bestune-(t77|t90|t99|b70|nat)(?:\/(?:index\.html)?)?$/);
+    if (legacyBestune) {
+      const [, locale, model] = legacyBestune;
+      res.writeHead(301, { Location: `/${locale}/brands/bestune/${model}/${url.search}` });
+      return res.end();
+    }
     const target = path.join(ROOT, pathname);
     if (!target.startsWith(ROOT)) {
       res.writeHead(400);

@@ -1,26 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore, type MouseEvent } from "react";
-import { catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
-import type { CatalogPhoto } from "@/content/brochures";
+import { catalogCopy } from "@/content/brochure-copy";
 import type { Locale } from "@/lib/i18n";
-import { BrochureModelAction } from "./BrochureModelAction";
-
-export type BrochureGroup = {
-  id: string;
-  name: string;
-  models: readonly {
-    id: string;
-    name: string;
-    trim?: string;
-    photo?: CatalogPhoto;
-    brochureHref: string;
-    opensPdf: boolean;
-    modelHref?: string;
-    galleryHref?: string;
-  }[];
-};
+import { BrochureModelGrid, type BrochureGroup } from "./BrochureModelGrid";
 
 const changeEvent = "sain:query-change";
 
@@ -99,37 +82,7 @@ export function BrochureCatalog({ groups, locale }: { groups: BrochureGroup[]; l
           {results.map(group => (
             <section className="brochure-group" key={group.id} aria-labelledby={`catalog-${group.id}`}>
               <h3 id={`catalog-${group.id}`} translate="no">{group.name}</h3>
-              <ul className="brochure-grid" role="list">
-                {group.models.map(model => {
-                  const title = catalogModelTitle(group.name, model.name);
-                  const fullName = [title, model.trim].filter(Boolean).join(" ");
-                  const photo = model.photo ? (
-                    <img src={model.photo.src} width={model.photo.width} height={model.photo.height} alt="" loading="lazy" decoding="async" />
-                  ) : null;
-                  return (
-                    <li key={model.id} className="brochure-card">
-                      <div className="brochure-card__media">
-                        {photo && model.galleryHref ? (
-                          <Link className="brochure-card__media-link" href={model.galleryHref} prefetch={false}
-                            aria-label={copy.gallery + " · " + fullName} title={copy.gallery}>{photo}</Link>
-                        ) : photo}
-                      </div>
-                      <div className="brochure-card__body">
-                        <h4 translate="no">{model.name}</h4>
-                        {model.trim && <p translate="no">{model.trim}</p>}
-                        <div className="brochure-card__actions">
-                          <a className="button button--primary" href={model.brochureHref} target={model.opensPdf ? "_blank" : undefined}
-                            rel={model.opensPdf ? "noopener" : undefined} aria-label={copy.viewBrochure + " · " + fullName}>
-                            {copy.viewBrochure}
-                            {model.opensPdf && <span aria-hidden="true">↗</span>}
-                          </a>
-                          <BrochureModelAction className="button button--outline brochure-model-link" locale={locale} href={model.modelHref} model={fullName} />
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <BrochureModelGrid group={group} locale={locale} />
             </section>
           ))}
         </div>

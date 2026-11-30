@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://localhost:3300";
-const unfinished = ["soueast", "riddara", "aito", "212", "bestune", "maxus", "hongqi"];
+const catalogues = ["soueast", "riddara", "aito", "212", "bestune", "maxus"];
 
-test("the brand directory links only to the two model pages and two official websites", async () => {
+test("the brand directory links to internal catalogues and preserves the two official websites", async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
@@ -16,7 +16,7 @@ test("the brand directory links only to the two model pages and two official web
       await page.goto(`${base}/${locale}/brands/`);
       const links = await page.locator("[data-brand-directory] a[href]").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
       assert.deepEqual(links.sort(), [
-        "https://jetour.mn/", "https://chery.mn/", `/${locale}/brands/rely/`, `/${locale}/brands/byd/`,
+        "https://jetour.mn/", "https://chery.mn/", ...["rely", "byd", "hongqi", ...catalogues].map(slug => `/${locale}/brands/${slug}/`),
       ].sort());
     }
   } finally { await context.close(); await browser.close(); }
@@ -39,9 +39,11 @@ test("all eleven logo-led brand introductions fit a 320 px phone", async () => {
         assert.equal(await card.getByRole("heading", { level: 2 }).isVisible(), true);
         assert.ok((await card.locator("p").innerText()).length > 60);
       }
-      const details = locale === "mn" ? "Дэлгэрэнгүй үзэх" : "View details";
-      assert.deepEqual(await catalogue.locator('a[href^="/"] .discovery-card__action').allTextContents(), [details, details]);
-      assert.equal(await catalogue.locator("li:not(:has(a, button))").count(), 7, locale);
+      const details = locale === "mn" ? "Загварууд үзэх" : "View models";
+      const profile = catalogue.locator(`a[href="/${locale}/brands/hongqi/"] .discovery-card__action`);
+      assert.equal(await profile.textContent(), locale === "mn" ? "Брэндтэй танилцах" : "Explore the brand");
+      assert.equal(await catalogue.locator('a[href^="/"]:not([href$="/hongqi/"]) .discovery-card__action').filter({ hasText: details }).count(), 8);
+      assert.equal(await catalogue.locator("li:not(:has(a, button))").count(), 0, locale);
       const marks = await catalogue.locator(".wordmark-crop").evaluateAll(nodes => nodes.map(node => ({
         height: node.getBoundingClientRect().height,
         cropped: parseFloat(getComputedStyle(node.querySelector("img")).left) < 0,
@@ -55,7 +57,7 @@ test("all eleven logo-led brand introductions fit a 320 px phone", async () => {
   } finally { await browser.close(); }
 });
 
-test("old external brand addresses redirect while unfinished brand pages remain unavailable", async () => {
+test("old external addresses redirect and internal brand pages resolve", async () => {
   for (const locale of ["mn", "en"]) {
     for (const slug of ["jetour", "chery"]) for (const suffix of ["", "/", "/index.html", "/old-model/?from=bookmark"]) {
       const response = await fetch(`${base}/${locale}/brands/${slug}${suffix}`, { redirect: "manual" });
@@ -63,10 +65,13 @@ test("old external brand addresses redirect while unfinished brand pages remain 
       assert.equal(response.headers.get("location"), `https://${slug}.mn/${suffix.includes("?") ? "?from=bookmark" : ""}`);
       await response.body?.cancel();
     }
-    for (const slug of unfinished) {
+    const hongqi = await fetch(`${base}/${locale}/brands/hongqi/`);
+    assert.equal(hongqi.status, 200);
+    assert.match(await hongqi.text(), /data-hongqi-profile/);
+    for (const slug of catalogues) {
       const response = await fetch(`${base}/${locale}/brands/${slug}/`);
-      assert.equal(response.status, 404);
-      await response.body?.cancel();
+      assert.equal(response.status, 200, slug);
+      assert.match(await response.text(), new RegExp('data-brand-catalogue="' + slug + '"'));
     }
     const rely = await fetch(`${base}/${locale}/brands/rely/`);
     assert.equal(rely.status, 200);
@@ -81,7 +86,9 @@ test("old external brand addresses redirect while unfinished brand pages remain 
     await response.body?.cancel();
   }
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
-  assert.doesNotMatch(sitemap, /\/brands\/(?:jetour|chery|soueast|riddara|aito|212|bestune|maxus|hongqi)\//);
+  assert.doesNotMatch(sitemap, /\/brands\/(?:jetour|chery)\//);
+  for (const locale of ["mn", "en"]) assert.ok(sitemap.includes(`/${locale}/brands/hongqi/`));
+  for (const locale of ["mn", "en"]) for (const slug of catalogues) assert.ok(sitemap.includes(`/${locale}/brands/${slug}/`));
   assert.match(sitemap, /\/mn\/brands\/byd\//);
   assert.match(sitemap, /\/en\/brands\/byd\//);
 });
@@ -94,7 +101,10 @@ test("all brand entry points expose official destinations before JavaScript load
     for (const locale of ["mn", "en"]) for (const path of ["", "brands/", "about/", "locations/", "brands/rely/"]) {
       await page.goto(`${base}/${locale}/${path}`);
       assert.equal(await page.locator('a[href*="/brands/jetour"], a[href*="/brands/chery"]').count(), 0, `${locale}/${path}`);
-      for (const slug of unfinished) assert.equal(await page.locator(`a[href*="/brands/${slug}/"]`).count(), 0, `${locale}/${path}: ${slug}`);
+      assert.ok(await page.locator(`a[href="/${locale}/brands/hongqi/"]`).count() > 0, `${locale}/${path}`);
+      if (path !== "brands/") for (const slug of catalogues) {
+        assert.equal(await page.locator(`a[href*="/brands/${slug}/"]`).count(), 0, `${locale}/${path}: ${slug}`);
+      }
       for (const slug of ["jetour", "chery"]) {
         // The company timeline contains a JETOUR milestone, but no CHERY milestone.
         if (path === "about/" && slug === "chery") continue;
@@ -102,4 +112,38 @@ test("all brand entry points expose official destinations before JavaScript load
       }
     }
   } finally { await context.close(); await browser.close(); }
+});
+
+test("brand catalogues lead to localized model details and back to the brand", async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+  try {
+    for (const [locale, width] of [["mn", 360], ["en", 1440]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const directory = `${base}/${locale}/brands/`;
+      await page.goto(directory, { waitUntil: "networkidle" });
+      await page.locator(`[data-brand-directory] a[href="/${locale}/brands/soueast/"]`).click();
+      await page.waitForURL(directory + "soueast/");
+      const lineup = page.locator('[data-brand-catalogue="soueast"]');
+      assert.deepEqual(await lineup.locator(".brochure-card h3").allTextContents(), ["S06", "S07", "S08"]);
+      assert.equal(await lineup.locator(".brochure-card img").count(), 3);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const card = lineup.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "S06", exact: true }) });
+      assert.equal(await card.locator('a[href="/brochures/soueast-s06/brochure.pdf"][target="_blank"]').count(), 1);
+      // S06 has no finished model profile yet, so "view model" announces it instead of navigating.
+      const unchanged = page.url();
+      await card.locator("button.brochure-model-link").click();
+      await card.getByRole("status").getByText(locale === "mn" ? "Тун удахгүй" : "Coming soon").waitFor();
+      assert.equal(page.url(), unchanged);
+      const model = `/${locale}/brochures/models/soueast-s06/`;
+      await page.goto(base + model);
+      assert.equal(await page.locator("h1").textContent(), "SOUEAST S06");
+      assert.deepEqual(await page.locator(".brochure-model__specs dd").allTextContents(), ["1.5T", "FWD"]);
+      const other = locale === "mn" ? "en" : "mn";
+      assert.equal(await page.locator(`.site-header__inner > .lang-switch a[lang=${other}]`).getAttribute("href"), `/${other}/brochures/models/soueast-s06/`);
+      const back = page.locator(`.page-band__crumbs a[href="/${locale}/brands/soueast/"]`);
+      await back.click();
+      await page.waitForURL(directory + "soueast/");
+      await page.close();
+    }
+  } finally { await browser.close(); }
 });

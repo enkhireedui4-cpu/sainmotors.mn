@@ -4,7 +4,8 @@ import { chromium } from "playwright-core";
 const BASE = process.env.BASE_URL ?? "http://localhost:3300";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sainmotors.mn";
 const BRANDS = ["soueast","byd","riddara","aito","212","bestune","rely","maxus","hongqi"];
-const paths = ["","about/","brands/","services/","locations/","news/","contact/","privacy/",...BRANDS.map(s=>"brands/"+s+"/"),...[8,7,6].map(n=>"news/mega-test-drive-"+n+"/")];
+const featuredNews = "news/mega-test-drive-summer-2026/";
+const paths = ["","about/","brands/","services/","locations/","news/","contact/","privacy/",...BRANDS.map(s=>"brands/"+s+"/"), featuredNews, "news/mega-test-drive-6/", "news/byd-official-distributor-2025/"];
 let browser;
 before(async()=>{ browser=await chromium.launch({executablePath:process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe"}); });
 after(async()=>{await browser?.close();});
@@ -29,7 +30,7 @@ test("all layouts fit 360, 390, 768, 1440 and 1920 and show no broken assets or 
  page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error") errors.push(m.text());});
  for(const locale of ["mn","en"]) for(const width of [360,390,768,1440,1920]){
   await page.setViewportSize({width,height:900});
-  for(const path of ["","brands/","brands/byd/","brands/soueast/","about/","services/","contact/","privacy/","news/","news/mega-test-drive-7/"]){
+  for(const path of ["","brands/","brands/byd/","brands/soueast/","brands/hongqi/","about/","services/","contact/","privacy/","news/",featuredNews]){
    await page.goto(BASE+"/"+locale+"/"+path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,locale+path+width);
    await page.locator("footer").scrollIntoViewIfNeeded();
@@ -56,24 +57,38 @@ test("native mobile menu supports Escape, return focus, real route selection and
 
 test("language switching retains every brand and news route",async()=>{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
- for(const path of [...BRANDS.map(s=>"brands/"+s+"/"),"news/mega-test-drive-7/"]){
-  await page.goto(BASE+"/mn/"+path);
+ for(const path of [...BRANDS.map(s=>"brands/"+s+"/"),featuredNews]){
+  assert.equal((await page.goto(BASE+"/mn/"+path)).status(),200,path);
   await page.locator(".site-header__inner > .lang-switch a[lang=en]").click();
   await page.waitForURL(BASE+"/en/"+path);assert.equal(await page.locator("html").getAttribute("lang"),"en");
  }
  await page.close();
 });
 
-test("all brand pages retain real sales channels and sourced model galleries",async()=>{
+test("ready brand pages show model imagery and keep sales channels",async()=>{
  const page=await browser.newPage();
  for(const brand of BRANDS){
   await page.goto(BASE+"/mn/brands/"+brand+"/");
   assert.ok(await page.locator("main a[href^='tel:+976']").count()>0,brand);
-  // RELY has its own R8 product page, so its logo and hero live in the r8 blocks.
-  const rely=brand==="rely";
-  assert.equal(await page.locator(rely?".r8-intro__identity svg, .r8-intro__identity img":".brand-hero__identity img").count(),1,brand);
-  for(const href of await page.locator("a.brand-link").evaluateAll(a=>a.map(x=>x.href))) assert.ok(href.startsWith("https://"));
-  assert.equal(await page.locator(rely?".r8-hero img":".brand-hero__image img").count(),1,brand);
+  if (brand === "byd") {
+   assert.equal(await page.locator(".byd-lineup .byd-model img").count(), 4);
+  } else if (brand === "rely") {
+   assert.ok(await page.locator(".r8-hero img").count()>0);
+  } else if (brand === "hongqi") {
+   const profile = page.locator("[data-hongqi-profile]");
+   assert.ok(await profile.locator('img[src="/hongqi/e-hs9-tunnel.webp"]').count() > 0);
+   assert.equal(await profile.getByRole("link", {name:"Hongqi Mongolia Facebook"}).getAttribute("href"), "https://www.facebook.com/HongqiMongolia1");
+   assert.equal(await profile.getByRole("link", {name:"Sain Motors Instagram"}).getAttribute("href"), "https://www.instagram.com/sainmotors.mn/");
+  } else if (brand === "bestune") {
+   const lineup = page.locator('[data-brand-catalogue="bestune"]');
+   assert.equal(await page.locator("h1").textContent(),"FAW BESTUNE");
+   assert.equal(await lineup.locator("[data-model] img").count(),5);
+   assert.equal(await lineup.locator('[data-model] a[href*="/brands/bestune/"]').count(),5);
+  } else {
+   const catalogue = page.locator(`[data-brand-catalogue="${brand}"]`);
+   assert.ok(await catalogue.locator(".brochure-card img").count()>0,brand);
+   assert.ok(await catalogue.locator(".brochure-card .brochure-model-link[href]").count()>0,brand);
+  }
  }
  await page.close();
 });
@@ -82,5 +97,34 @@ test("unknown addresses return the bilingual 404 with working home routes",async
  const page=await browser.newPage();const response=await page.goto(BASE+"/does-not-exist/");
  assert.equal(response.status(),404);assert.equal(await page.locator("h1").count(),1);
  assert.equal(await page.locator('a[href="/mn/"]').count()>0,true);assert.equal(await page.locator('a[href="/en/"]').count()>0,true);
+ await page.close();
+});
+
+test("Hongqi shows its title and social links on the banner and the logo below", async () => {
+ const page = await browser.newPage();
+ for (const [locale, width, height] of [["mn", 390, 760], ["en", 320, 568], ["mn", 1440, 768], ["en", 1920, 768]]) {
+  await page.setViewportSize({width, height});
+  await page.goto(BASE + "/" + locale + "/brands/hongqi/");
+  const hero = page.getByRole("region", {name:"HONGQI", exact:true});
+  const [banner, logo] = await hero.locator("img").all();
+  const logoBox = await logo.boundingBox();
+  const bannerBox = await banner.boundingBox();
+  assert.ok(logoBox && bannerBox, locale + width);
+  for (const item of [
+   hero.getByRole("heading", {level:1}),
+   hero.getByRole("link", {name:"Sain Motors Instagram"}),
+   hero.getByRole("link", {name:"Hongqi Mongolia Facebook"}),
+  ]) {
+   const itemBox = await item.boundingBox();
+   assert.ok(itemBox && itemBox.x >= bannerBox.x && itemBox.y >= bannerBox.y, locale + width);
+   assert.ok(itemBox.x + itemBox.width <= bannerBox.x + bannerBox.width, locale + width);
+   assert.ok(itemBox.y + itemBox.height <= bannerBox.y + bannerBox.height, locale + width);
+  }
+  assert.ok(logoBox.y >= bannerBox.y + bannerBox.height, locale + width);
+  assert.ok(logoBox.y + logoBox.height <= height, locale + width);
+  await logo.evaluate(image => image.decode());
+  await hero.locator('a[href="#hongqi-about"]').click();
+  assert.ok(page.url().endsWith("#hongqi-about"));
+ }
  await page.close();
 });

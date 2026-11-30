@@ -2,6 +2,11 @@ export function catalogModelTitle(brand: string, model: string) {
   return model === brand || model.startsWith(brand + " ") ? model : brand + " " + model;
 }
 
+export const brandCatalogueCopy = {
+  mn: { view: "Загварууд үзэх", coming: "Загварууд удахгүй", specs: "Техникийн үзүүлэлт", engine: "Хөдөлгүүр", drive: "Хөтлөгч" },
+  en: { view: "View models", coming: "Models coming soon", specs: "Specifications", engine: "Engine", drive: "Drivetrain" },
+};
+
 export const catalogCopy = {
   mn: {
     title: "Автомашины каталог",

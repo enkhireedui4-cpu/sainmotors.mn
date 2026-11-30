@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { BrochureCatalog, type BrochureGroup } from "@/components/BrochureCatalog";
+import { BrochureCatalog } from "@/components/BrochureCatalog";
+import type { BrochureGroup } from "@/components/BrochureModelGrid";
 import { PageBand } from "@/components/PageBand";
 import { getBrands } from "@/content";
-import { brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelHref, catalogModelPath, catalogModels, catalogVehiclePhoto } from "@/content/brochures";
+import { catalogCard, catalogModels } from "@/content/brochures";
 import { catalogCopy } from "@/content/brochure-copy";
-import { localePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import "./brochures.css";
 
@@ -23,13 +24,7 @@ export default async function BrochuresPage({ params }: Props) {
   const groups = new Map<string, BrochureGroup>();
   for (const model of catalogModels) {
     const group = groups.get(model.brand) ?? { id: model.brand, name: brandNames.get(model.brand) ?? model.brand, models: [] };
-    const card = {
-      id: model.id, name: model.name, trim: model.trim, photo: catalogVehiclePhoto(model.id),
-      brochureHref: catalogBrochureHref(lang, model.id),
-      opensPdf: Boolean(brochureDocuments[model.id]),
-      modelHref: catalogModelHref(lang, model),
-      galleryHref: catalogGalleries[model.id]?.length ? localePath(lang, catalogModelPath(model.id)) : undefined,
-    };
+    const card = catalogCard(lang, model);
     groups.set(model.brand, { ...group, models: [...group.models, card] });
   }
   return (

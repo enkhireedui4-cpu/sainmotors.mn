@@ -241,7 +241,7 @@ test("the old company and service blocks are replaced by the reference statement
       const brandList = brands.getByRole("list");
       assert.equal(await brandList.getByRole("listitem").count(), 11);
       const brandLinks = await brandList.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href")));
-      assert.deepEqual(brandLinks.sort(), [`/${locale}/brands/byd/`, `/${locale}/brands/rely/`, "https://chery.mn/", "https://jetour.mn/"]);
+      assert.deepEqual(brandLinks.sort(), [`/${locale}/brands/byd/`, `/${locale}/brands/hongqi/`, `/${locale}/brands/rely/`, "https://chery.mn/", "https://jetour.mn/"]);
       const services = page.locator(".orbit-service-card");
       assert.equal(await services.count(), 4);
       for (const card of await services.all()) {

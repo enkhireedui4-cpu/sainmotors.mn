@@ -1,0 +1,244 @@
+.hero {
+  background: #131518;
+  color: var(--sm-white);
+  padding-block: clamp(8px, 1.1vw, 16px) 18px;
+}
+
+.back,
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.back {
+  color: #d1d3d6;
+  font-size: .9rem;
+}
+
+.back:hover,
+.signature a:hover,
+.contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.heading {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: clamp(16px, 3vw, 46px);
+  inset-inline-start: clamp(16px, 3vw, 46px);
+  display: grid;
+  gap: 12px;
+}
+
+.heading h1 {
+  font-size: clamp(1.625rem, 2.25vw, 2.1rem);
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+.heading h1::before {
+  display: block;
+  content: "";
+  width: 32px;
+  height: 2px;
+  margin-block-end: 8px;
+  background: var(--sm-red);
+}
+
+.social {
+  display: flex;
+  gap: 8px;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(10 12 15 / 76%);
+}
+
+.social a:hover {
+  background: var(--sm-red);
+  border-color: var(--sm-red);
+}
+
+.social a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2.62;
+  max-height: max(250px, calc(100svh - 230px));
+  margin-block-start: 8px;
+  background: #242a32;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, rgb(5 8 12 / 70%), transparent 53%);
+  pointer-events: none;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-block-start: clamp(14px, 1.8vw, 25px);
+}
+
+.signature img {
+  display: block;
+  width: clamp(136px, 14vw, 205px);
+  height: auto;
+  object-fit: contain;
+}
+
+.signature a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #d1d3d6;
+  font-size: .875rem;
+}
+
+.signature a svg {
+  rotate: 90deg;
+}
+
+.about {
+  color: #18191b;
+  background: #f6f6f5;
+  padding-block: clamp(30px, 5vw, 80px);
+}
+
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: clamp(26px, 7vw, 110px);
+}
+
+.identity h2 {
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  font-weight: 600;
+  scroll-margin-block-start: 88px;
+}
+
+.story {
+  max-width: 66ch;
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.68;
+}
+
+.story p + p {
+  margin-block-start: 16px;
+}
+
+.showroom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  border-top: 1px solid #d8d9da;
+  margin-block-start: clamp(27px, 4vw, 60px);
+  padding-block-start: clamp(19px, 2.5vw, 32px);
+}
+
+.showroom h3 {
+  font-size: 1.16rem;
+  font-weight: 650;
+  margin-block-end: 4px;
+}
+
+.showroom p {
+  color: #525456;
+  font-size: .94rem;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: .94rem;
+}
+
+.contacts a[href^="tel:"] {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .heading {
+    inset-block-start: 12px;
+    gap: 5px;
+  }
+
+  .heading h1::before {
+    margin-block-end: 5px;
+  }
+
+  .banner {
+    aspect-ratio: 6 / 5;
+    max-height: none;
+  }
+
+  .banner::after {
+    background: linear-gradient(165deg, rgb(5 8 12 / 78%), transparent 57%);
+  }
+
+  .banner img {
+    object-position: 77% center;
+  }
+
+  .editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .showroom {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .signature img {
+    width: 124px;
+  }
+
+  .signature a {
+    gap: 6px;
+    font-size: .8125rem;
+  }
+}

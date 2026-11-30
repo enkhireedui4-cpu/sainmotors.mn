@@ -67,7 +67,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const pickupResponse = await page.request.head(base + await pickupPdf.getAttribute("href"));
       assert.equal(pickupResponse.status(), 200);
       assert.match(pickupResponse.headers()["content-type"], /application\/pdf/);
-      assert.deepEqual(await page.locator("#catalog-bestune + ul h4").allTextContents(), ["T77", "T90", "T99", "B70", "NAT"]);
+      assert.deepEqual(await page.locator("#catalog-bestune + ul h4").allTextContents(), ["T77", "T90", "T99", "B70", "NAT PRO"]);
       for (const [brand, models] of [
         ["jetour", ["t2", "t1", "x50", "t1-phev", "t2-phev", "g700", "x70-plus", "x1"]],
         ["soueast", ["s06", "s07", "s08"]],
@@ -104,7 +104,9 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const s100 = cards.filter({ has: page.getByRole("heading", { name: "S100", exact: true }) });
       assert.equal(await s100.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/maxus-s100.webp");
       assert.deepEqual(await page.locator("#catalog-maxus + ul h4").allTextContents(), ["S80", "S100-28D5", "S100", "C100", "C300"]);
-      const coming = page.locator('#catalog-soueast + ul button.brochure-model-link').first();
+      const coming = page.locator('#catalog-jetour + ul .brochure-card').filter({
+        has: page.getByRole("heading", { name: "X1", exact: true }),
+      }).locator('button.brochure-model-link');
       const unchanged = page.url();
       await coming.click();
       const notice = coming.locator("..").getByRole("status");

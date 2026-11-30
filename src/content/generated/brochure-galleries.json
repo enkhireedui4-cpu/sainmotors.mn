@@ -1,4 +1,9 @@
 {
+  "bestune-nat": [
+    { "src": "/brochure-galleries/bestune-nat/001.webp", "width": 1440, "height": 804 },
+    { "src": "/brochure-galleries/bestune-nat/002.webp", "width": 1440, "height": 885 },
+    { "src": "/brochure-galleries/bestune-nat/003.webp", "width": 1440, "height": 884 }
+  ],
   "bestune-t77": [
     {
       "src": "/brochure-galleries/bestune-t77/001.webp",

@@ -2,22 +2,29 @@ import { isBrandSiteAvailable } from "@/lib/routes";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BrandDetail } from "@/components/BrandDetail";
+import { BrandCatalogue } from "@/components/BrandCatalogue";
+import { BestuneBrandProfile } from "@/components/BestuneBrandProfile";
+import { HongqiProfile, hongqiHero } from "@/components/HongqiProfile";
 import { getInternalBrand, getInternalBrands, getPhoto } from "@/content";
+import { brandCatalogueModels } from "@/content/brochures";
 import type { InternalBrand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { excerpt, pageMetadata } from "@/lib/seo";
+import "../../brochures/brochures.css";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getInternalBrands().filter(brand => isBrandSiteAvailable(brand.slug)).map((brand) => ({ slug: brand.slug }));
+  return getInternalBrands().filter(brand => isBrandSiteAvailable(brand.slug) || brandCatalogueModels(brand.slug).length)
+    .map(brand => ({ slug: brand.slug }));
 }
 
 /** The brand photo as social preview when one exists; otherwise the site default. */
 function socialImage(brand: InternalBrand, locale: Locale) {
   if (brand.slug === "rely") return { src: "/rely-r8/hero-1.webp", width: 2560, height: 1440, alt: "RELY R8" };
+  if (brand.slug === "hongqi") return { ...hongqiHero, alt: hongqiHero.alt[locale] };
   const photo = brand.slug === "byd" ? brand.gallery?.find(item => item.key === "brand-byd-sealion6") ?? brand.photo : brand.photo;
   if (!photo) return undefined;
   const asset = getPhoto(photo.key);
@@ -29,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = lang as Locale;
   const brand = getInternalBrand(slug);
-  if (!brand || !isBrandSiteAvailable(slug)) return {};
+  if (!brand || (!isBrandSiteAvailable(slug) && !brandCatalogueModels(slug).length)) return {};
   return pageMetadata({
     locale,
     path: `brands/${brand.slug}`,
@@ -44,6 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BrandPage({ params }: Props) {
   const { lang, slug } = await params;
   const brand = getInternalBrand(slug);
-  if (!brand || !isBrandSiteAvailable(slug)) notFound();
-  return <BrandDetail brand={brand} locale={lang as Locale} />;
+  if (!brand) notFound();
+  const locale = lang as Locale;
+  if (slug === "hongqi") return <HongqiProfile brand={brand} locale={locale} />;
+  if (slug === "bestune") return <BestuneBrandProfile brand={brand} locale={locale} />;
+  if (isBrandSiteAvailable(slug)) return <BrandDetail brand={brand} locale={locale} />;
+  const lineup = brandCatalogueModels(slug);
+  if (!lineup.length) notFound();
+  return <BrandCatalogue brand={brand} locale={locale} />;
 }

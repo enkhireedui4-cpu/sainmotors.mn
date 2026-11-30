@@ -1,0 +1,113 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { BestuneT77Page, t77Poster } from "@/components/BestuneT77Page";
+import { BestuneSuvProfile } from "@/components/BestuneSuvProfile";
+import { PageBand } from "@/components/PageBand";
+import { brandPhone, getBrand, ui } from "@/content";
+import type { BestuneSuvData } from "@/content/bestune-suv";
+import { bestuneT90Profile } from "@/content/bestune-t90";
+import { bestuneT99Profile } from "@/content/bestune-t99";
+import { brandCatalogueModels, brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
+import { brandCatalogueCopy, catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
+import { localePath, type Locale } from "@/lib/i18n";
+import { brandHref, pageHref } from "@/lib/routes";
+import { brandLinkLabel } from "@/lib/brand-sites";
+import { pageMetadata } from "@/lib/seo";
+import "@/app/[lang]/brochures/brochures.css";
+
+const bestuneProfiles: Readonly<Record<string, BestuneSuvData | undefined>> = {
+  "bestune-t90": bestuneT90Profile,
+  "bestune-t99": bestuneT99Profile,
+};
+
+function getPageData(id: string) {
+  const model = catalogModels.find(entry => entry.id === id);
+  const brand = model && getBrand(model.brand);
+  if (!model || !brand || !hasCatalogModelPage(model)) notFound();
+  const title = catalogModelTitle(brand.name, model.name);
+  return { model, brand, title, photo: catalogueModelPhoto(model), gallery: catalogGalleries[id] ?? [] };
+}
+
+export function catalogModelMetadata(lang: Locale, id: string): Metadata {
+  const { title, model, photo } = getPageData(id);
+  const profile = bestuneProfiles[id];
+  const image = id === "bestune-t77" ? t77Poster : profile?.photos.hero ?? photo;
+  return pageMetadata({
+    locale: lang,
+    path: catalogModelPath(id),
+    title: [title, model.trim].filter(Boolean).join(" "),
+    description: profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
+    image: image && { ...image, alt: title },
+  });
+}
+
+export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) {
+  const { model, brand, title, photo, gallery } = getPageData(id);
+  const copy = catalogCopy[lang];
+  const labels = brandCatalogueCopy[lang];
+  const index = pageHref(lang, "brochures");
+  const phone = brandPhone(brand);
+  const brandCatalogue = brandCatalogueModels(brand.slug).length ? localePath(lang, `brands/${brand.slug}`) : undefined;
+  const brandSite = brandCatalogue ?? brandHref(lang, brand.slug);
+  const destination = brand.location ? pageHref(lang, "locations") + "#" + brand.location : pageHref(lang, "locations");
+  const opensPdf = Boolean(brochureDocuments[id]);
+  const specs = model.specifications;
+  const crumbs = brandCatalogue
+    ? [{ href: pageHref(lang, "brands"), label: ui.nav.brands[lang] }, { href: brandCatalogue, label: brand.name }]
+    : [{ href: index, label: ui.nav.brochures[lang] }];
+  const gallerySection = gallery.length > 0 && <section className="container brochure-gallery" aria-labelledby="model-gallery">
+    <h2 id="model-gallery">{copy.gallery}</h2>
+    <ul role="list">
+      {gallery.map((image, index) => (
+        <li key={image.src}>
+          <a href={image.src} target="_blank" rel="noopener">
+            <img src={image.src} width={image.width} height={image.height}
+              alt={title + " · " + copy.photo(index + 1)} loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>;
+
+  if (id === "bestune-t77") return <BestuneT77Page brand={brand} model={model} locale={lang} showroom={destination} gallery={gallery} />;
+  const profile = bestuneProfiles[id];
+  if (profile) return <BestuneSuvProfile brand={brand} model={model} locale={lang} showroom={destination} data={profile} />;
+
+  return (
+    <>
+      <PageBand locale={lang} title={title} translate="no" crumbs={crumbs}>
+        {model.trim && <p className="brochure-model-trim" translate="no">{model.trim}</p>}
+      </PageBand>
+      <section className={photo ? "container brochure-model" : "container brochure-model brochure-model--text"} aria-label={title}>
+        {photo && (
+          <div className="brochure-model__photo">
+            <img src={photo.src} width={photo.width} height={photo.height} alt={title} />
+          </div>
+        )}
+        <div className="brochure-model__info">
+          {model.overview && <p className="brochure-model__overview">{model.overview[lang]}</p>}
+          {specs && (
+            <section className="brochure-model__specs" aria-labelledby="model-specifications">
+              <h2 id="model-specifications">{labels.specs}</h2>
+              <dl>
+                {specs.engine && <div><dt>{labels.engine}</dt><dd>{specs.engine}</dd></div>}
+                {specs.drive && <div><dt>{labels.drive}</dt><dd>{specs.drive}</dd></div>}
+              </dl>
+            </section>
+          )}
+          <h2>{copy.sales}</h2>
+          <a className="brochure-model__phone" href={phone.href}>{phone.display}</a>
+          <Link className="brochure-model-link" href={destination}>{copy.showroom}</Link>
+          {brandSite && <a className="brochure-model-link" href={brandSite}>{brandCatalogue ? labels.view : brandLinkLabel(lang, brand.slug)}</a>}
+          <a className="button button--primary" href={catalogBrochureHref(lang, id)} target={opensPdf ? "_blank" : undefined}
+            rel={opensPdf ? "noopener" : undefined}>
+            {copy.viewBrochure}
+            {opensPdf && <span aria-hidden="true">↗</span>}
+          </a>
+        </div>
+      </section>
+      {gallerySection}
+    </>
+  );
+}

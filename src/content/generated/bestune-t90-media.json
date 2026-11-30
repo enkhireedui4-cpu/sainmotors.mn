@@ -1,0 +1,67 @@
+{
+  "hero": {
+    "src": "/bestune-t90/hero.webp",
+    "width": 1540,
+    "height": 940
+  },
+  "white": {
+    "src": "/bestune-t90/white.webp",
+    "width": 1100,
+    "height": 635
+  },
+  "cabin": {
+    "src": "/bestune-t90/cabin.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "console": {
+    "src": "/bestune-t90/console.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "roof": {
+    "src": "/bestune-t90/roof.webp",
+    "width": 1024,
+    "height": 612
+  },
+  "exterior-2": {
+    "src": "/bestune-t90/exterior-2.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-4": {
+    "src": "/bestune-t90/exterior-4.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-6": {
+    "src": "/bestune-t90/exterior-6.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-7": {
+    "src": "/bestune-t90/exterior-7.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-8": {
+    "src": "/bestune-t90/exterior-8.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-10": {
+    "src": "/bestune-t90/exterior-10.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-11": {
+    "src": "/bestune-t90/exterior-11.webp",
+    "width": 1024,
+    "height": 683
+  },
+  "exterior-12": {
+    "src": "/bestune-t90/exterior-12.webp",
+    "width": 1024,
+    "height": 683
+  }
+}

@@ -1,4 +1,5 @@
 import { bydModels } from "./byd";
+import media from "./generated/media.json";
 import documents from "./generated/brochure-documents.json";
 import galleries from "./generated/brochure-galleries.json";
 import photographs from "./generated/brochure-vehicles.json";
@@ -20,8 +21,10 @@ export type CatalogModel = {
   name: string;
   trim?: string;
   details?: string;
+  hasModelProfile?: true;
   officialModel?: string;
   overview?: Localized;
+  specifications?: Partial<Record<"engine" | "drive", string>>;
 };
 
 // The QR catalogue supplies the named trims. The lineup supplements it with
@@ -45,8 +48,9 @@ export const catalogModels: readonly CatalogModel[] = [
   { id: "jetour-x70-plus", brand: "jetour", name: "X70 Plus" },
   { id: "jetour-x1", brand: "jetour", name: "X1" },
   { id: "rely-r8", brand: "rely", name: "R8", details: "brands/rely" },
-  { id: "soueast-s06", brand: "soueast", name: "S06" },
-  { id: "soueast-s07", brand: "soueast", name: "S07" },
+  // Engine and drivetrain figures come from Sain Motors' supplied sales sheet.
+  { id: "soueast-s06", brand: "soueast", name: "S06", specifications: { engine: "1.5T", drive: "FWD" } },
+  { id: "soueast-s07", brand: "soueast", name: "S07", specifications: { engine: "1.6T", drive: "FWD" } },
   { id: "soueast-s08", brand: "soueast", name: "S08" },
   {
     id: "riddara-rd6-2wd", brand: "riddara", name: "RD6", trim: "2WD",
@@ -57,25 +61,25 @@ export const catalogModels: readonly CatalogModel[] = [
   { id: "aito-m5", brand: "aito", name: "AITO 5" },
   { id: "aito-m7", brand: "aito", name: "AITO 7" },
   { id: "aito-m9", brand: "aito", name: "AITO 9" },
-  { id: "212-standard", brand: "212", name: "212", trim: "Longwind Standard" },
-  { id: "212-full", brand: "212", name: "212", trim: "Longwind Full" },
+  { id: "212-standard", brand: "212", name: "212", trim: "Longwind Standard", specifications: { engine: "2.0T", drive: "4WD" } },
+  { id: "212-full", brand: "212", name: "212", trim: "Longwind Full", specifications: { engine: "2.0T", drive: "4WD" } },
   { id: "212-adventurer", brand: "212", name: "Adventurer" },
-  { id: "212-t01-diesel", brand: "212", name: "T01", trim: "Diesel" },
-  { id: "212-pickup-diesel", brand: "212", name: "Pickup", trim: "Diesel" },
+  { id: "212-t01-diesel", brand: "212", name: "T01", trim: "Diesel", specifications: { engine: "2.3T", drive: "4WD" } },
+  { id: "212-pickup-diesel", brand: "212", name: "Pickup", trim: "Diesel", specifications: { engine: "2.3T", drive: "4WD" } },
   {
-    id: "212-highland", brand: "212", name: "Highland",
+    id: "212-highland", brand: "212", name: "Highland", specifications: { engine: "2.0T", drive: "4WD" },
     overview: { mn: "Дөлгөөн нуурын шоурумд танилцуулдаг бартаат замын загвар.", en: "An off-road model on display at the Dolgoon Nuur showroom." },
   },
-  { id: "bestune-t77", brand: "bestune", name: "T77", trim: "Luxury" },
-  { id: "bestune-t90", brand: "bestune", name: "T90" },
-  { id: "bestune-t99", brand: "bestune", name: "T99" },
-  { id: "bestune-b70", brand: "bestune", name: "B70" },
-  { id: "bestune-nat", brand: "bestune", name: "NAT" },
-  { id: "maxus-s80", brand: "maxus", name: "S80" },
-  { id: "maxus-s100-28d5", brand: "maxus", name: "S100-28D5" },
-  { id: "maxus-s100", brand: "maxus", name: "S100" },
-  { id: "maxus-c100", brand: "maxus", name: "C100" },
-  { id: "maxus-c300", brand: "maxus", name: "C300" },
+  { id: "bestune-t77", brand: "bestune", name: "T77", trim: "Luxury", hasModelProfile: true, specifications: { engine: "1.5T", drive: "2WD" } },
+  { id: "bestune-t90", brand: "bestune", name: "T90", hasModelProfile: true, specifications: { engine: "2.0T", drive: "FWD" } },
+  { id: "bestune-t99", brand: "bestune", name: "T99", hasModelProfile: true, specifications: { engine: "2.0T", drive: "FWD" } },
+  { id: "bestune-b70", brand: "bestune", name: "B70", specifications: { engine: "1.5T", drive: "FWD" } },
+  { id: "bestune-nat", brand: "bestune", name: "NAT PRO", specifications: { drive: "FWD" } },
+  { id: "maxus-s80", brand: "maxus", name: "S80", specifications: { engine: "1,598 cm³", drive: "RWD" } },
+  { id: "maxus-s100-28d5", brand: "maxus", name: "S100-28D5", specifications: { engine: "1,798 cm³", drive: "RWD" } },
+  { id: "maxus-s100", brand: "maxus", name: "S100", specifications: { engine: "1,798 cm³", drive: "RWD" } },
+  { id: "maxus-c100", brand: "maxus", name: "C100", specifications: { engine: "2,778 cm³", drive: "RWD" } },
+  { id: "maxus-c300", brand: "maxus", name: "C300", specifications: { engine: "2,778 cm³", drive: "RWD" } },
 ];
 
 export const brochureDocuments: Partial<Record<string, string>> = documents;
@@ -88,14 +92,57 @@ export function catalogVehiclePhoto(id: string) {
   return photo?.view === "front-left" && photo.layout === "cutout" ? photo : undefined;
 }
 
+export function catalogueModelPhoto(model: CatalogModel): CatalogPhoto | undefined {
+  const cutout = catalogVehiclePhoto(model.id);
+  if (cutout) return cutout;
+  const galleryPhoto = catalogGalleries[model.id]?.[0];
+  if (galleryPhoto) return { ...galleryPhoto, layout: "photo" };
+  if (model.brand === "riddara" && model.name === "RD6") {
+    const photo = media.photos["brand-riddara-rd6"];
+    const [width, src] = photo.srcset.filter(([size]) => Number(size) <= 960).at(-1) ?? photo.srcset[0];
+    return { src: String(src), width: Number(width), height: Math.round(Number(width) * photo.height / photo.width), layout: "photo" };
+  }
+}
+
 export const brochurePath = (id: string) => "brochures/" + id;
-export const catalogModelPath = (id: string) => "brochures/models/" + id;
+export const catalogModelPath = (id: string) => id.startsWith("bestune-")
+  ? "brands/bestune/" + id.slice("bestune-".length)
+  : "brochures/models/" + id;
+
+function hasLocalCatalogueDetails(model: CatalogModel) {
+  return !model.details && !officialBrandSite(model.brand) && Boolean(
+    brochureDocuments[model.id] || catalogVehiclePhoto(model.id) || model.overview || model.specifications,
+  );
+}
+
+export function brandCatalogueModels(slug: string) {
+  return catalogModels.filter(model => model.brand === slug && hasLocalCatalogueDetails(model));
+}
+
+export function hasCatalogModelPage(model: CatalogModel) {
+  return Boolean(catalogGalleries[model.id]?.length) || hasLocalCatalogueDetails(model);
+}
+
 export function catalogModelHref(locale: Locale, model: CatalogModel): string | undefined {
   if (model.details) return localePath(locale, model.details);
+  if (model.hasModelProfile) return localePath(locale, catalogModelPath(model.id));
   const official = model.officialModel && officialBrandSite(model.brand);
   if (!official) return undefined;
   const prefix = model.brand === "chery" && locale === "en" ? "en/" : "";
   return new URL(prefix + "models/" + model.officialModel, official.url).href;
+}
+
+export function catalogCard(locale: Locale, model: CatalogModel) {
+  return {
+    id: model.id,
+    name: model.name,
+    trim: model.trim,
+    photo: catalogVehiclePhoto(model.id),
+    brochureHref: catalogBrochureHref(locale, model.id),
+    opensPdf: Boolean(brochureDocuments[model.id]),
+    modelHref: catalogModelHref(locale, model),
+    galleryHref: catalogGalleries[model.id]?.length ? localePath(locale, catalogModelPath(model.id)) : undefined,
+  };
 }
 
 export function catalogBrochureHref(locale: Locale, id: string) {

@@ -26,7 +26,7 @@ export function pageHref(locale: Locale, page: PageKey): string {
 
 /** Only these brands have a public destination ready for visitors. */
 export function isBrandSiteAvailable(slug: string): boolean {
-  return slug === "rely" || slug === "byd" || Boolean(officialBrandSite(slug));
+  return slug === "rely" || slug === "byd" || slug === "hongqi" || Boolean(officialBrandSite(slug));
 }
 
 export function brandHref(locale: Locale, slug: string): string | undefined {

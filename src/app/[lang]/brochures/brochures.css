@@ -100,7 +100,7 @@
   align-items: start;
   padding: .68rem .65rem .65rem;
 }
-.brochure-card h4 { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.brochure-card :is(h3, h4) { margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .brochure-card p { margin-top: .3rem; color: var(--sm-muted); font-size: .78rem; }
 .brochure-card__actions {
   display: grid;
@@ -132,6 +132,10 @@
 .brochure-back:hover { color: var(--sm-red-hover); text-decoration-color: currentColor; }
 .brochure-card__actions .brochure-model-link { text-decoration: none; }
 .brochure-model-status { color: var(--sm-muted); font-size: .78rem; text-align: center; }
+
+@media (min-width: 720px) {
+  [data-brand-catalogue] .brochure-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .brochure-faq { min-height: 24rem; padding-block: 2rem var(--sm-section-space); }
 .brochure-faq h2 { margin-bottom: 1.25rem; }
@@ -169,10 +173,16 @@
 
 .brochure-model__photo { overflow: clip; padding: clamp(1rem, 4vw, 3rem); border-radius: var(--sm-radius-card); background: var(--sm-surface); }
 .brochure-model__photo img { width: 100%; height: auto; }
+.brochure-model--text { grid-template-columns: minmax(0, 1fr); }
 .brochure-model-trim { color: var(--sm-on-dark-muted); }
 .brochure-model__info { display: flex; flex-direction: column; align-items: start; }
 .brochure-model__overview { margin-bottom: 1.15rem; max-width: 42ch; }
 .brochure-model__info h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.brochure-model__specs { width: min(100%, 26rem); margin-bottom: 1.5rem; }
+.brochure-model__specs dl { margin-top: .5rem; }
+.brochure-model__specs dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .55rem; border-bottom: 1px solid var(--sm-line); }
+.brochure-model__specs dt { color: var(--sm-muted); }
+.brochure-model__specs dd { text-align: end; font-variant-numeric: tabular-nums; }
 .brochure-model__phone { font-size: 1.3rem; padding-block: .35rem; font-variant-numeric: tabular-nums; }
 .brochure-model__phone:hover { color: var(--sm-red-hover); }
 .brochure-model__info .button { margin-top: .65rem; }

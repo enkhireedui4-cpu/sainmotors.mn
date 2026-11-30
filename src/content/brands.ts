@@ -523,18 +523,18 @@ export const brands: Brand[] = [
     accent: GRAPHITE,
     summary: {
       status: "sourced",
-      source: `${DRIVE_212} / FAW HONGQI Мэдээлэл`,
+      source: `${DRIVE_212} / FAW HONGQI Мэдээлэл; https://eurokarsgroup.com/brands/singapore/hongqi`,
       value: {
-        mn: "HONGQI нь 1958 онд үүсгэн байгуулагдсан, БНХАУ-ын автомашин үйлдвэрлэгч FAW группийн тансаг зэрэглэлийн автомашины брэнд юм. Хятадын төрийн дээд хэмжээний арга хэмжээ, хүндэт зочдын албан ёсны автомашин гэдгээрээ түүхэнд танигдсан тус брэнд нь өдгөө тансаг зэрэглэлийн седан, SUV болон цахилгаан автомашинуудыг дэлхийн зах зээлд санал болгож байна.",
-        en: "HONGQI is a Chinese luxury automotive brand established in 1958 under FAW Group. Historically known for official vehicles at Chinese state ceremonies and for distinguished guests, it now offers luxury sedans, SUVs and electric vehicles to customers worldwide.",
+        mn: "1958 онд FAW группийн дэргэд үүсгэн байгуулагдсан HONGQI нь Хятадын төрийн ёслолд зориулсан автомашинаараа танигдсан тансаг зэрэглэлийн брэнд юм. Улаан бэлгэ тэмдэг, босоо судалтай өргөн сараалж нь HONGQI-ийн хийцийг ялгаруулдаг. Энэ уламжлал өнөөгийн седан, SUV болон цахилгаан загваруудад үргэлжилж байна.",
+        en: "Founded in 1958 under FAW Group, Hongqi is a luxury marque with a history of building cars for Chinese state ceremonies. Its red emblem and broad, upright grille are signatures of the brand. That design heritage continues across its sedans, SUVs and electric vehicles.",
       },
     },
     statement: {
       status: "draft",
       source: `MN condensed from ${DRIVE_212} / FAW HONGQI Мэдээлэл; EN by the web team`,
       value: {
-        mn: "Сайн Моторс ХХК нь 2024 оноос эхлэн FAW группийн HONGQI брэндийн Монгол дахь албан ёсны дистрибьютороор ажиллаж, тансаг зэрэглэлийн седан, SUV автомашинуудыг үйлдвэрийн баталгаа, борлуулалтын дараах үйлчилгээ, мэргэжлийн зөвлөгөөний хамт санал болгож байна.",
-        en: "Sain Motors has been the official distributor of FAW Group’s HONGQI brand in Mongolia since 2024, offering its luxury sedans and SUVs with factory warranty, after-sales service and expert advice.",
+        mn: "Сайн Моторс 2024 оноос HONGQI брэндийн Монгол дахь албан ёсны дистрибьютороор ажиллаж байна. Сансар шоурумд зочлон Монголд худалдаалагдаж буй загваруудтай танилцаж, үйлдвэрийн баталгаа болон борлуулалтын дараах үйлчилгээний талаар зөвлөгөө аваарай.",
+        en: "Sain Motors has been Hongqi’s official distributor in Mongolia since 2024. Visit the Sansar showroom to explore the models available locally and speak to the team about factory warranty and after-sales service.",
       },
     },
     headline: {

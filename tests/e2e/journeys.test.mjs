@@ -58,7 +58,7 @@ test('catalogue shows every brand without JavaScript and ignores retired filters
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await staticPage.goto(`${base}/mn/brands/`);
     assert.equal(await staticPage.locator('.discovery-card').count(), 11);
-    assert.equal(await staticPage.locator('.discovery-card a').count(), 4);
+    assert.equal(await staticPage.locator('.discovery-card a').count(), 10);
     const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/en/brands/?q=no-such-model`);
     assert.equal(await page.locator('.discovery-card:visible').count(), 11);
