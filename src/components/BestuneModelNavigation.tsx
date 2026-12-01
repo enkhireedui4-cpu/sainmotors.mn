@@ -9,15 +9,15 @@ import { Icon } from "./Icon";
 import styles from "./bestune-t77.module.css";
 
 export function BestuneModelNavigation({ brand, modelId, locale, showroom }: {
-  brand: Brand; modelId: string; locale: Locale; showroom: string;
+  brand: Brand; modelId?: string; locale: Locale; showroom: string;
 }) {
   const range = localePath(locale, "brands/bestune");
   const label = locale === "mn" ? "BESTUNE загварууд" : "BESTUNE models";
   return (
     <nav className={styles.rangeBar} aria-label={label}>
       <div className={`container ${styles.rangeInner}`}>
-        <Link href={range} className={styles.mark} aria-label={label}>
-          <BrandMark brand={brand} locale={locale} decorative lazy={false} />
+        <Link href={range} className={styles.mark} aria-label={brand.name} aria-current={modelId ? undefined : "page"}>
+          <BrandMark brand={brand} locale={locale} decorative lazy={false} onDark />
         </Link>
         <ul className={styles.models} role="list">
           {brandCatalogueModels(brand.slug).map(model => (

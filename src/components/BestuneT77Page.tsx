@@ -1,16 +1,16 @@
-import Link from "next/link";
 import { brandPhone } from "@/content";
 import { catalogBrochureHref, type CatalogModel } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy } from "@/content/brochure-copy";
 import type { Brand } from "@/content/types";
-import { localePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { BestuneT77FeatureSections, BestuneT77Support } from "./BestuneT77Details";
 import { BestuneModelEnquiry } from "./BestuneModelEnquiry";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
-import { BestuneT77Film } from "./BestuneT77Film";
+import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneT77Colors, BestuneT77Gallery } from "./BestuneT77Media";
 import { Icon } from "./Icon";
 import { VehiclePricing } from "./VehiclePricing";
+import profile from "./bestune-suv.module.css";
 import styles from "./bestune-t77.module.css";
 
 // Film, poster and detail photographs from the Kngloo Bestune T77 reference.
@@ -18,9 +18,7 @@ export const t77Poster = { src: "/bestune-t77/poster.webp", width: 900, height: 
 
 const content = {
   mn: {
-    range: "BESTUNE загварууд",
     intro: "Хотын хэрэглээнд зориулсан компакт SUV.",
-    drive: "Туршилтын жолоодлого",
     trim: "Хувилбар",
     film: "BESTUNE T77 танилцуулга видео",
     overview: "BESTUNE T77-ийн тухай",
@@ -28,9 +26,7 @@ const content = {
     sections: [["colors", "Өнгө"], ["exterior", "Гадна хийц"], ["interior", "Салон"], ["technology", "Технологи"], ["specifications", "Үзүүлэлт"], ["gallery", "Зургийн цомог"], ["support", "Үйлчилгээ"], ["enquiry", "Лавлагаа"]],
   },
   en: {
-    range: "BESTUNE models",
     intro: "A compact SUV for everyday city driving.",
-    drive: "Request a test drive",
     trim: "Trim",
     film: "BESTUNE T77 introduction video",
     overview: "About the BESTUNE T77",
@@ -50,7 +46,6 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
   const labels = brandCatalogueCopy[locale];
   const catalogue = catalogCopy[locale];
   const phone = brandPhone(brand);
-  const range = localePath(locale, "brands/bestune");
   const brochure = catalogBrochureHref(locale, model.id);
   const facts = [
     { label: labels.engine, value: model.specifications?.engine },
@@ -58,26 +53,12 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
     { label: copy.trim, value: model.trim },
   ];
 
-  return <article data-bestune-t77>
+  return <article data-bestune-t77 className={profile.page}>
     <BestuneModelNavigation brand={brand} modelId={model.id} locale={locale} showroom={showroom} />
-    <section className={styles.stage} aria-labelledby="t77-title">
-      <div className={`container ${styles.hero}`}>
-        <div className={styles.intro}>
-          <Link href={range} className={styles.back} prefetch={false}>
-            <Icon name="arrowLeft" size={16} />{copy.range}
-          </Link>
-          <div className={styles.identity}>
-            <h1 id="t77-title" translate="no"><span>{brand.name}</span> {model.name}</h1>
-            <p>{copy.intro}</p>
-            <div className={styles.actions}>
-              <a href="#t77-enquiry" className="button button--primary">{copy.drive}<Icon name="arrowRight" size={17} /></a>
-              <a href="#t77-specifications" className={styles.specLink}>{locale === "mn" ? "Үзүүлэлт" : "Specifications"}<Icon name="arrowRight" size={17} /></a>
-            </div>
-          </div>
-        </div>
-        <BestuneT77Film label={copy.film} locale={locale} className={styles.film} />
-      </div>
-    </section>
+    <BestuneModelHero brand={brand} modelName={model.name} slug="t77" locale={locale} description={copy.intro}
+      specsId="t77-specifications" cover={{ ...t77Poster, alt: brand.name + " " + model.name }}
+      film={{ src: "/bestune-t77/film.mp4", width: 1280, height: 720, label: copy.film }}
+      highlights={facts.flatMap(({ label, value }) => value ? [{ label, number: value }] : [])} />
     <VehiclePricing locale={locale} phone={phone} enquiryHref="#t77-enquiry" />
     <nav className={styles.sectionNav} aria-label={locale === "mn" ? "T77 хуудасны хэсгүүд" : "T77 page sections"}>
       <div className="container">{copy.sections.map(([id, label]) => <a key={id} href={"#t77-" + id}>{label}</a>)}</div>
@@ -88,7 +69,7 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
     <BestuneT77Colors locale={locale} />
     <BestuneT77FeatureSections locale={locale} />
     <section id="t77-specifications" className={`container ${styles.specifications}`} aria-labelledby="t77-specifications-title">
-      <div className={styles.sectionHeading}>
+      <div className={profile.specHeader}>
         <h2 id="t77-specifications-title">{locale === "mn" ? "Luxury хувилбар" : "Luxury version"}</h2>
         <a href={brochure} target="_blank" rel="noopener" className="text-link">
           {catalogue.viewBrochure}<Icon name="arrowUpRight" size={17} />

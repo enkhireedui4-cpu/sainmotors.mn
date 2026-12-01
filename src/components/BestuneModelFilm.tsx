@@ -4,7 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
-export function BestuneT77Film({ label, locale, className }: { label: string; locale: Locale; className: string }) {
+export function BestuneModelFilm({ label, locale, className, src, poster, width, height }: {
+  label: string; locale: Locale; className: string; src: string; poster: string; width: number; height: number;
+}) {
   const id = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -56,8 +58,8 @@ export function BestuneT77Film({ label, locale, className }: { label: string; lo
   }
 
   return <div className={className}>
-    <video ref={videoRef} id={id} aria-label={label} width={1280} height={720}
-      src="/bestune-t77/film.mp4" poster="/bestune-t77/poster.webp" muted loop playsInline preload="none"
+    <video ref={videoRef} id={id} aria-label={label} width={width} height={height}
+      src={src} poster={poster} muted loop playsInline preload="none"
       onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setUnavailable(true)} />
     {!unavailable && <button type="button" aria-controls={id} onClick={togglePlayback}>
       <Icon name={playing ? "pause" : "play"} size={16} />{action}

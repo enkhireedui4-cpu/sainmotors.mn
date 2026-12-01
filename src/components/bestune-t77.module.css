@@ -1,6 +1,7 @@
 .rangeBar {
-  border-bottom: 1px solid var(--sm-line);
-  background: var(--sm-white);
+  border-bottom: 1px solid #ffffff26;
+  background: var(--sm-ink);
+  color: #dce0e3;
 }
 
 .rangeInner {
@@ -72,85 +73,28 @@
 }
 
 .modelTab[aria-current="page"] {
-  border-bottom-color: var(--sm-red);
-  color: var(--sm-red);
+  border-bottom-color: var(--bestune-accent);
+  color: var(--sm-white);
   font-weight: 650;
 }
 
 .modelTab:hover,
 .showroom:hover {
-  color: var(--sm-red-hover);
-}
-
-.stage {
-  background: #0d0e10;
   color: var(--sm-white);
-  padding-block: clamp(16px, 2vw, 30px);
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(18rem, .94fr) minmax(0, 1.66fr);
-  min-height: clamp(360px, 31vw, 516px);
-  border: 1px solid #34363a;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  padding: clamp(18px, 2.5vw, 40px);
-  background: #191b1e;
-}
+:is(.rangeBar, .lightbox) :is(a, button):focus-visible { outline-color: var(--sm-white); }
 
 .back,
 .specLink {
-  color: #dedfe1;
+  color: var(--sm-ink);
 }
 
 .back:hover,
 .specLink:hover {
-  color: var(--sm-white);
+  color: var(--sm-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.identity {
-  margin-block: auto;
-  padding-block: 24px 30px;
-}
-
-.identity h1 {
-  font-size: clamp(4rem, 6.3vw, 6rem);
-  line-height: .95;
-  letter-spacing: -.055em;
-  font-weight: 700;
-}
-
-.identity h1 span {
-  display: block;
-  margin-bottom: 8px;
-  font-size: clamp(.95rem, 1.55vw, 1.35rem);
-  font-weight: 550;
-  letter-spacing: .08em;
-  line-height: 1.2;
-}
-
-.identity h1 span::before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2px;
-  margin-bottom: 13px;
-  background: var(--sm-red);
-}
-
-.identity p {
-  margin-block: 13px 18px;
-  color: #e0e2e5;
-  font-size: clamp(1rem, 1.4vw, 1.22rem);
 }
 
 .actions {
@@ -349,7 +293,7 @@
   white-space: nowrap;
   font-size: .9rem;
 }
-.sectionNav a:hover { color: var(--sm-red-hover); }
+.sectionNav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sectionNav a:focus-visible { outline-offset: -2px; }
 
 .colors,
@@ -383,7 +327,7 @@
   width: 44px;
   height: 44px;
 }
-.swatches button[aria-pressed="true"] { border-color: var(--sm-red); }
+.swatches button[aria-pressed="true"] { border-color: var(--bestune-accent); }
 .swatches button span {
   width: 28px;
   height: 28px;
@@ -404,8 +348,15 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 3px;
 }
+
+.cabinStage {
+  background: var(--sm-ink);
+  color: var(--sm-white);
+}
+
+.cabinStage figcaption p { color: #d0d1d2; }
 
 .features figcaption,
 .relatedCard > div {
@@ -526,7 +477,7 @@
   border-radius: 9px;
   overflow: hidden;
 }
-.relatedCard:hover { border-color: var(--sm-red); }
+.relatedCard:hover { border-color: var(--sm-muted); }
 .relatedCard > div { position: relative; padding: 12px 40px 14px 15px; }
 .relatedCard img { border-radius: 0; object-fit: contain; }
 .relatedCard p { color: var(--sm-muted); }
@@ -542,7 +493,7 @@
   padding-block: 10px;
   border-bottom: 1px solid var(--sm-line);
 }
-.support a:hover { color: var(--sm-red-hover); }
+.support a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .support strong, .support span span { display: block; }
 .support span span { color: var(--sm-muted); font-size: .9rem; }
 
@@ -566,7 +517,7 @@
   font-size: 1.4rem;
   font-weight: 650;
 }
-.salesContact a:hover { color: var(--sm-red-hover); }
+.salesContact a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .form {
   min-width: 0;
 }
@@ -574,7 +525,7 @@
 .formTopics { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-block: 9px 23px; }
 .formTopics label,
 .consent { display: flex; align-items: start; gap: 7px; font-size: .92rem; }
-.form input[type="checkbox"] { flex: none; margin-top: .3em; accent-color: var(--sm-red); }
+.form input[type="checkbox"] { flex: none; margin-top: .3em; accent-color: var(--sm-ink); }
 .formFields { display: grid; gap: 22px; }
 .formFields label { display: grid; gap: 0; font-size: .94rem; color: #454d53; }
 .formFields input,
@@ -599,7 +550,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.formPrivacy:hover { color: var(--sm-red-hover); }
+.formPrivacy:hover { text-decoration-thickness: 2px; }
 .form button.formSubmit {
   width: 100%;
   min-height: 48px;
@@ -620,7 +571,6 @@
     width: 100%;
   }
 
-  .hero,
   .overview,
   .colorLayout,
   .featureSplit,
@@ -632,10 +582,6 @@
   .gallery,
   .sharedSpecs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .identity {
-    padding-block: 14px 1px;
   }
 
   .facts dt {

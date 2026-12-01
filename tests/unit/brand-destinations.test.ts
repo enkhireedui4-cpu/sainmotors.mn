@@ -71,11 +71,17 @@ describe("brand navigation availability", () => {
       ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),
     );
     // Only finished model profiles get a "view model" link; the rest show "coming soon".
-    for (const id of ["soueast-s06", "maxus-s80", "212-highland", "bestune-b70", "bestune-nat"]) {
+    for (const id of ["soueast-s06", "maxus-s80", "212-highland"]) {
       expect(catalogModelHref("mn", catalogModels.find(model => model.id === id)!)).toBeUndefined();
     }
     const t77 = catalogModels.find(model => model.id === "bestune-t77")!;
     expect(catalogModelHref("mn", t77)).toBe("/mn/brands/bestune/t77/");
+    const b70 = catalogModels.find(model => model.id === "bestune-b70")!;
+    expect(catalogModelHref("mn", b70)).toBe("/mn/brands/bestune/b70/");
+    expect(catalogModelHref("en", b70)).toBe("/en/brands/bestune/b70/");
+    const nat = catalogModels.find(model => model.id === "bestune-nat")!;
+    expect(catalogModelHref("mn", nat)).toBe("/mn/brands/bestune/nat/");
+    expect(catalogModelHref("en", nat)).toBe("/en/brands/bestune/nat/");
     expect(sitemap().some(entry => entry.url.includes("/brochures/models/bestune-"))).toBe(false);
   });
 });

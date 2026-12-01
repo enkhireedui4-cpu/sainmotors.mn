@@ -1,7 +1,27 @@
 .page {
-  --t90-night: #101214;
-  --t90-panel: #1b1d20;
-  --t90-space: clamp(36px, 5.5vw, 82px);
+  --bestune-space: clamp(36px, 5.5vw, 82px);
+  --sm-ink: #1f2125;
+  --sm-surface: #eef0f2;
+  --sm-muted: #505863;
+  --sm-line: #cdd3d8;
+  --bestune-accent: #d6191b;
+  --focus: var(--sm-ink);
+  color: var(--sm-ink);
+}
+
+.page :global(.button--primary) {
+  border-radius: 3px;
+  background: var(--sm-ink);
+}
+
+.page :global(.button--primary:hover) { background: #383d43; }
+
+.page :global(.text-link:hover),
+.page :global(a.vehicle-pricing__phone:hover),
+.relatedAction:hover {
+  color: var(--sm-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .page section[id] {
@@ -9,18 +29,13 @@
 }
 
 .stage {
-  padding-block: clamp(14px, 2vw, 30px);
-  background: var(--t90-night);
-  color: var(--sm-white);
+  background: var(--sm-surface);
 }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.56fr);
-  border: 1px solid #34363a;
-  border-radius: 12px;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
   overflow: hidden;
-  background: var(--t90-panel);
 }
 
 .heroCopy {
@@ -28,30 +43,114 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(18px, 2.7vw, 42px);
+  padding-block: clamp(30px, 4.8vw, 88px);
+  padding-inline: clamp(24px, 4.2vw, 76px) clamp(20px, 2.8vw, 54px);
 }
 
-.heroCopy h1 + p { max-width: 26ch; }
+.hero .heroCopy > a {
+  min-height: 36px;
+  color: var(--sm-muted);
+}
+
+.heroIdentity {
+  width: 100%;
+  padding-block: 24px 30px;
+}
+
+.heroIdentity h1 { line-height: 1; }
+
+.heroIdentity p {
+  max-width: 26ch;
+  margin-block: 13px 18px;
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+}
+
+.hero .heroSpecs {
+  min-height: var(--sm-control-height);
+  padding-inline: 12px;
+  border: 1px solid #a8b0b8;
+  border-radius: 3px;
+  color: var(--sm-ink);
+}
+
+.hero .heroSpecs:hover {
+  border-color: var(--sm-ink);
+  text-decoration: none;
+}
+
+.wordmark {
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+}
+
+.modelSignature {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.modelSignature img {
+  width: min(58%, 240px);
+  min-width: 0;
+  height: auto;
+  max-height: none;
+}
+
+.modelCode {
+  color: var(--bestune-accent);
+  font-size: clamp(1.75rem, 3.8vw, 3.8rem);
+  font-style: italic;
+  font-weight: 780;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+
+.hero :is(.modelFilm, .cover) {
+  width: 100%;
+  min-height: 0;
+  height: clamp(400px, 35vw, 640px);
+  aspect-ratio: auto;
+}
+
+.modelFilm video { position: absolute; inset: 0; }
 
 .cover {
   display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 360px;
-  aspect-ratio: 1.68;
   object-fit: cover;
   object-position: 38% 60%;
 }
 
 .page[data-bestune-t99] .cover { object-position: 55% center; }
+.page[data-bestune-nat] .cover { object-position: center 82%; }
+
+.colourPhoto {
+  display: grid;
+  place-items: center;
+  min-height: clamp(180px, 24vw, 360px);
+  padding: 16px;
+  border: 1px solid var(--sm-line);
+  border-radius: 3px;
+  background: var(--sm-white);
+}
+
+.colourPhoto img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  max-height: 410px;
+  height: auto;
+  object-fit: contain;
+}
 
 .highlight {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  padding: 18px 0;
-  border-top: 1px solid #35383b;
+  padding: 18px max(var(--gutter), calc((100% - var(--max)) / 2));
+  border-top: 1px solid var(--sm-line);
+  background: var(--sm-white);
 }
 
 .highlight > div {
@@ -62,10 +161,10 @@
   padding-inline: clamp(10px, 3vw, 42px);
 }
 
-.highlight > div + div { border-inline-start: 1px solid #3a3d40; }
+.highlight > div + div { border-inline-start: 1px solid var(--sm-line); }
 
 .highlight dt {
-  color: #c6cbd0;
+  color: var(--sm-muted);
   font-size: clamp(.76rem, 1.3vw, .94rem);
 }
 
@@ -82,11 +181,11 @@
 .surface { background: var(--sm-surface); }
 
 .dark {
-  background: var(--t90-panel);
+  background: var(--sm-ink);
   color: var(--sm-white);
 }
 
-.section, .surface { padding-block: var(--t90-space); }
+.section, .surface { padding-block: var(--bestune-space); }
 
 .split {
   display: grid;
@@ -147,7 +246,7 @@
 
 .exterior, .road, .cabin img {
   display: block;
-  border-radius: 8px;
+  border-radius: 3px;
   object-fit: cover;
 }
 
@@ -185,6 +284,32 @@
 
 .cabin img:first-child { grid-row: span 2; }
 
+.exteriorSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "photo copy";
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+
+.exteriorSection .sectionIntro {
+  grid-area: copy;
+  display: block;
+  margin-bottom: 0;
+}
+
+.exteriorSection .sectionIntro p { margin-top: 12px; }
+
+.exteriorSection .exterior {
+  grid-area: photo;
+  aspect-ratio: 3 / 2;
+}
+
+.specHeader h2 {
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  line-height: 1.15;
+}
+
 .safety { align-items: start; }
 .safety p:first-child { margin-top: 0; }
 
@@ -207,8 +332,13 @@
 
 .specHeader {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
   margin-bottom: 26px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sm-line);
 }
 
 .specGrid {
@@ -233,7 +363,8 @@
   border-bottom: 1px solid var(--sm-line);
 }
 
-.table thead { background: var(--sm-surface); }
+.table thead { background: var(--sm-ink); color: var(--sm-white); }
+.table tbody tr:nth-child(even) { background: var(--sm-surface); }
 .table th:first-child { width: 52%; text-align: start; }
 .table tbody th { font-weight: 480; }
 .table td { text-align: center; }
@@ -280,18 +411,17 @@
   font-weight: 650;
 }
 
-.relatedAction:hover { color: var(--sm-red-hover); }
-
 @media (max-width: 740px) {
   .hero, .split, .sectionIntro, .specGrid { grid-template-columns: minmax(0, 1fr); }
 
-  .heroCopy { padding-bottom: 14px; }
-  .heroCopy h1 + p { margin-block: 9px; }
-
-  .cover {
-    min-height: 0;
-    aspect-ratio: 1.48;
-    object-position: 38% 63%;
+  .heroCopy { padding: 14px var(--gutter) 26px; }
+  .heroIdentity { padding-block: 16px 8px; }
+  .heroIdentity h1 { max-width: 335px; }
+  .heroIdentity p { margin-block: 9px; }
+  .hero :is(.modelFilm, .cover) { height: auto; aspect-ratio: 16 / 10; }
+  .exteriorSection {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "photo";
   }
 
   .highlight { padding-block: 12px; }

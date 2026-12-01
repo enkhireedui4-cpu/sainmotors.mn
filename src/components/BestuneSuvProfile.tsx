@@ -1,12 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
 import { brandPhone } from "@/content";
 import { bestuneMeasure, type BestuneEquipmentValue, type BestuneMeasure, type BestuneSuvData } from "@/content/bestune-suv";
 import { brandCatalogueModels, catalogBrochureHref, catalogModelHref, type CatalogModel } from "@/content/brochures";
 import type { Brand } from "@/content/types";
-import { localePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { BestuneModelColourPreview } from "./BestuneModelColourPreview";
 import { BestuneModelEnquiry } from "./BestuneModelEnquiry";
 import { BestuneModelGallery } from "./BestuneModelGallery";
+import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BrochureModelAction } from "./BrochureModelAction";
 import { Icon } from "./Icon";
@@ -16,8 +17,6 @@ import styles from "./bestune-suv.module.css";
 
 const copy = {
   mn: {
-    range: "BESTUNE загварууд",
-    testDrive: "Туршилтын жолоодлого",
     brochure: "Брошур үзэх",
     enquiry: "Лавлагаа",
     nav: (name: string) => `${name} хуудасны хэсгүүд`,
@@ -37,8 +36,6 @@ const copy = {
     related: "Бусад BESTUNE загвар",
   },
   en: {
-    range: "BESTUNE models",
-    testDrive: "Request a test drive",
     brochure: "View brochure",
     enquiry: "Enquiry",
     nav: (name: string) => `${name} page sections`,
@@ -58,7 +55,7 @@ const copy = {
     related: "Other BESTUNE models",
   },
 };
-const sections = ["overview", "exterior", "interior", "performance", "safety", "specs", "gallery", "enquiry"] as const;
+const sections = ["overview", "colours", "exterior", "interior", "performance", "safety", "specs", "gallery", "enquiry"] as const;
 
 function Measures({ measures, locale, className }: {
   measures: readonly BestuneMeasure[]; locale: Locale; className: string;
@@ -74,13 +71,14 @@ function Measures({ measures, locale, className }: {
 export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
   brand: Brand; model: CatalogModel; locale: Locale; showroom: string; data: BestuneSuvData;
 }) {
-  const { slug, description, photos, equipment } = data;
+  const { slug, description, photos, equipment, wordmark, film } = data;
   const story = data.story[locale];
   const labels = copy[locale];
   const phone = brandPhone(brand);
-  const range = localePath(locale, "brands/bestune");
   const brochure = catalogBrochureHref(locale, model.id);
   const related = brandCatalogueModels(brand.slug).filter(item => data.related.includes(item.name));
+  const hasColourPreview = data.colours.some(colour => colour.photo);
+  const navigation = sections.filter(section => section !== "colours" || hasColourPreview);
   const sectionId = (name: string) => slug + "-" + name;
   const equipmentValue = (value: BestuneEquipmentValue) => {
     if (typeof value !== "boolean") return value[locale];
@@ -89,44 +87,34 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
 
   return <article {...{ ["data-bestune-" + slug]: "" }} className={styles.page}>
     <BestuneModelNavigation brand={brand} modelId={model.id} locale={locale} showroom={showroom} />
-    <section className={styles.stage} aria-labelledby={sectionId("title")}>
-      <div className={`container ${styles.hero}`}>
-        <div className={styles.heroCopy}>
-          <Link href={range} className={shared.back} prefetch={false}><Icon name="arrowLeft" size={16} />{labels.range}</Link>
-          <div className={shared.identity}>
-            <h1 id={sectionId("title")} translate="no"><span>{brand.name}</span> {model.name}</h1>
-            <p>{description[locale]}</p>
-          </div>
-          <div className={shared.actions}>
-            <a href={"#" + sectionId("enquiry")} className="button button--primary">{labels.testDrive}<Icon name="arrowRight" size={17} /></a>
-            <a href={brochure} className={shared.specLink} target="_blank" rel="noopener">{labels.brochure}<Icon name="arrowUpRight" size={16} /></a>
-          </div>
-        </div>
-        <Image {...photos.hero} className={styles.cover} alt={photos.hero.alt[locale]} fetchPriority="high" />
-        <Measures measures={data.highlights} locale={locale} className={styles.highlight} />
-      </div>
-    </section>
+    <BestuneModelHero brand={brand} modelName={model.name} slug={slug} locale={locale} description={description[locale]}
+      specsId={sectionId("specs")} cover={{ ...photos.hero, alt: photos.hero.alt[locale] }}
+      film={film && { ...film, label: film.label[locale] }} wordmark={wordmark}
+      highlights={data.highlights.map(measure => bestuneMeasure(measure, locale))} />
     <VehiclePricing locale={locale} phone={phone} enquiryHref={"#" + sectionId("enquiry")} />
     <nav className={shared.sectionNav} aria-label={labels.nav(model.name)}>
-      <div className="container">{sections.map(section => <a key={section} href={"#" + sectionId(section)}>{labels[section]}</a>)}</div>
+      <div className="container">{navigation.map(section => <a key={section} href={"#" + sectionId(section)}>{labels[section]}</a>)}</div>
     </nav>
     <section id={sectionId("overview")} className={styles.surface} aria-labelledby={sectionId("overview-title")}>
       <div className={`container ${styles.split}`}>
         <div className={styles.story}>
           <h2 id={sectionId("overview-title")}>{story.overviewTitle}</h2>
           <p>{story.overviewText}</p>
-          <h3>{labels.colours}</h3>
-          <ul className={styles.swatches} role="list">
-            {data.colours.map(({ name, hex }) => <li key={name.en}>
-              <span style={{ backgroundColor: hex }} aria-hidden="true" />{name[locale]}
-            </li>)}
-          </ul>
-          <p className={styles.note}>{labels.colourNote}</p>
+          {data.colours.length > 0 && !hasColourPreview && <>
+            <h3>{labels.colours}</h3>
+            <ul className={styles.swatches} role="list">
+              {data.colours.map(({ name, hex }) => <li key={name.en}>
+                <span style={{ backgroundColor: hex }} aria-hidden="true" />{name[locale]}
+              </li>)}
+            </ul>
+            <p className={styles.note}>{labels.colourNote}</p>
+          </>}
         </div>
         <Image {...photos.profile} className={styles.profile} alt={photos.profile.alt[locale]} loading="lazy" />
       </div>
     </section>
-    <section id={sectionId("exterior")} className={`container ${styles.section}`} aria-labelledby={sectionId("exterior-title")}>
+    {hasColourPreview && <BestuneModelColourPreview id={sectionId("colours")} colours={data.colours} fallback={photos.profile} locale={locale} />}
+    <section id={sectionId("exterior")} className={`container ${styles.section} ${styles.exteriorSection}`} aria-labelledby={sectionId("exterior-title")}>
       <div className={styles.sectionIntro}>
         <h2 id={sectionId("exterior-title")}>{story.exteriorTitle}</h2>
         <p>{story.exteriorText}</p>
@@ -160,7 +148,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
     </section>
     <section id={sectionId("specs")} className={`container ${styles.section}`} aria-labelledby={sectionId("specs-title")}>
       <div className={styles.specHeader}>
-        <h2 id={sectionId("specs-title")} className="sr-only">{labels.specs}</h2>
+        <h2 id={sectionId("specs-title")}>{labels.specs}</h2>
         <a href={brochure} className="text-link" target="_blank" rel="noopener">{labels.brochure}<Icon name="arrowUpRight" size={16} /></a>
       </div>
       <div className={styles.specGrid}>

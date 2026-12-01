@@ -14,13 +14,15 @@ export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
       { id: "exterior", heading: mn ? "Гадна хийц" : "Exterior design", features: t77Exterior },
       { id: "interior", heading: mn ? "Салон ба тав тух" : "Cabin and comfort", features: t77Interior },
     ]).map(section => <section key={section.id} id={"t77-" + section.id}
-      className={`container ${styles.section}`} aria-labelledby={`t77-${section.id}-heading`}>
-      <h2 id={`t77-${section.id}-heading`}>{section.heading}</h2>
-      <div className={styles.features}>
-        {section.features.map(item => <figure key={item.image}>
-          <Image {...t77Images[item.image]} alt={`BESTUNE T77 · ${item.title[locale]}`} loading="lazy" />
-          <figcaption><h3>{item.title[locale]}</h3><p>{item.body[locale]}</p></figcaption>
-        </figure>)}
+      className={section.id === "interior" ? styles.cabinStage : undefined} aria-labelledby={`t77-${section.id}-heading`}>
+      <div className={`container ${styles.section}`}>
+        <h2 id={`t77-${section.id}-heading`}>{section.heading}</h2>
+        <div className={styles.features}>
+          {section.features.map(item => <figure key={item.image}>
+            <Image {...t77Images[item.image]} alt={`BESTUNE T77 · ${item.title[locale]}`} loading="lazy" />
+            <figcaption><h3>{item.title[locale]}</h3><p>{item.body[locale]}</p></figcaption>
+          </figure>)}
+        </div>
       </div>
     </section>)}
     <section id="t77-technology" className={styles.technology} aria-labelledby="t77-technology-heading">

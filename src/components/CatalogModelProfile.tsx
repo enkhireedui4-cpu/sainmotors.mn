@@ -6,6 +6,8 @@ import { BestuneSuvProfile } from "@/components/BestuneSuvProfile";
 import { PageBand } from "@/components/PageBand";
 import { brandPhone, getBrand, ui } from "@/content";
 import type { BestuneSuvData } from "@/content/bestune-suv";
+import { bestuneB70Profile } from "@/content/bestune-b70";
+import { bestuneNatProfile } from "@/content/bestune-nat";
 import { bestuneT90Profile } from "@/content/bestune-t90";
 import { bestuneT99Profile } from "@/content/bestune-t99";
 import { brandCatalogueModels, brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
@@ -19,6 +21,8 @@ import "@/app/[lang]/brochures/brochures.css";
 const bestuneProfiles: Readonly<Record<string, BestuneSuvData | undefined>> = {
   "bestune-t90": bestuneT90Profile,
   "bestune-t99": bestuneT99Profile,
+  "bestune-b70": bestuneB70Profile,
+  "bestune-nat": bestuneNatProfile,
 };
 
 function getPageData(id: string) {
