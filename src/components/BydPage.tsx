@@ -6,7 +6,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { enquiryHref } from "@/lib/enquiries";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { pageHref } from "@/lib/routes";
-import { BydContact } from "./BydContact";
+import { BydFaq } from "./BydFaq";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 
@@ -54,6 +54,6 @@ export function BydPage({ brand, locale }: { brand: InternalBrand; locale: Local
         </section>;
       })}
     </section>
-    <BydContact brand={brand} locale={locale} />
+    <BydFaq brand={brand} locale={locale} />
   </div>;
 }

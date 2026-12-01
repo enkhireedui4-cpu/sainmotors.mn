@@ -11,7 +11,7 @@ test("the BYD brand opens directly on the first model without JavaScript", async
       viewport: { width: 1440, height: 900 }, javaScriptEnabled: false, reducedMotion: "reduce",
     });
     await page.goto(`${base}/mn/brands/`);
-    await page.getByRole("link", { name: "BYD Дэлгэрэнгүй үзэх" }).click();
+    await page.locator('a[href="/mn/brands/byd/"]').filter({ hasText: "Загварууд үзэх" }).click();
     await page.waitForURL("**/mn/brands/byd/");
     const lineup = page.getByRole("region", { name: "BYD загварууд" });
     await lineup.waitFor({ timeout: 5000 });

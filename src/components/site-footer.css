@@ -7,9 +7,10 @@
 .orbis-footer__brand p + p { margin-top:1em; }
 .orbis-footer__privacy { display:inline-flex; align-items:center; min-height:44px; margin-top:10px; font-size:.8em; color:var(--sm-on-dark-muted); }
 .orbis-footer__right { min-width:0; }
-.orbis-footer__right nav { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(20px,1.40625vw,27px); }
-.orbis-footer__right nav a { position:relative; display:inline-flex; align-items:center; min-height:44px; padding-right:clamp(36px,2.604vw,50px); }
-.orbis-footer__right nav a::after { content:""; position:absolute; top:10px; right:0; width:1px; height:24px; background:var(--sm-on-dark-line); transform:skew(-45deg); transform-origin:top left; }
+.orbis-footer__right nav { display:flex; align-items:center; flex-wrap:wrap; column-gap:clamp(12px,1vw,18px); }
+.orbis-footer__right nav a { position:relative; display:inline-flex; align-items:center; min-height:44px; }
+.orbis-footer__right nav a:not(:last-child) { padding-inline-end:clamp(24px,1.7vw,32px); }
+.orbis-footer__right nav a:not(:last-child)::after { content:""; position:absolute; top:50%; inset-inline-end:0; width:1px; height:22px; background:var(--sm-on-dark-line); transform:translateY(-50%) skew(-45deg); }
 .orbis-footer__bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px 24px; margin-top:clamp(48px,4.2vw,80px); }
 .orbis-footer__bottom p { font:inherit; white-space:nowrap; }
 .orbis-footer__socials { display:flex; align-items:center; gap:20px; }
@@ -18,10 +19,13 @@
 .site-footer.orbis-footer a { transition:color .15s; }
 .site-footer.orbis-footer a:hover { color:var(--sm-red); }
 .site-footer.orbis-footer a:focus-visible { outline:2px solid var(--sm-red); outline-offset:5px; }
+@media (max-width:1359px) {
+  .orbis-footer__right nav { display:grid; grid-template-columns:repeat(2,minmax(0,max-content)); }
+  .orbis-footer__right nav a:nth-child(even) { padding-inline-end:0; }
+  .orbis-footer__right nav a:nth-child(even)::after { display:none; }
+}
 @media (max-width:1023px) {
   .orbis-footer__inner { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:40px; }
-  .orbis-footer__right nav { gap:16px; }
-  .orbis-footer__right nav a { padding-right:28px; }
   .orbis-footer__bottom { gap:16px; }
 }
 @media (max-width:767px) {
@@ -30,9 +34,9 @@
   .orbis-footer__brand { margin-inline:auto; max-width:440px; }
   .orbis-footer__brand > a:first-child { margin-bottom:22px; }
   .orbis-footer__brand img { object-position:center; }
-  .orbis-footer__right nav { justify-content:center; gap:12px; }
-  .orbis-footer__right nav a { padding-right:22px; }
-  .orbis-footer__right nav a::after { height:18px; top:13px; }
+  .orbis-footer__right nav { justify-content:center; }
+  .orbis-footer__right nav a { justify-content:center; }
+  .orbis-footer__right nav a:not(:last-child)::after { height:18px; }
   .orbis-footer__bottom { justify-content:center; margin-top:24px; gap:12px 24px; }
   .orbis-footer__socials { justify-content:center; width:100%; }
 }

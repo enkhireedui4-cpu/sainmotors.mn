@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { company, getBrands, getLocations, services, sitePhotos } from "@/content";
 import type { Locale } from "@/lib/i18n";
-import { pageHref } from "@/lib/routes";
+import { getNewsArticles } from "@/lib/news";
+import { carBlogHref, pageHref } from "@/lib/routes";
 import { Icon } from "./Icon";
 import { HomeOrbitBrands } from "./HomeOrbitBrands";
+import { NewsList } from "./NewsList";
 import { OrbitScrollScene } from "./OrbitScrollScene";
 import { Picture } from "./Picture";
 import "./home-orbit-sections.css";
@@ -17,6 +19,8 @@ const copy = {
     service: "Таны автомашинд зориулсан үйлчилгээ",
     serviceText: "Шинэ автомашин сонгохоос эхлээд санхүүжилтийн зөвлөгөө, үйлдвэрийн баталгаа, засвар үйлчилгээ хүртэл бүх шатанд мэргэжлийн үйлчилгээ үзүүлнэ.",
     allServices: "Бүх үйлчилгээ",
+    guides: "Автомашины блог",
+    allGuides: "Бүх нийтлэл",
     serviceLabels: ["Шинэ автомашин", "Төлбөрийн боломжууд", "Үйлдвэрийн баталгаа", "Засвар, сэлбэг"],
   },
   en: {
@@ -27,6 +31,8 @@ const copy = {
     service: "Car care services",
     serviceText: "Professional service at every stage — from choosing your new car to financing advice, factory warranty and maintenance.",
     allServices: "All services",
+    guides: "Car blog",
+    allGuides: "All car articles",
     serviceLabels: ["New cars", "Financing", "Factory warranty", "Service and parts"],
   },
 };
@@ -43,6 +49,7 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
     { value: new Set(showrooms.map(location => location.city.en)).size, label: text.cities },
   ];
   const servicePhotos = [...sitePhotos.homeServiceCards, sitePhotos.serviceGallery[1]];
+  const featuredGuides = getNewsArticles().filter(article => article.category === "guide").slice(0, 3);
   return (
     <OrbitScrollScene>
       <section id="home-company" className="orbit-company" aria-labelledby="orbit-company-heading">
@@ -69,6 +76,17 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
         </div>
       </section>
       <HomeOrbitBrands brands={brands} locale={locale} />
+      {featuredGuides.length > 0 && <section id="home-car-blog" className="orbit-guides" aria-labelledby="orbit-guides-heading">
+        <div className="orbit-section-container">
+          <div className="orbit-guides__heading">
+            <h2 id="orbit-guides-heading">{text.guides}</h2>
+            <Link className="orbit-guides__more" href={carBlogHref(locale)} prefetch={false}>
+              {text.allGuides}<Icon name="arrowUpRight" size={17} />
+            </Link>
+          </div>
+          <NewsList articles={featuredGuides} locale={locale} showCategory={false} />
+        </div>
+      </section>}
       <section id="home-services" className="orbit-services" aria-labelledby="orbit-services-heading">
         <div className="orbit-services__intro">
           <h2 id="orbit-services-heading">{text.service}</h2>

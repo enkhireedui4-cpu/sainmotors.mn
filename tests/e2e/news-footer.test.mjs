@@ -11,14 +11,21 @@ test('news categories filter real stories and the footer works across languages 
     for (const locale of ['en','mn']) for (const width of [320,390,768,900,1024,1440,1920]) {
       await page.setViewportSize({width,height:960});
       await page.goto(`${base}/${locale}/news/`,{waitUntil:'networkidle'});
-      assert.equal(await page.locator('.news-directory__filters button').count(),4);
+      assert.equal(await page.locator('.news-directory__filters button').count(),5);
       if (width <= 768) {
         const row = page.locator('.news-directory__filters');
         const tops = await row.locator('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
         assert.equal(new Set(tops).size, 1, `${locale}/${width}: categories stay on one row`);
         assert.equal(await row.locator('[aria-pressed="true"]').evaluate(button => getComputedStyle(button).backgroundColor), 'rgb(255, 255, 255)');
       }
-      assert.equal(await page.locator('.news-list article:visible').count(),11);
+      assert.equal(await page.locator('.news-list article:visible').count(),16);
+      assert.deepEqual(
+        await page.locator('.news-list article').evaluateAll(cards => cards.slice(0,5).map(card => card.querySelector('time')?.dateTime)),
+        ['2026-11-23', '2026-11-06', '2026-11-02', '2026-11-02', '2026-10-30'],
+      );
+      await page.locator('[data-news-category="guide"]').click();
+      assert.equal(await page.locator('.news-list article:visible').count(),5);
+      assert.equal(await page.locator('.news-list article:not([data-news-type="guide"]):visible').count(),0);
       await page.locator('[data-news-category="media"]').click();
       assert.equal(await page.locator('.news-list article:visible').count(),2);
       assert.equal(await page.locator('.news-directory__empty').count(),0);
@@ -29,7 +36,10 @@ test('news categories filter real stories and the footer works across languages 
       }
       await page.locator('[data-news-category="news"]').click();
       assert.equal(await page.locator('.news-list article:visible').count(),7);
-      assert.equal(await page.locator('.orbis-footer nav a').count(),3);
+      const footerNav = page.locator('.orbis-footer nav');
+      assert.equal(await footerNav.locator('a').count(),4);
+      const blogLink = footerNav.getByRole('link', { name: locale === 'mn' ? 'Автомашины блог' : 'Car blog', exact:true });
+      assert.equal(await blogLink.getAttribute('href'), `/${locale}/news/?category=guide`);
       assert.equal(await page.locator(`.orbis-footer a[href="/${locale}/brands/"]`).count(),0);
       const dealerLink=page.locator(`.orbis-footer nav a[href="/${locale}/locations/"]`);
       assert.equal(await dealerLink.textContent(),locale==='en'?'Dealer network':'Дилерийн сүлжээ');
@@ -37,10 +47,100 @@ test('news categories filter real stories and the footer works across languages 
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       await page.locator('.orbis-footer__top').click();
       await page.waitForFunction(()=>scrollY<5);
+      await blogLink.click();
+      await page.waitForURL(`**/${locale}/news/?category=guide`);
+      await page.locator('[data-news-category="guide"][aria-pressed="true"]').waitFor();
+      assert.equal(await page.locator('.news-list article:visible').count(),5);
       await dealerLink.click();
       await page.waitForURL(`**/${locale}/locations/`);
     }
   } finally {await browser.close();}
+});
+
+test('car guide pages link to official model details and retain their localized article metadata', async () => {
+  const browser = await chromium.launch({ executablePath: chrome, headless: true });
+  try {
+    const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 960 } });
+    for (const locale of ['mn', 'en']) {
+      const path = `/${locale}/news/jetour-t1-t2-g700-212-buying-guide/`;
+      const response = await page.goto(base + path);
+      assert.equal(response.status(), 200);
+      const article = page.locator('.news-feature');
+      assert.ok(await article.locator('.news-feature__summary').isVisible());
+      assert.ok(await article.locator('.news-feature__meta p').isVisible());
+      const contentsLabel = locale === 'mn' ? 'Агуулга' : 'In this guide';
+      assert.equal(await article.getByRole('navigation', { name: contentsLabel }).count(), 0);
+      assert.equal(await article.locator('.news-feature__body > :first-child').getAttribute('class'), 'news-feature__reading');
+      assert.equal(await article.getByRole('table').count(), 0);
+      const comparison = article.locator('.news-guide-comparison .news-guide-model');
+      assert.equal(await comparison.count(), 4);
+      assert.equal(await comparison.locator('img').count(), 4);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      const links = article.locator('.news-feature__links a');
+      assert.deepEqual(await links.evaluateAll(items => items.map(link => link.getAttribute('href')).slice(0, 2)), [
+        'https://jetour.mn/models', `/${locale}/brands/212/`,
+      ]);
+      assert.match(await links.last().getAttribute('href'), /medium\.com\/.*90bdba0cb8df$/);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      const jsonLd = await article.locator('script[type="application/ld+json"]').textContent();
+      const graph = JSON.parse(jsonLd);
+      assert.equal(graph['@type'], 'Article');
+      assert.equal(graph.inLanguage, locale);
+      assert.equal(graph.mainEntityOfPage, canonical);
+      assert.equal(graph.description, await article.locator('.news-feature__summary').textContent());
+      assert.match(graph.isBasedOn, /medium\.com\/.*90bdba0cb8df$/);
+      if (locale === 'mn') {
+        assert.equal(graph.author.name, 'Б. Батсүрэн');
+        assert.equal(await article.locator('h1').textContent(), 'Jetour T1, T2, G700, BAW 212 харьцуулалт');
+        assert.ok(await article.locator('.news-guide-original > :is(p, h2, h3)').count() >= 20);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test('the homepage car blog leads to all five localized guides', async () => {
+  const browser = await chromium.launch({ executablePath: chrome });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
+    for (const locale of ['mn', 'en']) {
+      await page.goto(`${base}/${locale}/`);
+      const blog = page.getByRole('region', { name: locale === 'mn' ? 'Автомашины блог' : 'Car blog' });
+      assert.equal(await page.locator('#home-car-blog + #home-services').count(), 1);
+      assert.equal(await blog.locator('.news-card').count(), 3);
+      const articleLink = blog.locator('.news-card').first();
+      assert.match(await articleLink.getAttribute('href'), new RegExp(`^/${locale}/news/`));
+      await articleLink.locator('img').scrollIntoViewIfNeeded();
+      const image = await articleLink.locator('img').evaluate(async img => {
+        await img.decode();
+        return new URL(img.currentSrc).pathname;
+      });
+      assert.match(image, /^\/media\/news-guide-comparison-01-\d+\.webp$/);
+      const row = blog.locator('.news-system-grid');
+      const cards = row.locator('.news-card');
+      const [first, second] = await cards.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
+      const { width } = page.viewportSize();
+      assert.equal(first.top, second.top);
+      assert.ok(second.left > first.right && second.left < width && second.right > width);
+      await articleLink.focus();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+      assert.ok(await cards.last().evaluate(link => link === document.activeElement));
+      await page.waitForFunction(() => {
+        const row = document.querySelector('#home-car-blog .news-system-grid');
+        const last = row.querySelector('article:last-child');
+        return row.scrollLeft > 0 && last.getBoundingClientRect().right <= row.getBoundingClientRect().right;
+      });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await blog.getByRole('link', { name: locale === 'mn' ? 'Бүх нийтлэл' : 'All car articles' }).click();
+      await page.waitForURL(`**/${locale}/news/?category=guide`);
+      await page.locator('[data-news-category="guide"][aria-pressed="true"]').waitFor();
+      assert.equal(await page.locator('.news-list article:visible').count(), 5);
+    }
+  } finally {
+    await browser.close();
+  }
 });
 
 test('news card dates are readable below the photographs', async () => {

@@ -38,6 +38,10 @@ export function newsHref(locale: Locale, slug: string): string {
   return localePath(locale, `news/${slug}`);
 }
 
+export function carBlogHref(locale: Locale): string {
+  return `${pageHref(locale, "news")}?category=guide`;
+}
+
 /** Resolves a content link: a page key ("brands") or an absolute URL. */
 export function contentHref(locale: Locale, href: string): string {
   if (/^https?:\/\//.test(href) || href.startsWith("#")) return href;

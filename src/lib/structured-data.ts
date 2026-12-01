@@ -32,3 +32,22 @@ export function locationGraph(locale: Locale) {
 export function breadcrumbGraph(items: { name: string; path: string }[]) {
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absoluteUrl(item.path) })) };
 }
+
+export function articleGraph({ path, title, locale, image, description, sourceUrl, author }: {
+  path: string; title: string; locale: Locale; image: string; description?: string; sourceUrl?: string; author?: string;
+}) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: title,
+    ...(description && { description }),
+    ...(sourceUrl && { isBasedOn: sourceUrl }),
+    ...(author && { author: { "@type": "Person", name: author } }),
+    inLanguage: locale,
+    image: absoluteUrl(image),
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
+}

@@ -1,4 +1,4 @@
-import type { DriveEvent, NewsArticle } from "@/content/types";
+import type { DriveEvent, NewsArticle, Photo } from "@/content/types";
 import { driveEvents } from "@/content/events";
 import { newsArticles } from "@/content/news-articles";
 import { sitePhotos } from "@/content/photos";
@@ -18,9 +18,21 @@ export function eventTitle(event: DriveEvent, locale: Locale): string {
 
 export const newsCategoryLabels = {
   news: { mn: "Мэдээ", en: "News" },
+  guide: { mn: "Автомашины блог", en: "Car blog" },
   media: { mn: "Бидний тухай хэвлэлд", en: "Mass media about us" },
   csr: { mn: "Нийгмийн хариуцлага", en: "Corporate and social responsibility" },
 };
+
+export function newsCover(article: NewsArticle, locale: Locale): Photo {
+  const first = article.original?.language === locale ? article.original.blocks[0] : undefined;
+  if (first?.kind !== "photo") return article.cover;
+  return {
+    key: first.key,
+    alt: { mn: first.alt, en: first.alt },
+    status: article.cover.status,
+    source: article.sourceUrl,
+  };
+}
 
 /** General articles and event reports share a template, preserving all existing event URLs. */
 export function getNewsArticles(): NewsArticle[] {
@@ -35,7 +47,10 @@ export function getNewsArticles(): NewsArticle[] {
       film: event.film, source: event.source, status: event.story?.status ?? event.status,
     };
   });
-  return [...newsArticles, ...events].sort((a,b) => (b.date?.value ?? "").localeCompare(a.date?.value ?? ""));
+  return [...newsArticles, ...events].sort((a, b) =>
+    (b.date?.value ?? "").localeCompare(a.date?.value ?? "")
+    || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? "")
+  );
 }
 
 export function newsDate(article: NewsArticle, locale: Locale): string {

@@ -182,6 +182,23 @@ These are the dates the registration sites published, i.e. as planned. Edition 7
 its film; please confirm 6 and 8 took place as listed. "8 editions" is read from the numbering.
 No edition has a registration link: all are over (`src/lib/events.ts`, Asia/Ulaanbaatar).
 
+### Car guide illustrations (2026-12-01)
+
+The guide images come from the five Medium posts prepared for Sain Motors by B. Batsuren. The
+numbers at the end of the media keys identify the figure positions in the respective posts. WebP
+masters in `assets/photos/news/` preserve the source proportions at up to 2560 px. The BYD
+museum photograph uses Medium’s 2048 × 1229 WebP rendition.
+
+- `news-guide-comparison-01` is the off-road SUV artwork from the [Jetour T1, T2, G700 and BAW 212 comparison](https://medium.com/p/90bdba0cb8df).
+- `news-guide-baw-01` through `news-guide-baw-15` and `news-guide-baw-17` through `news-guide-baw-18` follow the figure order of [BAW 212](https://medium.com/p/061f5cbd8fde). Figure 16 is a specifications table retained with the original source files.
+- `news-guide-technology-01` through `news-guide-technology-08` follow the figure order of [Chinese automotive technology](https://medium.com/p/a96306dbc360).
+- `news-guide-manufacturers-01` through `news-guide-manufacturers-07` follow the figure order of [History of China’s automotive manufacturers](https://medium.com/p/b48b78a34324).
+- `news-guide-purchase-01` is the aerial view of parked vehicles from [Vehicle registration and grey-market imports](https://medium.com/p/1918d256f64d).
+
+The comparison cards use the [JETOUR Mongolia T1 model photo](https://jetour.mn/models/t1) from the local
+`jetour-sain/public/models/t1/wide/hero-dune.webp` master, with the site's existing T2 i-DM,
+G700 and 212 photos alongside it.
+
 ## 4. Logos
 
 | Brand | File used | Source |

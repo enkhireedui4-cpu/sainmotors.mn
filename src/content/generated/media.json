@@ -816,6 +816,895 @@
         ]
       ]
     },
+    "news-guide-comparison-01": {
+      "width": 1376,
+      "height": 768,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-comparison-01-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-comparison-01-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-comparison-01-1080.webp"
+        ],
+        [
+          1376,
+          "/media/news-guide-comparison-01-1376.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-01": {
+      "width": 1536,
+      "height": 2048,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-01-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-01-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-01-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-01-1440.webp"
+        ],
+        [
+          1536,
+          "/media/news-guide-baw-01-1536.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-03": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-03-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-03-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-03-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-03-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-03-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-03-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-06": {
+      "width": 2560,
+      "height": 1441,
+      "color": "#181818",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-06-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-06-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-06-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-06-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-06-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-baw-06-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-07": {
+      "width": 2560,
+      "height": 1441,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-07-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-07-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-07-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-07-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-07-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-baw-07-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-11": {
+      "width": 2560,
+      "height": 1441,
+      "color": "#484848",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-11-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-11-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-11-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-11-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-11-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-baw-11-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-12": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-12-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-12-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-12-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-12-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-12-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-12-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-13": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-13-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-13-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-13-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-13-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-13-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-13-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-17": {
+      "width": 860,
+      "height": 480,
+      "color": "#d8d8c8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-17-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-17-768.webp"
+        ],
+        [
+          860,
+          "/media/news-guide-baw-17-860.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-02": {
+      "width": 2088,
+      "height": 1476,
+      "color": "#d8e8e8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-02-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-02-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-technology-02-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-technology-02-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-technology-02-1920.webp"
+        ],
+        [
+          2088,
+          "/media/news-guide-technology-02-2088.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-04": {
+      "width": 1200,
+      "height": 659,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-04-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-04-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-technology-04-1080.webp"
+        ],
+        [
+          1200,
+          "/media/news-guide-technology-04-1200.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-05": {
+      "width": 1280,
+      "height": 720,
+      "color": "#98c8d8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-05-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-05-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-technology-05-1080.webp"
+        ],
+        [
+          1280,
+          "/media/news-guide-technology-05-1280.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-08": {
+      "width": 739,
+      "height": 415,
+      "color": "#385878",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-08-480.webp"
+        ],
+        [
+          739,
+          "/media/news-guide-technology-08-739.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-01": {
+      "width": 739,
+      "height": 415,
+      "color": "#181828",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-01-480.webp"
+        ],
+        [
+          739,
+          "/media/news-guide-manufacturers-01-739.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-02": {
+      "width": 1200,
+      "height": 801,
+      "color": "#887868",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-02-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-02-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-manufacturers-02-1080.webp"
+        ],
+        [
+          1200,
+          "/media/news-guide-manufacturers-02-1200.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-03": {
+      "width": 833,
+      "height": 1080,
+      "color": "#181818",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-03-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-03-768.webp"
+        ],
+        [
+          833,
+          "/media/news-guide-manufacturers-03-833.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-05": {
+      "width": 2560,
+      "height": 1240,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-05-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-05-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-manufacturers-05-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-manufacturers-05-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-manufacturers-05-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-manufacturers-05-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-06": {
+      "width": 2048,
+      "height": 1229,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-06-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-06-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-manufacturers-06-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-manufacturers-06-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-manufacturers-06-1920.webp"
+        ],
+        [
+          2048,
+          "/media/news-guide-manufacturers-06-2048.webp"
+        ]
+      ]
+    },
+    "news-guide-purchase-01": {
+      "width": 679,
+      "height": 452,
+      "color": "#f8f8f8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-purchase-01-480.webp"
+        ],
+        [
+          679,
+          "/media/news-guide-purchase-01-679.webp"
+        ]
+      ]
+    },
+    "news-guide-jetour-t1": {
+      "width": 1920,
+      "height": 1036,
+      "color": "#f8e8c8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-jetour-t1-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-jetour-t1-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-jetour-t1-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-jetour-t1-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-jetour-t1-1920.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-02": {
+      "width": 1024,
+      "height": 683,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-02-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-02-768.webp"
+        ],
+        [
+          1024,
+          "/media/news-guide-baw-02-1024.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-04": {
+      "width": 2560,
+      "height": 1441,
+      "color": "#585858",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-04-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-04-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-04-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-04-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-04-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-baw-04-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-05": {
+      "width": 2560,
+      "height": 1441,
+      "color": "#181818",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-05-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-05-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-05-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-05-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-05-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-baw-05-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-08": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-08-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-08-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-08-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-08-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-08-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-08-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-09": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-09-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-09-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-09-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-09-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-09-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-09-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-10": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-10-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-10-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-10-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-10-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-10-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-10-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-14": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-14-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-14-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-14-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-14-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-14-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-14-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-15": {
+      "width": 2500,
+      "height": 1667,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-15-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-15-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-baw-15-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-baw-15-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-baw-15-1920.webp"
+        ],
+        [
+          2500,
+          "/media/news-guide-baw-15-2500.webp"
+        ]
+      ]
+    },
+    "news-guide-baw-18": {
+      "width": 1050,
+      "height": 591,
+      "color": "#c8c8c8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-baw-18-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-baw-18-768.webp"
+        ],
+        [
+          1050,
+          "/media/news-guide-baw-18-1050.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-01": {
+      "width": 940,
+      "height": 673,
+      "color": "#080808",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-01-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-01-768.webp"
+        ],
+        [
+          940,
+          "/media/news-guide-technology-01-940.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-03": {
+      "width": 1200,
+      "height": 800,
+      "color": "#f8f8f8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-03-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-03-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-technology-03-1080.webp"
+        ],
+        [
+          1200,
+          "/media/news-guide-technology-03-1200.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-06": {
+      "width": 1024,
+      "height": 1024,
+      "color": "#484848",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-06-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-06-768.webp"
+        ],
+        [
+          1024,
+          "/media/news-guide-technology-06-1024.webp"
+        ]
+      ]
+    },
+    "news-guide-technology-07": {
+      "width": 2560,
+      "height": 1899,
+      "color": "#b8b8b8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-technology-07-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-technology-07-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-technology-07-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-technology-07-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-technology-07-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-technology-07-2560.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-04": {
+      "width": 768,
+      "height": 562,
+      "color": "#f8f8e8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-04-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-04-768.webp"
+        ]
+      ]
+    },
+    "news-guide-manufacturers-07": {
+      "width": 800,
+      "height": 591,
+      "color": "#f8f8f8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-manufacturers-07-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-manufacturers-07-768.webp"
+        ],
+        [
+          800,
+          "/media/news-guide-manufacturers-07-800.webp"
+        ]
+      ]
+    },
     "home-service-cars": {
       "width": 2048,
       "height": 1366,

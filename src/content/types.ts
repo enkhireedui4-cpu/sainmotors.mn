@@ -1,4 +1,4 @@
-import type { Localized } from "@/lib/i18n";
+import type { Locale, Localized } from "@/lib/i18n";
 import type media from "./generated/media.json";
 
 /**
@@ -202,16 +202,56 @@ export interface DriveEvent {
   film?: { poster: Photo; teaser?: string; full: string; duration: string };
 }
 
+export interface GuideComparisonItem {
+  title: Localized;
+  photo?: Photo;
+  href?: string;
+  facts: { label: Localized; value: Localized }[];
+}
+
+export interface OriginalTextRun {
+  text: string;
+  href?: string;
+  strong?: boolean;
+  emphasis?: boolean;
+}
+
+export type OriginalGuideBlock =
+  | { kind: "heading"; text: string; level?: number; runs?: OriginalTextRun[] }
+  | { kind: "paragraph" | "quote"; text: string; runs?: OriginalTextRun[] }
+  | { kind: "list"; items: string[]; ordered: boolean; itemRuns?: (OriginalTextRun[] | null)[] }
+  | { kind: "photo"; key: PhotoKey; caption: string; alt: string; captionHref?: string }
+  | { kind: "link"; href: string; text: string }
+  | { kind: "comparison" };
+
+export interface OriginalGuide {
+  title: string;
+  language: Locale;
+  publishedAt: string;
+  blocks: OriginalGuideBlock[];
+}
+
 export interface NewsArticle {
   id: string;
-  category: "news" | "media" | "csr";
+  category: "news" | "media" | "csr" | "guide";
   title: Localized;
+  summary?: Localized;
+  sourceAuthor?: Localized;
+  sourceUrl?: string;
+  original?: OriginalGuide;
   /** Display only the precision supplied by the source; never invent a publication day. */
   date?: { value: string; precision: "day" | "month" | "year"; end?: string };
   location?: Localized;
   cover: Photo;
   coverNote?: Localized;
-  sections: { heading?: Localized; body?: Localized; bullets?: Localized<string[]>; photos?: Photo[] }[];
+  sections: {
+    heading?: Localized;
+    body?: Localized;
+    bullets?: Localized<string[]>;
+    comparison?: GuideComparisonItem[];
+    photos?: (Photo & { captionText?: Localized })[];
+    links?: { label: Localized; href: string }[];
+  }[];
   film?: DriveEvent["film"];
   source: string;
   status: ContentStatus;

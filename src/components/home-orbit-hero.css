@@ -52,9 +52,16 @@ body[data-orbit-scrolled="true"]:has(.orbit-home) .menu-button { color:var(--sm-
 @media (max-width:47.99rem) and (orientation:portrait) {
   body:has(.orbit-home) { --header-h:calc(3.15rem + env(safe-area-inset-top,0px)); }
   body:has(.orbit-home) .site-logo img { width:7.1rem; }
-  .home-orbit-hero { height:clamp(23rem,150vw,72svh); }
-  .home-orbit-hero__foot { inset:var(--header-h) 1.25rem 0; }
-  .home-orbit-hero__discover { margin-top:1.1rem; min-height:2.75rem; padding:.45rem 1.15rem; font-size:.8125rem; }
+  .home-orbit-hero { height:clamp(21rem,140vw,68svh); }
+  .home-orbit-hero__foot { inset:var(--header-h) 1.5rem 0; }
+  .home-orbit-hero__identity { width:min(100%,18.75rem); }
+  .home-orbit-hero__motto {
+    font-size:clamp(.6875rem,2.8vw,.8125rem);
+    letter-spacing:.035em;
+    text-align:center;
+    text-wrap:balance;
+  }
+  .home-orbit-hero__discover { margin-top:1.25rem; min-height:2.75rem; padding:.45rem 1.15rem; font-size:.8125rem; }
 }
 @media (orientation:landscape) and (max-height:32rem) {
   .home-orbit-hero { min-height:17rem; }

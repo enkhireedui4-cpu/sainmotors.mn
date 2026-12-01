@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getNewsArticles, newsDate } from "@/lib/news";
 import type { NewsArticle } from "@/content/types";
+import sitemap from "@/app/sitemap";
 
 describe("news catalogue", () => {
   it("keeps the festival report, withdraws the two removed reports and separates Word topics", () => {
@@ -10,10 +11,27 @@ describe("news catalogue", () => {
     expect(ids).toContain("mega-test-drive-6");
     for (const edition of [7,8]) expect(ids).not.toContain(`mega-test-drive-${edition}`);
     expect(ids).toContain("byd-official-distributor-2025");
-    expect(new Set(articles.map(article => article.category))).toEqual(new Set(["news","media","csr"]));
+    expect(new Set(articles.map(article => article.category))).toEqual(new Set(["news","media","csr","guide"]));
     for (const article of articles) for (const locale of ["mn","en"] as const) {
       expect(article.title[locale].trim(), article.id).not.toBe("");
       expect(article.sections.some(section => section.body?.[locale].trim() || section.bullets?.[locale].length),article.id).toBe(true);
+    }
+  });
+
+  it("lists the five recent guides by publication time and includes their localized URLs in the sitemap", () => {
+    const ids = [
+      "jetour-t1-t2-g700-212-buying-guide",
+      "212-4x4-buying-guide",
+      "ev-and-phev-guide",
+      "chinese-car-brands-guide",
+      "vehicle-purchase-checklist",
+    ];
+    const guides = getNewsArticles().slice(0, ids.length);
+    expect(guides.map(article => article.id)).toEqual(ids);
+    expect(guides.map(article => article.date?.value)).toEqual(["2026-11-23", "2026-11-06", "2026-11-02", "2026-11-02", "2026-10-30"]);
+    const paths = sitemap().map(entry => new URL(entry.url).pathname);
+    for (const id of ids) for (const locale of ["mn", "en"]) {
+      expect(paths).toContain(`/${locale}/news/${id}/`);
     }
   });
 

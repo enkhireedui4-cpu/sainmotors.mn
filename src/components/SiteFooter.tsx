@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { company, sainLogos, socials, ui } from "@/content";
 import type { Locale } from "@/lib/i18n";
-import { footerPages, pageHref } from "@/lib/routes";
+import { carBlogHref, footerPages, pageHref } from "@/lib/routes";
 import { Icon } from "./Icon";
 import "./site-footer.css";
 
@@ -21,6 +21,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="orbis-footer__right">
         <nav aria-label={ui.footer.explore[locale]}>
           {footerPages.map(page => <Link key={page} href={pageHref(locale, page)}>{ui.nav[page][locale]}</Link>)}
+          <a href={carBlogHref(locale)}>{locale === "mn" ? "Автомашины блог" : "Car blog"}</a>
         </nav>
         <div className="orbis-footer__bottom">
           <div className="orbis-footer__socials" aria-label={ui.footer.follow[locale]}>

@@ -21,7 +21,7 @@ async function waitForPlayingFilm(page, path) {
 test("mobile portrait and landscape keep the hero copy and touch controls inside the opening screen", async () => {
   const page=await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:"reduce"});
   try {
-    for(const locale of ["mn","en"]) for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[667,375],[844,390]]) {
+    for(const locale of ["mn","en"]) for(const [width,height] of [[320,568],[375,667],[393,700],[393,852],[430,932],[667,375],[844,390]]) {
       await page.setViewportSize({width,height});
       await page.goto(base+"/"+locale+"/",{waitUntil:"networkidle"});
       const layout=await page.evaluate(()=>{
@@ -30,6 +30,7 @@ test("mobile portrait and landscape keep the hero copy and touch controls inside
           hero:box(".home-orbit-hero"),title:box(".home-orbit-hero__title"),motto:box(".home-orbit-hero__motto"),link:box(".home-orbit-hero__discover"),
           media:box(".cinematic-hero__media"),fit:getComputedStyle(document.querySelector(".cinematic-hero__film")).objectFit,
           filmFilter:getComputedStyle(document.querySelector(".cinematic-hero__film")).filter,
+          mottoAlignment:getComputedStyle(document.querySelector(".home-orbit-hero__motto")).textAlign,
           viewport:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth+1,
         };
       });
@@ -37,6 +38,8 @@ test("mobile portrait and landscape keep the hero copy and touch controls inside
       assert.equal(layout.filmFilter,"none");
       if (width < height) {
         assert.ok(layout.hero.bottom < layout.viewport - 40);
+        assert.equal(layout.mottoAlignment,"center");
+        assert.ok(layout.title.width <= 300 && layout.title.x >= 24);
       }
       assert.equal(layout.media.height,layout.hero.height);
       assert.ok(layout.motto.top >= layout.title.bottom);
@@ -202,7 +205,7 @@ test("the Sain Motors opening shows the static wordmark and links to localized b
 });
 
 test("a phone with data saving enabled shows the Ayud Tower poster without downloading a film", async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "no-preference" });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
   try {
     await page.addInitScript(() => {
       Object.defineProperty(navigator.connection, "saveData", { get: () => true });
@@ -218,7 +221,7 @@ test("a phone with data saving enabled shows the Ayud Tower poster without downl
     assert.equal(await poster.evaluate(async img => {
       await img.decode();
       return new URL(img.currentSrc).pathname;
-    }), "/art/ayud-tower.webp");
+    }), "/art/ayud-tower-mobile.webp");
     assert.deepEqual(films, []);
   } finally { await page.close(); }
 });
