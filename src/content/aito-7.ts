@@ -70,15 +70,15 @@ export const aito7Safety: readonly AitoFeature[] = [{
 }];
 
 export const aito7Specifications: readonly AitoSpecification[] = [
-  { label: { mn: "Нийлбэр туулах зай · WLTP, км", en: "Combined range · WLTP, km" }, rwd: "1,150", awd: "1,050" },
-  { label: { mn: "Цэвэр цахилгаанаар · WLTP, км", en: "Electric range · WLTP, km" }, rwd: "200", awd: "175" },
-  { label: { mn: "Дээд хүчин чадал · м.х", en: "Peak output · hp" }, rwd: "268", awd: "442" },
-  { label: { mn: "Мушгих хүч · Нм", en: "Torque · Nm" }, rwd: "360", awd: "675" },
-  { label: { mn: "0–100 км/ц · секунд", en: "0–100 km/h · seconds" }, rwd: "7.8", awd: "4.8" },
-  { label: { mn: "Дээд хурд · км/ц", en: "Top speed · km/h" }, rwd: "190", awd: "190" },
-  { label: { mn: "Батарейн багтаамж · кВт·ц", en: "Battery capacity · kWh" }, rwd: "42", awd: "42" },
-  { label: { mn: "Тэнхлэг хоорондын зай · мм", en: "Wheelbase · mm" }, rwd: "2,880", awd: "2,880" },
-  { label: { mn: "Суудлын тоо", en: "Seats" }, rwd: "5", awd: "5 / 6" },
-  { label: { mn: "Генераторын хөдөлгүүр", en: "Range extender" }, rwd: "1.5T", awd: "1.5T" },
-  { label: { mn: "Түлшний сав · л", en: "Fuel tank · L" }, rwd: "60", awd: "60" },
+  { label: { mn: "Нийлбэр туулах зай · WLTP, км", en: "Combined range · WLTP, km" }, values: ["1,150", "1,050"] },
+  { label: { mn: "Цэвэр цахилгаанаар · WLTP, км", en: "Electric range · WLTP, km" }, values: ["200", "175"] },
+  { label: { mn: "Дээд хүчин чадал · м.х", en: "Peak output · hp" }, values: ["268", "442"] },
+  { label: { mn: "Мушгих хүч · Нм", en: "Torque · Nm" }, values: ["360", "675"] },
+  { label: { mn: "0–100 км/ц · секунд", en: "0–100 km/h · seconds" }, values: ["7.8", "4.8"] },
+  { label: { mn: "Дээд хурд · км/ц", en: "Top speed · km/h" }, values: ["190", "190"] },
+  { label: { mn: "Батарейн багтаамж · кВт·ц", en: "Battery capacity · kWh" }, values: ["42", "42"] },
+  { label: { mn: "Тэнхлэг хоорондын зай · мм", en: "Wheelbase · mm" }, values: ["2,880", "2,880"] },
+  { label: { mn: "Суудлын тоо", en: "Seats" }, values: ["5", "5 / 6"] },
+  { label: { mn: "Генераторын хөдөлгүүр", en: "Range extender" }, values: ["1.5T", "1.5T"] },
+  { label: { mn: "Түлшний сав · л", en: "Fuel tank · L" }, values: ["60", "60"] },
 ];

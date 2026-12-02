@@ -45,7 +45,7 @@ const copy: Record<Locale, AitoModelCopy> = {
 
 const aito5: AitoModel = {
   number: "5", brochureId: "aito-m5", copy,
-  hero: aito5Hero, exterior: aito5Exterior, design: aito5Design, interior: aito5Interior, cockpit: aito5Cockpit,
+  hero: aito5Hero, exterior: aito5Exterior, design: aito5Design, interior: { features: aito5Interior }, cockpit: aito5Cockpit,
   comfort: aito5Comfort, technology: aito5Technology, safety: aito5Safety, specifications: aito5Specifications,
   specPhotos: [aito5Twilight, aito5Performance], film: aito5Film, showroom: aito5Showroom,
 };

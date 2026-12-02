@@ -167,6 +167,12 @@
     "layout": "cutout",
     "view": "front-left"
   },
+  "maxus-c300": {
+    "src": "/brochure-vehicles/model-photos/maxus-c300.webp",
+    "width": 864,
+    "height": 486,
+    "layout": "photo"
+  },
   "maxus-s100": {
     "src": "/brochure-vehicles/cutouts/maxus-s100.webp",
     "width": 900,
@@ -174,8 +180,35 @@
     "layout": "cutout",
     "view": "front-left"
   },
+  "maxus-s80": {
+    "src": "/brochure-vehicles/model-photos/maxus-s80.webp",
+    "width": 832,
+    "height": 468,
+    "layout": "photo"
+  },
   "rely-r8": {
     "src": "/brochure-vehicles/cutouts/rely-r8.webp",
+    "width": 900,
+    "height": 560,
+    "layout": "cutout",
+    "view": "front-left"
+  },
+  "riddara-rd6-2wd": {
+    "src": "/brochure-vehicles/cutouts/riddara-rd6-2wd.webp",
+    "width": 900,
+    "height": 560,
+    "layout": "cutout",
+    "view": "front-left"
+  },
+  "riddara-rd6-4wd": {
+    "src": "/brochure-vehicles/cutouts/riddara-rd6-4wd.webp",
+    "width": 900,
+    "height": 560,
+    "layout": "cutout",
+    "view": "front-left"
+  },
+  "riddara-rd6-econ": {
+    "src": "/brochure-vehicles/cutouts/riddara-rd6-econ.webp",
     "width": 900,
     "height": 560,
     "layout": "cutout",

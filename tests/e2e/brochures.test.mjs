@@ -28,9 +28,11 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const groups = page.locator(".brochure-group");
       await groups.first().waitFor();
       assert.equal(await groups.count(), 10);
-      const firstBrands = ["BYD", "CHERY", "JETOUR"];
-      assert.deepEqual((await groups.locator("h3").allTextContents()).slice(0, 3), firstBrands);
-      assert.deepEqual((await page.locator(".brochure-filters__options button").allTextContents()).slice(1, 4), firstBrands);
+      const brandIds = ["byd", "chery", "jetour", "bestune", "aito", "maxus", "soueast", "212", "riddara", "rely"];
+      assert.deepEqual(await groups.evaluateAll(sections => sections.map(section => section.getAttribute("aria-labelledby"))),
+        brandIds.map(id => "catalog-" + id));
+      assert.deepEqual((await page.locator(".brochure-filters__options button").allTextContents()).slice(1),
+        await groups.locator("h3").allTextContents());
       assert.equal(await page.locator("#catalog-hongqi").count(), 0);
       assert.equal(await page.getByRole("searchbox").count(), 1);
       assert.equal(await page.getByText(mobile ? "PDF хараахан нэмэгдээгүй" : "PDF not yet available", { exact: true }).count(), 0);
@@ -41,8 +43,8 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.equal(await tiggo7.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/chery-tiggo-7-white.webp");
       const rd6TwoWheelDrive = page.locator("#catalog-riddara + ul .brochure-card").filter({ has: page.getByText("2WD", { exact: true }) });
       assert.equal(await rd6TwoWheelDrive.count(), 1);
-      assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media img").count(), 0);
-      assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media").count(), 0);
+      assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media img").getAttribute("src"), "/brochure-vehicles/cutouts/riddara-rd6-2wd.webp");
+      assert.equal(await page.locator('[data-model="maxus-s100-28d5"] .brochure-card__media').count(), 0);
       assert.equal(await rd6TwoWheelDrive.locator("a.brochure-card__pdf[target='_blank']").count(), 1);
       assert.equal(await page.locator(".brochure-card__media:empty").count(), 0);
       assert.ok((await page.locator(".brochure-card__media img").evaluateAll(images =>
@@ -104,10 +106,10 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const s100 = cards.filter({ has: page.getByRole("heading", { name: "S100", exact: true }) });
       assert.equal(await s100.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/maxus-s100.webp");
       assert.deepEqual(await page.locator("#catalog-maxus + ul h4").allTextContents(), ["S80", "S100-28D5", "S100", "C100", "C300"]);
-      const pendingDetails = page.locator('#catalog-soueast + ul .brochure-card').filter({
+      const s08Details = page.locator('#catalog-soueast + ul .brochure-card').filter({
         has: page.getByRole("heading", { name: "S08", exact: true }),
       }).locator('a.brochure-model-link');
-      assert.equal(await pendingDetails.getAttribute("href"), `/${locale}/contact/?intent=sales&brand=soueast#enquiry-heading`);
+      assert.equal(await s08Details.getAttribute("href"), `/${locale}/brochures/models/soueast-s08/`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), mobile ? 390 : 1440);
       if (mobile) {
         assert.equal(await page.locator(".brochure-filters__options").evaluate(element =>

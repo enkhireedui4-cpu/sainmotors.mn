@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { brandPhone, ui } from "@/content";
-import type { AitoFeature, AitoFilm, AitoPhoto, AitoSpecification } from "@/content/aito";
+import type { AitoFeature, AitoFeatureOptions, AitoFilm, AitoPhoto, AitoSpecification } from "@/content/aito";
 import { brochureDocuments } from "@/content/brochures";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -24,20 +24,22 @@ export type AitoModelCopy = {
 };
 
 export type AitoModel = {
-  number: "5" | "7";
-  brochureId: "aito-m5" | "aito-m7";
+  number: "5" | "7" | "9";
+  brochureId: "aito-m5" | "aito-m7" | "aito-m9";
   copy: Record<Locale, AitoModelCopy>;
   hero: AitoPhoto;
   exterior: readonly AitoFeature[];
   design?: readonly AitoFeature[];
-  interior: readonly AitoFeature[];
+  interior: AitoFeatureOptions;
   cockpit: AitoPhoto;
   comfort?: readonly AitoFeature[];
   technology: readonly AitoFeature[];
   safety: readonly AitoFeature[];
   specifications: readonly AitoSpecification[];
+  specificationColumns?: readonly [string, ...string[]];
   specPhotos: readonly AitoPhoto[];
   film: AitoFilm;
+  heroFilm?: boolean;
   showroom: AitoPhoto;
 };
 
@@ -63,6 +65,7 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
   const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
   const brochure = brochureDocuments[model.brochureId];
+  const specificationColumns = model.specificationColumns ?? ["RWD", "AWD"];
   const drive = "#" + id + "-enquiry-test-drive";
   const information = "#" + id + "-enquiry-information";
 
@@ -96,7 +99,11 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
           <a className="button button--outline" href={information}>{text.information}</a>
         </div>
       </div>
-      <div className={styles.heroPhoto}><AitoImage photo={model.hero} locale={locale} priority /></div>
+      <div className={styles.heroPhoto}>
+        {model.heroFilm
+          ? <AitoVideo film={{ ...model.film, poster: model.hero.src }} label={text.film} />
+          : <AitoImage photo={model.hero} locale={locale} priority />}
+      </div>
     </header>
     <dl className={`container ${styles.metrics}`}>
       <div><dt>{text.range}</dt><dd>{text.rangeValue}</dd></div>
@@ -106,7 +113,7 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
 
     <AitoSwitcher id={id + "-exterior"} locale={locale} treatment="exterior" title={text.appearance} intro={text.colourIntro} features={model.exterior} />
     {model.design && text.exteriorDetail && <FeatureGrid id={id + "-design-heading"} title={text.exteriorDetail} features={model.design} locale={locale} />}
-    <AitoSwitcher id={id + "-interior"} locale={locale} treatment="interior" title={text.interior} intro={text.interiorIntro} features={model.interior} />
+    <AitoSwitcher id={id + "-interior"} locale={locale} treatment="interior" title={text.interior} intro={text.interiorIntro} {...model.interior} />
     <section className={styles.cockpit} aria-labelledby={id + "-cockpit-heading"}>
       <div className="container">
         <div className={styles.cockpitCopy}>
@@ -129,9 +136,9 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
         </div>
         <div>
           <table className={styles.specTable} aria-labelledby={id + "-specifications-heading"}>
-            <thead><tr><td /><th scope="col">RWD</th><th scope="col">AWD</th></tr></thead>
+            <thead><tr><td />{specificationColumns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
             <tbody>{model.specifications.map(row => <tr key={row.label.en}>
-              <th scope="row">{row.label[locale]}</th><td>{row.rwd}</td><td>{row.awd}</td>
+              <th scope="row">{row.label[locale]}</th>{specificationColumns.map((column, index) => <td key={column}>{row.values[index]}</td>)}
             </tr>)}</tbody>
           </table>
           <p className={styles.specNote}>{text.specificationNote}</p>
@@ -139,10 +146,10 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
         </div>
       </div>
     </section>
-    <section id={id + "-film"} className={`container ${styles.film}`} aria-labelledby={id + "-film-heading"}>
+    {!model.heroFilm && <section id={id + "-film"} className={`container ${styles.film}`} aria-labelledby={id + "-film-heading"}>
       <h2 id={id + "-film-heading"}>{text.film}</h2>
       <AitoVideo film={model.film} labelledBy={id + "-film-heading"} />
-    </section>
+    </section>}
 
     <section className={styles.visit} aria-labelledby={id + "-visit-heading"}>
       <AitoImage photo={model.showroom} locale={locale} />

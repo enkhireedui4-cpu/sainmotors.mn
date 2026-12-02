@@ -79,7 +79,7 @@ test("the catalogue has no empty photo panels and readable controls at phone wid
         clips: element.scrollWidth > element.clientWidth,
       })));
       assert.ok(targets.length > 60);
-      assert.ok(targets.every(target => target.fontSize >= 14 && target.height >= 44 && !target.clips), `${width}px`);
+      assert.ok(targets.every(target => target.fontSize >= 14 && target.height >= 48 && !target.clips), `${width}px`);
     }
     const firstJetourRow = await page.locator("#catalog-jetour + ul .brochure-card:not(.brochure-card--text)").evaluateAll(cards => {
       const top = cards[0].getBoundingClientRect().top;

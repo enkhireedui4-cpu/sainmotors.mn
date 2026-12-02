@@ -47,7 +47,7 @@ export function BestuneModelHero({ brand, modelName, slug, locale, description, 
           <a href={testDriveHref ?? `#${slug}-enquiry`} className="button button--primary">
             {mn ? "Туршилтын жолоодлого" : "Request a test drive"}<Icon name="arrowRight" size={17} />
           </a>
-          <a href={"#" + specsId} className={`${shared.specLink} ${styles.heroSpecs}`}>
+          <a href={"#" + specsId} className="button button--outline">
             {mn ? "Техникийн үзүүлэлт" : "Specifications"}<Icon name="arrowRight" size={16} />
           </a>
         </div>

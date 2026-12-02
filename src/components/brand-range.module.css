@@ -1,0 +1,74 @@
+.range {
+  border-bottom: 1px solid var(--sm-on-dark-line);
+  background: var(--sm-ink);
+  color: var(--sm-white);
+}
+
+.rangeInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+}
+
+.range a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.5rem;
+  color: inherit;
+  font-size: .875rem;
+}
+
+.range a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.mark { justify-self: start; min-width: 0; max-width: 100%; }
+.mark svg { flex: none; }
+.mark img { display: block; width: auto; height: 1.5rem; min-width: 0; max-width: 8.5rem; object-position: left center; }
+.range[data-brand-range="aito"] .mark img { width: 5.4rem; height: auto; }
+.modelLinks { display: flex; gap: clamp(.75rem, 2.4vw, 2.4rem); }
+.modelLinks a { justify-content: center; min-width: 3rem; }
+.rangeShowroom { justify-self: end; text-align: end; }
+.rangeShowroom svg { flex-shrink: 0; }
+
+.range[data-many-models] .modelLinks { gap: 0 clamp(.45rem, 1.15vw, 1.6rem); }
+
+.range a:focus-visible { outline: 2px solid var(--sm-white); outline-offset: 4px; }
+
+@media (width < 800px) {
+  .rangeInner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .range a { min-height: var(--sm-control-height); }
+  .rangeShowroom { grid-area: 1 / 2; }
+  .modelLinks {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    border-top: 1px solid var(--sm-on-dark-line);
+  }
+  .modelLinks a { min-width: 3.7rem; }
+}
+
+@media (width < 1024px) {
+  .range[data-many-models] .rangeInner { grid-template-columns: minmax(0, 1fr) auto; }
+  .range[data-many-models] .rangeShowroom { grid-area: 1 / 2; }
+  .range[data-many-models] .modelLinks {
+    grid-area: 2 / 1 / 3 / -1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-top: 1px solid var(--sm-on-dark-line);
+  }
+  .range[data-many-models] .modelLinks a { min-width: var(--sm-control-height); min-height: var(--sm-control-height); }
+}
+
+@media (width < 36rem) {
+  .range[data-many-models] .modelLinks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .range[data-many-models] .modelLinks a {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding-inline: .2rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

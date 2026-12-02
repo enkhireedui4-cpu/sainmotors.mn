@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { brandPhone } from "@/content";
 import { bestuneMeasure, type BestuneEquipmentValue, type BestuneMeasure, type BestuneSuvData } from "@/content/bestune-suv";
-import { brandCatalogueModels, catalogBrochureHref, catalogModelHref, type CatalogModel } from "@/content/brochures";
+import { brandCatalogueModels, catalogBrochureHref, type CatalogModel } from "@/content/brochures";
 import type { Brand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { BestuneModelColourPreview } from "./BestuneModelColourPreview";
@@ -9,7 +9,7 @@ import { ModelEnquiry } from "./ModelEnquiry";
 import { BestuneModelGallery } from "./BestuneModelGallery";
 import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
-import { BrochureModelAction } from "./BrochureModelAction";
+import { BestuneRelatedModels } from "./BestuneRelatedModels";
 import { Icon } from "./Icon";
 import { VehiclePricing } from "./VehiclePricing";
 import shared from "./bestune-t77.module.css";
@@ -33,7 +33,6 @@ const copy = {
     equipped: "Бий",
     unavailable: "—",
     gallery: "Зургийн цомог",
-    related: "Бусад BESTUNE загвар",
   },
   en: {
     brochure: "View brochure",
@@ -52,7 +51,6 @@ const copy = {
     equipped: "Included",
     unavailable: "—",
     gallery: "Photo gallery",
-    related: "Other BESTUNE models",
   },
 };
 const sections = ["overview", "colours", "exterior", "interior", "performance", "safety", "specs", "gallery", "enquiry"] as const;
@@ -165,16 +163,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
       </table>
     </section>
     <BestuneModelGallery id={sectionId("gallery")} locale={locale} photos={photos.gallery.map(photo => ({ ...photo, alt: photo.alt[locale] }))} />
-    <section className={styles.surface} aria-labelledby={sectionId("related")}>
-      <div className={`container ${styles.related}`}>
-        <h2 id={sectionId("related")}>{labels.related}</h2>
-        <ul role="list">{related.map(item => <li key={item.id}>
-          <BrochureModelAction href={catalogModelHref(locale, item)} locale={locale} className={styles.relatedAction} label={item.name}>
-            <Icon name="arrowRight" size={17} />
-          </BrochureModelAction>
-        </li>)}</ul>
-      </div>
-    </section>
+    <BestuneRelatedModels id={sectionId("related")} locale={locale} models={related} />
     <ModelEnquiry id={sectionId("enquiry")} brandName="BESTUNE" modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
   </article>;
 }

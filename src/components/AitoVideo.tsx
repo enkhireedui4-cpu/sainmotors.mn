@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { AitoFilm } from "@/content/aito";
 
-export function AitoVideo({ film, labelledBy }: { film: AitoFilm; labelledBy: string }) {
+export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?: string; labelledBy?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -54,5 +54,5 @@ export function AitoVideo({ film, labelledBy }: { film: AitoFilm; labelledBy: st
     };
   }, []);
 
-  return <video ref={videoRef} {...film} controls playsInline muted loop preload="none" aria-labelledby={labelledBy} />;
+  return <video ref={videoRef} {...film} controls playsInline muted loop preload="none" aria-label={label} aria-labelledby={labelledBy} />;
 }

@@ -12,7 +12,7 @@ const rearSeats = photo(3, "Гүйдэг хаалгаар харагдах NAT P
 const cockpit = photo(4, "NAT PRO-ийн жолоочийн хэсэг ба урд суудал", "NAT PRO cockpit and front seats");
 const luggage = photo(5, "NAT PRO-ийн нээлттэй тээшний хэсэг", "NAT PRO with the tailgate open");
 
-const battery = [{ mn: "Батарейн багтаамж", en: "Battery capacity" }, "54", "kwh"] satisfies BestuneMeasure;
+export const bestuneNatBattery = [{ mn: "Батарейн багтаамж", en: "Battery capacity" }, "54", "kwh"] satisfies BestuneMeasure;
 const range = [{ mn: "Туулах зай (CLTC)", en: "Range (CLTC)" }, "425", "km"] satisfies BestuneMeasure;
 const motor = [{ mn: "Моторын хүчин чадал", en: "Motor output" }, "120", "kw"] satisfies BestuneMeasure;
 const dcCharge = [{ mn: "DC цэнэглэлт (20–80%)", en: "DC charging (20–80%)" }, "30", "min"] satisfies BestuneMeasure;
@@ -60,7 +60,7 @@ export const bestuneNatProfile: BestuneSuvData = {
     gallery: [frontSide, front, rearSeats, cockpit, luggage],
   },
   colours: [],
-  highlights: [battery, range, motor],
+  highlights: [bestuneNatBattery, range, motor],
   drivingFacts: [dcCharge, acCharge, [{ mn: "Хөтлөгч", en: "Drivetrain" }, "FWD"]],
   dimensions: [
     [{ mn: "Урт × өргөн × өндөр", en: "Length × width × height" }, "4,450 × 1,840 × 1,680", "mm"],
@@ -75,7 +75,7 @@ export const bestuneNatProfile: BestuneSuvData = {
   performance: [
     motor,
     [{ mn: "Эргүүлэх хүч", en: "Peak torque" }, "155", "nm"],
-    battery,
+    bestuneNatBattery,
     range,
     dcCharge,
     acCharge,

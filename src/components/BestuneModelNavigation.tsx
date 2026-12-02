@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ui } from "@/content";
 import { catalogCopy } from "@/content/brochure-copy";
 import { brandCatalogueModels, catalogModelHref } from "@/content/brochures";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
+import { pageHref } from "@/lib/routes";
 import { BrandMark } from "./BrandMark";
 import { BrochureModelAction } from "./BrochureModelAction";
 import { Icon } from "./Icon";
@@ -16,7 +18,9 @@ export function BestuneModelNavigation({ brand, modelId, locale, showroom }: {
   return (
     <nav className={styles.rangeBar} aria-label={label}>
       <div className={`container ${styles.rangeInner}`}>
-        <Link href={range} className={styles.mark} aria-label={brand.name} aria-current={modelId ? undefined : "page"}>
+        <Link href={modelId ? range : pageHref(locale, "brands")} className={styles.mark}
+          aria-label={modelId ? label : ui.nav.brands[locale]} prefetch={false}>
+          <Icon name="arrowLeft" size={15} />
           <BrandMark brand={brand} locale={locale} decorative lazy={false} onDark />
         </Link>
         <ul className={styles.models} role="list">
@@ -27,7 +31,7 @@ export function BestuneModelNavigation({ brand, modelId, locale, showroom }: {
             </li>
           ))}
         </ul>
-        <Link className={styles.showroom} href={showroom}>{catalogCopy[locale].showroom}<Icon name="arrowUpRight" size={16} /></Link>
+        <Link className={styles.showroom} href={showroom} prefetch={false}>{catalogCopy[locale].showroom}<Icon name="arrowUpRight" size={16} /></Link>
       </div>
     </nav>
   );

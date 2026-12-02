@@ -86,7 +86,7 @@ http
       res.writeHead(301, { Location: `/${locale}/brands/bestune/${model}/${url.search}` });
       return res.end();
     }
-    const legacyAito = pathname.match(/^\/(en|mn)\/brochures\/models\/aito-m(5|7)(?:\/(?:index\.html)?)?$/);
+    const legacyAito = pathname.match(/^\/(en|mn)\/brochures\/models\/aito-m(5|7|9)(?:\/(?:index\.html)?)?$/);
     if (legacyAito) {
       const [, locale, model] = legacyAito;
       res.writeHead(301, { Location: `/${locale}/brands/aito/${model}/${url.search}` });

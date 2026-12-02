@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { t77Exterior, t77Images, t77Interior } from "@/content/bestune-t77";
-import { brandCatalogueModels, catalogModelHref, catalogVehiclePhoto } from "@/content/brochures";
+import { brandCatalogueModels } from "@/content/brochures";
 import { enquiryHref } from "@/lib/enquiries";
 import type { Locale } from "@/lib/i18n";
-import { BrochureModelAction } from "./BrochureModelAction";
+import { BestuneRelatedModels } from "./BestuneRelatedModels";
 import { Icon } from "./Icon";
 import styles from "./bestune-t77.module.css";
 
@@ -52,28 +52,7 @@ export function BestuneT77Support({ locale, showroom, brochure, phoneHref }: {
     { href: brochure, title: mn ? "Брошур ба баримт бичиг" : "Brochures and documentation", body: mn ? "T77-ийн танилцуулгыг PDF-ээр унших." : "Open the T77 brochure as a PDF." },
   ];
   return <>
-    <section id="t77-related" className={`container ${styles.section}`} aria-labelledby="t77-related-heading">
-      <h2 id="t77-related-heading">{mn ? "Бусад BESTUNE загвар" : "More BESTUNE models"}</h2>
-      <div className={styles.features}>
-        {related.map(model => {
-          const photo = catalogVehiclePhoto(model.id) ?? (model.id === "bestune-b70" ? t77Images.b70 : undefined);
-          const specs = [model.specifications?.engine, model.specifications?.drive].filter(Boolean).join(" · ");
-          const href = catalogModelHref(locale, model);
-          const content = <>
-            {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={`BESTUNE ${model.name}`} loading="lazy" />}
-            <div><h3 translate="no">{model.name}</h3>{specs && <p>{specs}</p>}
-              {href && <Icon name="arrowRight" size={17} />}
-            </div>
-          </>;
-          return href
-            ? <a key={model.id} className={styles.relatedCard} href={href}>{content}</a>
-            : <div key={model.id} className={styles.relatedCard}>
-              {content}
-              <div><BrochureModelAction model={model.name} className="button button--outline" locale={locale} /></div>
-            </div>;
-        })}
-      </div>
-    </section>
+    <BestuneRelatedModels id="t77-related" locale={locale} models={related} />
     <section id="t77-support" className={`container ${styles.section}`} aria-labelledby="t77-support-heading">
       <h2 id="t77-support-heading">{mn ? "Шоурум ба үйлчилгээ" : "Showroom and support"}</h2>
       <ul className={styles.support} role="list">

@@ -1,6 +1,7 @@
 import { CatalogModelProfile, catalogModelMetadata } from "@/components/CatalogModelProfile";
 import { brandCatalogueModels } from "@/content/brochures";
 import type { Locale } from "@/lib/i18n";
+import "../../../brochures/brochures.css";
 
 type Props = { params: Promise<{ lang: Locale; model: string }> };
 

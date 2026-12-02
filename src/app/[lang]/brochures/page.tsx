@@ -20,19 +20,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BrochuresPage({ params }: Props) {
   const { lang } = await params;
   const copy = catalogCopy[lang];
-  const brandNames = new Map(getBrands().map(brand => [brand.slug, brand.name]));
+  const brands = new Map(getBrands().map(brand => [brand.slug, brand]));
   const groups = new Map<string, BrochureGroup>();
   for (const model of catalogModels) {
-    const group = groups.get(model.brand) ?? { id: model.brand, name: brandNames.get(model.brand) ?? model.brand, models: [] };
+    const group = groups.get(model.brand) ?? { id: model.brand, name: brands.get(model.brand)?.name ?? model.brand, models: [] };
     const card = catalogCard(lang, model);
     groups.set(model.brand, { ...group, models: [...group.models, card] });
   }
+  const brandOrder = (id: string) => brands.get(id)?.order ?? Number.MAX_SAFE_INTEGER;
+  const orderedGroups = [...groups.values()].sort((first, second) => brandOrder(first.id) - brandOrder(second.id));
+
   return (
     <>
       <PageBand locale={lang} title={copy.title} className="brochure-hero">
         <p>{copy.intro}</p>
       </PageBand>
-      <BrochureCatalog groups={[...groups.values()]} locale={lang} />
+      <BrochureCatalog groups={orderedGroups} locale={lang} />
     </>
   );
 }

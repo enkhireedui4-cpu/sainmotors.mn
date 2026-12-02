@@ -16,7 +16,7 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^(?:mn|en)/brands/jetour(?:/.*)?$ https://jetour.mn/ [R=301,L]
   RewriteRule ^(?:mn|en)/brands/chery(?:/.*)?$ https://chery.mn/ [R=301,L]
   RewriteRule ^(en|mn)/brochures/models/bestune-(t77|t90|t99|b70|nat)(?:/(?:index\.html)?)?$ /$1/brands/bestune/$2/ [R=301,L]
-  RewriteRule ^(en|mn)/brochures/models/aito-m(5|7)(?:/(?:index\.html)?)?$ /$1/brands/aito/$2/ [R=301,L]
+  RewriteRule ^(en|mn)/brochures/models/aito-m(5|7|9)(?:/(?:index\.html)?)?$ /$1/brands/aito/$2/ [R=301,L]
   RewriteRule ^$ /en/ [R=302,L]
 </IfModule>
 

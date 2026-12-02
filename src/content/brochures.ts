@@ -1,5 +1,6 @@
 import { bydModels } from "./byd";
-import { bestuneB70Profile } from "./bestune-b70";
+import { bestuneNatBattery } from "./bestune-nat";
+import { bestuneMeasure } from "./bestune-suv";
 import media from "./generated/media.json";
 import documents from "./generated/brochure-documents.json";
 import galleries from "./generated/brochure-galleries.json";
@@ -62,7 +63,7 @@ export const catalogModels: readonly CatalogModel[] = [
   { id: "riddara-rd6-econ", brand: "riddara", name: "RD6", trim: "Econ" },
   { id: "aito-m5", brand: "aito", name: "AITO 5", hasModelProfile: true },
   { id: "aito-m7", brand: "aito", name: "AITO 7", hasModelProfile: true },
-  { id: "aito-m9", brand: "aito", name: "AITO 9" },
+  { id: "aito-m9", brand: "aito", name: "AITO 9", hasModelProfile: true },
   { id: "212-standard", brand: "212", name: "212", trim: "Longwind Standard", specifications: { engine: "2.0T", drive: "4WD" } },
   { id: "212-full", brand: "212", name: "212", trim: "Longwind Full", specifications: { engine: "2.0T", drive: "4WD" } },
   { id: "212-adventurer", brand: "212", name: "Adventurer" },
@@ -97,7 +98,12 @@ export function catalogVehiclePhoto(id: string) {
 function verifiedCataloguePhoto(model: CatalogModel): CatalogPhoto | undefined {
   const cutout = catalogVehiclePhoto(model.id);
   if (cutout) return cutout;
-  const photo = model.id === "bestune-b70" ? bestuneB70Profile.photos.hero : catalogGalleries[model.id]?.[0];
+  const modelPhoto = catalogPhotographs[model.id];
+  if (modelPhoto?.layout === "photo") return modelPhoto;
+  if (model.id === "bestune-b70") {
+    return { src: "/bestune-t77/reference/b70.webp", width: 640, height: 427, layout: "cutout" };
+  }
+  const photo = catalogGalleries[model.id]?.[0];
   if (photo) return { src: photo.src, width: photo.width, height: photo.height, layout: "photo" };
 }
 
@@ -115,6 +121,7 @@ export const brochurePath = (id: string) => "brochures/" + id;
 export function catalogModelPath(id: string) {
   if (id === "aito-m5") return "brands/aito/5";
   if (id === "aito-m7") return "brands/aito/7";
+  if (id === "aito-m9") return "brands/aito/9";
   if (id.startsWith("bestune-")) return "brands/bestune/" + id.slice("bestune-".length);
   return "brochures/models/" + id;
 }
@@ -144,16 +151,19 @@ export function catalogModelHref(locale: Locale, model: CatalogModel): string | 
 
 export function catalogCard(locale: Locale, model: CatalogModel) {
   const modelHref = catalogModelHref(locale, model);
-  const localSummary = (model.overview || model.specifications) && hasCatalogModelPage(model)
-    ? localePath(locale, catalogModelPath(model.id)) : undefined;
+  const hasSummary = hasLocalCatalogueDetails(model) ||
+    ((model.overview || model.specifications) && hasCatalogModelPage(model));
+  const localSummary = hasSummary ? localePath(locale, catalogModelPath(model.id)) : undefined;
   const localHref = modelHref?.startsWith("/") ? modelHref : localSummary;
   const manufacturerHref = modelHref?.startsWith("https://") ? modelHref : undefined;
+  const battery = model.id === "bestune-nat" ? bestuneMeasure(bestuneNatBattery, locale) : undefined;
+  const power = battery ? [battery.number, battery.unit].filter(Boolean).join(" ") : model.specifications?.engine;
   return {
     id: model.id,
     name: model.name,
     trim: model.trim,
     photo: verifiedCataloguePhoto(model),
-    specification: [model.specifications?.engine, model.specifications?.drive].filter(Boolean).join(" · "),
+    specification: [power, model.specifications?.drive].filter(Boolean).join(" · "),
     pdfHref: brochureDocuments[model.id],
     href: localHref ?? manufacturerHref ?? enquiryHref(locale, "sales", model.brand),
     action: localHref ? "model" as const : manufacturerHref ? "manufacturer" as const : "sales" as const,

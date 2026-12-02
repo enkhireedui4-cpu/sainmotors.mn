@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/:locale(mn|en)/brochures/models/aito-m9",
+      "destination": "/:locale/brands/aito/9/",
+      "permanent": true
+    },
+    {
       "source": "/mn/brands/jetour",
       "destination": "https://jetour.mn/",
       "permanent": true

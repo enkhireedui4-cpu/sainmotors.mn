@@ -1,27 +1,36 @@
-import { brandPhone, ui } from "@/content";
+import type { ReactNode } from "react";
+import { brandPhone, getPhoto, ui } from "@/content";
 import { brandCatalogueModels, catalogCard, catalogueModelPhoto } from "@/content/brochures";
-import { catalogCopy } from "@/content/brochure-copy";
+import { catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
-import { pageHref } from "@/lib/routes";
+import { pageHref, showroomHref } from "@/lib/routes";
+import { BrandPhotoHero } from "./BrandPhotoHero";
+import { BrandRangeNavigation } from "./BrandRangeNavigation";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BrochureModelGrid } from "./BrochureModelGrid";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { PageBand } from "./PageBand";
 
-export function BrandCatalogue({ brand, locale }: { brand: InternalBrand; locale: Locale }) {
+export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-models", modelsHeading }: {
+  brand: InternalBrand; locale: Locale; introduction?: ReactNode; modelsId?: string; modelsHeading?: string;
+}) {
   const copy = catalogCopy[locale];
   const index = pageHref(locale, "brands");
   const phone = brandPhone(brand);
-  const group = {
-    id: brand.slug,
-    name: brand.name,
-    models: brandCatalogueModels(brand.slug).map(model => ({
-      ...catalogCard(locale, model),
-      photo: catalogueModelPhoto(model),
-    })),
-  };
+  const models = brandCatalogueModels(brand.slug).map(model => ({
+    ...catalogCard(locale, model),
+    photo: catalogueModelPhoto(model),
+  }));
+  const withPhoto = models.filter(model => model.photo);
+  const withoutPhoto = models.filter(model => !model.photo);
+  const groups = [withPhoto, withoutPhoto].filter(cards => cards.length);
+  const photo = brand.photo ?? brand.cardPhoto;
+  const headline = brand.headline?.value[locale] ?? brand.cardCopy?.value[locale].split("\n")[0];
+  const showroom = { href: showroomHref(locale, brand.location, brand.slug), label: copy.showroom };
+  const standardHero = !introduction && photo && headline;
+  const matchingPhoto = models.find(model => !model.trim && photo?.caption === catalogModelTitle(brand.name, model.name));
 
   return (
     <>
@@ -30,14 +39,31 @@ export function BrandCatalogue({ brand, locale }: { brand: InternalBrand; locale
         { name: ui.nav.brands[locale], path: index },
         { name: brand.name, path: localePath(locale, `brands/${brand.slug}`) },
       ])} />
-      <PageBand locale={locale} title={brand.name} translate="no" crumbs={[{ href: index, label: ui.nav.brands[locale] }]} />
-      <section className="container brochure-catalog" aria-labelledby="brand-models-heading" data-brand-catalogue={brand.slug}>
+      {introduction ?? (standardHero ? <>
+        <BrandRangeNavigation brand={brand} locale={locale} label={`${brand.name} ${copy.models.toLowerCase()}`}
+          models={models.map(model => ({
+            label: model.trim && model.name === brand.name ? model.trim : [model.name, model.trim].filter(Boolean).join(" "),
+            href: model.href,
+          }))}
+          showroom={showroom} />
+        <BrandPhotoHero id={brand.slug + "-brand-title"} brandName={brand.name} headline={headline}
+          intro={brand.statement?.value[locale] ?? brand.teaser.value[locale]}
+          photo={getPhoto(photo.key)} photoAlt={photo.alt[locale]} photoPosition={photo.focus} strongShade
+          modelLink={{ href: "#" + modelsId, label: locale === "mn" ? "Загварууд үзэх" : "Explore models" }}
+          showroom={showroom} featured={matchingPhoto && photo.caption ? { href: matchingPhoto.href, label: photo.caption } : undefined} />
+      </> : <PageBand className="brand-catalogue-hero" locale={locale} title={brand.name} translate="no" crumbs={[{ href: index, label: ui.nav.brands[locale] }]} />)}
+      <section id={modelsId} tabIndex={-1} className="container brochure-catalog brand-catalogue"
+        aria-labelledby={modelsId + "-heading"} data-brand-catalogue={brand.slug} data-mixed-media={groups.length > 1 || undefined}>
         <div className="brochure-catalog__heading">
-          <h2 id="brand-models-heading">{copy.models}</h2>
-          <p className="brochure-count">{copy.count(group.models.length)}</p>
+          <h2 id={modelsId + "-heading"}>{modelsHeading ?? copy.models}</h2>
+          <a className="brand-catalogue__sales" href={phone.href}>
+            <Icon name="phone" size={17} />
+            <span>{copy.sales}</span>
+            <strong>{phone.display}</strong>
+          </a>
         </div>
-        <BrochureModelGrid group={group} locale={locale} headingLevel={3} />
-        <a className="text-link" href={phone.href}>{copy.sales}<Icon name="phone" size={17} />{phone.display}</a>
+        {groups.map(cards => <BrochureModelGrid key={cards[0].id}
+          group={{ id: brand.slug, name: brand.name, models: cards }} locale={locale} headingLevel={3} />)}
       </section>
     </>
   );

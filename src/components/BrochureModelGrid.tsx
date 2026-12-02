@@ -23,9 +23,11 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
         const title = catalogModelTitle(group.name, model.name);
         const fullName = [title, model.trim].filter(Boolean).join(" ");
         const action = { model: copy.viewModel, manufacturer: copy.manufacturer, sales: copy.contactSales }[model.action];
+        const pdfNote = "brochure-pdf-note-" + model.id;
         return (
-          <li key={model.id} className={model.photo ? "brochure-card" : "brochure-card brochure-card--text"}>
-            <Link className="brochure-card__main brochure-model-link" href={model.href} prefetch={false}>
+          <li key={model.id} data-model={model.id} className={model.photo ? "brochure-card" : "brochure-card brochure-card--text"}>
+            <Link className="brochure-card__main brochure-model-link" href={model.href} prefetch={false}
+              aria-label={`${action} · ${fullName}`}>
               {model.photo && <div className="brochure-card__media" data-layout={model.photo.layout}>
                 <img src={model.photo.src} width={model.photo.width} height={model.photo.height} alt="" loading="lazy" decoding="async" />
               </div>}
@@ -41,8 +43,9 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
               </div>
             </Link>
             {model.pdfHref && <a className="brochure-card__pdf" href={model.pdfHref} target="_blank" rel="noopener"
-              aria-label={`${copy.pdfBrochure} · ${fullName}`}>
+              aria-label={`${copy.pdfBrochure} · ${fullName}`} aria-describedby={pdfNote}>
               <span>{copy.pdfBrochure}</span><Icon name="arrowUpRight" size={14} />
+              <span id={pdfNote} className="sr-only">{copy.opensInNewTab}</span>
             </a>}
           </li>
         );

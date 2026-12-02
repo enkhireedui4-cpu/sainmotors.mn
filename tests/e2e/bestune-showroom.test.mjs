@@ -59,7 +59,7 @@ test("the Bestune brand page lists every model with its photo, specs and links",
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
   try {
     for (const [locale, width, expectedRows] of [
-      ["mn", 390, 5], ["en", 320, 5], ["en", 560, 3], ["mn", 768, 2], ["mn", 900, 2], ["en", 900, 2], ["en", 1440, 1],
+      ["mn", 390, 5], ["en", 320, 5], ["en", 560, 5], ["mn", 768, 3], ["mn", 900, 3], ["en", 900, 3], ["en", 1440, 2],
     ]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
       await page.goto(`${base}/${locale}/brands/`, { waitUntil: "networkidle" });
@@ -77,7 +77,7 @@ test("the Bestune brand page lists every model with its photo, specs and links",
       const photo = await hero.getByRole("img").boundingBox();
       const headline = await hero.getByRole("heading", { level: 1 }).boundingBox();
       assert.ok(photo && headline && Math.abs(photo.x + photo.width - width) < 1);
-      assert.ok(width < 900 ? photo.x === 0 && photo.y > headline.y : photo.x > headline.x && photo.y < headline.y);
+      assert.ok(width < 800 ? photo.x === 0 && photo.y < headline.y : photo.x > headline.x && photo.y < headline.y);
       if (width >= 900) {
         await page.evaluate(() => document.fonts.ready);
         const browseBounds = await browse.boundingBox();
@@ -85,14 +85,16 @@ test("the Bestune brand page lists every model with its photo, specs and links",
         assert.ok(browseBounds && showroomBounds && browseBounds.y === showroomBounds.y,
           `Hero actions should share a row at ${width}px in ${locale}`);
       }
-      await browse.click();
+      await browse.focus();
+      await page.keyboard.press("Enter");
       await page.waitForURL("**/#bestune-models");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "bestune-models");
       const lineup = page.locator('[data-brand-catalogue="bestune"]');
       assert.equal(await lineup.getByRole("heading", { level: 2, name: locale === "mn" ? "BESTUNE загварууд" : "The BESTUNE range" }).count(), 1);
       const cards = lineup.locator("[data-model]");
       assert.deepEqual(await cards.locator("h3").allTextContents(), names);
-      assert.deepEqual(await cards.locator("p").allTextContents(), [
-        "1.5T · 2WD · Luxury", "2.0T · FWD", "2.0T · FWD", "1.5T · FWD",
+      assert.deepEqual(await cards.locator(".brochure-card__details p").allTextContents(), [
+        "Luxury", "1.5T · 2WD", "2.0T · FWD", "2.0T · FWD", "1.5T · FWD",
         locale === "mn" ? "54 кВт·ц · FWD" : "54 kWh · FWD",
       ]);
       assert.deepEqual(await cards.locator("a[href]").evaluateAll(links => links.map(link => link.pathname)),
@@ -101,7 +103,13 @@ test("the Bestune brand page lists every model with its photo, specs and links",
           `/brochures/bestune-${id}/brochure.pdf`,
         ]));
       assert.equal(await cards.locator('a[target="_blank"]').count(), names.length);
+      assert.ok(await cards.locator(".brochure-card__cta, .brochure-card__pdf").evaluateAll(actions =>
+        actions.every(action => action.getBoundingClientRect().height >= 48)));
       assert.equal(await cards.locator("img").count(), names.length);
+      assert.ok(await cards.locator(".brochure-card__media").evaluateAll(elements => elements.every(element => {
+        const { width, height } = element.getBoundingClientRect();
+        return Math.abs(width * 9 / 16 - height) < 1;
+      })));
       await cards.locator("img").evaluateAll(async images => {
         await Promise.all(images.map(img => {
           img.loading = "eager";
@@ -159,7 +167,7 @@ test("T77 opens from the showroom in both languages with local specifications an
       assert.ok(page.url().endsWith("#t77-specifications"));
       assert.equal(await profile.locator("#t77-exterior figure").count(), 3);
       assert.equal(await profile.locator("#t77-interior figure").count(), 6);
-      const related = profile.locator("#t77-related a[href]");
+      const related = profile.locator("#t77-related .brochure-card__main");
       assert.deepEqual(await related.locator("h3").allTextContents(), ["T90", "T99", "B70"]);
       assert.deepEqual(await related.evaluateAll(links => links.map(link => link.getAttribute("href"))),
         ["t90", "t99", "b70"].map(id => `/${locale}/brands/bestune/${id}/`));

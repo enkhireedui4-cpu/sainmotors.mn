@@ -18,9 +18,11 @@ test("AITO 7 is reachable from the catalogue and offers localised colour, techno
       await card.locator(".brochure-model-link").click();
       await page.waitForURL(base + route);
       assert.equal(await page.getByRole("heading", { name: "AITO 7", level: 1 }).count(), 1);
-      const hero = page.locator('[data-model="aito-7"] header img');
-      await page.waitForFunction(() => document.querySelector('[data-model="aito-7"] header img')?.naturalWidth > 0);
-      assert.match(await hero.evaluate(image => image.currentSrc), width <= 640 ? /hero-mobile\.webp$/ : /hero\.webp$/);
+      const hero = page.locator('[data-model="aito-7"] header video');
+      assert.equal(await hero.count(), 1);
+      assert.equal(await hero.getAttribute("poster"), "/aito-7/hero.webp");
+      assert.equal(await hero.evaluate(video => video.paused && video.currentTime === 0), true);
+      assert.equal((await page.request.head(base + "/aito-7/hero.webp")).status(), 200);
       for (const [section, count, name, image] of [
         ["exterior", 5, locale === "mn" ? "Керамик цагаан" : "Ceramic White", "exterior-white"],
         ["interior", 4, locale === "mn" ? "Зааны ясан цагаан" : "Ivory", "interior-ivory"],
@@ -52,7 +54,7 @@ test("AITO 7 is reachable from the catalogue and offers localised colour, techno
   }
 });
 
-test("AITO 7 film plays inline and the two forms send the model and showroom", async () => {
+test("AITO 7 film autoplays in the hero and both forms send the model and showroom", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     const page = await browser.newPage();
@@ -67,15 +69,18 @@ test("AITO 7 film plays inline and the two forms send the model and showroom", a
     ]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${base}/en/brands/aito/7/`);
-      const video = page.locator("#aito-7-film video");
+      const video = page.locator('[data-model="aito-7"] header video');
+      assert.equal(await video.count(), 1);
+      assert.equal(await page.locator('[data-model="aito-7"] video').count(), 1);
       assert.equal(await video.evaluate(film => film.loop && film.muted && film.playsInline), true);
-      await video.scrollIntoViewIfNeeded();
+      assert.equal(await video.evaluate(film => getComputedStyle(film).objectFit), "cover");
       await page.waitForFunction(() => {
-        const film = document.querySelector("#aito-7-film video");
+        const film = document.querySelector('[data-model="aito-7"] header video');
         return film.readyState >= 2 && !film.paused && film.currentTime > 0;
       });
-      await page.locator("h1").scrollIntoViewIfNeeded();
-      await page.waitForFunction(() => document.querySelector("#aito-7-film video").paused);
+      assert.equal(await page.evaluate(() => window.scrollY), 0);
+      await page.locator("#aito-7-technology").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('[data-model="aito-7"] header video').paused);
       assert.equal(await page.getByRole("link", { name: "Showroom" }).first().getAttribute("href"), "/en/locations/?brand=aito#sansar");
 
       await page.locator(`a[href="#aito-7-enquiry-${topic}"]`).first().click();

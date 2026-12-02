@@ -300,6 +300,17 @@ not active JETOUR/CHERY detail-page content.
 - Exterior and cabin colour previews, hero and feature photography and the vehicle film come from the [SERES AITO M7 model page](https://seres.ru/models/seres-aito-m7). Optimised media is stored in `public/aito-7/`.
 - The specifications section reuses the Sain Motors AITO brand gallery's blue AITO 7 photograph.
 
+### AITO 9
+
+- The Sain Motors [AITO 9 brochure](/brochures/aito-m9/brochure.pdf) supplies the local REEV specifications. The detailed table lists 1,210 km of combined WLTP range, 190 km of electric WLTP range, 496 hp and a 4.9-second 0–100 km/h sprint. The cover lists 495 hp. The wheelbase is omitted from the profile because the local diagram lists 3,210 mm and AITO UAE lists 3,110 mm.
+- [AITO UAE](https://aitoppm.com/model/aito-9/) supplies the film, five exterior finishes, six cabin previews across the five- and six-seat layouts and the lighting, cabin, chassis and safety imagery. The page uses the Sain Motors AITO gallery photograph for its showroom section.
+- The [Dulguun AI audit framework](https://dulgoon.ai/) informs the seating selector's feedback, touch and keyboard checks and consistency with the AITO 5 and 7 pages.
+
+### MAXUS and RIDDARA catalogue images
+
+- The MAXUS S80 and C300 card images are cropped from the first pages of the supplied [S80 brochure](/brochures/maxus-s80/brochure.pdf) and [C300 brochure](/brochures/maxus-c300/brochure.pdf).
+- The RD6 2WD, 4WD and Econ cards use vehicle illustrations embedded in their respective [2WD](/brochures/riddara-rd6-2wd/brochure.pdf), [4WD](/brochures/riddara-rd6-4wd/brochure.pdf) and [Econ](/brochures/riddara-rd6-econ/brochure.pdf) brochures.
+
 ## 5. Still needed
 
 - Written publication approval for everything above (status → `approved`).

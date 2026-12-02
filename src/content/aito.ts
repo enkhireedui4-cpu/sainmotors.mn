@@ -15,6 +15,12 @@ export type AitoFeature = {
   swatch?: string;
 };
 
-export type AitoSpecification = { label: Localized; rwd: string; awd: string };
+export type AitoFeatureGroup = { title: Localized; features: readonly AitoFeature[] };
+
+export type AitoFeatureOptions =
+  | { features: readonly AitoFeature[]; seating?: never }
+  | { features?: never; seating: readonly [AitoFeatureGroup, ...AitoFeatureGroup[]] };
+
+export type AitoSpecification = { label: Localized; values: readonly [string, ...string[]] };
 
 export type AitoFilm = { src: string; poster: string; width: number; height: number };

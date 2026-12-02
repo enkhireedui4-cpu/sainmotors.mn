@@ -1,6 +1,7 @@
 import { isBrandSiteAvailable } from "@/lib/routes";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AitoBrandProfile } from "@/components/AitoBrandProfile";
 import { BrandDetail } from "@/components/BrandDetail";
 import { BrandCatalogue } from "@/components/BrandCatalogue";
 import { BestuneBrandProfile } from "@/components/BestuneBrandProfile";
@@ -55,6 +56,7 @@ export default async function BrandPage({ params }: Props) {
   const locale = lang as Locale;
   if (slug === "hongqi") return <HongqiProfile brand={brand} locale={locale} />;
   if (slug === "bestune") return <BestuneBrandProfile brand={brand} locale={locale} />;
+  if (slug === "aito") return <AitoBrandProfile brand={brand} locale={locale} />;
   if (isBrandSiteAvailable(slug)) return <BrandDetail brand={brand} locale={locale} />;
   const lineup = brandCatalogueModels(slug);
   if (!lineup.length) notFound();

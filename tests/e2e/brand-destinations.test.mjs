@@ -143,3 +143,104 @@ test("brand catalogues lead to localized model details and back to the brand", a
     }
   } finally { await browser.close(); }
 });
+
+test("AITO uses its own hero and links the full lineup and Sansar showroom in both languages", async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+  try {
+    for (const [locale, width] of [["mn", 390], ["en", 1440]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const path = "/" + locale + "/brands/aito/";
+      await page.goto(base + path);
+      const navigation = page.getByRole("navigation", { name: locale === "mn" ? "AITO загварууд" : "AITO models", exact: true });
+      for (const model of ["5", "7", "9"]) {
+        assert.equal(await navigation.getByRole("link", { name: "AITO " + model, exact: true }).getAttribute("href", { timeout: 3500 }), path + model + "/");
+      }
+      const hero = page.locator('section[aria-labelledby="aito-brand-title"]');
+      await hero.locator("img").evaluate(image => image.decode());
+      assert.match(await hero.locator("img").evaluate(image => image.currentSrc), /brand-aito-m9-\d+\.webp$/);
+      const feature = hero.getByRole("link", { name: /AITO 9/ });
+      assert.equal(await feature.getAttribute("href"), path + "9/");
+      const showroom = hero.getByRole("link", { name: locale === "mn" ? "Сансар шоурум" : "Sansar showroom" });
+      assert.equal(await showroom.getAttribute("href"), "/" + locale + "/locations/?brand=aito#sansar");
+      await hero.getByRole("link", { name: locale === "mn" ? "Загварууд үзэх" : "Explore models" }).press("Enter");
+      await page.waitForURL(base + path + "#brand-models");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "brand-models");
+      assert.deepEqual(await page.locator("#brand-models .brochure-card h3").allTextContents(), ["AITO 5", "AITO 7", "AITO 9"]);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});
+
+test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive model lists", async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+  const brands = [
+    { slug: "maxus", photo: "brand-maxus", showroom: "darkhan", cards: 5, images: 4 },
+    { slug: "soueast", photo: "brand-soueast-s08", showroom: "jetour-c1", cards: 3, images: 3 },
+    { slug: "212", photo: "brand-212", showroom: "dolgoon-nuur", cards: 6, images: 5 },
+    { slug: "riddara", photo: "brand-riddara-rd6", showroom: "dolgoon-nuur", cards: 3, images: 3 },
+  ];
+  try {
+    for (const [locale, width] of [["mn", 320], ["en", 1440]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      for (const brand of brands) {
+        const path = `${base}/${locale}/brands/${brand.slug}/`;
+        assert.equal((await page.goto(path)).status(), 200);
+        const hero = page.locator(`section[aria-labelledby="${brand.slug}-brand-title"]`);
+        assert.equal(await hero.getByRole("heading", { level: 1 }).count(), 1);
+        assert.match(await hero.locator("img").evaluate(async img => { await img.decode(); return img.currentSrc; }),
+          new RegExp(`${brand.photo}-[0-9]+\\.webp$`));
+        const showroom = `/${locale}/locations/?brand=${brand.slug}#${brand.showroom}`;
+        assert.equal(await hero.locator(`a[href="${showroom}"]`).count(), 1);
+        const nav = page.locator(`nav[data-brand-range="${brand.slug}"]`);
+        assert.equal(await nav.locator("li a").count(), brand.cards);
+        assert.ok(await nav.locator("li a").evaluateAll(links => links.every(link => link.offsetHeight >= 48)));
+        await hero.locator('a[href="#brand-models"]').press("Enter");
+        await page.waitForURL(path + "#brand-models");
+        assert.equal(await page.evaluate(() => document.activeElement.id), "brand-models");
+        const lineup = page.locator("#brand-models");
+        assert.equal(await lineup.locator(".brochure-card").count(), brand.cards);
+        assert.equal(await lineup.locator(".brochure-card img").count(), brand.images);
+        const modelPaths = await lineup.locator(".brochure-card").evaluateAll(cards =>
+          cards.map(card => [card.dataset.model, card.querySelector(".brochure-model-link")?.getAttribute("href"),
+            card.querySelector("img")?.getAttribute("src")]));
+        assert.equal(modelPaths.length, brand.cards);
+        for (const [id, href] of modelPaths) assert.equal(href, `/${locale}/brochures/models/${id}/`);
+        assert.ok(await lineup.locator(".brochure-grid").evaluateAll(grids =>
+          grids.every(grid => grid.querySelectorAll("img").length === 0 || grid.querySelectorAll("img").length === grid.children.length)));
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        if (brand.slug === "maxus") {
+          for (const id of ["maxus-s80", "maxus-c300"]) {
+            const card = lineup.locator(`[data-model="${id}"]`);
+            await card.scrollIntoViewIfNeeded();
+            assert.equal(await card.locator("img").evaluate(async img => { await img.decode(); return img.getAttribute("src"); }),
+              `/brochure-vehicles/model-photos/${id}.webp`);
+            assert.equal(await card.locator(`a[href="/brochures/${id}/brochure.pdf"]`).count(), 1);
+          }
+        }
+        for (const [id, href, photo] of modelPaths) {
+          const destination = base + href;
+          const wasLinked = nav.locator(`li a[href="${href}"]`);
+          assert.equal(await wasLinked.count(), 1);
+          await lineup.locator(`[data-model="${id}"] .brochure-model-link`).press("Enter");
+          await page.waitForURL(destination);
+          assert.equal(await page.locator("main h1").count(), 1);
+          const summary = page.locator(".brochure-model");
+          const image = summary.locator(".brochure-model__photo img");
+          if (photo) assert.equal(await image.evaluate(async img => { await img.decode(); return img.getAttribute("src"); }), photo);
+          else assert.equal(await image.count(), 0);
+          assert.equal(await summary.locator('a[href^="tel:"]').count(), 1);
+          assert.equal(await summary.locator(`a[href="${showroom}"]`).count(), 1);
+          assert.equal(await summary.locator(`a[href="/${locale}/brands/${brand.slug}/"]`).count(), 1);
+          assert.equal(await summary.locator('a[href$="/brochure.pdf"][target="_blank"]').count(),
+            ["maxus-s100-28d5", "212-t01-diesel"].includes(id) ? 0 : 1);
+          if (id === "maxus-s100") {
+            assert.deepEqual(await summary.locator(".brochure-model__specs dd").allTextContents(), ["1,798 cm³", "RWD"]);
+          }
+          await page.goto(path + "#brand-models");
+        }
+      }
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});

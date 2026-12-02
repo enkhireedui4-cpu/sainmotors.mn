@@ -16,13 +16,14 @@ const aito7: AitoModel = {
   brochureId: "aito-m7",
   hero: aito7Hero,
   exterior: aito7Exterior,
-  interior: aito7Interior,
+  interior: { features: aito7Interior },
   cockpit: aito7Cockpit,
   technology: aito7Technology,
   safety: aito7Safety,
   specifications: aito7Specifications,
   specPhotos: [aito7SpecPhoto],
   film: aito7Film,
+  heroFilm: true,
   showroom: aito7Showroom,
   copy: {
     mn: {
