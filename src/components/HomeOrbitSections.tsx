@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { company, getBrands, getLocations, services, sitePhotos } from "@/content";
+import { catalogModelPath } from "@/content/brochures";
+import { bydProfilePath } from "@/content/byd-profiles";
+import type { PhotoKey } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { getNewsArticles } from "@/lib/news";
-import { carBlogHref, pageHref } from "@/lib/routes";
+import { carBlogHref, contentHref, pageHref } from "@/lib/routes";
 import { Icon } from "./Icon";
 import { HomeOrbitBrands } from "./HomeOrbitBrands";
 import { NewsList } from "./NewsList";
@@ -37,6 +40,13 @@ const copy = {
   },
 };
 
+const featuredCars: Partial<Record<PhotoKey, { name: string; path: string }>> = {
+  "home-company-g700": { name: "JETOUR G700", path: "https://jetour.mn/models/g700" },
+  "home-company-ti7-sunset": { name: "BYD TI 7", path: bydProfilePath("ti-7") },
+  "home-company-highland": { name: "212 Highland", path: catalogModelPath("212-highland") },
+  "home-company-hongqi-offroad": { name: "HONGQI", path: "brands/hongqi" },
+};
+
 export function HomeOrbitSections({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const brands = getBrands();
@@ -52,6 +62,7 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
   const featuredGuides = getNewsArticles().filter(article => article.category === "guide").slice(0, 3);
   return (
     <OrbitScrollScene>
+      <HomeOrbitBrands brands={brands} locale={locale} />
       <section id="home-company" className="orbit-company" aria-labelledby="orbit-company-heading">
         <svg className="orbit-company__road" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d="M-70 1010C100 800 285 940 400 750S640 690 738 532S965 485 1030 315S1320 265 1420 118S1555 80 1690-20" />
@@ -67,7 +78,19 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
             <Link className="orbit-company__about" href={pageHref(locale, "about")} prefetch={false}>{text.about}<Icon name="arrowUpRight" size={17} /></Link>
           </div>
           <div className="orbit-photo-strip" aria-label={locale === "mn" ? "Сайн Моторсын автомашинууд" : "Cars from Sain Motors"}>
-            {photographs.map(photo => <figure key={photo.key}><Picture photo={photo} locale={locale} sizes="(max-width: 47.99rem) 44vw, 22vw" /></figure>)}
+            {photographs.map(photo => {
+              const car = featuredCars[photo.key];
+              const image = <Picture photo={photo} locale={locale} sizes="(max-width: 47.99rem) 44vw, 22vw" />;
+              return (
+                <figure key={photo.key}>
+                  {car ? (
+                    <Link href={contentHref(locale, car.path)} prefetch={false} aria-label={car.name}>
+                      {image}<span translate="no">{car.name}</span><Icon name="arrowUpRight" size={16} />
+                    </Link>
+                  ) : image}
+                </figure>
+              );
+            })}
           </div>
           <div className="orbit-numbers">
             <div className="orbit-numbers__intro"><h2>{text.numbers}</h2></div>
@@ -75,7 +98,6 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <HomeOrbitBrands brands={brands} locale={locale} />
       {featuredGuides.length > 0 && <section id="home-car-blog" className="orbit-guides" aria-labelledby="orbit-guides-heading">
         <div className="orbit-section-container">
           <div className="orbit-guides__heading">

@@ -137,7 +137,7 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
           onClick={() => togglePlayback.current?.()}
         >
           <Icon name={filmControl} size={16} />
-          {playbackLabels[locale][filmControl].text}
+          <span>{playbackLabels[locale][filmControl].text}</span>
         </button>
       )}
       <noscript><style>{"body:has(.orbit-home) .site-header{background:var(--sm-black)}"}</style></noscript>

@@ -174,7 +174,7 @@ test("the desktop Ayud Tower hero exposes its motto and brand link during the wo
 });
 
 
-test("the Sain Motors opening shows the static wordmark and links to localized brand pages under reduced motion", async () => {
+test("the Sain Motors opening shows the static wordmark and links to the localized model catalogue under reduced motion", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   try {
     for (const locale of ["en", "mn"]) {
@@ -194,11 +194,11 @@ test("the Sain Motors opening shows the static wordmark and links to localized b
       assert.doesNotMatch(await page.locator(".home-orbit-hero").innerText(), /distributor|дистрибьютор/i);
       assert.match(await page.locator("#home-company .orbit-statement").innerText(), /11/);
       const discover = page.locator(".home-orbit-hero__discover");
-      assert.equal(await discover.getAttribute("href"), `/${locale}/brands/`);
-      assert.equal(await discover.innerText(), locale === "en" ? "Explore brands" : "Брэндүүдтэй танилцах");
+      assert.equal(await discover.getAttribute("href"), `/${locale}/brochures/`);
+      assert.equal(await discover.innerText(), locale === "en" ? "Browse cars" : "Автомашин үзэх");
       await discover.click();
-      await page.waitForURL(base + `/${locale}/brands/`);
-      await page.locator(".brand-directory h1").waitFor({ state: "visible" });
+      await page.waitForURL(base + `/${locale}/brochures/`);
+      await page.locator("#brochure-models-heading").waitFor({ state: "visible" });
       page.off("request", collect);
     }
   } finally { await page.close(); }
@@ -244,7 +244,14 @@ test("the old company and service blocks are replaced by the reference statement
       const brandList = brands.getByRole("list");
       assert.equal(await brandList.getByRole("listitem").count(), 11);
       const brandLinks = await brandList.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href")));
-      assert.deepEqual(brandLinks.sort(), [`/${locale}/brands/byd/`, `/${locale}/brands/hongqi/`, `/${locale}/brands/rely/`, "https://chery.mn/", "https://jetour.mn/"]);
+      assert.deepEqual(brandLinks.sort(), [
+        `/${locale}/brands/byd/`,
+        `/${locale}/brands/hongqi/`,
+        `/${locale}/brands/rely/`,
+        ...["212", "aito", "bestune", "maxus", "riddara", "soueast"].map(brand => `/${locale}/brochures/?brand=${brand}#catalog`),
+        "https://chery.mn/",
+        "https://jetour.mn/",
+      ]);
       const services = page.locator(".orbit-service-card");
       assert.equal(await services.count(), 4);
       for (const card of await services.all()) {

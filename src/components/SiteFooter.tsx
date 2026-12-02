@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, sainLogos, socials, ui } from "@/content";
+import { company, contact, sainLogos, socials, ui } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { carBlogHref, footerPages, pageHref } from "@/lib/routes";
 import { Icon } from "./Icon";
@@ -16,6 +16,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <Link href={pageHref(locale, "home")} aria-label={ui.home[locale]}><img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" /></Link>
         <p>{company.distributorClaim.value[locale]} {description}</p>
         <p>{company.officeAddress.value[locale]}</p>
+        <a className="orbis-footer__phone" href={contact.phone.href}>
+          <Icon name="phone" size={18} />
+          <span>{locale === "mn" ? "Лавлах утас" : "General enquiries"} {contact.phone.display}</span>
+        </a>
         <Link className="orbis-footer__privacy" href={pageHref(locale, "privacy")}>{ui.footer.privacy[locale]}</Link>
       </div>
       <div className="orbis-footer__right">

@@ -34,6 +34,10 @@ export function brandHref(locale: Locale, slug: string): string | undefined {
   return officialBrandSite(slug)?.url ?? localePath(locale, `brands/${slug}`);
 }
 
+export function brochureBrandHref(locale: Locale, slug: string): string {
+  return `${pageHref(locale, "brochures")}?brand=${encodeURIComponent(slug)}#catalog`;
+}
+
 export function newsHref(locale: Locale, slug: string): string {
   return localePath(locale, `news/${slug}`);
 }
