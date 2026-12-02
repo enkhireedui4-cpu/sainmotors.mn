@@ -31,7 +31,7 @@ test('About shows the company, eleven brands and onward service routes at every 
    assert.equal(await page.locator('.about-network__brands a[aria-label="BYD"]').getAttribute('href'),`/${locale}/brands/byd/`);
    assert.equal(await page.locator('.about-network__brands a[href]').count(),11);
    for(const [name,slug] of [['FAW BESTUNE','bestune'],['AITO','aito'],['MAXUS','maxus'],['SOUEAST','soueast'],['212','212'],['RIDDARA','riddara']]){
-    assert.equal(await page.locator(`.about-network__brands a[aria-label="${name}"]`).getAttribute('href'),`/${locale}/brochures/?brand=${slug}#catalog`);
+    assert.equal(await page.locator(`.about-network__brands a[aria-label="${name}"]`).getAttribute('href'),`/${locale}/brands/${slug}/`);
    }
    const rectangles=await links.evaluateAll(items=>items.map(el=>{const r=el.getBoundingClientRect();return {y:r.y,w:r.width,h:r.height};}));
    const rows=[...new Set(rectangles.map(r=>r.y))].map(y=>rectangles.filter(r=>r.y===y).length);

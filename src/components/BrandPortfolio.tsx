@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { getBrands } from "@/content";
-import { brandCatalogueModels } from "@/content/brochures";
 import { brandCatalogueCopy } from "@/content/brochure-copy";
-import { localePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { brandHref, isExternal } from "@/lib/routes";
 import { BrandWordmark } from "./BrandWordmark";
 import { Icon } from "./Icon";
@@ -18,9 +17,7 @@ export function BrandPortfolio({ locale }: { locale: Locale }) {
     <ul className="discovery-grid" id="brand-results" data-brand-directory>
       {getBrands().map(brand => {
         const description = brand.directoryIntro ?? brand.teaser;
-        const href = brandHref(locale, brand.slug) ?? (
-          brandCatalogueModels(brand.slug).length ? localePath(locale, `brands/${brand.slug}`) : undefined
-        );
+        const href = brandHref(locale, brand.slug);
         const external = href !== undefined && isExternal(href);
         const nameId = `discover-${brand.slug}-name`;
         const actionId = `discover-${brand.slug}-action`;

@@ -245,10 +245,7 @@ test("the old company and service blocks are replaced by the reference statement
       assert.equal(await brandList.getByRole("listitem").count(), 11);
       const brandLinks = await brandList.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href")));
       assert.deepEqual(brandLinks.sort(), [
-        `/${locale}/brands/byd/`,
-        `/${locale}/brands/hongqi/`,
-        `/${locale}/brands/rely/`,
-        ...["212", "aito", "bestune", "maxus", "riddara", "soueast"].map(brand => `/${locale}/brochures/?brand=${brand}#catalog`),
+        ...["212", "aito", "bestune", "byd", "hongqi", "maxus", "rely", "riddara", "soueast"].map(brand => `/${locale}/brands/${brand}/`),
         "https://chery.mn/",
         "https://jetour.mn/",
       ]);

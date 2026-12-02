@@ -102,8 +102,11 @@ test("all brand entry points expose official destinations before JavaScript load
       await page.goto(`${base}/${locale}/${path}`);
       assert.equal(await page.locator('a[href*="/brands/jetour"], a[href*="/brands/chery"]').count(), 0, `${locale}/${path}`);
       assert.ok(await page.locator(`a[href="/${locale}/brands/hongqi/"]`).count() > 0, `${locale}/${path}`);
-      if (path !== "brands/") for (const slug of catalogues) {
-        assert.equal(await page.locator(`a[href*="/brands/${slug}/"]`).count(), 0, `${locale}/${path}: ${slug}`);
+      for (const slug of catalogues) {
+        assert.equal(await page.locator(`a[href="/${locale}/brochures/?brand=${slug}#catalog"]`).count(), 0, `${locale}/${path}: ${slug}`);
+        if (path !== "locations/") {
+          assert.ok(await page.locator(`a[href="/${locale}/brands/${slug}/"]`).count() > 0, `${locale}/${path}: ${slug}`);
+        }
       }
       for (const slug of ["jetour", "chery"]) {
         // The company timeline contains a JETOUR milestone, but no CHERY milestone.

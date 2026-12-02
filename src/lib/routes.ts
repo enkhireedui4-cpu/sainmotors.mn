@@ -1,3 +1,4 @@
+import { brandCatalogueModels } from "@/content/brochures";
 import { localePath, type Locale } from "./i18n";
 import { officialBrandSite } from "./brand-sites";
 
@@ -24,13 +25,13 @@ export function pageHref(locale: Locale, page: PageKey): string {
   return localePath(locale, pagePaths[page]);
 }
 
-/** Only these brands have a public destination ready for visitors. */
+/** Dedicated brand sites and profiles, excluding brand catalogue pages. */
 export function isBrandSiteAvailable(slug: string): boolean {
   return slug === "rely" || slug === "byd" || slug === "hongqi" || Boolean(officialBrandSite(slug));
 }
 
 export function brandHref(locale: Locale, slug: string): string | undefined {
-  if (!isBrandSiteAvailable(slug)) return undefined;
+  if (!isBrandSiteAvailable(slug) && !brandCatalogueModels(slug).length) return undefined;
   return officialBrandSite(slug)?.url ?? localePath(locale, `brands/${slug}`);
 }
 

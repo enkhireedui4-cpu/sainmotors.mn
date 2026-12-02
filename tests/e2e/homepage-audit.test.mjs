@@ -51,10 +51,12 @@ test("every homepage brand and featured car has a real destination and the foote
       const box = await social.boundingBox();
       assert.ok(box && box.width >= 44 && box.height >= 44);
     }
-    await brands.getByRole("link", { name: "FAW BESTUNE", exact: true }).click();
-    await page.waitForURL("**/mn/brochures/?brand=bestune#catalog");
-    await page.getByRole("button", { name: "FAW BESTUNE", exact: true, pressed: true }).waitFor();
-    assert.equal(await page.locator(".brochure-group").count(), 1);
+    for (const [name, slug] of [["AITO", "aito"], ["FAW BESTUNE", "bestune"]]) {
+      await brands.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**/mn/brands/${slug}/`);
+      await page.locator(`[data-brand-catalogue="${slug}"]`).waitFor();
+      await page.goBack();
+    }
   } finally { await browser.close(); }
 });
 

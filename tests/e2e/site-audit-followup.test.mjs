@@ -91,13 +91,13 @@ test("contact leads with the selected service team and links the applicable poli
   } finally { await page.close(); }
 });
 
-test("partner logos navigate to their catalogue and the JETOUR showroom link has a clear tap target", async () => {
+test("partner logos navigate to brand pages and the JETOUR showroom link has a clear tap target", async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 750 }, reducedMotion: "reduce" });
   try {
     for (const path of ["/mn/about/", "/mn/brands/rely/"]) {
       await page.goto(base + path);
       const brand = page.locator('main a[aria-label="FAW BESTUNE"]').first();
-      assert.equal(await brand.getAttribute("href"), "/mn/brochures/?brand=bestune#catalog");
+      assert.equal(await brand.getAttribute("href"), "/mn/brands/bestune/");
     }
     await page.goto(base + "/mn/locations/#jetour-c1");
     await page.locator('.location-directory[data-ready="true"]').waitFor();

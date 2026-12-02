@@ -19,9 +19,10 @@ describe("brand destinations", () => {
       expect(brandHref(locale, "rely")).toBe(`/${locale}/brands/rely/`);
       expect(brandHref(locale, "byd")).toBe(`/${locale}/brands/byd/`);
       expect(brandHref(locale, "hongqi")).toBe(`/${locale}/brands/hongqi/`);
-      for (const slug of ["soueast", "riddara", "aito", "212", "bestune", "maxus", "unknown"]) {
-        expect(brandHref(locale, slug)).toBeUndefined();
+      for (const slug of ["soueast", "riddara", "aito", "212", "bestune", "maxus"]) {
+        expect(brandHref(locale, slug)).toBe(`/${locale}/brands/${slug}/`);
       }
+      expect(brandHref(locale, "unknown")).toBeUndefined();
     }
   });
 
@@ -39,20 +40,20 @@ describe("brand destinations", () => {
 
 
 describe("brand navigation availability", () => {
-  it("keeps the logo accessible and opens the filtered catalogue when the brand site is unavailable", () => {
+  it("keeps the logo accessible and opens the brand landing page", () => {
     const html = renderToStaticMarkup(createElement(BrandLink, {
       locale: "en", slug: "soueast", className: "brand-logo", title: "SOUEAST", tabIndex: 0,
     }, "SOUEAST"));
-    expect(html).toMatch(/<a tabindex="0" class="brand-logo" title="SOUEAST" href="\/en\/brochures\/?\?brand=soueast#catalog">SOUEAST<\/a>/);
+    expect(html).toMatch(/<a tabindex="0" class="brand-logo" title="SOUEAST" href="\/en\/brands\/soueast\/?">SOUEAST<\/a>/);
   });
 
-  it("renders eleven links to brand sites or filtered catalogues in both languages", () => {
+  it("renders eleven links to brand landing pages in both languages", () => {
     for (const locale of ["mn", "en"] as const) {
       const html = renderToStaticMarkup(createElement("ul", null, getBrands().map(brand => createElement("li", { key: brand.slug }, createElement(BrandLink, { locale, slug: brand.slug }, brand.name)))));
       expect(html.match(/<li>/g)).toHaveLength(11);
       expect(html.match(/ href=/g)).toHaveLength(11);
       for (const slug of ["212", "aito", "bestune", "maxus", "riddara", "soueast"]) {
-        expect(html).toMatch(new RegExp(`href="/${locale}/brochures/?\\?brand=${slug}#catalog"`));
+        expect(html).toMatch(new RegExp(`href="/${locale}/brands/${slug}/?"`));
       }
       expect(html).toContain('href="https://jetour.mn/"');
       expect(html).toContain('href="https://chery.mn/"');
