@@ -68,7 +68,7 @@ describe("brand navigation availability", () => {
     const urls = sitemap().map(entry => entry.url).filter(url => url.includes("/brands/") && !url.endsWith("/brands/"));
     const paths = [
       "byd", "byd/atto-3", "byd/sealion-6", "byd/shark-6", "byd/ti-7", "rely", "hongqi", ...ready,
-      "bestune/t77", "bestune/t90", "bestune/t99", "bestune/b70", "bestune/nat",
+      "bestune/t77", "bestune/t90", "bestune/t99", "bestune/b70", "bestune/nat", "aito/5", "aito/7",
     ];
     expect(urls.map(url => new URL(url).pathname).sort()).toEqual(
       ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),
@@ -85,6 +85,13 @@ describe("brand navigation availability", () => {
     const nat = catalogModels.find(model => model.id === "bestune-nat")!;
     expect(catalogModelHref("mn", nat)).toBe("/mn/brands/bestune/nat/");
     expect(catalogModelHref("en", nat)).toBe("/en/brands/bestune/nat/");
+    const aito5 = catalogModels.find(model => model.id === "aito-m5")!;
+    expect(catalogModelHref("mn", aito5)).toBe("/mn/brands/aito/5/");
+    expect(catalogModelHref("en", aito5)).toBe("/en/brands/aito/5/");
+    const aito7 = catalogModels.find(model => model.id === "aito-m7")!;
+    expect(catalogModelHref("mn", aito7)).toBe("/mn/brands/aito/7/");
+    expect(catalogModelHref("en", aito7)).toBe("/en/brands/aito/7/");
+    expect(sitemap().some(entry => entry.url.includes("/brochures/models/aito-m7"))).toBe(false);
     expect(sitemap().some(entry => entry.url.includes("/brochures/models/bestune-"))).toBe(false);
   });
 });

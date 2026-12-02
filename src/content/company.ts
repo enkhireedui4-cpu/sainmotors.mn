@@ -140,8 +140,11 @@ export const locations: Location[] = [
       en: "West of the Petrovis filling station in Sansar",
     },
     map: { url: mapSearch("Petrovis, Sansar, Ulaanbaatar"), precision: "search" },
+    brandMaps: {
+      aito: { url: "https://maps.app.goo.gl/gaA9bbEakpvoLXQo7", precision: "pin", coordinates: [47.9280586, 106.9359297] },
+    },
     status: "sourced",
-    source: `${DRIVE}: FAW HONGQI, FAW BESTUNE, AITO`,
+    source: `${DRIVE}: FAW HONGQI, FAW BESTUNE, AITO; AITO Google Maps listing supplied by the user on 2026-12-02`,
   },
   {
     id: "byd-4s",

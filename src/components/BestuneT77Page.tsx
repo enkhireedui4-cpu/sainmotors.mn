@@ -4,7 +4,7 @@ import { brandCatalogueCopy, catalogCopy } from "@/content/brochure-copy";
 import type { Brand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { BestuneT77FeatureSections, BestuneT77Support } from "./BestuneT77Details";
-import { BestuneModelEnquiry } from "./BestuneModelEnquiry";
+import { ModelEnquiry } from "./ModelEnquiry";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneT77Colors, BestuneT77Gallery } from "./BestuneT77Media";
@@ -83,6 +83,6 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
     </section>
     <BestuneT77Gallery locale={locale} localPhotos={gallery} />
     <BestuneT77Support locale={locale} showroom={showroom} brochure={brochure} phoneHref={phone.href} />
-    <BestuneModelEnquiry id="t77-enquiry" modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
+    <ModelEnquiry id="t77-enquiry" brandName="BESTUNE" modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
   </article>;
 }

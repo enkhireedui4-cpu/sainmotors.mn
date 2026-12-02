@@ -10,7 +10,7 @@ const copy = {
   mn: {
     title: (name: string) => `${name}-ийн талаар лавлах`,
     intro: "Үнэ, бэлэн байдал, тоноглол эсвэл туршилтын жолоодлогын талаар хүсэлт үлдээгээрэй.",
-    sales: "BESTUNE борлуулалт",
+    sales: (brand: string) => `${brand} борлуулалт`,
     topics: "Юу лавлах вэ?",
     name: "Нэр",
     phone: "Утасны дугаар",
@@ -22,12 +22,12 @@ const copy = {
     done: "Таны хүсэлтийг хүлээн авлаа. Борлуулалтын зөвлөх тантай холбогдоно.",
     choose: "Дор хаяж нэг төрлийн хүсэлт сонгоно уу.",
     invalid: "Нэр болон Монголын 8 оронтой утасны дугаараа шалгана уу.",
-    failed: "Хүсэлтийг илгээж чадсангүй. Дахин оролдох эсвэл Сансар шоурумтай холбогдоорой.",
+    failed: "Хүсэлтийг илгээж чадсангүй. Дахин оролдох эсвэл борлуулалтын дугаар руу залгаарай.",
   },
   en: {
     title: (name: string) => `Enquire about the ${name}`,
     intro: "Ask about pricing, stock, equipment or arranging a test drive.",
-    sales: "BESTUNE sales",
+    sales: (brand: string) => `${brand} sales`,
     topics: "How can we help?",
     name: "Name",
     phone: "Phone number",
@@ -39,7 +39,7 @@ const copy = {
     done: "We’ve received your enquiry. A sales advisor will contact you.",
     choose: "Select at least one type of enquiry.",
     invalid: "Check your name and eight-digit Mongolian phone number.",
-    failed: "We couldn’t send your enquiry. Try again or contact the Sansar showroom.",
+    failed: "We couldn’t send your enquiry. Please try again or call the sales team.",
   },
 };
 
@@ -49,8 +49,11 @@ const topics = [
   { id: "information", mn: "Нэмэлт мэдээлэл", en: "More information" },
 ] as const;
 
-export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: {
+type TopicId = (typeof topics)[number]["id"];
+
+export function ModelEnquiry({ id, modelName, locale, phone, showroom, brandName, requestName, topicIds }: {
   id: string; modelName: string; locale: Locale; phone: Phone; showroom?: string;
+  brandName: string; requestName?: string; topicIds?: readonly TopicId[];
 }) {
   const labels = copy[locale];
   const form = useRef<HTMLFormElement>(null);
@@ -64,6 +67,7 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
     if (!enquiryForm) return;
     function selectLinkedTopic() {
       const topic = topics.find(topic => window.location.hash === `#${id}-${topic.id}`);
+      if (topic && topicIds && !topicIds.includes(topic.id)) return;
       if (!topic || inFlight.current) return;
       const input = enquiryForm?.querySelector<HTMLInputElement>(`input[name="topic"][value="${topic.id}"]`);
       if (!input) return;
@@ -88,14 +92,16 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
       window.removeEventListener("click", reselectTopic);
       enquiryForm.removeEventListener("change", trackManualChange);
     };
-  }, [id]);
+  }, [id, topicIds]);
+
+  const availableTopics = topicIds ? topics.filter(topic => topicIds.includes(topic.id)) : topics;
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current || state === "success") return;
     const data = new FormData(event.currentTarget);
     const values = (key: string) => String(data.get(key) ?? "").trim();
-    const selected = topics.filter(topic => data.getAll("topic").includes(topic.id));
+    const selected = availableTopics.filter(topic => data.getAll("topic").includes(topic.id));
     if (!selected.length) {
       setError(labels.choose);
       event.currentTarget.querySelector<HTMLInputElement>('input[name="topic"]')?.focus();
@@ -110,7 +116,7 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
       locale,
       website: values("website"),
       message: [
-        `BESTUNE ${modelName}`,
+        requestName ?? `${brandName} ${modelName}`,
         selected.map(topic => topic.en).join(", "),
         values("message"),
       ].filter(Boolean).join("\n"),
@@ -139,7 +145,7 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
         <h2 id={id + "-heading"}>{labels.title(modelName)}</h2>
         <p className={styles.enquiryIntro}>{labels.intro}</p>
         <div className={styles.salesContact}>
-          <p>{labels.sales}</p><a href={phone.href}>{phone.display}</a>
+          <p>{labels.sales(brandName)}</p><a href={phone.href}>{phone.display}</a>
         </div>
       </div>
       <form ref={form} className={styles.form} method="post" onSubmit={send} aria-busy={state === "pending"}>
@@ -147,7 +153,7 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
           <fieldset disabled={state === "pending"}>
             <legend>{labels.topics}</legend>
             <div className={styles.formTopics}>
-              {topics.map(topic => <label key={topic.id} id={`${id}-${topic.id}`} tabIndex={-1}>
+              {availableTopics.map(topic => <label key={topic.id} id={`${id}-${topic.id}`} tabIndex={-1}>
                 <input type="checkbox" name="topic" value={topic.id} />{topic[locale]}
               </label>)}
             </div>

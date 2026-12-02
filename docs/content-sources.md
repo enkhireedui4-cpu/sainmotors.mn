@@ -289,6 +289,17 @@ not active JETOUR/CHERY detail-page content.
 - ATTO 3 model-page hero and feature photo pairs are from [BYD Global](https://www.byd.com/en/car/atto3). The specifications, equipment and paint names come from the supplied Sain Motors `Atto3.pdf`. The brochure distinguishes 420 km WLTP from 480 km NEDC.
 - SHARK 6 studio, lineup, exterior, driving, chassis and both paint-angle photos come from [BYD Australia](https://bydautomotive.com.au/shark-6). The left-hand-drive cabin photo is from [BYD UAE](https://www.byduae.ae/en/new-cars/shark6/). The Premium specifications, equipment, paint names and camping imagery are from the supplied Sain Motors `Shark6.pdf`.
 
+### AITO 5
+
+- The Sain Motors [AITO 5 brochure](/brochures/aito-m5/brochure.pdf) supplies local RWD and AWD power, range, dimensions, equipment and performance figures. The AITO sales phone and Sansar showroom come from the AITO brand record.
+- AITO 5 exterior and interior imagery, colour previews, chassis illustrations and the silent vehicle film come from the global model presentation published by [AITO UAE](https://aitoppm.com/model/aito-5/). Local WebP images and the MP4 are stored in `public/aito-5/`.
+
+### AITO 7
+
+- The Sain Motors [AITO 7 brochure](/brochures/aito-m7/brochure.pdf) supplies local RWD and AWD specifications, seating configurations and equipment. The AITO sales phone and Sansar showroom come from the AITO brand record.
+- Exterior and cabin colour previews, hero and feature photography and the vehicle film come from the [SERES AITO M7 model page](https://seres.ru/models/seres-aito-m7). Optimised media is stored in `public/aito-7/`.
+- The specifications section reuses the Sain Motors AITO brand gallery's blue AITO 7 photograph.
+
 ## 5. Still needed
 
 - Written publication approval for everything above (status → `approved`).

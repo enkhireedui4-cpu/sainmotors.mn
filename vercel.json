@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/:locale(mn|en)/brochures/models/aito-m5",
+      "destination": "/:locale/brands/aito/5/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(mn|en)/brochures/models/aito-m7",
+      "destination": "/:locale/brands/aito/7/",
+      "permanent": true
+    },
+    {
       "source": "/mn/brands/jetour",
       "destination": "https://jetour.mn/",
       "permanent": true

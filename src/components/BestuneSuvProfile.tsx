@@ -5,7 +5,7 @@ import { brandCatalogueModels, catalogBrochureHref, catalogModelHref, type Catal
 import type { Brand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { BestuneModelColourPreview } from "./BestuneModelColourPreview";
-import { BestuneModelEnquiry } from "./BestuneModelEnquiry";
+import { ModelEnquiry } from "./ModelEnquiry";
 import { BestuneModelGallery } from "./BestuneModelGallery";
 import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
@@ -175,6 +175,6 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
         </li>)}</ul>
       </div>
     </section>
-    <BestuneModelEnquiry id={sectionId("enquiry")} modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
+    <ModelEnquiry id={sectionId("enquiry")} brandName="BESTUNE" modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
   </article>;
 }

@@ -60,8 +60,8 @@ export const catalogModels: readonly CatalogModel[] = [
   },
   { id: "riddara-rd6-4wd", brand: "riddara", name: "RD6", trim: "4WD" },
   { id: "riddara-rd6-econ", brand: "riddara", name: "RD6", trim: "Econ" },
-  { id: "aito-m5", brand: "aito", name: "AITO 5" },
-  { id: "aito-m7", brand: "aito", name: "AITO 7" },
+  { id: "aito-m5", brand: "aito", name: "AITO 5", hasModelProfile: true },
+  { id: "aito-m7", brand: "aito", name: "AITO 7", hasModelProfile: true },
   { id: "aito-m9", brand: "aito", name: "AITO 9" },
   { id: "212-standard", brand: "212", name: "212", trim: "Longwind Standard", specifications: { engine: "2.0T", drive: "4WD" } },
   { id: "212-full", brand: "212", name: "212", trim: "Longwind Full", specifications: { engine: "2.0T", drive: "4WD" } },
@@ -112,9 +112,12 @@ export function catalogueModelPhoto(model: CatalogModel): CatalogPhoto | undefin
 }
 
 export const brochurePath = (id: string) => "brochures/" + id;
-export const catalogModelPath = (id: string) => id.startsWith("bestune-")
-  ? "brands/bestune/" + id.slice("bestune-".length)
-  : "brochures/models/" + id;
+export function catalogModelPath(id: string) {
+  if (id === "aito-m5") return "brands/aito/5";
+  if (id === "aito-m7") return "brands/aito/7";
+  if (id.startsWith("bestune-")) return "brands/bestune/" + id.slice("bestune-".length);
+  return "brochures/models/" + id;
+}
 
 function hasLocalCatalogueDetails(model: CatalogModel) {
   return !model.details && !officialBrandSite(model.brand) && Boolean(

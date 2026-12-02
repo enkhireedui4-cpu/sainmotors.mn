@@ -20,6 +20,7 @@ AddType application/manifest+json .webmanifest
   RewriteCond %{HTTP_HOST} ^www\.sainmotors\.mn$ [NC,OR]
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://sainmotors.mn%{REQUEST_URI} [R=301,L]
+  RewriteRule ^(en|mn)/brochures/models/aito-m(5|7)(?:/(?:index\.html)?)?$ /$1/brands/aito/$2/ [R=301,L]
   RewriteRule ^$ /mn/ [R=301,L]
 </IfModule>
 

@@ -6,7 +6,7 @@ import type { Brand, Location } from "@/content/types";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { getNetworkCities } from "@/lib/dealer-network";
-import { filterLocations, getLocationCities, readLocationFilters, updateLocationQuery, type LocationFilters } from "@/lib/locations";
+import { filterLocations, getLocationCities, locationMapForBrand, readLocationFilters, updateLocationQuery, type LocationFilters } from "@/lib/locations";
 import { Icon } from "./Icon";
 import { LocationContact } from "./LocationContact";
 import { NetworkBrandMark } from "./NetworkBrandMark";
@@ -53,7 +53,8 @@ export function LocationDirectory({ locale, locations, brands }: { locale: Local
   const [selection, setSelection] = useState<{ snapshot: string | null; id: Location["id"] | null }>();
   const selectedId = selection && selection.snapshot === snapshot ? selection.id : linkedId;
   const filters = readLocationFilters(search, locations, brands);
-  const results = useMemo(() => filterLocations(locations, brands, { brand: filters.brand, city: filters.city }), [locations, brands, filters.brand, filters.city]);
+  const results = useMemo(() => filterLocations(locations, brands, { brand: filters.brand, city: filters.city })
+    .map(location => ({ ...location, map: locationMapForBrand(location, filters.brand) })), [locations, brands, filters.brand, filters.city]);
   const overviewCities = getNetworkCities(filterLocations(locations, brands, { brand: filters.brand, city: "" }));
   const cities = getLocationCities(locations);
   const published = brands.filter(brand => brand.published);

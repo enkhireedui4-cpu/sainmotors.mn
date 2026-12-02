@@ -1,5 +1,5 @@
 import { CatalogModelProfile, catalogModelMetadata } from "@/components/CatalogModelProfile";
-import { catalogModels, hasCatalogModelPage } from "@/content/brochures";
+import { catalogModelPath, catalogModels, hasCatalogModelPage } from "@/content/brochures";
 import type { Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ lang: Locale; model: string }> };
@@ -7,7 +7,7 @@ type Props = { params: Promise<{ lang: Locale; model: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return catalogModels.filter(model => model.brand !== "bestune" && hasCatalogModelPage(model))
+  return catalogModels.filter(model => catalogModelPath(model.id).startsWith("brochures/models/") && hasCatalogModelPage(model))
     .map(({ id }) => ({ model: id }));
 }
 

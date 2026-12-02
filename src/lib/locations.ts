@@ -31,6 +31,10 @@ export function getLocationBrands(location: Location, brands: readonly Brand[]):
   ));
 }
 
+export function locationMapForBrand(location: Location, brand: string) {
+  return location.brandMaps?.[brand] ?? location.map;
+}
+
 export function filterLocations(locations: readonly Location[], brands: readonly Brand[], filters: LocationFilters): Location[] {
   return locations.filter((location) => (
     (!filters.city || cityValue(location) === filters.city) &&
