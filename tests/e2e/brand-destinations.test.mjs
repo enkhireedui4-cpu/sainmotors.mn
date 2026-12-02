@@ -129,13 +129,9 @@ test("brand catalogues lead to localized model details and back to the brand", a
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       const card = lineup.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "S06", exact: true }) });
       assert.equal(await card.locator('a[href="/brochures/soueast-s06/brochure.pdf"][target="_blank"]').count(), 1);
-      // S06 has no finished model profile yet, so "view model" announces it instead of navigating.
-      const unchanged = page.url();
-      await card.locator("button.brochure-model-link").click();
-      await card.getByRole("status").getByText(locale === "mn" ? "Тун удахгүй" : "Coming soon").waitFor();
-      assert.equal(page.url(), unchanged);
       const model = `/${locale}/brochures/models/soueast-s06/`;
-      await page.goto(base + model);
+      await card.locator("a.brochure-model-link").click();
+      await page.waitForURL(base + model);
       assert.equal(await page.locator("h1").textContent(), "SOUEAST S06");
       assert.deepEqual(await page.locator(".brochure-model__specs dd").allTextContents(), ["1.5T", "FWD"]);
       const other = locale === "mn" ? "en" : "mn";

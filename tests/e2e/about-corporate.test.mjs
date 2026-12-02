@@ -28,8 +28,11 @@ test('About shows the company, eleven brands and onward service routes at every 
    assert.deepEqual(await links.evaluateAll(items=>items.map(el=>el.getAttribute('aria-label'))),names);
    assert.equal(await page.locator('.about-network__brands a[aria-label="JETOUR"]').getAttribute('href'),'https://jetour.mn/');
    assert.equal(await page.locator('.about-network__brands a[aria-label="CHERY"]').getAttribute('href'),'https://chery.mn/');
-   assert.equal(await page.locator('.about-network__brands a[aria-label="BYD"]').getAttribute('href'),null);
-   assert.equal(await page.locator('.about-network__brands a[href]').count(),3);
+   assert.equal(await page.locator('.about-network__brands a[aria-label="BYD"]').getAttribute('href'),`/${locale}/brands/byd/`);
+   assert.equal(await page.locator('.about-network__brands a[href]').count(),11);
+   for(const [name,slug] of [['FAW BESTUNE','bestune'],['AITO','aito'],['MAXUS','maxus'],['SOUEAST','soueast'],['212','212'],['RIDDARA','riddara']]){
+    assert.equal(await page.locator(`.about-network__brands a[aria-label="${name}"]`).getAttribute('href'),`/${locale}/brochures/?brand=${slug}#catalog`);
+   }
    const rectangles=await links.evaluateAll(items=>items.map(el=>{const r=el.getBoundingClientRect();return {y:r.y,w:r.width,h:r.height};}));
    const rows=[...new Set(rectangles.map(r=>r.y))].map(y=>rectangles.filter(r=>r.y===y).length);
    assert.deepEqual(rows,width<768?[2,2,2,2,2,1]:width<1024?[4,4,3]:[6,5]);
@@ -42,7 +45,8 @@ test('About shows the company, eleven brands and onward service routes at every 
    assert.equal(await page.locator('.about-purpose__panel,.about-diagram').count(),0,'The old photographic panels are removed');
    assert.equal(await page.locator('.about-principles__card').count(),4,'Mission, vision, values and development each have a card');
    assert.equal(await page.locator('.about-principles__values li').count(),5);
-   assert.equal(await page.locator('.about-principles img,.about-principles video').count(),0);
+   assert.equal(await page.locator('.about-principles__card img').count(),0,'Principle cards contain no photos');
+   assert.equal(await page.locator('.about-principles video').count(),0,'The principles section does not repeat the showroom film');
    assert.equal(await page.locator('#about-development-heading').count(),1);
    assert.equal(await page.locator('[class*="award"]').count(),0,'Awards are intentionally omitted');
    const panels=await page.locator('.about-principles__card').evaluateAll(items=>items.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,scrollHeight:el.scrollHeight,height:el.clientHeight};}));

@@ -1,9 +1,11 @@
 import { bydModels } from "./byd";
+import { bestuneB70Profile } from "./bestune-b70";
 import media from "./generated/media.json";
 import documents from "./generated/brochure-documents.json";
 import galleries from "./generated/brochure-galleries.json";
 import photographs from "./generated/brochure-vehicles.json";
 import { officialBrandSite } from "@/lib/brand-sites";
+import { enquiryHref } from "@/lib/enquiries";
 import type { Locale, Localized } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 
@@ -45,8 +47,8 @@ export const catalogModels: readonly CatalogModel[] = [
   { id: "jetour-t1-phev", brand: "jetour", name: "T1 PHEV", officialModel: "t1-phev" },
   { id: "jetour-t2-phev", brand: "jetour", name: "T2 PHEV", officialModel: "t2-phev" },
   { id: "jetour-g700", brand: "jetour", name: "G700", officialModel: "g700" },
-  { id: "jetour-x70-plus", brand: "jetour", name: "X70 Plus" },
-  { id: "jetour-x1", brand: "jetour", name: "X1" },
+  { id: "jetour-x70-plus", brand: "jetour", name: "X70 Plus", officialModel: "x70-plus" },
+  { id: "jetour-x1", brand: "jetour", name: "X1", officialModel: "x1" },
   { id: "rely-r8", brand: "rely", name: "R8", details: "brands/rely" },
   // Engine and drivetrain figures come from Sain Motors' supplied sales sheet.
   { id: "soueast-s06", brand: "soueast", name: "S06", specifications: { engine: "1.5T", drive: "FWD" } },
@@ -92,11 +94,16 @@ export function catalogVehiclePhoto(id: string) {
   return photo?.view === "front-left" && photo.layout === "cutout" ? photo : undefined;
 }
 
-export function catalogueModelPhoto(model: CatalogModel): CatalogPhoto | undefined {
+function verifiedCataloguePhoto(model: CatalogModel): CatalogPhoto | undefined {
   const cutout = catalogVehiclePhoto(model.id);
   if (cutout) return cutout;
-  const galleryPhoto = catalogGalleries[model.id]?.[0];
-  if (galleryPhoto) return { ...galleryPhoto, layout: "photo" };
+  const photo = model.id === "bestune-b70" ? bestuneB70Profile.photos.hero : catalogGalleries[model.id]?.[0];
+  if (photo) return { src: photo.src, width: photo.width, height: photo.height, layout: "photo" };
+}
+
+export function catalogueModelPhoto(model: CatalogModel): CatalogPhoto | undefined {
+  const photo = verifiedCataloguePhoto(model);
+  if (photo) return photo;
   if (model.brand === "riddara" && model.name === "RD6") {
     const photo = media.photos["brand-riddara-rd6"];
     const [width, src] = photo.srcset.filter(([size]) => Number(size) <= 960).at(-1) ?? photo.srcset[0];
@@ -133,15 +140,20 @@ export function catalogModelHref(locale: Locale, model: CatalogModel): string | 
 }
 
 export function catalogCard(locale: Locale, model: CatalogModel) {
+  const modelHref = catalogModelHref(locale, model);
+  const localSummary = (model.overview || model.specifications) && hasCatalogModelPage(model)
+    ? localePath(locale, catalogModelPath(model.id)) : undefined;
+  const localHref = modelHref?.startsWith("/") ? modelHref : localSummary;
+  const manufacturerHref = modelHref?.startsWith("https://") ? modelHref : undefined;
   return {
     id: model.id,
     name: model.name,
     trim: model.trim,
-    photo: catalogVehiclePhoto(model.id),
-    brochureHref: catalogBrochureHref(locale, model.id),
-    opensPdf: Boolean(brochureDocuments[model.id]),
-    modelHref: catalogModelHref(locale, model),
-    galleryHref: catalogGalleries[model.id]?.length ? localePath(locale, catalogModelPath(model.id)) : undefined,
+    photo: verifiedCataloguePhoto(model),
+    specification: [model.specifications?.engine, model.specifications?.drive].filter(Boolean).join(" · "),
+    pdfHref: brochureDocuments[model.id],
+    href: localHref ?? manufacturerHref ?? enquiryHref(locale, "sales", model.brand),
+    action: localHref ? "model" as const : manufacturerHref ? "manufacturer" as const : "sales" as const,
   };
 }
 

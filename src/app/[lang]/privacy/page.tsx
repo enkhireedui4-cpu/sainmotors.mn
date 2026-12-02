@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string }> };
 
-const UPDATED = "2026-10-15";
+const UPDATED = "2026-12-02";
 const formatDate = (iso: string, locale: Locale) =>
   new Intl.DateTimeFormat(locale === "mn" ? "mn-MN" : "en-GB", { dateStyle: "long", timeZone: "Asia/Ulaanbaatar" }).format(
     new Date(`${iso}T12:00:00+08:00`),
@@ -30,12 +30,6 @@ export default async function PrivacyPage({ params }: Props) {
           {ui.updated[locale]}: <time dateTime={UPDATED}>{formatDate(UPDATED, locale)}</time>
         </p>
       </PageBand>
-
-      <div className="container">
-        <p className="notice measure" data-status={draftAttr(page.review)}>
-          {page.review.value[locale]}
-        </p>
-      </div>
 
       <section className="section">
         <div className="container prose-grid">

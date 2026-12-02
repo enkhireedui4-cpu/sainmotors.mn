@@ -32,7 +32,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.deepEqual((await groups.locator("h3").allTextContents()).slice(0, 3), firstBrands);
       assert.deepEqual((await page.locator(".brochure-filters__options button").allTextContents()).slice(1, 4), firstBrands);
       assert.equal(await page.locator("#catalog-hongqi").count(), 0);
-      assert.equal(await page.getByRole("searchbox").count(), 0);
+      assert.equal(await page.getByRole("searchbox").count(), 1);
       assert.equal(await page.getByText(mobile ? "PDF хараахан нэмэгдээгүй" : "PDF not yet available", { exact: true }).count(), 0);
       const cards = page.locator(".brochure-card");
       assert.ok(await cards.count() >= 36);
@@ -42,16 +42,16 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const rd6TwoWheelDrive = page.locator("#catalog-riddara + ul .brochure-card").filter({ has: page.getByText("2WD", { exact: true }) });
       assert.equal(await rd6TwoWheelDrive.count(), 1);
       assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media img").count(), 0);
-      assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media").textContent(), "");
-      assert.equal(await rd6TwoWheelDrive.locator("a.button--primary[target='_blank']").count(), 1);
-      assert.equal(await page.locator(".brochure-card__media").count(), await cards.count());
+      assert.equal(await rd6TwoWheelDrive.locator(".brochure-card__media").count(), 0);
+      assert.equal(await rd6TwoWheelDrive.locator("a.brochure-card__pdf[target='_blank']").count(), 1);
+      assert.equal(await page.locator(".brochure-card__media:empty").count(), 0);
       assert.ok((await page.locator(".brochure-card__media img").evaluateAll(images =>
-        images.map(image => image.width > 0 && image.getAttribute("width") === "900" && image.getAttribute("height") === "560")
+        images.map(image => image.width > 0 && Number(image.getAttribute("width")) > 0 && Number(image.getAttribute("height")) > 0)
       )).every(Boolean));
       assert.ok((await cards.evaluateAll(items => items.map(card => {
-        const brochure = card.querySelector("a.button--primary");
-        const model = card.querySelector(".brochure-model-link");
-        return brochure && model && (model.tagName === "BUTTON" || brochure.href !== model.href);
+        const brochure = card.querySelector("a.brochure-card__pdf");
+        const model = card.querySelector("a.brochure-model-link");
+        return model && (!brochure || brochure.href !== model.href);
       }))).every(Boolean));
       assert.deepEqual(await page.locator('#catalog-byd + ul .brochure-model-link').evaluateAll(links => links.map(link => link.pathname)),
         ["ti-7", "shark-6", "atto-3", "sealion-6"].map(id => "/" + locale + "/brands/byd/" + id + "/"));
@@ -74,7 +74,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
         ["bestune", ["t77", "t90", "t99", "b70", "nat"]],
         ["212", ["longwind", "longwind", "adventurer", "pickup-diesel", "highland"]],
       ]) {
-        const urls = await page.locator(`#catalog-${brand} + ul a.button--primary[target="_blank"]`).evaluateAll(links =>
+        const urls = await page.locator(`#catalog-${brand} + ul a.brochure-card__pdf[target="_blank"]`).evaluateAll(links =>
           links.map(link => link.pathname));
         assert.deepEqual(urls, models.map(id => `/brochures/${brand}-${id}/brochure.pdf`));
         for (const url of new Set(urls)) {
@@ -89,7 +89,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const aitoNames = ["AITO 5", "AITO 7", "AITO 9"];
       assert.deepEqual(await aito.locator("h4").allTextContents(), aitoNames);
       assert.equal(await aito.first().locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/aito-5-red.webp");
-      assert.deepEqual(await aito.locator("a.button--primary").evaluateAll(links =>
+      assert.deepEqual(await aito.locator("a.brochure-card__pdf").evaluateAll(links =>
         links.map(link => link.getAttribute("aria-label").split(" · ").at(-1))), aitoNames);
       const g700 = cards.filter({ has: page.getByRole("heading", { name: "G700", exact: true }) });
       assert.equal(await g700.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/jetour-g700-black.webp");
@@ -97,21 +97,17 @@ test("catalogue navigation, brand filters and all card destinations work in both
         ["aito", ["aito-m5", "aito-m7", "aito-m9"]],
         ["riddara", ["riddara-rd6-2wd", "riddara-rd6-4wd", "riddara-rd6-econ"]],
       ]) {
-        const urls = await page.locator(`#catalog-${brand} + ul a.button--primary[target="_blank"]`).evaluateAll(links =>
+        const urls = await page.locator(`#catalog-${brand} + ul a.brochure-card__pdf[target="_blank"]`).evaluateAll(links =>
           links.map(link => link.pathname));
         assert.deepEqual(urls, models.map(id => "/brochures/" + id + "/brochure.pdf"));
       }
       const s100 = cards.filter({ has: page.getByRole("heading", { name: "S100", exact: true }) });
       assert.equal(await s100.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/maxus-s100.webp");
       assert.deepEqual(await page.locator("#catalog-maxus + ul h4").allTextContents(), ["S80", "S100-28D5", "S100", "C100", "C300"]);
-      const coming = page.locator('#catalog-jetour + ul .brochure-card').filter({
-        has: page.getByRole("heading", { name: "X1", exact: true }),
-      }).locator('button.brochure-model-link');
-      const unchanged = page.url();
-      await coming.click();
-      const notice = coming.locator("..").getByRole("status");
-      await notice.getByText(mobile ? "Тун удахгүй" : "Coming soon").waitFor();
-      assert.equal(page.url(), unchanged);
+      const pendingDetails = page.locator('#catalog-soueast + ul .brochure-card').filter({
+        has: page.getByRole("heading", { name: "S08", exact: true }),
+      }).locator('a.brochure-model-link');
+      assert.equal(await pendingDetails.getAttribute("href"), `/${locale}/contact/?intent=sales&brand=soueast#enquiry-heading`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), mobile ? 390 : 1440);
       if (mobile) {
         assert.equal(await page.locator(".brochure-filters__options").evaluate(element =>
@@ -131,11 +127,10 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.equal(await groups.count(), 1);
 
       const tiggo = cards.filter({ has: page.getByRole("heading", { name: "TIGGO 4", exact: true }) });
-      const brochure = tiggo.locator(".button--primary");
-      const brochureLabel = mobile ? "Брошур үзэх" : "View brochure";
+      const brochure = tiggo.locator(".brochure-card__pdf");
+      const brochureLabel = mobile ? "PDF брошур" : "PDF brochure";
       assert.match(await brochure.getAttribute("aria-label"), new RegExp("^" + brochureLabel + " · "));
-      assert.equal(await brochure.locator("span[aria-hidden='true']").textContent(), "↗");
-      assert.equal(await tiggo.locator(".brochure-model-link").textContent(), mobile ? "Загвар үзэх" : "View model");
+      assert.equal(await tiggo.locator(".brochure-card__cta").textContent(), mobile ? "Загвар үзэх" : "View model");
       const pdf = await brochure.getAttribute("href");
       const response = await page.request.head(base + pdf);
       assert.equal(response.status(), 200);
@@ -146,9 +141,8 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const [viewer] = await Promise.all([page.waitForEvent("popup"), brochure.click()]);
       await viewer.waitForURL(base + pdf);
       await viewer.close();
-      assert.equal(await tiggo.locator(".brochure-model-link").getAttribute("href"),
-        "https://chery.mn/" + (locale === "en" ? "en/" : "") + "models/tiggo-4");
-      await tiggo.locator(".brochure-card__media a").click();
+      assert.equal(await tiggo.locator(".brochure-model-link").getAttribute("href"), `/${locale}/brochures/models/chery-tiggo-4/`);
+      await tiggo.locator(".brochure-model-link .brochure-card__media").click();
       await page.waitForURL("**/brochures/models/chery-tiggo-4/");
       assert.ok(await page.locator(".brochure-model__phone").getAttribute("href"));
       const gallery = page.locator(".brochure-gallery a");
@@ -159,7 +153,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       await page.goto(base + "/" + locale + "/brochures/?brand=soueast");
       await page.waitForSelector('.brochure-filters button[aria-pressed="true"]:text-is("SOUEAST")');
       const s07 = cards.filter({ has: page.getByRole("heading", { name: "S07", exact: true }) });
-      await s07.locator(".brochure-card__media a").click();
+      await s07.getByRole("heading", { name: "S07", exact: true }).click();
       await page.waitForURL("**/brochures/models/soueast-s07/");
       assert.deepEqual((await gallery.evaluateAll(links => links.map(link => link.pathname))).slice(0, 2),
         ["001", "002"].map(number => "/brochure-galleries/soueast-s07/" + number + ".webp"));
@@ -172,15 +166,14 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.equal(await t1Phev.locator(".brochure-card__media img").getAttribute("src"),
         "/brochure-vehicles/cutouts/jetour-t1-phev-silver.webp");
       assert.deepEqual(await cards.locator("a.brochure-model-link").evaluateAll(items => items.map(link => link.href)),
-        ["t2","t1","x50","t1-phev","t2-phev","g700"].map(id => "https://jetour.mn/models/" + id));
-      assert.deepEqual(await page.locator(".brochure-card__media a").evaluateAll(links => links.map(link => link.pathname)),
-        ["t2", "t1", "x50", "t1-phev"].map(id => "/" + locale + "/brochures/models/jetour-" + id + "/"));
+        ["t2","t1","x50","t1-phev","t2-phev","g700","x70-plus","x1"].map(id => "https://jetour.mn/models/" + id));
       await page.goto(base + "/" + locale + "/brochures/?brand=byd");
       await page.waitForSelector('.brochure-filters button[aria-pressed="true"]:text-is("BYD")');
-      const pending = page.locator(".brochure-card__actions a[href$='/byd-ti-7/']");
-      assert.equal(await pending.textContent(), brochureLabel);
-      assert.equal(await pending.getAttribute("target"), null);
-      await pending.click();
+      const ti7 = cards.filter({ has: page.getByRole("heading", { name: "TI 7", exact: true }) });
+      assert.equal(await ti7.locator(".brochure-card__pdf").count(), 0);
+      await ti7.locator(".brochure-model-link").click();
+      await page.waitForURL("**/brands/byd/ti-7/");
+      await page.goto(`${base}/${locale}/brochures/byd-ti-7/`);
       await page.waitForURL("**/brochures/byd-ti-7/");
       await page.locator(".brochure-reader__pending").waitFor();
       assert.equal(await page.locator(".brochure-reader a[target='_blank']").count(), 0);

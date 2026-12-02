@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Brand, Location } from "@/content/types";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
@@ -33,44 +33,65 @@ const labels = {
 const CHANGE_EVENT = "sain:location-filters";
 function subscribeToQuery(onChange: () => void) {
   window.addEventListener("popstate", onChange);
+  window.addEventListener("hashchange", onChange);
   window.addEventListener(CHANGE_EVENT, onChange);
   window.addEventListener("sain:query-change", onChange);
   return () => {
     window.removeEventListener("popstate", onChange);
+    window.removeEventListener("hashchange", onChange);
     window.removeEventListener(CHANGE_EVENT, onChange);
     window.removeEventListener("sain:query-change", onChange);
   };
 }
-const getQuery = () => window.location.search;
+const getQuery = () => window.location.search + window.location.hash;
 const getServerQuery = () => null;
 
 /** URL state coordinates both maps and the directory; SSR retains every contact. */
 export function LocationDirectory({ locale, locations, brands }: { locale: Locale; locations: Location[]; brands: Brand[] }) {
-  const search = useSyncExternalStore<string | null>(subscribeToQuery, getQuery, getServerQuery);
-  const [selectedId, setSelectedId] = useState<Location["id"] | null>(null);
-  const filters = readLocationFilters(search ?? "", locations, brands);
+  const snapshot = useSyncExternalStore<string | null>(subscribeToQuery, getQuery, getServerQuery);
+  const [search, linkedId] = (snapshot ?? "").split("#", 2);
+  const [selection, setSelection] = useState<{ snapshot: string | null; id: Location["id"] | null }>();
+  const selectedId = selection && selection.snapshot === snapshot ? selection.id : linkedId;
+  const filters = readLocationFilters(search, locations, brands);
   const results = useMemo(() => filterLocations(locations, brands, { brand: filters.brand, city: filters.city }), [locations, brands, filters.brand, filters.city]);
   const overviewCities = getNetworkCities(filterLocations(locations, brands, { brand: filters.brand, city: "" }));
   const cities = getLocationCities(locations);
   const published = brands.filter(brand => brand.published);
   const selected = results.find(location => location.id === selectedId);
-  const ready = search !== null;
+  const ready = snapshot !== null;
+  const linkedLocation = results.find(location => location.id === linkedId)?.id;
+
+  useEffect(() => {
+    if (!linkedLocation) return;
+    const frame = requestAnimationFrame(() => {
+      const row = document.getElementById(linkedLocation);
+      row?.querySelector("button")?.focus({ preventScroll: true });
+      row?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [linkedLocation, snapshot]);
 
   function changeFilters(next: LocationFilters) {
     const query = updateLocationQuery(window.location.search, next);
-    setSelectedId(null);
-    if (query === window.location.search) return;
-    window.history.pushState(null, "", `${window.location.pathname}${query}${window.location.hash}`);
+    if (query === window.location.search) {
+      setSelection({ snapshot, id: null });
+      return;
+    }
+    setSelection(undefined);
+    const hash = locations.some(location => location.id === linkedId) ? "#network-directory" : window.location.hash;
+    window.history.pushState(null, "", `${window.location.pathname}${query}${hash}`);
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }
   function chooseCity(city: string) {
     changeFilters({ ...filters, city });
-    document.getElementById("network-directory")?.scrollIntoView({ behavior: "instant", block: "start" });
+    const directory = document.getElementById("network-directory");
+    directory?.focus({ preventScroll: true });
+    directory?.scrollIntoView({ behavior: "instant", block: "start" });
   }
   const selectFromMap = useCallback((id: Location["id"]) => {
-    setSelectedId(id);
+    setSelection({ snapshot: getQuery(), id });
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "nearest", behavior: "instant" }));
-  }, []);
+  }, [setSelection]);
   function cycleBrand(direction: number) {
     const options = ["", ...published.map(brand => brand.slug)];
     const index = options.indexOf(filters.brand);
@@ -89,7 +110,7 @@ export function LocationDirectory({ locale, locations, brands }: { locale: Local
         <button type="button" className="network-overview__next" disabled={!ready} aria-label={locale === "mn" ? "Дараагийн брэнд" : "Next brand"} onClick={() => cycleBrand(1)}><Icon name="chevronRight" /></button>
       </div>
     </section>
-    <section className="network-directory" id="network-directory" aria-label={labels.filter[locale]}>
+    <section className="network-directory" id="network-directory" tabIndex={-1} aria-label={labels.filter[locale]}>
       <div className="location-directory__sidebar">
         <fieldset className="location-directory__filters" data-brand-active={Boolean(filters.brand)} disabled={!ready} aria-label={labels.filter[locale]}>
           <div className="location-directory__field location-directory__field--brand"><label htmlFor="location-brand">{labels.brand[locale]}</label><select id="location-brand" name="brand" value={filters.brand} aria-controls="location-results" onChange={event => changeFilters({ ...filters, brand: event.target.value })}><option value="">{labels.allBrands[locale]}</option>{published.map(brand => <option key={brand.slug} value={brand.slug}>{brand.name}</option>)}</select></div>
@@ -101,8 +122,8 @@ export function LocationDirectory({ locale, locations, brands }: { locale: Local
           {results.length === 0 ? <div className="location-directory__empty"><h2>{labels.emptyTitle[locale]}</h2><p>{labels.emptyBody[locale]}</p></div> : results.map(location => {
             const expanded = !ready || selected?.id === location.id;
             return <article className="location-directory__row" id={location.id} key={location.id} aria-labelledby={`directory-${location.id}`} data-status={location.status} data-selected={selected?.id === location.id}>
-              <h2 id={`directory-${location.id}`}><button type="button" className="location-directory__toggle" disabled={!ready} aria-expanded={expanded} aria-controls={`contact-${location.id}`} onClick={() => setSelectedId(selected?.id === location.id ? null : location.id)}><span className="location-directory__pin" aria-hidden="true"><Icon name="directions" size={24} /></span><span className="location-directory__identity"><span>{location.name[locale]}</span><small>{location.city[locale]}{location.kind === "service" && ` · ${labels.service[locale]}`}</small></span><span className="location-directory__chevron" aria-hidden="true">⌄</span></button></h2>
-              <div className="location-directory__detail" id={`contact-${location.id}`} hidden={!expanded}><LocationContact location={location} brands={brands} locale={locale} /></div>
+              <h2 id={`directory-${location.id}`}><button type="button" className="location-directory__toggle" disabled={!ready} aria-expanded={expanded} aria-controls={`contact-${location.id}`} onClick={() => setSelection({ snapshot, id: selected?.id === location.id ? null : location.id })}><span className="location-directory__pin" aria-hidden="true"><Icon name="directions" size={24} /></span><span className="location-directory__identity"><span>{location.name[locale]}</span><small>{location.city[locale]}{location.kind === "service" && ` · ${labels.service[locale]}`}</small></span><span className="location-directory__chevron" aria-hidden="true">⌄</span></button></h2>
+              <div className="location-directory__detail" id={`contact-${location.id}`} hidden={!expanded}><LocationContact location={location} brands={brands} locale={locale} activeBrand={filters.brand} /></div>
             </article>;
           })}
         </div>

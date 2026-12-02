@@ -39,18 +39,21 @@ describe("brand destinations", () => {
 
 
 describe("brand navigation availability", () => {
-  it("retains inactive logo styling and content without link or keyboard navigation", () => {
+  it("keeps the logo accessible and opens the filtered catalogue when the brand site is unavailable", () => {
     const html = renderToStaticMarkup(createElement(BrandLink, {
       locale: "en", slug: "soueast", className: "brand-logo", title: "SOUEAST", tabIndex: 0,
     }, "SOUEAST"));
-    expect(html).toBe('<a class="brand-logo" title="SOUEAST">SOUEAST</a>');
+    expect(html).toMatch(/<a tabindex="0" class="brand-logo" title="SOUEAST" href="\/en\/brochures\/?\?brand=soueast#catalog">SOUEAST<\/a>/);
   });
 
-  it("renders all eleven brand names with five ready destinations in both languages", () => {
+  it("renders eleven links to brand sites or filtered catalogues in both languages", () => {
     for (const locale of ["mn", "en"] as const) {
       const html = renderToStaticMarkup(createElement("ul", null, getBrands().map(brand => createElement("li", { key: brand.slug }, createElement(BrandLink, { locale, slug: brand.slug }, brand.name)))));
       expect(html.match(/<li>/g)).toHaveLength(11);
-      expect(html.match(/ href=/g)).toHaveLength(5);
+      expect(html.match(/ href=/g)).toHaveLength(11);
+      for (const slug of ["212", "aito", "bestune", "maxus", "riddara", "soueast"]) {
+        expect(html).toMatch(new RegExp(`href="/${locale}/brochures/?\\?brand=${slug}#catalog"`));
+      }
       expect(html).toContain('href="https://jetour.mn/"');
       expect(html).toContain('href="https://chery.mn/"');
       expect(html).toMatch(new RegExp(`href="/${locale}/brands/rely/?"`));
@@ -70,7 +73,7 @@ describe("brand navigation availability", () => {
     expect(urls.map(url => new URL(url).pathname).sort()).toEqual(
       ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),
     );
-    // Only finished model profiles get a "view model" link; the rest show "coming soon".
+    // The dedicated profiles and catalogue summaries have separate routes.
     for (const id of ["soueast-s06", "maxus-s80", "212-highland"]) {
       expect(catalogModelHref("mn", catalogModels.find(model => model.id === id)!)).toBeUndefined();
     }

@@ -19,10 +19,11 @@ type Props = {
   cover: ModelImage & { alt: string };
   film?: ModelImage & { label: string };
   wordmark?: ModelImage;
+  testDriveHref?: string;
   highlights: readonly { label: string; number: string; unit?: string }[];
 };
 
-export function BestuneModelHero({ brand, modelName, slug, locale, description, specsId, cover, film, wordmark, highlights }: Props) {
+export function BestuneModelHero({ brand, modelName, slug, locale, description, specsId, cover, film, wordmark, testDriveHref, highlights }: Props) {
   const mn = locale === "mn";
   const titleId = slug + "-title";
   return <section className={styles.stage} aria-labelledby={titleId}>
@@ -43,7 +44,7 @@ export function BestuneModelHero({ brand, modelName, slug, locale, description, 
           <p>{description}</p>
         </div>
         <div className={shared.actions}>
-          <a href={`#${slug}-enquiry`} className="button button--primary">
+          <a href={testDriveHref ?? `#${slug}-enquiry`} className="button button--primary">
             {mn ? "Туршилтын жолоодлого" : "Request a test drive"}<Icon name="arrowRight" size={17} />
           </a>
           <a href={"#" + specsId} className={`${shared.specLink} ${styles.heroSpecs}`}>

@@ -21,9 +21,9 @@ test('brand enquiry actions land at the relevant team on phone and desktop', asy
     const page = await browser.newPage();
     for (const width of [360, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`${base}/en/brands/byd/`);
-      await page.locator('[data-brand-actions] a').filter({ hasText: 'Models & pricing' }).click();
-      await page.waitForURL('**/en/contact/?intent=sales&brand=byd#enquiry-heading');
+      await page.goto(`${base}/en/contact/`);
+      await page.getByRole('link', { name: 'BYD service and repairs', exact: true }).click();
+      await page.waitForURL('**/en/contact/?intent=service&brand=byd#enquiry-heading');
       await page.locator('#enquiry-heading').waitFor();
       await page.waitForFunction(() => {
         const phone = document.querySelector('[data-enquiry-contact] a[href^="tel:"]')?.getBoundingClientRect();

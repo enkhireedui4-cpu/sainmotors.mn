@@ -3,7 +3,7 @@ import { brandPhone, getPhoto, ui } from "@/content";
 import { brandCatalogueModels, catalogBrochureHref, catalogueModelPhoto, catalogModelHref } from "@/content/brochures";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
-import { pageHref } from "@/lib/routes";
+import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BrochureModelAction } from "./BrochureModelAction";
@@ -57,7 +57,7 @@ const copy = {
 export function BestuneBrandProfile({ brand, locale }: { brand: InternalBrand; locale: Locale }) {
   const labels = copy[locale];
   const directory = pageHref(locale, "brands");
-  const showroom = pageHref(locale, "locations") + (brand.location ? "#" + brand.location : "");
+  const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
   const photo = getPhoto("brand-bestune");
   const models = brandCatalogueModels(brand.slug);

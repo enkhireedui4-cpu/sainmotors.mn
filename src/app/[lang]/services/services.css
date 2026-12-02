@@ -38,7 +38,11 @@
   border-radius: var(--radius-card);
 }
 
-.services-section { padding-block: clamp(2.5rem, 5vw, 5rem) var(--sm-section-space); }
+.services-jump { padding-block: .75rem; border-bottom: 1px solid var(--sm-line); }
+.services-jump ul { display: flex; flex-wrap: wrap; gap: .15rem clamp(.75rem, 2.5vw, 2rem); }
+.services-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sm-ink); font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.services-jump a:hover { color: var(--sm-red-hover); }
+.services-section { padding-block: clamp(1.25rem, 3vw, 2.5rem) var(--sm-section-space); }
 .services-section .service-list { border-top: 1px solid var(--sm-line); }
 
 .services-section .service {
@@ -49,6 +53,7 @@
   padding-block: clamp(1.5rem, 3vw, 2.75rem);
   border: 0;
   border-bottom: 1px solid var(--sm-line);
+  scroll-margin-top: calc(var(--header-h) + .75rem);
 }
 
 .services-section .service__title {
@@ -74,8 +79,9 @@
 
 .services-section .service__facts > div { grid-template-columns: 7.5rem minmax(0, 1fr); }
 .services-section .service__facts dt { font-weight: 500; }
-.services-section .service__brands { gap: 0 .85rem; }
-.services-section .service__brands a { min-height: 2rem; padding: 0; border: 0; }
+.services-section :is(.service__brands,.service__places) { display: flex; flex-wrap: wrap; gap: .25rem .85rem; }
+.services-section .service__brands a, .services-section .service__place { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; }
+.services-section .service__brands a { border: 0; text-decoration: underline; text-underline-offset: .25em; }
 
 .services-section .service__action {
   margin-top: .55rem;
@@ -107,6 +113,7 @@
   .services-intro .page-band__title::after { margin-top: .7rem; }
   .services-intro__lead { margin-top: .8rem; font-size: .95rem; }
   .services-intro__photo { margin-top: 1.25rem; }
+  .services-jump ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-section { padding-top: 0; }
   .services-section .service-list { border-top: 0; }
   .services-section .service { grid-template-columns: minmax(0, 1fr); }

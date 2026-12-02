@@ -523,6 +523,7 @@
 }
 .form legend { font-weight: 650; }
 .formTopics { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-block: 9px 23px; }
+.formTopics label { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .formTopics label,
 .consent { display: flex; align-items: start; gap: 7px; font-size: .92rem; }
 .form input[type="checkbox"] { flex: none; margin-top: .3em; accent-color: var(--sm-ink); }

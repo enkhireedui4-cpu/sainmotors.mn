@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Phone } from "@/content/types";
 import { submitFeedback, validateFeedback } from "@/lib/feedback";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -53,9 +53,42 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
   id: string; modelName: string; locale: Locale; phone: Phone; showroom?: string;
 }) {
   const labels = copy[locale];
+  const form = useRef<HTMLFormElement>(null);
+  const automaticTopic = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false);
   const [state, setState] = useState<"idle" | "pending" | "success">("idle");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const enquiryForm = form.current;
+    if (!enquiryForm) return;
+    function selectLinkedTopic() {
+      const topic = topics.find(topic => window.location.hash === `#${id}-${topic.id}`);
+      if (!topic || inFlight.current) return;
+      const input = enquiryForm?.querySelector<HTMLInputElement>(`input[name="topic"][value="${topic.id}"]`);
+      if (!input) return;
+      const previous = automaticTopic.current;
+      if (previous && previous !== input) previous.checked = false;
+      automaticTopic.current = !input.checked || previous === input ? input : null;
+      input.checked = true;
+    }
+    function reselectTopic(event: MouseEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target instanceof Element && event.target.closest("a")?.getAttribute("href") === window.location.hash) selectLinkedTopic();
+    }
+    function trackManualChange(event: Event) {
+      if (event.target === automaticTopic.current) automaticTopic.current = null;
+    }
+    selectLinkedTopic();
+    enquiryForm.addEventListener("change", trackManualChange);
+    window.addEventListener("hashchange", selectLinkedTopic);
+    window.addEventListener("click", reselectTopic);
+    return () => {
+      window.removeEventListener("hashchange", selectLinkedTopic);
+      window.removeEventListener("click", reselectTopic);
+      enquiryForm.removeEventListener("change", trackManualChange);
+    };
+  }, [id]);
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -109,12 +142,14 @@ export function BestuneModelEnquiry({ id, modelName, locale, phone, showroom }: 
           <p>{labels.sales}</p><a href={phone.href}>{phone.display}</a>
         </div>
       </div>
-      <form className={styles.form} method="post" onSubmit={send} aria-busy={state === "pending"}>
+      <form ref={form} className={styles.form} method="post" onSubmit={send} aria-busy={state === "pending"}>
         {state === "success" ? <p role="status">{labels.done}</p> : <>
           <fieldset disabled={state === "pending"}>
             <legend>{labels.topics}</legend>
             <div className={styles.formTopics}>
-              {topics.map(topic => <label key={topic.id}><input type="checkbox" name="topic" value={topic.id} />{topic[locale]}</label>)}
+              {topics.map(topic => <label key={topic.id} id={`${id}-${topic.id}`} tabIndex={-1}>
+                <input type="checkbox" name="topic" value={topic.id} />{topic[locale]}
+              </label>)}
             </div>
             <div className={styles.formFields}>
               <label>{labels.name}<input name="name" autoComplete="name" required minLength={2} maxLength={80} /></label>

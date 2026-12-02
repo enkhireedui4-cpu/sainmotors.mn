@@ -4,7 +4,8 @@ import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://localhost:3300";
 const executablePath = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const ROUTES = ["about", "news", "services", "brands", "contact", "privacy", "news/mega-test-drive-6", "brands/byd"];
+const TITLE_BAND_ROUTES = ["about", "news", "services", "contact", "privacy", "news/mega-test-drive-6"];
+const ROUTES = [...TITLE_BAND_ROUTES, "brands", "brands/byd"];
 let browser, page;
 
 before(async () => {
@@ -14,9 +15,9 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
-test("every inner page arrives through the black Sain title treatment", async () => {
+test("standard page and article title bands are black and link back home", async () => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  for (const locale of ["mn", "en"]) for (const route of ROUTES) {
+  for (const locale of ["mn", "en"]) for (const route of TITLE_BAND_ROUTES) {
     await page.goto(`${base}/${locale}/${route}/`);
     assert.equal(await page.locator("h1").count(), 1, route);
     const header=route.startsWith('news/')?'.news-feature__header':'.page-band';

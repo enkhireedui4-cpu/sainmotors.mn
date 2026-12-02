@@ -265,18 +265,18 @@ export const pages = {
         en: { title: "Privacy policy", description: "What information the Sain Motors website collects and how it is used." },
       },
     } satisfies Meta,
-    /** Describes the test-drive forms and the site's external links. */
+    /** Describes feedback, model enquiries and external links. */
     sections: [
       {
         status: "draft",
         value: {
           mn: {
             heading: "Бид ямар мэдээлэл цуглуулдаг вэ",
-            body: "RELY R8 эсвэл BYD SEALION 6-ийн туршилтын жолоодлогын хүсэлт илгээхэд таны сонгосон хот, нэр, овог, утас болон зөвшөөрлийн мэдээллийг авна. BESTUNE T77-ийн маягтаар хүсэлтийн төрөл, нэр, утас, таны үлдээсэн нэмэлт мэдээлэл болон зөвшөөрлийг авна. Тухайн брэндийн борлуулалтын баг энэ мэдээллийг хүсэлтэд хариулах, шаардлагатай үед цаг товлоход ашиглана. Сайт хэрэглэгчийн бүртгэл, зочдыг хянах аналитик хэрэгсэл ашигладаггүй.",
+            body: "Ерөнхий санал хүсэлтийн маягтаар таны сонгосон ангилал, нэр, утас, сонгосон салбар, бичсэн хүсэлт болон зөвшөөрлийг авна. Салбар сонгох, хүсэлт бичих талбаруудыг хоосон үлдээж болно. RELY R8 болон BYD-ийн загварын туршилтын жолоодлого, борлуулалтын маягтаар хот, нэр, овог, утас, зөвшөөрөл болон таны бичсэн нэмэлт асуултыг авна. BESTUNE-ийн загварын маягтаар хүсэлтийн сэдэв, нэр, утас, нэмэлт мэдээлэл болон зөвшөөрлийг авна. Сайн Моторс энэ мэдээллийг хүсэлтэд хариулах, шаардлагатай үед цаг товлоход ашиглана.",
           },
           en: {
             heading: "What we collect",
-            body: "When you submit a RELY R8 or BYD SEALION 6 test-drive request, we collect your selected city, first and last name, phone number and consent. The BESTUNE T77 enquiry form collects your enquiry type, name, phone number, any additional details you provide and your consent. The relevant Sain Motors sales team uses these details to respond and arrange a visit if requested. The site does not provide visitor accounts or use visitor-tracking analytics.",
+            body: "Our general feedback form collects your selected category, name, phone number, consent and any showroom selection or message you provide. RELY R8 and BYD model forms collect city, first and last name, phone number and consent for test-drive or sales requests, along with any question you enter. BESTUNE model enquiry forms collect your selected topics, name, phone number, consent and any additional details you provide. Sain Motors uses this information to respond and arrange a visit where requested.",
           },
         },
       },
@@ -285,11 +285,11 @@ export const pages = {
         value: {
           mn: {
             heading: "Хүсэлтийн мэдээллийг хадгалах",
-            body: "Хүсэлтийн мэдээллийг Сайн Моторс-ийн Supabase үйлчилгээнд байрласан өгөгдлийн санд хадгалж, зөвхөн эрх бүхий баг ашиглана. Таны мэдээллийг автомашин үйлдвэрлэгчийн вэбсайт руу илгээхгүй. Хүсэлтийн мэдээллээ засуулах, устгуулах эсвэл зөвшөөрлөө цуцлах бол RELY багтай 7222-8855, BYD багтай 7250-8855, BESTUNE багтай 7299-8855 дугаараар холбогдоно уу.",
+            body: "Хүсэлтийн мэдээллийг Сайн Моторсийн Supabase-д байршуулсан өгөгдлийн санд хадгалж, эрх бүхий баг ашиглана. Хүсэлтийн мэдээллээ засуулах, устгуулах эсвэл зөвшөөрлөө цуцлах бол доорх имэйлээр Сайн Моторстой холбогдоно уу.",
           },
           en: {
             heading: "Storing your request",
-            body: "Requests are stored in Sain Motors' database hosted on Supabase and used by the authorized team. Your details are not sent to the vehicle manufacturer's website. To correct or delete your request or withdraw consent, call RELY on +976 7222-8855, BYD on +976 7250-8855 or BESTUNE on +976 7299-8855.",
+            body: "Requests are stored in Sain Motors’ database hosted on Supabase and accessed by the authorised team. To correct or delete information in your request or withdraw consent, email Sain Motors using the address below.",
           },
         },
       },

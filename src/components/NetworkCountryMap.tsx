@@ -35,11 +35,11 @@ export function NetworkCountryMap({ cities, locale, selectedCity, onCity, ready 
           return (
             <button type="button" key={city.value} className="network-city" data-city={city.value} disabled={!ready}
               aria-pressed={selectedCity === city.value} aria-controls="location-results"
-              aria-label={`${city.label[locale]}: ${city.count} ${locale === "mn" ? "байршил" : "locations"}`}
+              aria-label={`${city.label[locale]} ${city.count} ${locale === "mn" ? "байршил" : city.count === 1 ? "location" : "locations"}`}
               style={{ "--city-x": `${x / 12}%`, "--city-y": `${y / 6}%` } as CSSProperties}
               onClick={() => onCity(city.value)}>
-              <span className="network-city__count">{city.count}</span>
               <span className="network-city__name">{city.label[locale]}</span>
+              <span className="network-city__count">{city.count}</span>
             </button>
           );
         })}

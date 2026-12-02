@@ -38,6 +38,12 @@ export function brochureBrandHref(locale: Locale, slug: string): string {
   return `${pageHref(locale, "brochures")}?brand=${encodeURIComponent(slug)}#catalog`;
 }
 
+export function showroomHref(locale: Locale, location?: string, brand?: string): string {
+  const query = brand ? `?brand=${encodeURIComponent(brand)}` : "";
+  const hash = location ? `#${encodeURIComponent(location)}` : "";
+  return `${pageHref(locale, "locations")}${query}${hash}`;
+}
+
 export function newsHref(locale: Locale, slug: string): string {
   return localePath(locale, `news/${slug}`);
 }

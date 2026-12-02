@@ -7,17 +7,20 @@ import { getLocationBrands } from "@/lib/locations";
 import { Icon } from "./Icon";
 
 /** Sourced contact details stay in the static HTML, including when the map is unavailable. */
-export function LocationContact({ location, brands, locale }: { location: Location; brands: Brand[]; locale: Locale }) {
-  const locationBrands = getLocationBrands(location, brands);
+export function LocationContact({ location, brands, locale, activeBrand }: { location: Location; brands: Brand[]; locale: Locale; activeBrand?: string }) {
+  const members = getLocationBrands(location, brands);
+  const selectedBrand = members.find(brand => brand.slug === activeBrand);
+  const locationBrands = selectedBrand ? [selectedBrand] : members;
+  const locationPhone = location.phone ?? selectedBrand?.phone;
   const mapLabel = location.map.precision === "pin" ? ui.location.directions[locale] : locale === "mn" ? "Газрын зургаас хайх" : "Search map";
   return (
     <>
       <address>{location.address[locale]}{location.landmark && <small>{location.landmark[locale]}</small>}</address>
       <div className="location-directory__contacts">
-        {location.phone ? (
+        {locationPhone ? (
           <>
             <div className="location-directory__brand-links">{locationBrands.map(brand => <BrandLink key={brand.slug} locale={locale} slug={brand.slug} translate="no">{brand.name}</BrandLink>)}</div>
-            <a className="location-directory__phone" href={location.phone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{location.phone.display}</a>
+            <a className="location-directory__phone" href={locationPhone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{locationPhone.display}</a>
           </>
         ) : (
           <dl className="location-directory__brand-lines">{locationBrands.map(brand => {
@@ -25,7 +28,7 @@ export function LocationContact({ location, brands, locale }: { location: Locati
             return <div key={brand.slug}><dt><BrandLink locale={locale} slug={brand.slug} translate="no">{brand.name}</BrandLink></dt><dd><a className="location-directory__phone" href={phone.href}><span className="sr-only">{ui.location.call[locale]}: </span>{phone.display}</a></dd></div>;
           })}</dl>
         )}
-        {!location.phone && locationBrands.length === 0 && <a className="location-directory__phone" href={contact.phone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{contact.phone.display}</a>}
+        {!locationPhone && locationBrands.length === 0 && <a className="location-directory__phone" href={contact.phone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{contact.phone.display}</a>}
         {location.email && <a className="location-directory__email" href={`mailto:${location.email}`}>{location.email}</a>}
       </div>
       <div className="location-directory__hours">

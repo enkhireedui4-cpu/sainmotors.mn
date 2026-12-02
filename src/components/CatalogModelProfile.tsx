@@ -10,10 +10,10 @@ import { bestuneB70Profile } from "@/content/bestune-b70";
 import { bestuneNatProfile } from "@/content/bestune-nat";
 import { bestuneT90Profile } from "@/content/bestune-t90";
 import { bestuneT99Profile } from "@/content/bestune-t99";
-import { brandCatalogueModels, brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
+import { brandCatalogueModels, brochureDocuments, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import { localePath, type Locale } from "@/lib/i18n";
-import { brandHref, pageHref } from "@/lib/routes";
+import { brandHref, pageHref, showroomHref } from "@/lib/routes";
 import { brandLinkLabel } from "@/lib/brand-sites";
 import { pageMetadata } from "@/lib/seo";
 import "@/app/[lang]/brochures/brochures.css";
@@ -54,8 +54,8 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const phone = brandPhone(brand);
   const brandCatalogue = brandCatalogueModels(brand.slug).length ? localePath(lang, `brands/${brand.slug}`) : undefined;
   const brandSite = brandCatalogue ?? brandHref(lang, brand.slug);
-  const destination = brand.location ? pageHref(lang, "locations") + "#" + brand.location : pageHref(lang, "locations");
-  const opensPdf = Boolean(brochureDocuments[id]);
+  const destination = showroomHref(lang, brand.location, brand.slug);
+  const pdfHref = brochureDocuments[id];
   const specs = model.specifications;
   const crumbs = brandCatalogue
     ? [{ href: pageHref(lang, "brands"), label: ui.nav.brands[lang] }, { href: brandCatalogue, label: brand.name }]
@@ -104,11 +104,9 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
           <a className="brochure-model__phone" href={phone.href}>{phone.display}</a>
           <Link className="brochure-model-link" href={destination}>{copy.showroom}</Link>
           {brandSite && <a className="brochure-model-link" href={brandSite}>{brandCatalogue ? labels.view : brandLinkLabel(lang, brand.slug)}</a>}
-          <a className="button button--primary" href={catalogBrochureHref(lang, id)} target={opensPdf ? "_blank" : undefined}
-            rel={opensPdf ? "noopener" : undefined}>
-            {copy.viewBrochure}
-            {opensPdf && <span aria-hidden="true">↗</span>}
-          </a>
+          {pdfHref && <a className="button button--primary" href={pdfHref} target="_blank" rel="noopener">
+            {copy.pdfBrochure}<span aria-hidden="true">↗</span>
+          </a>}
         </div>
       </section>
       {gallerySection}

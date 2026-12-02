@@ -90,7 +90,7 @@ export function BestuneT77Support({ locale, showroom, brochure, phoneHref }: {
           <h2 id="t77-drive-heading">{mn ? "T77-г жолоодож үзэх" : "Take the T77 for a drive"}</h2>
           <p>{mn ? "Сансар шоурумын зөвлөхтэй холбогдож туршилтын жолоодлогын цаг тохироорой." : "Contact the Sansar showroom team to arrange a test drive."}</p>
           <div className="actions">
-            <a href="#t77-enquiry" className="button button--primary">{mn ? "Хүсэлт илгээх" : "Request a test drive"}<Icon name="arrowRight" size={17} /></a>
+            <a href="#t77-enquiry-test-drive" className="button button--primary">{mn ? "Хүсэлт илгээх" : "Request a test drive"}<Icon name="arrowRight" size={17} /></a>
             <a href={phoneHref} className="text-link">{mn ? "Утсаар лавлах" : "Call the showroom"}<Icon name="phone" size={17} /></a>
           </div>
         </div>

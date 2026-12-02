@@ -22,6 +22,9 @@ export default async function ServicesPage({ params }: Props) {
   const locale = (await params).lang as Locale;
   const page = pages.services;
   const team = page.team.value[locale];
+  const shortcuts = locale === "mn"
+    ? [["sales", "Шинэ автомашин"], ["financing", "Санхүүжилт"], ["after-sales", "Баталгаа"], ["repair", "Засвар, сэлбэг"]]
+    : [["sales", "New vehicles"], ["financing", "Financing"], ["after-sales", "Warranty"], ["repair", "Repairs and parts"]];
 
   return (
     <div className="services-design-page">
@@ -37,6 +40,11 @@ export default async function ServicesPage({ params }: Props) {
       </PageBand>
 
       <div className="services-page">
+        <nav className="container services-jump" aria-label={locale === "mn" ? "Үйлчилгээний төрлүүд" : "Find a service"}>
+          <ul role="list">
+            {shortcuts.map(([id, label]) => <li key={id}><a href={`#service-${id}`}>{label}</a></li>)}
+          </ul>
+        </nav>
         <section className="container services-section" aria-label={ui.nav.services[locale]}>
           <ServiceList locale={locale} headingLevel="h2" />
           <p className="services-page__note">{ui.services.others[locale]}</p>

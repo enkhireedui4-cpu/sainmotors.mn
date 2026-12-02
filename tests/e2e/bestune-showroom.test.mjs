@@ -67,7 +67,7 @@ test("the Bestune brand page lists every model with its photo, specs and links",
       await page.waitForURL(`**/${locale}/brands/bestune/`);
       const hero = page.getByRole("region", { name: /^FAW BESTUNE/ });
       const browse = hero.locator('a[href="#bestune-models"]');
-      const showroom = hero.locator(`a[href="/${locale}/locations/#sansar"]`);
+      const showroom = hero.locator(`a[href="/${locale}/locations/?brand=bestune#sansar"]`);
       assert.equal(await hero.getByRole("heading", { level: 1, name: /^FAW BESTUNE/ }).count(), 1);
       const nav = page.getByRole("navigation", { name: locale === "mn" ? "BESTUNE загварууд" : "BESTUNE models" });
       assert.deepEqual(await nav.getByRole("list").getByRole("link").allTextContents(), names);
@@ -142,7 +142,7 @@ test("T77 opens from the showroom in both languages with local specifications an
       assert.equal(await profile.locator('nav a[aria-current="page"]').textContent(), "T77");
       assert.deepEqual(await profile.locator("#t77-specifications dd").allTextContents(), ["1.5T", "2WD", "Luxury"]);
       assert.equal(await profile.locator('#t77-specifications a[href="/brochures/bestune-t77/brochure.pdf"]').getAttribute("target"), "_blank");
-      assert.equal(await profile.locator(".vehicle-pricing .button").getAttribute("href"), "#t77-enquiry");
+      assert.equal(await profile.locator(".vehicle-pricing .button").getAttribute("href"), "#t77-enquiry-quote");
       assert.equal(await profile.locator('.vehicle-pricing a[href="tel:+97672998855"]').count(), 1);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const film = profile.locator("video");

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getBrands, getLocation, services, ui } from "@/content";
 import { enquiryHref } from "@/lib/enquiries";
-import { pageHref } from "@/lib/routes";
+import { pageHref, showroomHref } from "@/lib/routes";
 import { Icon } from "./Icon";
 import type { Locale } from "@/lib/i18n";
 import { draftAttr } from "@/lib/content-status";
@@ -23,7 +23,7 @@ export function ServiceList({ locale, headingLevel = "h3" }: { locale: Locale; h
         const { intent, label } = actions[service.id];
         const actionHref = service.id === "sales" ? pageHref(locale, "brochures") : enquiryHref(locale, intent);
         return (
-          <li key={service.id} id={`service-${service.id}`} className="service" data-status={draftAttr(service)}>
+          <li key={service.id} id={`service-${service.id}`} className="service" tabIndex={-1} data-status={draftAttr(service)}>
             <Heading className="service__title">{service.title[locale]}</Heading>
             <div className="service__detail">
               <p>{service.body[locale]}</p>
@@ -43,13 +43,10 @@ export function ServiceList({ locale, headingLevel = "h3" }: { locale: Locale; h
                 </div>
                 <div>
                   <dt>{ui.services.where[locale]}</dt>
-                  <dd>{service.locations ? service.locations.map((id, index) => (
-                    <span key={id}>
-                      {index > 0 && ", "}
-                      <Link className="service__place" href={`${pageHref(locale, "locations")}#${id}`} prefetch={false}>
-                        {getLocation(id).name[locale]}
-                      </Link>
-                    </span>
+                  <dd className="service__places">{service.locations ? service.locations.map(id => (
+                    <Link key={id} className="service__place" href={showroomHref(locale, id)} prefetch={false}>
+                      {getLocation(id).name[locale]}
+                    </Link>
                   )) : ui.services.atShowroom[locale]}</dd>
                 </div>
               </dl>

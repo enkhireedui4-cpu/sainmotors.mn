@@ -56,10 +56,10 @@ export function BestuneT77Page({ brand, model, locale, showroom, gallery }: {
   return <article data-bestune-t77 className={profile.page}>
     <BestuneModelNavigation brand={brand} modelId={model.id} locale={locale} showroom={showroom} />
     <BestuneModelHero brand={brand} modelName={model.name} slug="t77" locale={locale} description={copy.intro}
-      specsId="t77-specifications" cover={{ ...t77Poster, alt: brand.name + " " + model.name }}
+      specsId="t77-specifications" testDriveHref="#t77-enquiry-test-drive" cover={{ ...t77Poster, alt: brand.name + " " + model.name }}
       film={{ src: "/bestune-t77/film.mp4", width: 1280, height: 720, label: copy.film }}
       highlights={facts.flatMap(({ label, value }) => value ? [{ label, number: value }] : [])} />
-    <VehiclePricing locale={locale} phone={phone} enquiryHref="#t77-enquiry" />
+    <VehiclePricing locale={locale} phone={phone} enquiryHref="#t77-enquiry-quote" />
     <nav className={styles.sectionNav} aria-label={locale === "mn" ? "T77 хуудасны хэсгүүд" : "T77 page sections"}>
       <div className="container">{copy.sections.map(([id, label]) => <a key={id} href={"#t77-" + id}>{label}</a>)}</div>
     </nav>

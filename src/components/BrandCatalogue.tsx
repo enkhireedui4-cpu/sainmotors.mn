@@ -20,7 +20,6 @@ export function BrandCatalogue({ brand, locale }: { brand: InternalBrand; locale
     models: brandCatalogueModels(brand.slug).map(model => ({
       ...catalogCard(locale, model),
       photo: catalogueModelPhoto(model),
-      specification: [model.specifications?.engine, model.specifications?.drive].filter(Boolean).join(" · "),
     })),
   };
 

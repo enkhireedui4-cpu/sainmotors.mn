@@ -10,7 +10,9 @@ test('contact links preserve the relevant phone and location across language and
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
     page.setDefaultTimeout(5000);
     await page.goto(base + '/en/brands/byd/');
-    await page.locator('[data-brand-actions] a').filter({ hasText: 'Ask about a test drive' }).click();
+    const faq = page.getByRole('region', { name: 'BYD frequently asked questions' });
+    await faq.getByText('How do I request a test drive?', { exact: true }).click();
+    await faq.getByRole('link', { name: 'Request a test drive', exact: true }).click();
     await page.waitForURL('**/en/contact/?intent=test-drive&brand=byd#enquiry-heading');
     const route = page.locator('[data-enquiry-contact]');
     await route.waitFor();
@@ -30,7 +32,8 @@ test('contact links preserve the relevant phone and location across language and
     await page.waitForURL('**/en/contact/?intent=service&brand=byd#enquiry-heading');
     await route.waitFor();
     assert.equal(await route.locator('a[href="https://maps.app.goo.gl/BkpbhfBnyKxKoxyM8"]').count(), 1);
-    assert.equal(await page.locator('#enquiry-brand, #enquiry-intent').count(), 0);
+    assert.equal(await page.locator('#feedback-showroom').inputValue(), 'byd-4s');
+    assert.equal(await page.locator('.feedback-form__context').textContent(), await route.locator('h2').textContent());
   } finally { await browser.close(); }
 });
 
@@ -58,7 +61,7 @@ test('catalogue shows every brand without JavaScript and ignores retired filters
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     await staticPage.goto(`${base}/mn/brands/`);
     assert.equal(await staticPage.locator('.discovery-card').count(), 11);
-    assert.equal(await staticPage.locator('.discovery-card a').count(), 10);
+    assert.equal(await staticPage.locator('.discovery-card > a[href]').count(), 11);
     const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/en/brands/?q=no-such-model`);
     assert.equal(await page.locator('.discovery-card:visible').count(), 11);

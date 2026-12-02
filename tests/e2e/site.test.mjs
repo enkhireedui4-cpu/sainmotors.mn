@@ -81,7 +81,7 @@ test("ready brand pages show model imagery and keep sales channels",async()=>{
    assert.equal(await profile.getByRole("link", {name:"Sain Motors Instagram"}).getAttribute("href"), "https://www.instagram.com/sainmotors.mn/");
   } else if (brand === "bestune") {
    const lineup = page.locator('[data-brand-catalogue="bestune"]');
-   assert.equal(await page.locator("h1").textContent(),"FAW BESTUNE");
+   assert.equal(await page.getByRole("heading", {level:1, name:/^FAW BESTUNE\s+\S/}).count(),1);
    assert.equal(await lineup.locator("[data-model] img").count(),5);
    assert.equal(await lineup.locator('[data-model] a[href*="/brands/bestune/"]').count(),5);
   } else {
