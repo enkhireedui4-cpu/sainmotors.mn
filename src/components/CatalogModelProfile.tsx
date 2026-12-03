@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BestuneT77Page, t77Poster } from "@/components/BestuneT77Page";
 import { BestuneSuvProfile } from "@/components/BestuneSuvProfile";
 import { PageBand } from "@/components/PageBand";
+import { SoueastModelProfile } from "@/components/SoueastModelProfile";
 import { brandPhone, getBrand, ui } from "@/content";
 import type { BestuneSuvData } from "@/content/bestune-suv";
 import { bestuneB70Profile } from "@/content/bestune-b70";
@@ -12,6 +13,7 @@ import { bestuneT90Profile } from "@/content/bestune-t90";
 import { bestuneT99Profile } from "@/content/bestune-t99";
 import { brandCatalogueModels, brochureDocuments, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
+import { soueastModels } from "@/content/soueast-models";
 import { localePath, type Locale } from "@/lib/i18n";
 import { brandHref, pageHref, showroomHref } from "@/lib/routes";
 import { brandLinkLabel } from "@/lib/brand-sites";
@@ -36,19 +38,32 @@ function getPageData(id: string) {
 export function catalogModelMetadata(lang: Locale, id: string): Metadata {
   const { title, model, photo } = getPageData(id);
   const profile = bestuneProfiles[id];
-  const image = id === "bestune-t77" ? t77Poster : profile?.photos.hero ?? photo;
+  const soueast = soueastModels[id];
+  const image = id === "bestune-t77" ? t77Poster : soueast?.hero ?? profile?.photos.hero ?? photo;
   return pageMetadata({
     locale: lang,
     path: catalogModelPath(id),
     title: [title, model.trim].filter(Boolean).join(" "),
-    description: profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
-    image: image && { ...image, alt: title },
+    description: soueast?.intro[lang] ?? profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
+    image: image && { ...image, alt: soueast?.hero.alt[lang] ?? title },
   });
 }
 
 export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) {
   const { model, brand, title, photo, gallery } = getPageData(id);
+  const soueast = soueastModels[id];
+  if (soueast) return <SoueastModelProfile id={id} model={soueast} brand={brand} locale={lang} />;
   const copy = catalogCopy[lang];
+  const galleryPhotos = gallery.length > 0 && <ul role="list">
+    {gallery.map((image, index) => (
+      <li key={image.src}>
+        <a href={image.src} target="_blank" rel="noopener">
+          <img src={image.src} width={image.width} height={image.height}
+            alt={title + " · " + copy.photo(index + 1)} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>;
   const labels = brandCatalogueCopy[lang];
   const index = pageHref(lang, "brochures");
   const phone = brandPhone(brand);
@@ -60,18 +75,9 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const crumbs = brandCatalogue
     ? [{ href: pageHref(lang, "brands"), label: ui.nav.brands[lang] }, { href: brandCatalogue, label: brand.name }]
     : [{ href: index, label: ui.nav.brochures[lang] }];
-  const gallerySection = gallery.length > 0 && <section className="container brochure-gallery" aria-labelledby="model-gallery">
+  const gallerySection = galleryPhotos && <section className="container brochure-gallery" aria-labelledby="model-gallery">
     <h2 id="model-gallery">{copy.gallery}</h2>
-    <ul role="list">
-      {gallery.map((image, index) => (
-        <li key={image.src}>
-          <a href={image.src} target="_blank" rel="noopener">
-            <img src={image.src} width={image.width} height={image.height}
-              alt={title + " · " + copy.photo(index + 1)} loading="lazy" decoding="async" />
-          </a>
-        </li>
-      ))}
-    </ul>
+    {galleryPhotos}
   </section>;
 
   if (id === "bestune-t77") return <BestuneT77Page brand={brand} model={model} locale={lang} showroom={destination} gallery={gallery} />;

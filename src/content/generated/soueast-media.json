@@ -1,0 +1,1539 @@
+{
+  "s06": {
+    "hero": {
+      "src": "/soueast-models/s06/source/Hero_d501ff2663.webp",
+      "width": 3024,
+      "height": 1700,
+      "alt": {
+        "mn": "S06 · Гаднаас харсан зураг",
+        "en": "S06 · Exterior view"
+      }
+    },
+    "logo": {
+      "src": "/soueast-models/s06/source/image_51_30c5620af9.png",
+      "width": 606,
+      "height": 248,
+      "alt": {
+        "mn": "S06 · Загварын тэмдэг",
+        "en": "S06 · Model wordmark"
+      }
+    },
+    "dimensionViews": [
+      {
+        "name": {
+          "mn": "Хажуу талаас",
+          "en": "Side view"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/1_4062729ace.webp",
+          "width": 955,
+          "height": 438,
+          "alt": {
+            "mn": "S06 · Хажуу талаас",
+            "en": "S06 · Side view"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд талаас",
+          "en": "Front view"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/2_ea650dc776.webp",
+          "width": 955,
+          "height": 438,
+          "alt": {
+            "mn": "S06 · Урд талаас",
+            "en": "S06 · Front view"
+          }
+        }
+      }
+    ],
+    "exterior": [
+      {
+        "name": {
+          "mn": "Гадна төрх",
+          "en": "Exterior"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/image_1512x620_11zon_c30e0a1333.webp",
+          "width": 1512,
+          "height": 620,
+          "alt": {
+            "mn": "S06 · Гадна төрх",
+            "en": "S06 · Exterior"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Обуд",
+          "en": "Alloy wheel"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/20_Inch_Wheel_Hub_2350993196.webp",
+          "width": 2088,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Обуд",
+            "en": "S06 · Alloy wheel"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хажуугийн толь",
+          "en": "Side mirror"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Electronic_Adjustment_Rearview_Mirror_567542bdd1.webp",
+          "width": 1900,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Хажуугийн толь",
+            "en": "S06 · Side mirror"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын LED гэрэл",
+          "en": "LED tail lights"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/LED_Connected_Tail_Lights_d15f5b38b2.webp",
+          "width": 2088,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Арын LED гэрэл",
+            "en": "S06 · LED tail lights"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд LED гэрэл",
+          "en": "LED headlights"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/LED_Head_Lights_656000dd67.webp",
+          "width": 2088,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Урд LED гэрэл",
+            "en": "S06 · LED headlights"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд нүүр",
+          "en": "Front grille"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Roaring_Tiger_Front_Face_58f971a629.webp",
+          "width": 2088,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Урд нүүр",
+            "en": "S06 · Front grille"
+          }
+        }
+      }
+    ],
+    "interior": [
+      {
+        "name": {
+          "mn": "Салоны ерөнхий төрх",
+          "en": "Cabin overview"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/cockpit_cfac4cef6a.webp",
+          "width": 3024,
+          "height": 1617,
+          "alt": {
+            "mn": "S06 · Салоны ерөнхий төрх",
+            "en": "S06 · Cabin overview"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Төв дэлгэц",
+          "en": "Centre display"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/15_6_Inch_Central_Console_Screen_41f90845cd.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Төв дэлгэц",
+            "en": "S06 · Centre display"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Агааржуулалтын удирдлага",
+          "en": "Climate controls"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Dual_zone_Automatic_AC_b9918f325b.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Агааржуулалтын удирдлага",
+            "en": "S06 · Climate controls"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд суудлын тохируулга",
+          "en": "Front seat controls"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Electronic_Adjustment_for_Front_Seats_8e0bb7cb67.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Урд суудлын тохируулга",
+            "en": "S06 · Front seat controls"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Утасны холболт",
+          "en": "Phone integration"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Apple_Car_Play_and_Android_Auto_83c90e0f3c.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Утасны холболт",
+            "en": "S06 · Phone integration"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Утасны сануулга",
+          "en": "Phone reminder"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Mobile_Phone_Forgotten_Reminder_af223d1bbd.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Утасны сануулга",
+            "en": "S06 · Phone reminder"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Мультимедиа процессор",
+          "en": "Multimedia processor"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Qualcomm_Snapdragon_8155_Chip_bf4a0f8556.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Мультимедиа процессор",
+            "en": "S06 · Multimedia processor"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хадгалах зай",
+          "en": "Storage"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/32_Storage_Compartments_86e57398d8.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Хадгалах зай",
+            "en": "S06 · Storage"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Салоны гэрэлтүүлэг",
+          "en": "Ambient lighting"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Customized_Colored_Ambient_Lighting_97494de8ab.webp",
+          "width": 2089,
+          "height": 660,
+          "alt": {
+            "mn": "S06 · Салоны гэрэлтүүлэг",
+            "en": "S06 · Ambient lighting"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Утасгүй цэнэглэгч",
+          "en": "Wireless charger"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/50_W_Wireless_Fast_Charging_6a8f3d5d84.webp",
+          "width": 780,
+          "height": 480,
+          "alt": {
+            "mn": "S06 · Утасгүй цэнэглэгч",
+            "en": "S06 · Wireless charger"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Голын хайрцаг",
+          "en": "Centre compartment"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Cooling_And_Warming_Armrest_Box_87d78343d1.webp",
+          "width": 780,
+          "height": 480,
+          "alt": {
+            "mn": "S06 · Голын хайрцаг",
+            "en": "S06 · Centre compartment"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Аудио систем",
+          "en": "Audio system"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/SONY_8_Speakers_5d9fb2f758.webp",
+          "width": 780,
+          "height": 480,
+          "alt": {
+            "mn": "S06 · Аудио систем",
+            "en": "S06 · Audio system"
+          }
+        }
+      }
+    ],
+    "performancePhotos": [
+      {
+        "name": {
+          "mn": "Зам дээрх S06",
+          "en": "S06 on the road"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Performance_445cbf212d.webp",
+          "width": 3024,
+          "height": 1617,
+          "alt": {
+            "mn": "S06 · Зам дээрх S06",
+            "en": "S06 · S06 on the road"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Жолоодлогын удирдлага",
+          "en": "Driving controls"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/Perf_269ef6bc46.webp",
+          "width": 780,
+          "height": 480,
+          "alt": {
+            "mn": "S06 · Жолоодлогын удирдлага",
+            "en": "S06 · Driving controls"
+          }
+        }
+      }
+    ],
+    "safetyPhotos": [
+      {
+        "name": {
+          "mn": "Их гэрлийн туслах",
+          "en": "High-beam assist"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/HMA_c46d451d11.jpg",
+          "width": 2928,
+          "height": 1719,
+          "alt": {
+            "mn": "S06 · Их гэрлийн туслах",
+            "en": "S06 · High-beam assist"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хурд ба зай барих туслах",
+          "en": "Cruise assist"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/ICA_56871cd812.jpg",
+          "width": 2928,
+          "height": 1719,
+          "alt": {
+            "mn": "S06 · Хурд ба зай барих туслах",
+            "en": "S06 · Cruise assist"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Эгнээ солих дохио",
+          "en": "Lane-change warning"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/LCW_9c6700cfce.jpg",
+          "width": 2928,
+          "height": 1719,
+          "alt": {
+            "mn": "S06 · Эгнээ солих дохио",
+            "en": "S06 · Lane-change warning"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Эгнээ барих туслах",
+          "en": "Lane-keeping assist"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/LKA_448e5e8558.jpg",
+          "width": 2928,
+          "height": 1719,
+          "alt": {
+            "mn": "S06 · Эгнээ барих туслах",
+            "en": "S06 · Lane-keeping assist"
+          }
+        }
+      }
+    ],
+    "gallery": [
+      {
+        "name": {
+          "mn": "Зураг 1",
+          "en": "Photo 1"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_1_1eed5e766a.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 1",
+            "en": "S06 · Photo 1"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 2",
+          "en": "Photo 2"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_2_785dd6c2ab.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 2",
+            "en": "S06 · Photo 2"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 3",
+          "en": "Photo 3"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_3_d7c91055d9.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 3",
+            "en": "S06 · Photo 3"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 4",
+          "en": "Photo 4"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_4_b6824a7154.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 4",
+            "en": "S06 · Photo 4"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 5",
+          "en": "Photo 5"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_5_a9c33b6a6f.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 5",
+            "en": "S06 · Photo 5"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 6",
+          "en": "Photo 6"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_6_1833ed7fc3.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 6",
+            "en": "S06 · Photo 6"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 7",
+          "en": "Photo 7"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_7_fe913c6fcd.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 7",
+            "en": "S06 · Photo 7"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 8",
+          "en": "Photo 8"
+        },
+        "image": {
+          "src": "/soueast-models/s06/source/gal_8_9f361b8b6a.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S06 · Зураг 8",
+            "en": "S06 · Photo 8"
+          }
+        }
+      }
+    ],
+    "films": [],
+    "configurator": "https://nmesis.up.railway.app/Soueast/Soueasts06/"
+  },
+  "s07": {
+    "hero": {
+      "src": "/soueast-models/s07/source/s07-hero-pVORozrY.jpg",
+      "width": 1920,
+      "height": 1080,
+      "alt": {
+        "mn": "S07 · Гаднаас харсан зураг",
+        "en": "S07 · Exterior view"
+      }
+    },
+    "logo": null,
+    "dimensionViews": [
+      {
+        "name": {
+          "mn": "Хэмжээсийн зураг",
+          "en": "Dimensions diagram"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-dimensions-D2T-k6V4.png",
+          "width": 1920,
+          "height": 629,
+          "alt": {
+            "mn": "S07 · Хэмжээсийн зураг",
+            "en": "S07 · Dimensions diagram"
+          }
+        }
+      }
+    ],
+    "exterior": [
+      {
+        "name": {
+          "mn": "Гадна төрх",
+          "en": "Exterior"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-showcase-new-lX7hJ8qV.jpg",
+          "width": 1920,
+          "height": 1078,
+          "alt": {
+            "mn": "S07 · Гадна төрх",
+            "en": "S07 · Exterior"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Гадаах зураг",
+          "en": "Outdoor view"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-cta-bg-D84I21V7.jpg",
+          "width": 1920,
+          "height": 1078,
+          "alt": {
+            "mn": "S07 · Гадаах зураг",
+            "en": "S07 · Outdoor view"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хотын зам дээр",
+          "en": "On a city street"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/DSC07591(1).jpg",
+          "width": 8640,
+          "height": 5760,
+          "alt": {
+            "mn": "S07 · Хотын зам дээр",
+            "en": "S07 · On a city street"
+          }
+        }
+      }
+    ],
+    "interior": [
+      {
+        "name": {
+          "mn": "Хос дэлгэц",
+          "en": "Dual displays"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-dual-screen-CaWpxU_G.png",
+          "width": 1920,
+          "height": 1080,
+          "alt": {
+            "mn": "S07 · Хос дэлгэц",
+            "en": "S07 · Dual displays"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Панорам дээвэр",
+          "en": "Panoramic roof"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-sunroof-CCAvZZe4.png",
+          "width": 1920,
+          "height": 1080,
+          "alt": {
+            "mn": "S07 · Панорам дээвэр",
+            "en": "S07 · Panoramic roof"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Аудио систем",
+          "en": "Audio system"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-sony-speaker-new-BmDXTdf-.jpg",
+          "width": 1920,
+          "height": 1080,
+          "alt": {
+            "mn": "S07 · Аудио систем",
+            "en": "S07 · Audio system"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Утасгүй цэнэглэгч",
+          "en": "Wireless charger"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-wireless-charging-new-DPrP2s7n.jpg",
+          "width": 1920,
+          "height": 1080,
+          "alt": {
+            "mn": "S07 · Утасгүй цэнэглэгч",
+            "en": "S07 · Wireless charger"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын суудал ба тээшний зай",
+          "en": "Rear seating and luggage space"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-cargo-space-BAG-aEwk.jpg",
+          "width": 1920,
+          "height": 1280,
+          "alt": {
+            "mn": "S07 · Арын суудал ба тээшний зай",
+            "en": "S07 · Rear seating and luggage space"
+          }
+        }
+      }
+    ],
+    "performancePhotos": [],
+    "safetyPhotos": [
+      {
+        "name": {
+          "mn": "Жолоодлогын туслах систем",
+          "en": "Driver assistance"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-adas-Bcri7pCk.jpg",
+          "width": 1479,
+          "height": 868,
+          "alt": {
+            "mn": "S07 · Жолоодлогын туслах систем",
+            "en": "S07 · Driver assistance"
+          }
+        }
+      }
+    ],
+    "gallery": [
+      {
+        "name": {
+          "mn": "Зураг 1",
+          "en": "Photo 1"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-showcase-new-lX7hJ8qV.jpg",
+          "width": 1920,
+          "height": 1078,
+          "alt": {
+            "mn": "S07 · Зураг 1",
+            "en": "S07 · Photo 1"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 2",
+          "en": "Photo 2"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/DSC07591(1).jpg",
+          "width": 8640,
+          "height": 5760,
+          "alt": {
+            "mn": "S07 · Зураг 2",
+            "en": "S07 · Photo 2"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 3",
+          "en": "Photo 3"
+        },
+        "image": {
+          "src": "/soueast-models/s07/source/s07-cta-bg-D84I21V7.jpg",
+          "width": 1920,
+          "height": 1078,
+          "alt": {
+            "mn": "S07 · Зураг 3",
+            "en": "S07 · Photo 3"
+          }
+        }
+      }
+    ],
+    "films": [
+      {
+        "src": "/soueast-models/s07/source/S07-NEGRO-360.mp4",
+        "name": {
+          "mn": "Хар өнгө",
+          "en": "Black"
+        },
+        "poster": "/soueast-models/s07/s07-black-poster.webp"
+      },
+      {
+        "src": "/soueast-models/s07/source/S07-GRIS-360.mp4",
+        "name": {
+          "mn": "Саарал өнгө",
+          "en": "Grey"
+        },
+        "poster": "/soueast-models/s07/s07-grey-poster.webp"
+      },
+      {
+        "src": "/soueast-models/s07/source/S07-BLANCO-360.mp4",
+        "name": {
+          "mn": "Цагаан өнгө",
+          "en": "White"
+        },
+        "poster": "/soueast-models/s07/s07-white-poster.webp"
+      }
+    ],
+    "configurator": null
+  },
+  "s08": {
+    "hero": {
+      "src": "/soueast-models/s08/source/1767718850874_S08_DM_Scenario_04_1_11zon_f59ec8ab15.webp",
+      "width": 3024,
+      "height": 1700,
+      "alt": {
+        "mn": "S08 · Гаднаас харсан зураг",
+        "en": "S08 · Exterior view"
+      }
+    },
+    "logo": {
+      "src": "/soueast-models/s08/source/S08_DM_logo_grey_1_109e0a89a4.png",
+      "width": 383,
+      "height": 156,
+      "alt": {
+        "mn": "S08 · Загварын тэмдэг",
+        "en": "S08 · Model wordmark"
+      }
+    },
+    "dimensionViews": [
+      {
+        "name": {
+          "mn": "Урд талаас",
+          "en": "Front view"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/car01_1_a93b155d9c.webp",
+          "width": 2257,
+          "height": 983,
+          "alt": {
+            "mn": "S08 · Урд талаас",
+            "en": "S08 · Front view"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хажуу талаас",
+          "en": "Side view"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/car02_1_11zon_70bed8754d.webp",
+          "width": 2257,
+          "height": 983,
+          "alt": {
+            "mn": "S08 · Хажуу талаас",
+            "en": "S08 · Side view"
+          }
+        }
+      }
+    ],
+    "exterior": [
+      {
+        "name": {
+          "mn": "Кузовын хэлбэр",
+          "en": "Body profile"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767718850561_S08_DM_Scenario_07_1_25843e94c6.webp",
+          "width": 1293,
+          "height": 441,
+          "alt": {
+            "mn": "S08 · Кузовын хэлбэр",
+            "en": "S08 · Body profile"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хэмжээ ба харьцаа",
+          "en": "Body proportions"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767718850695_S08_DM_Scenario_03_1_5e6a119c70.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Хэмжээ ба харьцаа",
+            "en": "S08 · Body proportions"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Панорам их гэрэл",
+          "en": "Panoramic headlights"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767718850825_S08_DM_Scenario_18_1_0057c72372.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Панорам их гэрэл",
+            "en": "S08 · Panoramic headlights"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Обуд",
+          "en": "Alloy wheel"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767718850922_S08_DM_Scenario_17_1_f57de6a8ad.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Обуд",
+            "en": "S08 · Alloy wheel"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын гэрэл",
+          "en": "Tail lights"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767718850904_S08_DM_Scenario_19_1_fa0f3c690d.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Арын гэрэл",
+            "en": "S08 · Tail lights"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Кузовын хажуу",
+          "en": "Side profile"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767716689125_S08_DM_Exterior_Azure_20_Grey_06_1_a184b46611.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Кузовын хажуу",
+            "en": "S08 · Side profile"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Цонхны хүрээ",
+          "en": "Window trim"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic01_01_07_1_cca88d6f28.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Цонхны хүрээ",
+            "en": "S08 · Window trim"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хаалганы бариул",
+          "en": "Door handles"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic01_01_08_1_2a43197498.webp",
+          "width": 1293,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Хаалганы бариул",
+            "en": "S08 · Door handles"
+          }
+        }
+      }
+    ],
+    "interior": [
+      {
+        "name": {
+          "mn": "Салоны ерөнхий төрх",
+          "en": "Cabin overview"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_1_4a6f18254c.webp",
+          "width": 1325,
+          "height": 543,
+          "alt": {
+            "mn": "S08 · Салоны ерөнхий төрх",
+            "en": "S08 · Cabin overview"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Жолоочийн хэсэг",
+          "en": "Cockpit"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1768265057190_S08_DM_Interior_03_1_761e6d0102.webp",
+          "width": 1293,
+          "height": 409,
+          "alt": {
+            "mn": "S08 · Жолоочийн хэсэг",
+            "en": "S08 · Cockpit"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Төв дэлгэц",
+          "en": "Centre display"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1770646701211_S08_DM_20_Scenario22_1_aaeb603e0e.webp",
+          "width": 1293,
+          "height": 409,
+          "alt": {
+            "mn": "S08 · Төв дэлгэц",
+            "en": "S08 · Centre display"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Мультимедиа процессор",
+          "en": "Multimedia processor"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_02_1_1_21f47b75fa.webp",
+          "width": 1293,
+          "height": 409,
+          "alt": {
+            "mn": "S08 · Мультимедиа процессор",
+            "en": "S08 · Multimedia processor"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд суудлын тохируулга",
+          "en": "Front seat adjustment"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_03_1_de06666e5c.webp",
+          "width": 1293,
+          "height": 409,
+          "alt": {
+            "mn": "S08 · Урд суудлын тохируулга",
+            "en": "S08 · Front seat adjustment"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Суудлын бүрээс",
+          "en": "Seat upholstery"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767719867761_S08_Selling_20_Points_12_1_857cbbbc64.webp",
+          "width": 1293,
+          "height": 409,
+          "alt": {
+            "mn": "S08 · Суудлын бүрээс",
+            "en": "S08 · Seat upholstery"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Утасгүй цэнэглэгч",
+          "en": "Wireless charging"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_05_1_2f92de7103.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Утасгүй цэнэглэгч",
+            "en": "S08 · Wireless charging"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Урд зорчигчийн суудлын удирдлага",
+          "en": "Front passenger seat controls"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_06_1_87d2288aa6.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Урд зорчигчийн суудлын удирдлага",
+            "en": "S08 · Front passenger seat controls"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Суудлын халаалт, агааржуулалт, массаж",
+          "en": "Seat heating, ventilation and massage"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_07_1_a03d34a072.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Суудлын халаалт, агааржуулалт, массаж",
+            "en": "S08 · Seat heating, ventilation and massage"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хэм тохируулдаг хайрцаг",
+          "en": "Temperature-controlled compartment"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_08_1_ca91a8b504.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Хэм тохируулдаг хайрцаг",
+            "en": "S08 · Temperature-controlled compartment"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хоёрдугаар эгнээ",
+          "en": "Second row"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_09_1_be8a98f656.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Хоёрдугаар эгнээ",
+            "en": "S08 · Second row"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Аудио систем",
+          "en": "Audio system"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_10_1_1e59c7b475.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Аудио систем",
+            "en": "S08 · Audio system"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын эвхдэг ширээ",
+          "en": "Rear fold-out table"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_11_1_83915e6fbf.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Арын эвхдэг ширээ",
+            "en": "S08 · Rear fold-out table"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын агааржуулалтын нүх",
+          "en": "Rear air vents"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_12_1_d4b2ef5f19.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Арын агааржуулалтын нүх",
+            "en": "S08 · Rear air vents"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Суудлын тохиргооны товч",
+          "en": "Seat adjustment controls"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_13_1_11zon_4aa47ef4bc.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Суудлын тохиргооны товч",
+            "en": "S08 · Seat adjustment controls"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Салоны зохион байгуулалт",
+          "en": "Cabin configurations"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_14_1_bc06844a21.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Салоны зохион байгуулалт",
+            "en": "S08 · Cabin configurations"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Гуравдугаар эгнээний тохируулга",
+          "en": "Third-row adjustment"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_15_1_3b222b12e8.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Гуравдугаар эгнээний тохируулга",
+            "en": "S08 · Third-row adjustment"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Суудлын горим",
+          "en": "Seat modes"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_01_16_1_89c5ea10c4.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Суудлын горим",
+            "en": "S08 · Seat modes"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Амрах горим",
+          "en": "Lounge layout"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/p_1_1_ddc6e337d6.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Амрах горим",
+            "en": "S08 · Lounge layout"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хэвтэх горим",
+          "en": "Flat-bed layout"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/p_2_1_9f5ac6ca21.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Хэвтэх горим",
+            "en": "S08 · Flat-bed layout"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Аяллын горим",
+          "en": "Travel layout"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/p_3_1_11zon_562fa4d3b0.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Аяллын горим",
+            "en": "S08 · Travel layout"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Жолоочийн амрах горим",
+          "en": "Driver rest layout"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/p_4_1_84a753a879.webp",
+          "width": 1393,
+          "height": 440,
+          "alt": {
+            "mn": "S08 · Жолоочийн амрах горим",
+            "en": "S08 · Driver rest layout"
+          }
+        }
+      }
+    ],
+    "performancePhotos": [
+      {
+        "name": {
+          "mn": "Зам дээрх S08 DM",
+          "en": "S08 DM on the road"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic03_1_11zon_25abeb20dc.webp",
+          "width": 1325,
+          "height": 720,
+          "alt": {
+            "mn": "S08 · Зам дээрх S08 DM",
+            "en": "S08 · S08 DM on the road"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хайбрид хөтлөгч",
+          "en": "Hybrid drivetrain"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/1767719867203_S08_Selling_20_Points_05_1_b4acf764b6.webp",
+          "width": 780,
+          "height": 480,
+          "alt": {
+            "mn": "S08 · Хайбрид хөтлөгч",
+            "en": "S08 · Hybrid drivetrain"
+          }
+        }
+      }
+    ],
+    "safetyPhotos": [
+      {
+        "name": {
+          "mn": "Аюулгүйн дэр",
+          "en": "Airbags"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_02_04_1_2d73f26f79.webp",
+          "width": 368,
+          "height": 215,
+          "alt": {
+            "mn": "S08 · Аюулгүйн дэр",
+            "en": "S08 · Airbags"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Хүүхдийн түгжээ",
+          "en": "Child lock"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_02_02_1_9e6f0bb38c.webp",
+          "width": 368,
+          "height": 215,
+          "alt": {
+            "mn": "S08 · Хүүхдийн түгжээ",
+            "en": "S08 · Child lock"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Арын суудлын хамгаалалт",
+          "en": "Rear seat protection"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/pic02_02_03_1_39266bf06c.webp",
+          "width": 368,
+          "height": 215,
+          "alt": {
+            "mn": "S08 · Арын суудлын хамгаалалт",
+            "en": "S08 · Rear seat protection"
+          }
+        }
+      }
+    ],
+    "gallery": [
+      {
+        "name": {
+          "mn": "Зураг 1",
+          "en": "Photo 1"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img1_1_b7223c0ef9.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 1",
+            "en": "S08 · Photo 1"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 2",
+          "en": "Photo 2"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img2_1_75f44c28ad.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 2",
+            "en": "S08 · Photo 2"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 3",
+          "en": "Photo 3"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img4_1_e8513d072c.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 3",
+            "en": "S08 · Photo 3"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 4",
+          "en": "Photo 4"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img5_1_df5f354804.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 4",
+            "en": "S08 · Photo 4"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 5",
+          "en": "Photo 5"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img6_1_b8775f596a.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 5",
+            "en": "S08 · Photo 5"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 6",
+          "en": "Photo 6"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img7_1_b8a883d1fd.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 6",
+            "en": "S08 · Photo 6"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 7",
+          "en": "Photo 7"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img8_1_11zon_bdb9e5f1f8.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 7",
+            "en": "S08 · Photo 7"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 8",
+          "en": "Photo 8"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img9_1_11zon_84112ff285.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 8",
+            "en": "S08 · Photo 8"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 9",
+          "en": "Photo 9"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img11_1_5fd48db293.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 9",
+            "en": "S08 · Photo 9"
+          }
+        }
+      },
+      {
+        "name": {
+          "mn": "Зураг 10",
+          "en": "Photo 10"
+        },
+        "image": {
+          "src": "/soueast-models/s08/source/img10_1_11zon_42f91b9e2e.webp",
+          "width": 1171,
+          "height": 683,
+          "alt": {
+            "mn": "S08 · Зураг 10",
+            "en": "S08 · Photo 10"
+          }
+        }
+      }
+    ],
+    "films": [
+      {
+        "src": "/soueast-models/s08/source/10_MB_38017ec786.mp4",
+        "name": {
+          "mn": "S08 DM танилцуулга",
+          "en": "S08 DM film"
+        },
+        "poster": "/soueast-models/s08/source/1767718850874_S08_DM_Scenario_04_1_11zon_f59ec8ab15.webp"
+      }
+    ],
+    "configurator": "https://nmesis.up.railway.app/Soueast/Soueasts08dm/"
+  }
+}

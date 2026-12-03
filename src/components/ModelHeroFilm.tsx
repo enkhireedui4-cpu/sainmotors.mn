@@ -4,8 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
-export function BestuneModelFilm({ label, locale, className, src, poster, width, height }: {
+export function ModelHeroFilm({ label, locale, className, src, poster, width, height, autoplayOnMobile = false }: {
   label: string; locale: Locale; className: string; src: string; poster: string; width: number; height: number;
+  autoplayOnMobile?: boolean;
 }) {
   const id = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -18,13 +19,15 @@ export function BestuneModelFilm({ label, locale, className, src, poster, width,
   useEffect(() => {
     const video = videoRef.current;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const desktopMotion = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    if (!video || connection?.saveData || !desktopMotion.matches) return;
+    const playbackPreference = window.matchMedia(autoplayOnMobile
+      ? "(prefers-reduced-motion: no-preference)"
+      : "(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    if (!video || connection?.saveData || !playbackPreference.matches) return;
 
     let visible = false;
     let resume = true;
     const sync = () => {
-      if (!visible || document.hidden || !desktopMotion.matches) {
+      if (!visible || document.hidden || !playbackPreference.matches) {
         if (!video.paused) {
           resume = true;
           video.pause();
@@ -39,16 +42,16 @@ export function BestuneModelFilm({ label, locale, className, src, poster, width,
       sync();
     }, { threshold: .2 });
     observer.observe(video);
-    desktopMotion.addEventListener("change", sync);
+    playbackPreference.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
 
     return () => {
       observer.disconnect();
-      desktopMotion.removeEventListener("change", sync);
+      playbackPreference.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, []);
+  }, [autoplayOnMobile]);
 
   function togglePlayback() {
     const video = videoRef.current;

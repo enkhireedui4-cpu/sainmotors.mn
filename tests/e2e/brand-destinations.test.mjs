@@ -132,14 +132,14 @@ test("brand catalogues lead to localized model details and back to the brand", a
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       const card = lineup.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "S06", exact: true }) });
       assert.equal(await card.locator('a[href="/brochures/soueast-s06/brochure.pdf"][target="_blank"]').count(), 1);
-      const model = `/${locale}/brochures/models/soueast-s06/`;
+      const model = `/${locale}/brands/soueast/s06/`;
       await card.locator("a.brochure-model-link").click();
       await page.waitForURL(base + model);
-      assert.equal(await page.locator("h1").textContent(), "SOUEAST S06");
-      assert.deepEqual(await page.locator(".brochure-model__specs dd").allTextContents(), ["1.5T", "FWD"]);
+      assert.equal(await page.getByRole("heading", { level: 1, name: "SOUEAST S06" }).count(), 1);
+      assert.match(await page.locator('#soueast-s06-specifications').innerText(), /1\.5T/);
       const other = locale === "mn" ? "en" : "mn";
-      assert.equal(await page.locator(`.site-header__inner > .lang-switch a[lang=${other}]`).getAttribute("href"), `/${other}/brochures/models/soueast-s06/`);
-      const back = page.locator(`.page-band__crumbs a[href="/${locale}/brands/soueast/"]`);
+      assert.equal(await page.locator(`.site-header__inner > .lang-switch a[lang=${other}]`).getAttribute("href"), `/${other}/brands/soueast/s06/`);
+      const back = page.locator(`article[data-model="soueast-s06"] header a[href="/${locale}/brands/soueast/"]`);
       await back.click();
       await page.waitForURL(directory + "soueast/");
       await page.close();
@@ -208,7 +208,11 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
           cards.map(card => [card.dataset.model, card.querySelector(".brochure-model-link")?.getAttribute("href"),
             card.querySelector("img")?.getAttribute("src")]));
         assert.equal(modelPaths.length, brand.cards);
-        for (const [id, href] of modelPaths) assert.equal(href, `/${locale}/brochures/models/${id}/`);
+        for (const [id, href] of modelPaths) {
+          assert.equal(href, brand.slug === "soueast"
+            ? `/${locale}/brands/soueast/${id.slice("soueast-".length)}/`
+            : `/${locale}/brochures/models/${id}/`);
+        }
         assert.ok(await lineup.locator(".brochure-grid").evaluateAll(grids =>
           grids.every(grid => grid.querySelectorAll("img").length === 0 || grid.querySelectorAll("img").length === grid.children.length)));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
@@ -228,6 +232,14 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
           await lineup.locator(`[data-model="${id}"] .brochure-model-link`).press("Enter");
           await page.waitForURL(destination);
           assert.equal(await page.locator("main h1").count(), 1);
+          if (brand.slug === "soueast") {
+            const profile = page.locator(`article[data-model="${id}"]`);
+            assert.equal(await profile.locator(`header a[href="${showroom}"]`).count(), 1);
+            assert.equal(await profile.locator(`header a[href="/${locale}/brands/soueast/"]`).count(), 1);
+            assert.ok(await profile.locator(`a[href="/brochures/${id}/brochure.pdf"][target="_blank"]`).count());
+            await page.goto(path + "#brand-models");
+            continue;
+          }
           const summary = page.locator(".brochure-model");
           const image = summary.locator(".brochure-model__photo img");
           if (photo) assert.equal(await image.evaluate(async img => { await img.decode(); return img.getAttribute("src"); }), photo);

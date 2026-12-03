@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
-import { BestuneModelFilm } from "./BestuneModelFilm";
+import { ModelHeroFilm } from "./ModelHeroFilm";
 import { BrandMark } from "./BrandMark";
 import { Icon } from "./Icon";
 import shared from "./bestune-t77.module.css";
@@ -52,7 +52,7 @@ export function BestuneModelHero({ brand, modelName, slug, locale, description, 
           </a>
         </div>
       </div>
-      {film ? <BestuneModelFilm {...film} poster={cover.src} locale={locale} className={`${shared.film} ${styles.modelFilm}`} />
+      {film ? <ModelHeroFilm {...film} poster={cover.src} locale={locale} className={`${shared.film} ${styles.modelFilm}`} />
         : <Image src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} className={styles.cover} fetchPriority="high" />}
       <dl className={styles.highlight}>
         {highlights.map(({ label, number, unit }) =>

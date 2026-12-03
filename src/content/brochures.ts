@@ -123,6 +123,7 @@ export function catalogModelPath(id: string) {
   if (id === "aito-m7") return "brands/aito/7";
   if (id === "aito-m9") return "brands/aito/9";
   if (id.startsWith("bestune-")) return "brands/bestune/" + id.slice("bestune-".length);
+  if (id.startsWith("soueast-")) return "brands/soueast/" + id.slice("soueast-".length);
   return "brochures/models/" + id;
 }
 

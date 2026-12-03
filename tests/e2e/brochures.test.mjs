@@ -109,7 +109,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const s08Details = page.locator('#catalog-soueast + ul .brochure-card').filter({
         has: page.getByRole("heading", { name: "S08", exact: true }),
       }).locator('a.brochure-model-link');
-      assert.equal(await s08Details.getAttribute("href"), `/${locale}/brochures/models/soueast-s08/`);
+      assert.equal(await s08Details.getAttribute("href"), `/${locale}/brands/soueast/s08/`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), mobile ? 390 : 1440);
       if (mobile) {
         assert.equal(await page.locator(".brochure-filters__options").evaluate(element =>
@@ -156,9 +156,11 @@ test("catalogue navigation, brand filters and all card destinations work in both
       await page.waitForSelector('.brochure-filters button[aria-pressed="true"]:text-is("SOUEAST")');
       const s07 = cards.filter({ has: page.getByRole("heading", { name: "S07", exact: true }) });
       await s07.getByRole("heading", { name: "S07", exact: true }).click();
-      await page.waitForURL("**/brochures/models/soueast-s07/");
-      assert.deepEqual((await gallery.evaluateAll(links => links.map(link => link.pathname))).slice(0, 2),
-        ["001", "002"].map(number => "/brochure-galleries/soueast-s07/" + number + ".webp"));
+      await page.waitForURL("**/brands/soueast/s07/");
+      const s07Gallery = page.locator('#soueast-s07-gallery button[aria-haspopup="dialog"] img');
+      const s07Images = await s07Gallery.evaluateAll(images => images.map(image => decodeURIComponent(new URL(image.src).pathname)));
+      assert.equal(s07Images.length, 3);
+      assert.ok(s07Images.every(source => source.startsWith("/soueast-models/s07/source/")));
 
       await page.goto(base + "/" + locale + "/brochures/?brand=jetour");
       await page.waitForSelector('.brochure-filters button[aria-pressed="true"]:text-is("JETOUR")');
