@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brandPhone, ui } from "@/content";
-import { brochureDocuments, catalogModelPath } from "@/content/brochures";
+import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
 import type { Model212 } from "@/content/terrain-212";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -40,7 +40,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const text = copy[locale];
   const slug = model.slug;
   const isLongwind = slug === "longwind";
-  const brochure = brochureDocuments[id];
+  const brochure = brochureDocuments[id] && catalogBrochureHref(locale, id);
   const brandPath = localePath(locale, "brands/212");
   const showroom = showroomHref(locale, brand.location, "212");
   const phone = brandPhone(brand);

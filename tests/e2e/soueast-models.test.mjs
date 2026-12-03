@@ -89,7 +89,7 @@ test("SOUEAST model profiles live under Brands and use local images, specificati
         const specs = profile.locator(`#${id}-specifications`);
         assert.ok(await specs.locator("tbody tr").count() >= 8);
         const brochure = `/brochures/${id}/brochure.pdf`;
-        assert.ok(await profile.locator(`a[href="${brochure}"]`).count());
+        assert.ok(await profile.locator(`a[href="/${locale}/brochures/${id}/"]`).count());
         assert.equal((await page.request.head(base + brochure)).headers()["content-type"], "application/pdf");
         await profile.locator(`a[href="#${id}-enquiry-test-drive"]`).first().click();
         const enquiry = profile.locator(`#${id}-enquiry`);

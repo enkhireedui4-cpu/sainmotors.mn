@@ -122,7 +122,7 @@ test("R8 selectors change the photographic content and details in both languages
     assert.equal(await specs.locator('.r8-brochure-pages img').count(), 2);
     assert.equal(await specs.locator('img[src="/rely-r8/specifications.webp"]').count(), 0);
     const pdf = specs.locator('.r8-specifications__links a[target="_blank"]');
-    assert.equal(await pdf.getAttribute("href"), "/rely-r8/RELY-R8-brochure.pdf");
+    assert.equal(await pdf.getAttribute("href"), `/${locale}/brochures/rely-r8/`);
     if (locale === "en") {
       const response = await page.request.get(`${BASE}/rely-r8/RELY-R8-brochure.pdf`, { headers: { Range: "bytes=0-7" } });
       assert.equal(response.status(), 206);

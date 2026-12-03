@@ -41,9 +41,8 @@ test("AITO 7 is reachable from the catalogue and offers localised colour, techno
       }
       const specs = page.locator("#aito-7-specifications");
       assert.match(await specs.locator("table").innerText(), /1,150\s+1,050[\s\S]+268\s+442[\s\S]+7\.8\s+4\.8/);
-      const pdf = await specs.locator(".button").getAttribute("href");
-      assert.equal(pdf, "/brochures/aito-m7/brochure.pdf");
-      assert.equal((await page.request.head(base + pdf)).headers()["content-type"], "application/pdf");
+      assert.equal(await specs.locator(".button").getAttribute("href"), `/${locale}/brochures/aito-m7/`);
+      assert.equal((await page.request.head(base + "/brochures/aito-m7/brochure.pdf")).headers()["content-type"], "application/pdf");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       const legacy = await page.request.get(`${base}/${locale}/brochures/models/aito-m7/index.html?ref=test`, { maxRedirects: 0 });
       assert.equal(legacy.status(), 301);

@@ -36,11 +36,9 @@ export const catalogModels: readonly CatalogModel[] = [
   ...bydModels.map(({ id, name, details }) => ({ id: "byd-" + id, brand: "byd", name, details })),
   {
     id: "chery-tiggo-4", brand: "chery", name: "TIGGO 4", trim: "Luxury", officialModel: "tiggo-4",
-    overview: { mn: "1.5L CVT болон 1.5T 6DCT хөдөлгүүр, хурдны хайрцгийн сонголттой.", en: "Available in 1.5L CVT and 1.5T 6DCT engine and transmission configurations." },
   },
   {
     id: "chery-tiggo-7", brand: "chery", name: "TIGGO 7", trim: "Luxury", officialModel: "tiggo-7",
-    overview: { mn: "12.3 инчийн хос дэлгэц, панорам дээвэр, агаар ионжуулагчтай.", en: "Dual 12.3-inch screens, a panoramic roof and a cabin air ioniser." },
   },
   { id: "jetour-t2", brand: "jetour", name: "T2", trim: "Luxury", officialModel: "t2" },
   { id: "jetour-t1", brand: "jetour", name: "T1", trim: "Comfort", officialModel: "t1" },
@@ -144,6 +142,7 @@ export function brandCatalogueModels(slug: string) {
 }
 
 export function hasCatalogModelPage(model: CatalogModel) {
+  if (model.brand === "chery") return false;
   return Boolean(catalogGalleries[model.id]?.length) || hasLocalCatalogueDetails(model);
 }
 
@@ -171,12 +170,12 @@ export function catalogCard(locale: Locale, model: CatalogModel) {
     trim: model.trim,
     photo: verifiedCataloguePhoto(model),
     specification: [power, model.specifications?.drive].filter(Boolean).join(" · "),
-    pdfHref: brochureDocuments[model.id],
+    brochureHref: brochureDocuments[model.id] ? catalogBrochureHref(locale, model.id) : undefined,
     href: localHref ?? manufacturerHref ?? enquiryHref(locale, "sales", model.brand),
     action: localHref ? "model" as const : manufacturerHref ? "manufacturer" as const : "sales" as const,
   };
 }
 
 export function catalogBrochureHref(locale: Locale, id: string) {
-  return brochureDocuments[id] ?? localePath(locale, brochurePath(id));
+  return localePath(locale, brochurePath(id));
 }

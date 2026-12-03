@@ -23,7 +23,7 @@ test("NAT PRO uses the Bestune model layout with local EV specs and all five lis
       assert.match(await specs.innerText(), /425\s*(км|km)/);
       assert.match(await specs.innerText(), /120\s*(кВт|kW)/);
       assert.match(await specs.innerText(), /20–80%/);
-      assert.equal(await specs.locator('a[href="/brochures/bestune-nat/brochure.pdf"]').count(), 1);
+      assert.equal(await specs.locator(`a[href="/${locale}/brochures/bestune-nat/"]`).count(), 1);
       assert.doesNotMatch(await profile.innerText(), /Rwf|Kigali|23,000,000/);
       const gallery = profile.locator("#nat-gallery");
       assert.deepEqual(await gallery.locator("li img").evaluateAll(async images => {
@@ -100,7 +100,7 @@ test("the Bestune brand page lists every model with its photo, specs and links",
       assert.deepEqual(await cards.locator("a[href]").evaluateAll(links => links.map(link => link.pathname)),
         ["t77", "t90", "t99", "b70", "nat"].flatMap(id => [
           `/${locale}/brands/bestune/${id}/`,
-          `/brochures/bestune-${id}/brochure.pdf`,
+          `/${locale}/brochures/bestune-${id}/`,
         ]));
       assert.equal(await cards.locator('a[target="_blank"]').count(), names.length);
       assert.ok(await cards.locator(".brochure-card__cta, .brochure-card__pdf").evaluateAll(actions =>
@@ -149,7 +149,7 @@ test("T77 opens from the showroom in both languages with local specifications an
         `/${otherLocale}/brands/bestune/t77/`);
       assert.equal(await profile.locator('nav a[aria-current="page"]').textContent(), "T77");
       assert.deepEqual(await profile.locator("#t77-specifications dd").allTextContents(), ["1.5T", "2WD", "Luxury"]);
-      assert.equal(await profile.locator('#t77-specifications a[href="/brochures/bestune-t77/brochure.pdf"]').getAttribute("target"), "_blank");
+      assert.equal(await profile.locator(`#t77-specifications a[href="/${locale}/brochures/bestune-t77/"]`).getAttribute("target"), "_blank");
       assert.equal(await profile.locator(".vehicle-pricing .button").getAttribute("href"), "#t77-enquiry-quote");
       assert.equal(await profile.locator('.vehicle-pricing a[href="tel:+97672998855"]').count(), 1);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -244,7 +244,7 @@ test("T90 uses the Mongolian T90 specifications in both layouts and routes a tes
       assert.deepEqual(await specs.locator("thead th").allTextContents(),
         [locale === "mn" ? "Тоноглол" : "Equipment", "Luxury", "Honorable"]);
       assert.equal(await specs.getByRole("link", { name: locale === "mn" ? "Брошур үзэх" : "View brochure" }).getAttribute("href"),
-        "/brochures/bestune-t90/brochure.pdf");
+        `/${locale}/brochures/bestune-t90/`);
       assert.equal(await specs.locator("details").count(), 0);
       assert.doesNotMatch(await profile.innerText(), /Итали|Italian|FAWCAR/);
       const gallery = profile.locator("#t90-gallery");
@@ -313,7 +313,7 @@ test("B70 opens in both languages with local YX and ZX equipment and interactive
       assert.deepEqual(await specs.locator("thead th").allTextContents(), [locale === "mn" ? "Тоноглол" : "Equipment", "YX", "ZX"]);
       assert.deepEqual(await specs.getByRole("row", { name: /360°/ }).locator("td").allTextContents(),
         ["—", locale === "mn" ? "Бий" : "Included"]);
-      assert.equal(await specs.locator('a[href="/brochures/bestune-b70/brochure.pdf"]').count(), 1);
+      assert.equal(await specs.locator(`a[href="/${locale}/brochures/bestune-b70/"]`).count(), 1);
       assert.doesNotMatch(await profile.innerText(), /€|₮|Kngloo/);
 
       await profile.locator('nav a[href="#b70-colours"]').click();

@@ -37,7 +37,7 @@ export const catalogCopy = {
     sections: "Каталогийн цэс",
     faqTitle: "Түгээмэл асуулт",
     faq: [
-      ["Брошурыг яаж үзэх вэ?", "«PDF брошур» холбоосоор файл шинэ табд нээгдэнэ. Тэндээс файлаа хадгалж болно."],
+      ["Брошурыг яаж үзэх вэ?", "«PDF брошур» дээр дарахад ачааллын хувь шинэ табд гарна. Бэлэн болмогц PDF автоматаар нээгдэнэ."],
       ["Брошур эсвэл загварын мэдээлэл нэмэгдээгүй бол яах вэ?", "Бэлэн танилцуулгыг загварын картаас үзнэ. Мэдээлэл хүлээгдэж буй загварыг «Борлуулалтаас лавлах» холбоосоор тухайн брэндийн багаас асуугаарай."],
       ["Загварын хувилбарыг яаж ялгах вэ?", "Luxury, Comfort, Longwind зэрэг хувилбарын нэрийг загварын нэрийн доороос харна."],
     ],
@@ -71,7 +71,7 @@ export const catalogCopy = {
     sections: "Catalogue navigation",
     faqTitle: "FAQs",
     faq: [
-      ["How do I view a brochure?", "Select “PDF brochure” to open the file in a new tab, where you can save a copy."],
+      ["How do I view a brochure?", "Select “PDF brochure” to see loading progress in a new tab. The PDF opens automatically when it’s ready."],
       ["What if a brochure or model details are missing?", "Open the model card for available details. If the model details are pending, select “Contact sales” to reach the team for that brand."],
       ["How do I tell trims apart?", "Trim names such as Luxury, Comfort and Longwind appear below the model name."],
     ],

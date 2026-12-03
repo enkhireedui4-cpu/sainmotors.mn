@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brandPhone } from "@/content";
-import { brochureDocuments } from "@/content/brochures";
+import { brochureDocuments, catalogBrochureHref } from "@/content/brochures";
 import type { RiddaraModel } from "@/content/riddara-models";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -34,7 +34,7 @@ function ModelPhoto({ photo, locale, priority = false }: { photo: RiddaraModel["
 
 export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; model: RiddaraModel; brand: Brand; locale: Locale }) {
   const labels = copy[locale];
-  const pdf = brochureDocuments[id];
+  const pdf = brochureDocuments[id] && catalogBrochureHref(locale, id);
   const phone = brandPhone(brand);
   const brandPath = localePath(locale, "brands/riddara");
   const enquiryId = `${id}-enquiry`;

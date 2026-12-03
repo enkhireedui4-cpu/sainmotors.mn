@@ -5,6 +5,44 @@ import { chromium } from "playwright-core";
 const base = process.env.BASE_URL ?? "http://localhost:3200";
 const executablePath = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
+test("brochure reader shows byte progress and opens the PDF in the same tab", async () => {
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.addInitScript(() => {
+      const fetchDocument = window.fetch.bind(window);
+      window.fetch = async (input, options) => {
+        if (new URL(input, location.href).pathname !== "/brochures/chery-tiggo-4/brochure.pdf") {
+          return fetchDocument(input, options);
+        }
+        return new Response(new ReadableStream({
+          start(controller) {
+            window.sendFirstPageBytes = () => controller.enqueue(new Uint8Array(25));
+            window.finishBrochureTransfer = () => {
+              controller.enqueue(new Uint8Array(75));
+              controller.close();
+            };
+          },
+        }), { headers: { "Content-Type": "application/pdf", "Content-Length": "100" } });
+      };
+    });
+    await page.goto(base + "/mn/brochures/chery-tiggo-4/");
+    assert.equal(await page.locator(".page-band").count(), 0);
+    assert.equal(await page.locator(".site-header").isVisible(), false);
+    await page.locator("progress[value='1']").waitFor();
+    await page.waitForFunction(() => typeof window.sendFirstPageBytes === "function");
+    await page.evaluate(() => window.sendFirstPageBytes());
+    await page.locator("progress[value='25']").waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    const opened = page.waitForURL(url => url.protocol === "blob:");
+    await page.evaluate(() => window.finishBrochureTransfer());
+    await opened;
+    assert.equal(await page.evaluate(() => document.contentType), "application/pdf");
+  } finally {
+    await browser.close();
+  }
+});
+
 test("catalogue navigation, brand filters and all card destinations work in both languages", async () => {
   const browser = await chromium.launch({ executablePath, headless: true });
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -60,13 +98,14 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.equal(await page.locator('#catalog-rely + ul .brochure-model-link').getAttribute("href"), "/" + locale + "/brands/rely/");
       const brand212 = page.locator('#catalog-212 + ul');
       assert.deepEqual(await brand212.locator("h4").allTextContents(), ["212", "212", "Adventurer", "T01", "Pickup", "Highland"]);
-      assert.equal(await brand212.locator('a[target="_blank"][href="/brochures/212-longwind/brochure.pdf"]').count(), 2);
-      assert.equal(await brand212.locator('a[target="_blank"][href="/brochures/212-adventurer/brochure.pdf"]').count(), 1);
+      assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-standard/"]`).count(), 1);
+      assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-full/"]`).count(), 1);
+      assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-adventurer/"]`).count(), 1);
       const pickup = brand212.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "Pickup", exact: true }) });
-      const pickupPdf = pickup.locator('a[target="_blank"][href="/brochures/212-pickup-diesel/brochure.pdf"]');
+      const pickupPdf = pickup.locator(`a[target="_blank"][href="/${locale}/brochures/212-pickup-diesel/"]`);
       assert.equal(await pickupPdf.count(), 1);
       assert.equal(await pickupPdf.getAttribute("download"), null);
-      const pickupResponse = await page.request.head(base + await pickupPdf.getAttribute("href"));
+      const pickupResponse = await page.request.head(base + "/brochures/212-pickup-diesel/brochure.pdf");
       assert.equal(pickupResponse.status(), 200);
       assert.match(pickupResponse.headers()["content-type"], /application\/pdf/);
       assert.deepEqual(await page.locator("#catalog-bestune + ul h4").allTextContents(), ["T77", "T90", "T99", "B70", "NAT PRO"]);
@@ -74,12 +113,14 @@ test("catalogue navigation, brand filters and all card destinations work in both
         ["jetour", ["t2", "t1", "x50", "t1-phev", "t2-phev", "g700", "x70-plus", "x1"]],
         ["soueast", ["s06", "s07", "s08"]],
         ["bestune", ["t77", "t90", "t99", "b70", "nat"]],
-        ["212", ["longwind", "longwind", "adventurer", "pickup-diesel", "highland"]],
+        ["212", ["standard", "full", "adventurer", "pickup-diesel", "highland"]],
       ]) {
         const urls = await page.locator(`#catalog-${brand} + ul a.brochure-card__pdf[target="_blank"]`).evaluateAll(links =>
           links.map(link => link.pathname));
-        assert.deepEqual(urls, models.map(id => `/brochures/${brand}-${id}/brochure.pdf`));
-        for (const url of new Set(urls)) {
+        assert.deepEqual(urls, models.map(id => `/${locale}/brochures/${brand}-${id}/`));
+        const pdfs = models.map(id => brand === "212" && ["standard", "full"].includes(id) ? "longwind" : id);
+        for (const id of new Set(pdfs)) {
+          const url = `/brochures/${brand}-${id}/brochure.pdf`;
           const response = await page.request.get(base + url, { headers: { Range: "bytes=0-4" } });
           assert.equal(response.status(), 206, url);
           assert.match(response.headers()["content-type"], /application\/pdf/, url);
@@ -101,7 +142,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
       ]) {
         const urls = await page.locator(`#catalog-${brand} + ul a.brochure-card__pdf[target="_blank"]`).evaluateAll(links =>
           links.map(link => link.pathname));
-        assert.deepEqual(urls, models.map(id => "/brochures/" + id + "/brochure.pdf"));
+        assert.deepEqual(urls, models.map(id => `/${locale}/brochures/${id}/`));
       }
       const s100 = cards.filter({ has: page.getByRole("heading", { name: "S100", exact: true }) });
       assert.equal(await s100.locator("img").getAttribute("src"), "/brochure-vehicles/cutouts/maxus-s100.webp");
@@ -132,8 +173,8 @@ test("catalogue navigation, brand filters and all card destinations work in both
       const brochure = tiggo.locator(".brochure-card__pdf");
       const brochureLabel = mobile ? "PDF брошур" : "PDF brochure";
       assert.match(await brochure.getAttribute("aria-label"), new RegExp("^" + brochureLabel + " · "));
-      assert.equal(await tiggo.locator(".brochure-card__cta").textContent(), mobile ? "Загвар үзэх" : "View model");
-      const pdf = await brochure.getAttribute("href");
+      assert.equal(await tiggo.locator(".brochure-card__cta").textContent(), mobile ? "Брэндийн сайтад үзэх" : "View on brand site");
+      const pdf = "/brochures/chery-tiggo-4/brochure.pdf";
       const response = await page.request.head(base + pdf);
       assert.equal(response.status(), 200);
       assert.match(response.headers()["content-type"], /application\/pdf/);
@@ -141,16 +182,15 @@ test("catalogue navigation, brand filters and all card destinations work in both
       assert.equal(await brochure.getAttribute("target"), "_blank");
       assert.equal(await brochure.getAttribute("download"), null);
       const [viewer] = await Promise.all([page.waitForEvent("popup"), brochure.click()]);
-      await viewer.waitForURL(base + pdf);
+      await viewer.waitForURL(url => url.protocol === "blob:" || url.pathname === pdf);
+      assert.equal(await viewer.evaluate(() => document.contentType), "application/pdf");
       await viewer.close();
-      assert.equal(await tiggo.locator(".brochure-model-link").getAttribute("href"), `/${locale}/brochures/models/chery-tiggo-4/`);
-      await tiggo.locator(".brochure-model-link .brochure-card__media").click();
-      await page.waitForURL("**/brochures/models/chery-tiggo-4/");
-      assert.ok(await page.locator(".brochure-model__phone").getAttribute("href"));
-      const gallery = page.locator(".brochure-gallery a");
-      assert.equal(await gallery.count(), 12);
-      const photo = await gallery.first().getAttribute("href");
-      assert.match((await page.request.head(base + photo)).headers()["content-type"], /image\/webp/);
+      const cheryModelPath = mobile ? "" : "en/";
+      assert.equal(await tiggo.locator(".brochure-model-link").getAttribute("href"), `https://chery.mn/${cheryModelPath}models/tiggo-4`);
+      const legacy = await page.request.get(`${base}/${locale}/brochures/models/chery-tiggo-4/`);
+      const legacyHtml = await legacy.text();
+      assert.ok(legacyHtml.includes(`0;url=https://chery.mn/${cheryModelPath}models/tiggo-4`));
+      assert.ok(!legacyHtml.includes('class="brochure-gallery"'));
 
       await page.goto(base + "/" + locale + "/brochures/?brand=soueast");
       await page.waitForSelector('.brochure-filters button[aria-pressed="true"]:text-is("SOUEAST")');

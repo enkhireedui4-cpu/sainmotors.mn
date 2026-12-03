@@ -97,7 +97,7 @@ test("212 specifications present model data without source comparisons", async (
       assert.match(dieselSpecs, /4WD/);
       assert.doesNotMatch(dieselText, sourceNotes);
       assert.doesNotMatch(dieselText, /2\.0T|415 (?:N·m|Н·м)/);
-      assert.equal(await diesel.locator('a[href$="/212-t01-diesel/brochure.pdf"]').count(), 0);
+      assert.equal(await diesel.locator(`a[href="/${lang}/brochures/212-t01-diesel/"][target="_blank"]`).count(), 0);
 
       await page.goto(`${base}/${lang}/brands/212/highland/`);
       const highland = page.locator('article[data-212-model="highland"]');

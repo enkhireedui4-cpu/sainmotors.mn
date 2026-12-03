@@ -226,6 +226,8 @@
   text-underline-offset: .24em;
 }
 .brochure-card__pdf:hover { color: var(--sm-red-hover); }
+.brochure-card__pdf svg:first-child { color: var(--sm-red); }
+.brochure-card__pdf svg:last-child { margin-inline-start: auto; }
 .brochure-card :is(.brochure-card__main,.brochure-card__pdf):focus-visible { outline-offset: -3px; }
 .brochure-model-link,
 .brochure-back {
@@ -301,6 +303,7 @@
 
 .brochure-reader__pending { padding-top: clamp(2rem, 5vw, 4rem); }
 .brochure-reader__pending p { font-size: 1.125rem; }
+
 
 .brochure-model {
   display: grid;

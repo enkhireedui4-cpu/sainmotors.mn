@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { brandPhone, ui } from "@/content";
 import type { AitoFeature, AitoFeatureOptions, AitoFilm, AitoPhoto, AitoSpecification } from "@/content/aito";
-import { brochureDocuments } from "@/content/brochures";
+import { brochureDocuments, catalogBrochureHref } from "@/content/brochures";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
@@ -64,7 +64,7 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
   const brandPath = localePath(locale, "brands/aito");
   const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
-  const brochure = brochureDocuments[model.brochureId];
+  const brochure = brochureDocuments[model.brochureId] && catalogBrochureHref(locale, model.brochureId);
   const specificationColumns = model.specificationColumns ?? ["RWD", "AWD"];
   const drive = "#" + id + "-enquiry-test-drive";
   const information = "#" + id + "-enquiry-information";

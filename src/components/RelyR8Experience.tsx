@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
 import { r8Content, type R8Feature } from "@/content/rely-r8";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { TestDriveForm } from "./TestDriveForm";
 import "@/app/rely-r8.css";
 
@@ -143,7 +143,7 @@ export function RelyR8Experience({ locale, children, pricing }: { locale: Locale
     </section>
     <dialog ref={specifications} id="r8-specifications" className="r8-specifications r8-dialog" aria-labelledby="r8-specifications-heading">
       <div className="r8-specifications__top"><h2 id="r8-specifications-heading">{copy.specifications}</h2><button type="button" className="r8-close" aria-label={copy.close} onClick={() => specifications.current?.close()}><span aria-hidden="true">×</span></button></div>
-      <div className="r8-specifications__body"><p>{copy.brochureNote}</p><div className="r8-specifications__links"><a href="/rely-r8/RELY-R8-brochure.pdf" target="_blank" rel="noopener">{copy.openPdf} ↗</a><a href="/rely-r8/RELY-R8-brochure.pdf" download="RELY-R8-brochure.pdf">{copy.download} ↓</a></div>
+      <div className="r8-specifications__body"><p>{copy.brochureNote}</p><div className="r8-specifications__links"><a href={localePath(locale, "brochures/rely-r8")} target="_blank" rel="noopener">{copy.openPdf} ↗</a><a href="/rely-r8/RELY-R8-brochure.pdf" download="RELY-R8-brochure.pdf">{copy.download} ↓</a></div>
         <div className="r8-brochure-pages">{[1, 2].map(page => <figure key={page}>
           <a href={`/rely-r8/RELY-R8-brochure.pdf#page=${page}`} target="_blank" rel="noopener" aria-label={`${copy.openPdf}: ${copy.page} ${page}`}>
             <img src={`/rely-r8/brochure-page-${page}.webp`} alt={`${copy.specifications} — ${copy.page} ${page}`} width="1800" height="2546" loading="lazy" />

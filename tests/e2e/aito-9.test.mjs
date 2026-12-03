@@ -49,7 +49,7 @@ test("AITO 9 opens from the bilingual catalogue and keeps the interior colour wh
       const specs = page.locator("#aito-9-specifications");
       assert.equal(await specs.getByRole("columnheader", { name: "REEV" }).count(), 1);
       assert.match(await specs.locator("table").innerText(), /1,210[\s\S]*496[\s\S]*4\.9/);
-      assert.equal(await specs.locator("a").getAttribute("href"), "/brochures/aito-m9/brochure.pdf");
+      assert.equal(await specs.locator("a").getAttribute("href"), `/${locale}/brochures/aito-m9/`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       const legacy = await page.request.get(base + "/" + locale + "/brochures/models/aito-m9/index.html?ref=legacy", { maxRedirects: 0 });
       assert.equal(legacy.status(), 301);

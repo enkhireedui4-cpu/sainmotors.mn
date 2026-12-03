@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { brandPhone, ui } from "@/content";
-import { brochureDocuments, catalogModelPath } from "@/content/brochures";
+import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
 import { soueastChapters } from "@/content/soueast-chapters";
 import type { SoueastModel, SoueastView } from "@/content/soueast-models";
 import type { Brand } from "@/content/types";
@@ -64,7 +64,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
   const brandPath = localePath(locale, "brands/soueast");
   const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
-  const brochure = brochureDocuments[id];
+  const brochure = brochureDocuments[id] && catalogBrochureHref(locale, id);
   const chapters = soueastChapters(model);
   const isS07 = model.name === "S07";
   const heroFilm = model.name === "S08" ? model.films[0] : undefined;

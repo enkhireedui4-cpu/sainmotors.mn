@@ -30,7 +30,7 @@ test("AITO 5 opens from the AITO catalogue and offers working model controls in 
         await section.locator(`img[src="/aito-5/${image}"]`).waitFor();
         assert.equal(await button.getAttribute("aria-pressed"), "true");
       }
-      assert.equal(await page.locator("#aito-5-specifications a[href='/brochures/aito-m5/brochure.pdf']").count(), 1);
+      assert.equal(await page.locator(`#aito-5-specifications a[href="/${locale}/brochures/aito-m5/"]`).count(), 1);
       assert.match(await page.locator("#aito-5-specifications table").innerText(), /1,210\s+1,130/);
       assert.equal(await page.locator("#aito-5-film video").getAttribute("preload"), "none");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

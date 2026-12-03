@@ -42,9 +42,9 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
                 </span>
               </div>
             </Link>
-            {model.pdfHref && <a className="brochure-card__pdf" href={model.pdfHref} target="_blank" rel="noopener"
+            {model.brochureHref && <a className="brochure-card__pdf" href={model.brochureHref} target="_blank" rel="noopener"
               aria-label={`${copy.pdfBrochure} · ${fullName}`} aria-describedby={pdfNote}>
-              <span>{copy.pdfBrochure}</span><Icon name="arrowUpRight" size={14} />
+              <Icon name="document" size={18} /><span>{copy.pdfBrochure}</span><Icon name="arrowUpRight" size={14} />
               <span id={pdfNote} className="sr-only">{copy.opensInNewTab}</span>
             </a>}
           </li>

@@ -13,7 +13,7 @@ import { bestuneB70Profile } from "@/content/bestune-b70";
 import { bestuneNatProfile } from "@/content/bestune-nat";
 import { bestuneT90Profile } from "@/content/bestune-t90";
 import { bestuneT99Profile } from "@/content/bestune-t99";
-import { brandCatalogueModels, brochureDocuments, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
+import { brandCatalogueModels, brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import { soueastModels } from "@/content/soueast-models";
 import { models212 } from "@/content/terrain-212";
@@ -80,7 +80,7 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const brandCatalogue = brandCatalogueModels(brand.slug).length ? localePath(lang, `brands/${brand.slug}`) : undefined;
   const brandSite = brandCatalogue ?? brandHref(lang, brand.slug);
   const destination = showroomHref(lang, brand.location, brand.slug);
-  const pdfHref = brochureDocuments[id];
+  const pdfHref = brochureDocuments[id] && catalogBrochureHref(lang, id);
   const specs = model.specifications;
   const crumbs = brandCatalogue
     ? [{ href: pageHref(lang, "brands"), label: ui.nav.brands[lang] }, { href: brandCatalogue, label: brand.name }]

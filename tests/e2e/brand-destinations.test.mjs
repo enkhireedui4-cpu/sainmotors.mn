@@ -131,7 +131,7 @@ test("brand catalogues lead to localized model details and back to the brand", a
       assert.equal(await lineup.locator(".brochure-card img").count(), 3);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       const card = lineup.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "S06", exact: true }) });
-      assert.equal(await card.locator('a[href="/brochures/soueast-s06/brochure.pdf"][target="_blank"]').count(), 1);
+      assert.equal(await card.locator(`a[href="/${locale}/brochures/soueast-s06/"][target="_blank"]`).count(), 1);
       const model = `/${locale}/brands/soueast/s06/`;
       await card.locator("a.brochure-model-link").click();
       await page.waitForURL(base + model);
@@ -227,7 +227,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
             await card.scrollIntoViewIfNeeded();
             assert.equal(await card.locator("img").evaluate(async img => { await img.decode(); return img.getAttribute("src"); }),
               `/brochure-vehicles/model-photos/${id}.webp`);
-            assert.equal(await card.locator(`a[href="/brochures/${id}/brochure.pdf"]`).count(), 1);
+            assert.equal(await card.locator(`a[href="/${locale}/brochures/${id}/"]`).count(), 1);
           }
         }
         for (const [id, href, photo] of modelPaths) {
@@ -241,7 +241,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
             const profile = page.locator("article[data-212-model]");
             assert.equal(await profile.locator(`header a[href="/${locale}/brands/212/"]`).count(), 1);
             assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 1);
-            assert.equal(await profile.locator('header a[href$="/brochure.pdf"]').count(), id === "212-t01-diesel" ? 0 : 1);
+            assert.equal(await profile.locator(`header a[href^="/${locale}/brochures/"][target="_blank"]`).count(), id === "212-t01-diesel" ? 0 : 1);
             await page.goto(path + "#brand-models");
             continue;
           }
@@ -249,7 +249,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
             const profile = page.locator(`article[data-model="${id}"]`);
             assert.equal(await profile.locator(`header a[href="${showroom}"]`).count(), 1);
             assert.equal(await profile.locator(`header a[href="/${locale}/brands/soueast/"]`).count(), 1);
-            assert.ok(await profile.locator(`a[href="/brochures/${id}/brochure.pdf"][target="_blank"]`).count());
+            assert.ok(await profile.locator(`a[href="/${locale}/brochures/${id}/"][target="_blank"]`).count());
             await page.goto(path + "#brand-models");
             continue;
           }
@@ -257,7 +257,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
             const profile = page.locator(`article[data-model="${id}"]`);
             assert.equal(await profile.locator(`header a[href="/${locale}/brands/riddara/"]`).count(), 1);
             assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 1);
-            assert.equal(await profile.locator(`a[href="/brochures/${id}/brochure.pdf"][target="_blank"]`).count(), 1);
+            assert.equal(await profile.locator(`a[href="/${locale}/brochures/${id}/"][target="_blank"]`).count(), 1);
             await page.goto(path + "#brand-models");
             continue;
           }
@@ -268,7 +268,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
           assert.equal(await summary.locator('a[href^="tel:"]').count(), 1);
           assert.equal(await summary.locator(`a[href="${showroom}"]`).count(), 1);
           assert.equal(await summary.locator(`a[href="/${locale}/brands/${brand.slug}/"]`).count(), 1);
-          assert.equal(await summary.locator('a[href$="/brochure.pdf"][target="_blank"]').count(),
+          assert.equal(await summary.locator(`a[href="/${locale}/brochures/${id}/"][target="_blank"]`).count(),
             ["maxus-s100-28d5", "212-t01-diesel"].includes(id) ? 0 : 1);
           if (id === "maxus-s100") {
             assert.deepEqual(await summary.locator(".brochure-model__specs dd").allTextContents(), ["1,798 cm³", "RWD"]);
