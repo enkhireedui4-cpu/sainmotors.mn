@@ -170,10 +170,13 @@ export const sitePhotos = {
   },
   /** Services page header. */
   servicesHeader: {
-    key: "service-team",
-    alt: { mn: "Засварын танхимаар алхаж буй сервисийн ажилтнууд", en: "Service staff walking through the workshop" },
+    key: "service-lift-hv",
+    alt: {
+      mn: "Техникч өргүүр дээрх автомашины доод хэсэгт ажиллаж байна",
+      en: "A technician working underneath a car on a lift",
+    },
     status: "sourced",
-    focus: "35% 50%",
+    focus: "55% 49%",
   },
   /** Services page: the technical team at work and in training. */
   serviceGallery: [
@@ -188,14 +191,14 @@ export const sitePhotos = {
       focus: "50% 55%",
     },
     {
-      key: "service-lift-hv",
-      label: { mn: "Өндөр хүчдэл", en: "High voltage" },
+      key: "service-team",
+      label: { mn: "Үйлчилгээний баг", en: "Service team" },
       alt: {
-        mn: "Хамгаалалтын малгай, бээлий өмссөн техникч өргүүр дээрх автомашины доор ажиллаж буй нь",
-        en: "A technician in a hard hat and insulated gloves working under a car on a lift",
+        mn: "Засварын танхимаар алхаж буй үйлчилгээний ажилтнууд",
+        en: "Service staff walking through the workshop",
       },
       status: "sourced",
-      focus: "55% 45%",
+      focus: "35% 50%",
     },
     {
       key: "service-battery-lift",

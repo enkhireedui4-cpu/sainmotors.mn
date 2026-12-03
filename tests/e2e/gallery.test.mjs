@@ -29,3 +29,47 @@ test("brand index presents all eleven logos as direct destinations without hover
  assert.ok(await page.locator("main a[href^=tel]").count()>0);
  }finally{await browser.close();}
 });
+
+test("dragging over a model photo keeps the viewer open without selecting the image", async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1505, height: 850 }, reducedMotion: "reduce" });
+    const galleries = [
+      { path: "riddara/rd6-4wd", trigger: '#riddara-rd6-4wd-gallery button[aria-haspopup="dialog"]' },
+      { path: "soueast/s06", trigger: '#soueast-s06-gallery button[aria-haspopup="dialog"]' },
+      { path: "bestune/t90", trigger: 'button[aria-label^="Enlarge photograph"]' },
+    ];
+    for (const { path, trigger } of galleries) {
+      await page.goto(`${base}/en/brands/${path}/`);
+      const opener = page.locator(trigger).first();
+      await opener.click();
+      const dialog = page.locator("dialog[open]");
+      const image = dialog.locator("img").first();
+      await image.evaluate(img => img.decode());
+      const original = await image.getAttribute("src");
+      const caption = await dialog.locator("p").boundingBox();
+      const photo = await image.boundingBox();
+
+      await page.mouse.move(caption.x + 6, caption.y + caption.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(photo.x + photo.width * .8, photo.y + photo.height * .8, { steps: 12 });
+      const selected = await image.evaluate(img => {
+        const selection = window.getSelection();
+        return !selection.isCollapsed && selection.rangeCount > 0 && selection.getRangeAt(0).intersectsNode(img);
+      });
+      await page.mouse.up();
+      assert.equal(selected, false, `${path} selected the enlarged image`);
+      assert.equal(await dialog.count(), 1, `${path} closed after an internal drag`);
+      assert.equal(await image.evaluate(img => img.draggable), false);
+
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(src => document.querySelector("dialog[open] img")?.getAttribute("src") !== src, original);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      assert.ok(await opener.evaluate(button => document.activeElement === button));
+    }
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});

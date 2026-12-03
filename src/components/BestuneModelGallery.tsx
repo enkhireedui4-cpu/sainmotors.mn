@@ -25,12 +25,12 @@ export function BestuneModelGallery({ id, locale, photos }: {
       {photos.map((photo, index) => <li key={photo.src}>
         <button type="button" aria-label={`${openLabel} ${index + 1} · ${photo.alt}`}
           onClick={() => { select(index); dialog.current?.showModal(); }}>
-          <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" />
+          <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" draggable={false} />
           <span aria-hidden="true"><Icon name="arrowUpRight" size={16} /></span>
         </button>
       </li>)}
     </ul>
-    <dialog ref={dialog} className={styles.lightbox} aria-label={title}
+    <dialog ref={dialog} className={styles.lightbox} aria-label={title} data-photo-viewer
       onKeyDown={event => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -44,7 +44,7 @@ export function BestuneModelGallery({ id, locale, photos }: {
         </button>
       </div>
       <Image src={photos[selected].src} width={photos[selected].width} height={photos[selected].height}
-        alt={photos[selected].alt} loading="lazy" />
+        alt={photos[selected].alt} loading="lazy" draggable={false} />
       <div className={styles.lightboxNav}>
         <button type="button" aria-label={mn ? "Өмнөх зураг" : "Previous photograph"} onClick={() => advance(-1)}><Icon name="arrowLeft" /></button>
         <button type="button" aria-label={mn ? "Дараах зураг" : "Next photograph"} onClick={() => advance(1)}><Icon name="arrowRight" /></button>

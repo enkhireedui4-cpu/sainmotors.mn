@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/build-images.mjs --if-missing && next dev -p 3200",
     "images": "node scripts/build-images.mjs",
-    "build": "node scripts/build-images.mjs && next build --webpack && node scripts/fix-export-segments.mjs",
+    "build": "node scripts/build-images.mjs && next build --webpack && node scripts/fix-export-segments.mjs && node scripts/prune-export-media.mjs",
     "preview": "node scripts/serve-out.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

@@ -20,7 +20,7 @@ run `npm run dev` and check http://localhost:3200/mn/ and /en/.
 1. Put the original in `assets/photos/` (or `assets/photos/brands/`) or `assets/logos/brand-<slug>.(svg|png)`.
 2. Register it in `scripts/build-images.mjs` (`PHOTOS` or `LOGOS`), then run `npm run images`.
 3. Reference the key from the content file and write an honest `alt` in both languages.
-4. Record the source in `docs/content-sources.md`. Do not use AI-generated pictures as brand photography.
+4. Record the source in `docs/content-sources.md`. Use approved photographs of the vehicle or location being described.
 
 ## Approval status
 

@@ -78,8 +78,8 @@ export const ui = {
     warrantyAction: { mn: "Баталгааны талаар лавлах", en: "Ask about warranty" },
     serviceAction: { mn: "Засвар, сэлбэгийн талаар лавлах", en: "Ask about repairs and parts" },
     others: {
-      mn: "Бусад брэндийн үйлчилгээний талаар тухайн брэндийн борлуулалтын утсаар лавлана уу.",
-      en: "For other brands, ask on the brand’s sales line.",
+      mn: "Бусад брэндийн үйлчилгээг борлуулалтын багаас лавлаарай.",
+      en: "For other brands, contact the sales team.",
     },
   },
 

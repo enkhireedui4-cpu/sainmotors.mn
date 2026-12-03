@@ -51,9 +51,9 @@ const topics = [
 
 type TopicId = (typeof topics)[number]["id"];
 
-export function ModelEnquiry({ id, modelName, locale, phone, showroom, brandName, requestName, topicIds }: {
+export function ModelEnquiry({ id, modelName, locale, phone, showroom, brandName, requestName, topicIds, compact }: {
   id: string; modelName: string; locale: Locale; phone: Phone; showroom?: string;
-  brandName: string; requestName?: string; topicIds?: readonly TopicId[];
+  brandName: string; requestName?: string; topicIds?: readonly TopicId[]; compact?: boolean;
 }) {
   const labels = copy[locale];
   const form = useRef<HTMLFormElement>(null);
@@ -139,7 +139,10 @@ export function ModelEnquiry({ id, modelName, locale, phone, showroom, brandName
     }
   }
 
-  return <section id={id} className={styles.enquiry} aria-labelledby={id + "-heading"}>
+  return <section id={id} className={`${styles.enquiry}${compact ? ` ${styles.compactEnquiry}` : ""}`} aria-labelledby={id + "-heading"}>
+    {compact && availableTopics.map(topic => (
+      <span key={topic.id} id={`${id}-${topic.id}`} className={styles.topicAnchor} aria-hidden="true" />
+    ))}
     <div className={`container ${styles.enquiryLayout}`}>
       <div>
         <h2 id={id + "-heading"}>{labels.title(modelName)}</h2>
@@ -153,7 +156,7 @@ export function ModelEnquiry({ id, modelName, locale, phone, showroom, brandName
           <fieldset disabled={state === "pending"}>
             <legend>{labels.topics}</legend>
             <div className={styles.formTopics}>
-              {availableTopics.map(topic => <label key={topic.id} id={`${id}-${topic.id}`} tabIndex={-1}>
+              {availableTopics.map(topic => <label key={topic.id} id={compact ? undefined : `${id}-${topic.id}`} tabIndex={compact ? undefined : -1}>
                 <input type="checkbox" name="topic" value={topic.id} />{topic[locale]}
               </label>)}
             </div>

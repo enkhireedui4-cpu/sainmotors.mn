@@ -176,8 +176,8 @@ export const pages = {
     lead: {
       status: "draft",
       value: {
-        mn: "Автомашин худалдан авах, санхүүжилт, баталгаа, засвар үйлчилгээний талаар хаана, хэнд хандахаа эндээс хараарай.",
-        en: "Find the right team for buying a car, arranging finance, asking about warranty or getting your vehicle serviced.",
+        mn: "Автомашин сонгох, санхүүжилт, баталгаа, засварын мэдээллийг нэг дороос.",
+        en: "Find sales, financing, warranty and service information in one place.",
       },
     } satisfies Block,
     team: {
@@ -186,11 +186,11 @@ export const pages = {
       value: {
         mn: {
           heading: "Мэргэшсэн техникийн баг",
-          body: "Сайн Моторс ХХК-ийн засвар, техникийн баг нь өндөр ур чадвартай мэргэжилтнүүдээс бүрддэг бөгөөд брэнд тус бүрийн автомашины засварын сургалтад амжилттай хамрагдсан. Бид таны автомашиныг үйлдвэрийн албан ёсны оношилгооны төхөөрөмж, компьютерээр оношилж, баталгаат сэлбэгээр түргэн шуурхай засварлана.",
+          body: "Үйлдвэрийн сургалтад хамрагдсан техникчид албан ёсны төхөөрөмжөөр оношилж, баталгаат сэлбэгээр засварлана.",
         },
         en: {
           heading: "A trained technical team",
-          body: "The repair and technical team at Sain Motors LLC is made up of highly skilled specialists who have completed repair training for each of our brands. We check your car with the brand’s official diagnostic tools and repair it quickly using genuine parts.",
+          body: "Our brand-trained technicians use official diagnostic tools and genuine parts.",
         },
       },
     } satisfies Section,

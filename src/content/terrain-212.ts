@@ -1,0 +1,129 @@
+import type { SoueastView } from "./soueast-models";
+
+type Text = { mn: string; en: string };
+type Fact = { label: Text; value: string };
+
+export type Model212Finish = { name: Text; color: string; frames: readonly string[] };
+export type Model212 = {
+  slug: string;
+  name: string;
+  summary: Text;
+  hero: SoueastView;
+  heroFocus?: string;
+  facts: readonly Fact[];
+  specs: readonly Fact[];
+  exterior?: readonly Model212Finish[];
+};
+
+const text = (mn: string, en: string): Text => ({ mn, en });
+const fact = (mn: string, en: string, value: string): Fact => ({ label: text(mn, en), value });
+const torque = (value: number) => fact("Мушгих хүч", "Torque", value + " N·m");
+const wading = (value: number) => fact("Ус туулах гүн", "Wading depth", value + " mm");
+const clearance = (value: number) => fact("Газраас туулах зай", "Ground clearance", value + " mm");
+const angles = (value: string) => fact("Орох / гарах өнцөг", "Approach / departure", value);
+const engine = (value: string) => fact("Хөдөлгүүр", "Engine", value);
+const gearbox = (value: string) => fact("Хурдны хайрцаг", "Transmission", value);
+const size = (value: string) => fact("Урт × өргөн × өндөр", "Length × width × height", value + " mm");
+const wheelbase = (value: number) => fact("Тэнхлэг хоорондын зай", "Wheelbase", value + " mm");
+const tyres = (value: string) => fact("Дугуй", "Tyres", value);
+const drive = fact("Хөтлөгч", "Drivetrain", "4WD");
+
+function photo(file: string, width: number, height: number, mn: string, en: string): SoueastView {
+  const name = text(mn, en);
+  return { name, image: { src: "/212-models/" + file + ".webp", width, height, alt: name } };
+}
+
+function finish(model: "adventure" | "pickup", key: string, mn: string, en: string, color: string, angles: number): Model212Finish {
+  return {
+    name: text(mn, en), color,
+    frames: Array.from({ length: angles }, (_, index) =>
+      `/212-models/${model}-${key}-${String(index + 1).padStart(2, "0")}.webp`),
+  };
+}
+
+const longwind: Model212 = {
+  slug: "longwind",
+  name: "212 Longwind",
+  summary: text(
+    "Рамтай 4WD кузов, 2.0 турбо хөдөлгүүртэй. Standard, Full тоноглолын ялгааг харьцуулж үзээрэй.",
+    "A body-on-frame 4WD with a 2.0-litre turbo engine. Compare Standard and Full equipment.",
+  ),
+  hero: photo("longwind-hero", 2160, 1206, "Уулын зам дээрх 212 Longwind", "212 Longwind on a mountain track"),
+  facts: [torque(410), wading(910), angles("43° / 39°"), clearance(256)],
+  specs: [engine("2.0T"), gearbox("8AT"), drive, size("4749 × 1945 × 1999"), wheelbase(2860), tyres("285/70 R17 LT")],
+  exterior: [
+    { name: text("Хар", "Black"), color: "#242725", frames: ["/212-models/longwind-black.webp"] },
+    { name: text("Ногоон", "Green"), color: "#596044", frames: ["/212-models/longwind-green.webp"] },
+    { name: text("Цэнхэр", "Blue"), color: "#5091b7", frames: ["/212-models/longwind-blue.webp"] },
+  ],
+};
+
+export const models212: Readonly<Partial<Record<string, Model212>>> = {
+  "212-standard": longwind,
+  "212-full": longwind,
+  "212-adventurer": {
+    slug: "adventurer",
+    name: "212 Adventurer",
+    summary: text(
+      "2.0 турбо хөдөлгүүр, залгаж салгадаг 4WD, 235 мм газрын зайтай бартаат замын загвар.",
+      "An off-roader with a 2.0-litre turbo engine, selectable 4WD and 235 mm of ground clearance.",
+    ),
+    hero: photo("adventure-green-02", 1560, 823, "Ногоон 212 Adventurer", "Green 212 Adventurer"),
+    facts: [torque(410), wading(850), angles("40.3° / 35.5°"), clearance(235)],
+    specs: [engine("2.0T"), gearbox("8AT"), drive, size("4705 × 1895 × 1936"), wheelbase(2860), tyres("265/70 R17 HT")],
+    exterior: [
+      finish("adventure", "black", "Хар", "Black", "#242725", 5),
+      finish("adventure", "green", "Ногоон", "Green", "#596044", 5),
+      finish("adventure", "gray", "Саарал", "Grey", "#747875", 5),
+      finish("adventure", "white", "Цагаан", "White", "#f1f0e8", 5),
+    ],
+  },
+  "212-t01-diesel": {
+    slug: "t01-diesel",
+    name: "212 T01 Diesel",
+    summary: text(
+      "2.3 турбо дизель хөдөлгүүр, 4WD хөтлөгчтэй T01.",
+      "The T01 pairs a 2.3-litre turbo diesel with 4WD.",
+    ),
+    hero: photo("diesel-hero", 2000, 1608, "212 T01 Diesel-ийн урд дүрс", "212 T01 Diesel front view"),
+    heroFocus: "66% 53%",
+    facts: [engine("2.3T"), drive],
+    specs: [engine("2.3T"), drive, fact("Түлш", "Fuel", "Diesel")],
+  },
+  "212-pickup-diesel": {
+    slug: "pickup-diesel",
+    name: "212 Pickup Diesel",
+    summary: text(
+      "2.3 турбо дизель хөдөлгүүр, ZF 8AT хурдны хайрцагтай P01. Тэвш болон кузовыг долоон өнцгөөс үзээрэй.",
+      "The P01 combines a 2.3-litre turbo diesel with a ZF eight-speed automatic. Explore the body and load bed from seven angles.",
+    ),
+    hero: photo("pickup-hero", 2160, 1273, "Саарал 212 P01 Pickup", "Grey 212 P01 Pickup"),
+    facts: [torque(500), wading(800), clearance(254), engine("2.3T")],
+    specs: [gearbox("ZF 8AT"), drive, wheelbase(3488), tyres("LT 285/65 R18 AT"), fact("Түлшний сав", "Fuel tank", "80 L")],
+    exterior: [
+      finish("pickup", "black", "Хар", "Black", "#242725", 7),
+      finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7),
+      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 5),
+      finish("pickup", "desert_beige", "Элсэн шаргал", "Desert beige", "#b7a380", 7),
+    ],
+  },
+  "212-highland": {
+    slug: "highland",
+    name: "212 Highland",
+    summary: text(
+      "285/70 R17 дугуй, дээврийн ачааны тавцан, нэмэлт гэрэл бүхий 212-ийн бартаат замын тоноглол.",
+      "An off-road 212 with 285/70 R17 tyres, a roof platform and auxiliary lighting.",
+    ),
+    hero: photo("highland-hero", 2160, 1215, "Алтлаг өнгөтэй 212 Highland", "Gold 212 Highland"),
+    facts: [torque(410), wading(910), engine("2.0T"), tyres("285/70 R17")],
+    specs: [gearbox("8AT"), drive, wheelbase(2860)],
+  },
+};
+
+export const model212Routes = {
+  longwind: "212-standard",
+  adventurer: "212-adventurer",
+  "t01-diesel": "212-t01-diesel",
+  "pickup-diesel": "212-pickup-diesel",
+  highland: "212-highland",
+} as const;

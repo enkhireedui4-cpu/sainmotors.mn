@@ -6,7 +6,7 @@ import { pageHref } from "@/lib/routes";
 
 type Crumb = { href: string; label: string };
 
-/** Orbis-style arrival shared by every inner page: a black band with breadcrumb, centred h1 and optional chips. */
+/** Shared page header with a breadcrumb, centred title and optional filters. */
 export function PageBand({ locale, title, crumbs = [], children, className, id = "page-title", translate }: {
   locale: Locale;
   title: string;

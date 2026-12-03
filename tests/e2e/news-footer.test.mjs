@@ -36,16 +36,16 @@ test('news categories filter real stories and the footer works across languages 
       }
       await page.locator('[data-news-category="news"]').click();
       assert.equal(await page.locator('.news-list article:visible').count(),7);
-      const footerNav = page.locator('.orbis-footer nav');
+      const footerNav = page.locator('.corporate-footer nav');
       assert.equal(await footerNav.locator('a').count(),4);
       const blogLink = footerNav.getByRole('link', { name: locale === 'mn' ? 'Автомашины блог' : 'Car blog', exact:true });
       assert.equal(await blogLink.getAttribute('href'), `/${locale}/news/?category=guide`);
-      assert.equal(await page.locator(`.orbis-footer a[href="/${locale}/brands/"]`).count(),0);
-      const dealerLink=page.locator(`.orbis-footer nav a[href="/${locale}/locations/"]`);
+      assert.equal(await page.locator(`.corporate-footer a[href="/${locale}/brands/"]`).count(),0);
+      const dealerLink=page.locator(`.corporate-footer nav a[href="/${locale}/locations/"]`);
       assert.equal(await dealerLink.textContent(),locale==='en'?'Dealer network':'Дилерийн сүлжээ');
-      assert.equal(await page.locator('.orbis-footer').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
+      assert.equal(await page.locator('.corporate-footer').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(0, 0, 0)');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-      await page.locator('.orbis-footer__top').click();
+      await page.locator('.corporate-footer__top').click();
       await page.waitForFunction(()=>scrollY<5);
       await blogLink.click();
       await page.waitForURL(`**/${locale}/news/?category=guide`);

@@ -103,6 +103,9 @@ function verifiedCataloguePhoto(model: CatalogModel): CatalogPhoto | undefined {
   if (model.id === "bestune-b70") {
     return { src: "/bestune-t77/reference/b70.webp", width: 640, height: 427, layout: "cutout" };
   }
+  if (model.id === "212-t01-diesel") {
+    return { src: "/212-models/diesel-card.webp", width: 2050, height: 1031, layout: "cutout" };
+  }
   const photo = catalogGalleries[model.id]?.[0];
   if (photo) return { src: photo.src, width: photo.width, height: photo.height, layout: "photo" };
 }
@@ -124,6 +127,9 @@ export function catalogModelPath(id: string) {
   if (id === "aito-m9") return "brands/aito/9";
   if (id.startsWith("bestune-")) return "brands/bestune/" + id.slice("bestune-".length);
   if (id.startsWith("soueast-")) return "brands/soueast/" + id.slice("soueast-".length);
+  if (id.startsWith("riddara-rd6-")) return "brands/riddara/" + id.slice("riddara-".length);
+  if (id === "212-standard" || id === "212-full") return "brands/212/longwind";
+  if (id.startsWith("212-")) return "brands/212/" + id.slice("212-".length);
   return "brochures/models/" + id;
 }
 
@@ -154,7 +160,7 @@ export function catalogCard(locale: Locale, model: CatalogModel) {
   const modelHref = catalogModelHref(locale, model);
   const hasSummary = hasLocalCatalogueDetails(model) ||
     ((model.overview || model.specifications) && hasCatalogModelPage(model));
-  const localSummary = hasSummary ? localePath(locale, catalogModelPath(model.id)) : undefined;
+  const localSummary = hasSummary ? localePath(locale, catalogModelPath(model.id)) + (model.id === "212-full" ? "?trim=full" : "") : undefined;
   const localHref = modelHref?.startsWith("/") ? modelHref : localSummary;
   const manufacturerHref = modelHref?.startsWith("https://") ? modelHref : undefined;
   const battery = model.id === "bestune-nat" ? bestuneMeasure(bestuneNatBattery, locale) : undefined;

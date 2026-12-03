@@ -1,4 +1,4 @@
-/* Orbis news detail proportions, using Sain Motors' own typeface and assets. */
+/* News index and article styles. */
 .news-feature { background:var(--sm-white); color:var(--sm-black); font:400 clamp(15px,.9375vw,18px)/1.7 var(--font-sans); }
 .news-feature__column { width:min(55vw,66rem); margin-inline:auto; }
 .news-feature__header { padding-block:clamp(40px,4.74vw,91px); background:var(--sm-black); color:var(--sm-white); }

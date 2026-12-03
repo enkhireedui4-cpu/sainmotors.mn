@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bydProfiles.map(profile => bydProfilePath(profile.id)),
     ...getNewsArticles().map(article => `news/${article.id}`),
   ];
-  return paths.flatMap((path) => {
+  return [...new Set(paths)].flatMap((path) => {
     const languages = {
       ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(localePath(l, path))])),
       "x-default": absoluteUrl(localePath("mn", path)),

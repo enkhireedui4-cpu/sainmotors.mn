@@ -47,15 +47,19 @@ export function SoueastPhotoPreview({ photos, locale }: { photos: readonly Souea
                 dialog.current?.showModal();
                 setSelected(index);
               }}>
-              <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} />
+              <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} draggable={false} />
               <span>{name[locale]}</span>
             </button>
           </li>
         ))}
       </ul>
-      <dialog ref={dialog} className={styles.photoDialog} aria-label={text.preview}
+      <dialog ref={dialog} className={styles.photoDialog} aria-label={text.preview} data-photo-viewer
         onClose={() => { setSelected(null); opener.current?.focus({ preventScroll: true }); }}
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        onClick={({ target, currentTarget, clientX, clientY }) => {
+          if (target !== currentTarget) return;
+          const { left, right, top, bottom } = currentTarget.getBoundingClientRect();
+          if (clientX < left || clientX >= right || clientY < top || clientY >= bottom) currentTarget.close();
+        }}
         onKeyDown={event => {
           if (!canBrowse || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
           event.preventDefault();
@@ -70,7 +74,7 @@ export function SoueastPhotoPreview({ photos, locale }: { photos: readonly Souea
         {photo && <>
           <div className={styles.photoDialogStage}>
             <Image className={styles.photoDialogImage} src={photo.image.src} alt={photo.image.alt[locale]}
-              width={photo.image.width} height={photo.image.height} loading="eager" />
+              width={photo.image.width} height={photo.image.height} loading="eager" draggable={false} />
             {canBrowse && <>
               <button type="button" data-direction="previous" aria-label={text.previous} onClick={() => move(-1)}>
                 <Icon name="chevronLeft" />
@@ -85,7 +89,7 @@ export function SoueastPhotoPreview({ photos, locale }: { photos: readonly Souea
               <button ref={index === selected ? activeThumbnail : undefined} key={image.src}
                 type="button" aria-label={name[locale]} aria-pressed={index === selected}
                 onClick={() => setSelected(index)}>
-                <Image src={image.src} width={image.width} height={image.height} alt="" />
+                <Image src={image.src} width={image.width} height={image.height} alt="" draggable={false} />
               </button>
             ))}
           </div>}

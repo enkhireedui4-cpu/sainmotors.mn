@@ -70,6 +70,9 @@ describe("brand navigation availability", () => {
     const paths = [
       "byd", "byd/atto-3", "byd/sealion-6", "byd/shark-6", "byd/ti-7", "rely", "hongqi", ...ready,
       "bestune/t77", "bestune/t90", "bestune/t99", "bestune/b70", "bestune/nat", "aito/5", "aito/7", "aito/9",
+      "soueast/s06", "soueast/s07", "soueast/s08",
+      "riddara/rd6-2wd", "riddara/rd6-4wd", "riddara/rd6-econ",
+      "212/longwind", "212/adventurer", "212/t01-diesel", "212/pickup-diesel", "212/highland",
     ];
     expect(urls.map(url => new URL(url).pathname).sort()).toEqual(
       ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),

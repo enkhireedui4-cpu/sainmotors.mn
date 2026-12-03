@@ -6,6 +6,7 @@ node_modules
 /out/
 /dist/
 next-env.d.ts
+/AGENTS.md
 *.tsbuildinfo
 
 # generated from /assets by scripts/build-images.mjs
@@ -30,12 +31,6 @@ npm-debug.log*
 /.preview-server*.log
 /.tmp-assets/
 /.playwright-mcp/
-/.firecrawl/
 
-# Optional local build caches and generated visual evidence
+# Optional local build caches
 /.next-*/
-/docs/review/**/*.png
-
-# Local AI-agent tooling and session notes
-/.agents/
-/.superpowers/

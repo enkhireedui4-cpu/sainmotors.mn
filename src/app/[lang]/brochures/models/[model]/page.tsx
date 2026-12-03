@@ -7,9 +7,9 @@ type Props = { params: Promise<{ lang: Locale; model: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // Keep previously shared SOUEAST links available on static hosts.
+  // Keep previously shared model links available on static hosts.
   return catalogModels.filter(model => hasCatalogModelPage(model) &&
-    (model.brand === "soueast" || catalogModelPath(model.id).startsWith("brochures/models/")))
+    (model.brand === "soueast" || model.brand === "212" || model.brand === "riddara" || catalogModelPath(model.id).startsWith("brochures/models/")))
     .map(({ id }) => ({ model: id }));
 }
 

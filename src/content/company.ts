@@ -232,8 +232,8 @@ export const services: Service[] = [
     id: "sales",
     title: { mn: "Шинэ автомашин", en: "New cars" },
     body: {
-      mn: "Брэнд бүрийн загваруудыг тухайн брэндийн шоурумд ирж биечлэн үзээрэй. Худалдан авалтын нөхцөлийг брэндийн борлуулалтын утсаар лавлана уу.",
-      en: "Visit each brand’s showroom to see its models in person. Call the brand’s sales team for details about purchasing terms.",
+      mn: "Загваруудаа шоурумд үзэж, үнэ, нөхцөлийг борлуулалтын багаас лавлаарай.",
+      en: "See models at the showroom and ask the sales team about pricing and terms.",
     },
     brands: ["jetour", "soueast", "chery", "byd", "riddara", "aito", "212", "bestune", "rely", "maxus", "hongqi"],
     status: "draft",
@@ -243,8 +243,8 @@ export const services: Service[] = [
     id: "financing",
     title: { mn: "Санхүүжилтийн зөвлөгөө", en: "Financing advice" },
     body: {
-      mn: "Бид банкны санхүүжилт, зээлийн нөхцөлийг тайлбарлаж, шаардлагатай бичиг баримтыг бүрдүүлэхэд тусална.",
-      en: "We explain bank financing and loan terms and help you prepare the required documents.",
+      mn: "Зээлийн нөхцөл, бүрдүүлэх материалын талаар зөвлөгөө аваарай.",
+      en: "Get help with loan terms and the documents you need.",
     },
     brands: ["jetour", "chery"],
     locations: ["jetour-c1", "chery-narny"],
@@ -253,10 +253,10 @@ export const services: Service[] = [
   },
   {
     id: "after-sales",
-    title: { mn: "Үйлдвэрийн баталгаа, борлуулалтын дараах үйлчилгээ", en: "Factory warranty and after-sales service" },
+    title: { mn: "Үйлдвэрийн баталгаа", en: "Factory warranty" },
     body: {
-      mn: "Эдгээр брэндийн автомашин бүр үйлдвэрийн баталгаатай бөгөөд борлуулалтын дараах үйлчилгээ, мэргэжлийн зөвлөгөө авах боломжтой. Дэлгэрэнгүй нөхцөлийг брэндийн шоурумаас лавлана уу.",
-      en: "Every vehicle from these brands comes with a factory warranty, after-sales service and access to expert advice. Contact the brand’s showroom for the full terms.",
+      mn: "Баталгааны нөхцөл, борлуулалтын дараах үйлчилгээг шоурумаас лавлаарай.",
+      en: "Ask your showroom about warranty terms and after-sales support.",
     },
     brands: ["jetour", "chery", "hongqi", "byd", "aito", "riddara", "212", "rely", "soueast"],
     status: "draft",
@@ -266,8 +266,8 @@ export const services: Service[] = [
     id: "repair",
     title: { mn: "Засвар, сэлбэг", en: "Repairs and parts" },
     body: {
-      mn: "JETOUR-ын засвар үйлчилгээ, оношилгоо, оригинал сэлбэгийг JETOUR үйлчилгээний төв, BYD-ийн засвар, сэлбэгийг BYD 4S шоурум хариуцна. SOUEAST-ийн засвар, сэлбэгийн талаар брэндийн багтай холбогдож, үйлчилгээ авах байршлаа лавлана уу.",
-      en: "The JETOUR service centre handles JETOUR maintenance, diagnostics and genuine parts, while the BYD 4S showroom handles BYD repairs and parts. For SOUEAST repairs and parts, contact the brand’s team to confirm the service location.",
+      mn: "JETOUR, BYD-ийн үйлчилгээний байршлыг доороос харна уу. SOUEAST-ийн байршлыг брэндийн багаас лавлаарай.",
+      en: "Find JETOUR and BYD service locations below. For SOUEAST, contact the brand team.",
     },
     brands: ["jetour", "byd", "soueast"],
     locations: ["service-centre", "byd-4s"],

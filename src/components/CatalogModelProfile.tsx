@@ -5,6 +5,8 @@ import { BestuneT77Page, t77Poster } from "@/components/BestuneT77Page";
 import { BestuneSuvProfile } from "@/components/BestuneSuvProfile";
 import { PageBand } from "@/components/PageBand";
 import { SoueastModelProfile } from "@/components/SoueastModelProfile";
+import { Model212Profile } from "@/components/Model212Profile";
+import { RiddaraModelProfile } from "@/components/RiddaraModelProfile";
 import { brandPhone, getBrand, ui } from "@/content";
 import type { BestuneSuvData } from "@/content/bestune-suv";
 import { bestuneB70Profile } from "@/content/bestune-b70";
@@ -14,6 +16,8 @@ import { bestuneT99Profile } from "@/content/bestune-t99";
 import { brandCatalogueModels, brochureDocuments, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
 import { brandCatalogueCopy, catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import { soueastModels } from "@/content/soueast-models";
+import { models212 } from "@/content/terrain-212";
+import { riddaraModels } from "@/content/riddara-models";
 import { localePath, type Locale } from "@/lib/i18n";
 import { brandHref, pageHref, showroomHref } from "@/lib/routes";
 import { brandLinkLabel } from "@/lib/brand-sites";
@@ -39,13 +43,15 @@ export function catalogModelMetadata(lang: Locale, id: string): Metadata {
   const { title, model, photo } = getPageData(id);
   const profile = bestuneProfiles[id];
   const soueast = soueastModels[id];
-  const image = id === "bestune-t77" ? t77Poster : soueast?.hero ?? profile?.photos.hero ?? photo;
+  const terrain = models212[id];
+  const riddara = riddaraModels[id];
+  const image = id === "bestune-t77" ? t77Poster : riddara?.hero.image ?? terrain?.hero.image ?? soueast?.hero ?? profile?.photos.hero ?? photo;
   return pageMetadata({
     locale: lang,
     path: catalogModelPath(id),
-    title: [title, model.trim].filter(Boolean).join(" "),
-    description: soueast?.intro[lang] ?? profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
-    image: image && { ...image, alt: soueast?.hero.alt[lang] ?? title },
+    title: riddara?.name ?? terrain?.name ?? [title, model.trim].filter(Boolean).join(" "),
+    description: riddara?.intro[lang] ?? terrain?.summary[lang] ?? soueast?.intro[lang] ?? profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
+    image: image && { ...image, alt: riddara?.hero.image.alt[lang] ?? terrain?.hero.image.alt[lang] ?? soueast?.hero.alt[lang] ?? title },
   });
 }
 
@@ -53,6 +59,10 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const { model, brand, title, photo, gallery } = getPageData(id);
   const soueast = soueastModels[id];
   if (soueast) return <SoueastModelProfile id={id} model={soueast} brand={brand} locale={lang} />;
+  const terrain = models212[id];
+  if (terrain) return <Model212Profile id={id} model={terrain} brand={brand} locale={lang} />;
+  const riddara = riddaraModels[id];
+  if (riddara) return <RiddaraModelProfile id={id} model={riddara} brand={brand} locale={lang} />;
   const copy = catalogCopy[lang];
   const galleryPhotos = gallery.length > 0 && <ul role="list">
     {gallery.map((image, index) => (

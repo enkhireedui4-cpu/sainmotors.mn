@@ -22,7 +22,7 @@ distributor statement, official web link, sales phone, hero headline), a Logo fo
 | Brand (public name) | Sheet (Drive ID) | Sain Motors relationship, per sheet | Showroom, per sheet | Sales line | Links verified 2026-10-17 |
 |---|---|---|---|---|---|
 | JETOUR | — (no Drive folder) | Official distributor (jetour.mn page title) | C1 TV building, Chingeltei (jetour.mn) | 7010-8855 (jetour.mn) | jetour.mn ✓ |
-| COMING SOON (12th brand cell) | `assets/logos/coming-soon.png`: the bar and "COMING SOON" cropped from the user's graphic (Desktop "ChatGPT Image Oct 22, 2026, 05_04_09 PM.png", SHA-256 43857e9e903a…, 2026-10-22); the graphic's "ТУН УДАХГҮЙ" line is set as page text | Sain Motors teaser, not a brand; home and /brands only | — | — | not linked |
+| “Тун удахгүй” | `assets/logos/coming-soon.png`, supplied graphic dated 2026-10-22; the caption is rendered as page text | Sain Motors | — | — | not linked |
 | JETOUR | Desktop `jetourMedeelel/JETOUR_BRAND123.xlsx` (supplied by the user, 2026-10-22) | Sheet: official distributor since 2023; introduction and distributor statement (MN/EN); hero title "JETOUR — Beyond the Horizon"; official link jetourglobal.com (not linked: brand pages link only Mongolian channels) | Showroom in front of the Holiday Inn (C1 building); service centre north-west of TPP-4, Khan-Uul | Sales 7277 8855 (sheet); showroom 7010-8855 | jetour.mn, Facebook ✓ |
 | SOUEAST | SOUEAST BRAND sheet (screenshot supplied by the user, 2026-10-22) | Sheet: founded 1995 in Fuzhou, Fujian; official distributor since 2026; models S06, S07, S08 | JETOUR showroom (sheet) | 7277-8855 (sheet; supersedes the Facebook intro's 7299-8866) | Facebook page ✓ |
 | CHERY | — (Chery team folder empty). Read 2026-10-18 from Sain Motors' own CHERY site project, Desktop `chery` (`lib/content.ts` `site`, `PRODUCT.md`, `messages/mn.json`) | Official distributor (`site.role`); TIGGO 2, 4, 7, 8; factory warranty 3 years or 100,000 km; leasing from 10% down, up to 96 months | Narny Khoroolol, Parko Riveria, 26th khoroo, Bayangol (map pin 47.904448, 106.902714); Mon–Fri 09:00–21:00, Sat 09:00–19:00 | 7255-8855 | chery.mn ✗ (no DNS on 10-17 and 10-18) |
@@ -94,7 +94,7 @@ facebook.com refuses anonymous requests.
 | repo `showroom-4.webp` | display corridor | About | `showroom-gallery` | — | sourced |
 | repo `showroom-3.webp` | building exterior | JETOUR showroom card | `showroom-exterior` | — | sourced (see conflict 5) |
 | Desktop `484076260_1048089224014777_7683491303160709584_n.jpg` (supplied by the user 2026-10-18; Facebook export, 1920×1080, SHA-256 `99ec66f6c29d…`) | JETOUR T2 i-DM campaign image | Home vehicle collection; JETOUR page | `jetour-t2-idm` | 1.6 crop below the "JETOUR Drive Your Future" overlay | sourced |
-| repo `jetour-journey.webp` (jetour.mn) | JETOUR T2 | Replaced 2026-10-18; kept in `assets/_superseded/` | — | — | — |
+| repo `jetour-journey.webp` (jetour.mn) | JETOUR T2 | Replaced 2026-10-18 and archived | — | — | — |
 | AITO 9 Midnight Black `1P5r0Xw6…` | AITO M9 | Home vehicle collection; AITO page | `brand-aito-m9` | focus 58 % 65 % | sourced |
 | AITO 5 Red.webp `1txZ9eRc…` | AITO M5 | AITO page | `brand-aito-m5` | — | sourced |
 | BYD_atto3_kv4 `1MFYo8LQ…` (Canon, Capture One) | BYD Atto 3 | Home vehicle collection; BYD page | `brand-byd-atto3` | focus 60 % 60 % | sourced |
@@ -162,8 +162,7 @@ Not used: the two participation-certificate scans (708155250…, 708155742…) s
   and 0:24 (`mtd7-212-mud`, built, not placed).
 - **MEGA TEST DRIVE 6 film (2026-10-22):** Downloads `SAIN MOTORS × ШИЛИЙН БОГД ФЕСТИВАЛЬ 2026_720p.mp4`
   (supplied by the user; SHA-256 97c4c61407f8…; 97.9 s, 1280×720, Sain Motors watermark burned in). Derivative
-  `public/video/mtd6-full.mp4` (x264 CRF 28, AAC 128k, faststart; 18 MB). Poster: frame at 0:58.5 (`mtd6-sain-flags`).
-  No teaser loop: the homepage film feature keeps edition 7.
+  archived with the event material. Poster: frame at 0:58.5 (`mtd6-sain-flags`).
 - **News copy (2026-10-22):** headings, place lines and three-paragraph reports for editions 8, 7 and 6 written by the
   user; edition 8's venue is the Sain Motors Darkhan showroom, edition 6's the Central Stadium of Sükhbaatar province.
   English by the web team. All stay draft until sign-off; edition 6's text keeps the user's "announced" wording.
@@ -207,51 +206,22 @@ G700 and 212 photos alongside it.
 | BYD, RIDDARA | variant 2 (black) / variant 1 wordmark of the supplied SVG sheet | Drive Logo folders |
 | JETOUR, CHERY | banner-derived files | company brand banner, 2026-10-15 |
 | AITO | black/white wordmark band from its SVG sheet | Desktop `3brand/Aito/Logo/AITO_logo 1.svg` |
-| Sain Motors | `sain-color.svg` (black/red), `sain-on-dark.svg` (white/red), `sain-white.svg`, as supplied | Company folder `sainmotorsWebPhotos/WEB Photos/8. Сайн Моторс үндсэн лого`, 2026-10-22; replaces earlier PNGs with a ® mark and a different MOTORS line (kept in `assets/_superseded`) |
+| Sain Motors | `sain-color.svg` (black/red), `sain-on-dark.svg` (white/red), `sain-white.svg` | Company brand assets, 2026-10-22 |
 | SOUEAST | Official black wordmark on light surfaces (`brand-soueast.png`); official white wordmark on dark surfaces | SOUEAST global site header: `img/header_logo.png` (its light-header logo) and S09 `header_logo_w.png`, 2026-10-22 |
 
-Dark-context marks use the supplied white variants. Five PNG pairs were copied from Desktop
-`brands6`; BYD, RIDDARA and AITO are extracted from Desktop `3brand` presentation sheets with
-their background panels excluded. Original geometry and colours are preserved.
+Dark surfaces use the supplied white marks. The BYD, RIDDARA and AITO marks come from the company’s presentation sheets. Original logo geometry and colours are preserved.
 
 ## Erdenet showroom update — 2026-10-28
 
 The user confirmed a newly opened Sain Motors showroom in Erdenet: Orkhon Mall, Sain Electronics, phone 99096347. The site uses `tel:+97699096347` and a labelled map search. Opening date, precise coordinates, hours and represented brands were not supplied and are not inferred. The location is recorded as sourced for the publication review; the public directory, derived showroom/city counts and MN/EN company copy include it.
 
-## Homepage brand studio — 2026-11-10
+## Homepage artwork
 
-The user supplied the light, full-screen automotive carousel reference and its
-Mongolian heading and JETOUR tagline. At the user's follow-up request, the existing
-split hero and moving logo row retain their original sizing and order. The brand
-studio follows the moving logos as a separate complete screen.
+The brand section contour background is stored as `public/art/brand-contours.webp`. Artwork source: [Orbis Auto](https://www.orbis-auto.kz/static/img/brands__bg.jpg).
 
-The final master reference supplied later on 2026-11-10 preserves that sequence
-and refines its proportions. Hero photo controls and the photo position now sit
-inside the image. The reference and its layout rules are saved in
-`docs/design/homepage.md` and `docs/design/homepage-reference.png`.
+## RELY R8
 
-- `public/brand-showcase/jetour.webp`: the user's local `Desktop/jetour-sain/public/models/t2/spin/silver_snow/22.webp`, with empty transparent margins trimmed. Vehicle colours and geometry are unchanged.
-- `public/brand-showcase/chery.webp`: the user's local `Desktop/chery/public/assets/img/t7-c-silver.webp`, with empty transparent margins trimmed. Vehicle colours and geometry are unchanged.
-- Additional studio assets supplied or requested by the user on 2026-11-10 replace the SOUEAST, BYD, RIDDARA, AITO, 212, BESTUNE, RELY, MAXUS and HONGQI campaign photographs. Original masters and source details are preserved in `assets/photos/showcase/README.md`; WebP derivatives live in `public/brand-showcase/`. Empty margins are trimmed and large originals are reduced to at most 1920 px, with no upscaling. RIDDARA, BESTUNE and MAXUS retain their white backgrounds and use CSS multiply blending on the light studio surface. The supplied `Hongi.png` already has transparency and an HS3 model plate; its full canvas is preserved.
-- All official wordmarks reuse the existing sourced media manifest.
-- RELY R8 image replacement — 2026-11-13: the user supplied `Downloads/R8.png` (476 × 280, transparent gold pickup) to replace the black truck. The original is preserved as `assets/photos/showcase/R8.png`; `public/brand-showcase/rely-r8-gold.webp` is a lossless 408 × 190 derivative with only fully transparent margins removed. Vehicle geometry, colours and transparency are preserved.
-- The eleven Mongolian taglines in `HomeBrandShowcase.tsx` use the user's final selected copy, supplied on 2026-11-10: the alternative lines for JETOUR, SOUEAST, CHERY, BYD, RIDDARA, AITO, 212 and RELY, with the primary BESTUNE and HONGQI lines and the existing MAXUS line. They are site-specific editorial slogans, not translations of official brand slogans. All use the same type treatment and omit terminal punctuation. English taglines remain draft editorial copy. They make no technical or pricing claims.
-
-## External brand destinations — 2026-11-11
-
-R8 detail-page reconstruction — 2026-11-13: `https://cherycvglobal.com/R8` and
-its linked `/R8detail` specification image supplied the product imagery,
-section order and interaction reference. Browser capture was used after the
-Firecrawl CLI download was blocked by the environment; REA statically analyzed
-the selected product/form bundles. Source URLs, SHA-256 hashes and unchanged
-image proportions for all 44 optimized assets are recorded in
-`docs/rely-r8-assets.json`. The source's overlapping/ambiguous metrics were
-condensed into localized MN/EN product copy rather than copying inconsistent
-units. The original Sain Motors RELY summary, distributor statement, phone and
-showroom remain the local authority. Lead handling is new Sain Motors code for
-the user's selected Supabase project; the manufacturer's code, analytics,
-privacy text and submission endpoint are not run by this site. Implementation
-and verification are recorded in `docs/verification-2026-11-13-r8.md`.
+Product photographs and footage are supplied by [CHERY Commercial Vehicle](https://cherycvglobal.com/R8). Source URLs and hashes for the published assets are recorded in `docs/rely-r8-assets.json`. Model specifications are based on the Sain Motors brochure and the local sales information.
 
 R8 brochure update — 2026-11-13: the user supplied
 `Downloads/RELY_BROCHURE.pdf` (two Mongolian pages). The brochure dialog now
@@ -260,25 +230,10 @@ uses both pages and offers the unchanged PDF for opening/downloading. Two
 `docs/rely-r8-brochure.json`. The original reference specification image remains
 an archived source asset and is no longer displayed in this dialog.
 
-R8 hero text update — 2026-11-13: at the user's request, only the advertising
-text areas were cleaned in desktop/mobile hero derivatives using built-in
-imagegen. Native HTML now renders `RELY R8` and the Mongolian tagline
-`Дэлхийг ухаалагжуулна` (with English copy on the English route). The original
-reference assets remain intact. `scripts/build-r8-hero.mjs` reproduces the
-accepted sky patches as lossless WebP and checks that every decoded pixel
-outside the text bounds stays unchanged. Final paths, bounds, hashes and the
-editing prompt are in `docs/rely-r8-hero-text-removal.json`.
+The R8 hero uses the vehicle artwork with the title and tagline rendered as localized HTML. The brochure and other product visuals remain available in the model page.
 
-Homepage CTA update — 2026-11-11: the user requested direct links to the official
-Mongolian JETOUR and CHERY homepages. `https://jetour.mn/` and `https://chery.mn/`
-were verified live; CHERY's browser page identifies Sain Motors as its official
-distributor. Its previously unavailable website channel is now enabled. Showcase
-CTAs name the external brand site, while the other nine use internal brand pages.
-The user subsequently requested removal of JETOUR/CHERY's duplicated internal
-detail content and routes. Only their brand identity, listing photography,
-official-site link and shared Sain Motors contact coverage remain. Legacy MN/EN
-addresses redirect permanently. Previous source notes below are provenance,
-not active JETOUR/CHERY detail-page content.
+
+## Vehicle photography and brochures
 
 ### BYD model page
 
@@ -304,12 +259,12 @@ not active JETOUR/CHERY detail-page content.
 
 - The Sain Motors [AITO 9 brochure](/brochures/aito-m9/brochure.pdf) supplies the local REEV specifications. The detailed table lists 1,210 km of combined WLTP range, 190 km of electric WLTP range, 496 hp and a 4.9-second 0–100 km/h sprint. The cover lists 495 hp. The wheelbase is omitted from the profile because the local diagram lists 3,210 mm and AITO UAE lists 3,110 mm.
 - [AITO UAE](https://aitoppm.com/model/aito-9/) supplies the film, five exterior finishes, six cabin previews across the five- and six-seat layouts and the lighting, cabin, chassis and safety imagery. The page uses the Sain Motors AITO gallery photograph for its showroom section.
-- The [Dulguun AI audit framework](https://dulgoon.ai/) informs the seating selector's feedback, touch and keyboard checks and consistency with the AITO 5 and 7 pages.
 
 ### MAXUS and RIDDARA catalogue images
 
 - The MAXUS S80 and C300 card images are cropped from the first pages of the supplied [S80 brochure](/brochures/maxus-s80/brochure.pdf) and [C300 brochure](/brochures/maxus-c300/brochure.pdf).
 - The RD6 2WD, 4WD and Econ cards use vehicle illustrations embedded in their respective [2WD](/brochures/riddara-rd6-2wd/brochure.pdf), [4WD](/brochures/riddara-rd6-4wd/brochure.pdf) and [Econ](/brochures/riddara-rd6-econ/brochure.pdf) brochures.
+- RD6 product photography and films are attributed to [RIDDARA Ecuador](https://riddaraec.com.ec/rd6), [Geely New Zealand](https://www.geely.nz/riddara-rd6) and [RIDDARA Global](https://www.riddara.com/rd6-econ), respectively. The model specifications follow the Sain Motors brochures for the local variants.
 
 ## 5. Still needed
 

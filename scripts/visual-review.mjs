@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const origin = process.env.BASE_URL ?? 'http://localhost:3320';
 const fullSite = process.env.FULL_SITE === '1';
-const output = path.resolve(fullSite ? 'docs/review/2026-10-28-fullsite' : 'docs/review/2026-10-28');
+const output = path.resolve('.tmp-assets', 'visual-review', fullSite ? 'full-site' : 'selected-pages');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const report = { origin, capturedAt: new Date().toISOString(), note: 'Local lab observations; no field CWV or INP claim. Unthrottled desktop and mobile viewport; not a real mobile network. LCP/CLS and resource totals sampled before scrolling; full-page captures then load offscreen images for visual QA.', pages: [] };

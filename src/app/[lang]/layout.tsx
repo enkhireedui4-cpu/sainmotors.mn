@@ -15,7 +15,7 @@ import "../globals.css";
 import "../experience.css";
 import "../site-system.css";
 import "@/components/site-header.css";
-import "../orbis-pages.css";
+import "../corporate-pages.css";
 
 export const dynamicParams = false;
 

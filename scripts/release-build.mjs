@@ -11,6 +11,7 @@ runNode("scripts/release-check.mjs");
 runNode("scripts/build-images.mjs");
 runNode("node_modules/next/dist/bin/next", "build", "--webpack");
 runNode("scripts/fix-export-segments.mjs");
+runNode("scripts/prune-export-media.mjs");
 runNode("scripts/check-export.mjs", "--release");
 fs.copyFileSync("deployment/apache/production.htaccess", "out/.htaccess");
 console.log("Approved production export ready. Package it with npm run package:release.");

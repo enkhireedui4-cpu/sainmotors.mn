@@ -46,8 +46,8 @@ test("every homepage brand and featured car has a real destination and the foote
     const featured = page.locator(".orbit-photo-strip");
     assert.equal(await featured.locator("a[href]").count(), 4);
     assert.equal(await featured.getByRole("link", { name: "BYD TI 7", exact: true }).getAttribute("href"), "/mn/brands/byd/ti-7/");
-    assert.equal(await page.locator('.orbis-footer a[href="tel:+97670108855"]').count(), 1);
-    for (const social of await page.locator(".orbis-footer__socials a").all()) {
+    assert.equal(await page.locator('.corporate-footer a[href="tel:+97670108855"]').count(), 1);
+    for (const social of await page.locator(".corporate-footer__socials a").all()) {
       const box = await social.boundingBox();
       assert.ok(box && box.width >= 44 && box.height >= 44);
     }

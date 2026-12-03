@@ -180,7 +180,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
   const brands = [
     { slug: "maxus", photo: "brand-maxus", showroom: "darkhan", cards: 5, images: 4 },
     { slug: "soueast", photo: "brand-soueast-s08", showroom: "jetour-c1", cards: 3, images: 3 },
-    { slug: "212", photo: "brand-212", showroom: "dolgoon-nuur", cards: 6, images: 5 },
+    { slug: "212", photo: "brand-212", showroom: "dolgoon-nuur", cards: 6, images: 6 },
     { slug: "riddara", photo: "brand-riddara-rd6", showroom: "dolgoon-nuur", cards: 3, images: 3 },
   ];
   try {
@@ -209,8 +209,13 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
             card.querySelector("img")?.getAttribute("src")]));
         assert.equal(modelPaths.length, brand.cards);
         for (const [id, href] of modelPaths) {
-          assert.equal(href, brand.slug === "soueast"
-            ? `/${locale}/brands/soueast/${id.slice("soueast-".length)}/`
+          if (brand.slug === "212") {
+            const modelPath = id === "212-standard" ? "longwind/" : id === "212-full" ? "longwind/?trim=full" : id.slice("212-".length) + "/";
+            assert.equal(href, `/${locale}/brands/212/${modelPath}`);
+            continue;
+          }
+          assert.equal(href, ["soueast", "riddara"].includes(brand.slug)
+            ? `/${locale}/brands/${brand.slug}/${id.slice(brand.slug.length + 1)}/`
             : `/${locale}/brochures/models/${id}/`);
         }
         assert.ok(await lineup.locator(".brochure-grid").evaluateAll(grids =>
@@ -232,11 +237,27 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
           await lineup.locator(`[data-model="${id}"] .brochure-model-link`).press("Enter");
           await page.waitForURL(destination);
           assert.equal(await page.locator("main h1").count(), 1);
+          if (brand.slug === "212") {
+            const profile = page.locator("article[data-212-model]");
+            assert.equal(await profile.locator(`header a[href="/${locale}/brands/212/"]`).count(), 1);
+            assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 1);
+            assert.equal(await profile.locator('header a[href$="/brochure.pdf"]').count(), id === "212-t01-diesel" ? 0 : 1);
+            await page.goto(path + "#brand-models");
+            continue;
+          }
           if (brand.slug === "soueast") {
             const profile = page.locator(`article[data-model="${id}"]`);
             assert.equal(await profile.locator(`header a[href="${showroom}"]`).count(), 1);
             assert.equal(await profile.locator(`header a[href="/${locale}/brands/soueast/"]`).count(), 1);
             assert.ok(await profile.locator(`a[href="/brochures/${id}/brochure.pdf"][target="_blank"]`).count());
+            await page.goto(path + "#brand-models");
+            continue;
+          }
+          if (brand.slug === "riddara") {
+            const profile = page.locator(`article[data-model="${id}"]`);
+            assert.equal(await profile.locator(`header a[href="/${locale}/brands/riddara/"]`).count(), 1);
+            assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 1);
+            assert.equal(await profile.locator(`a[href="/brochures/${id}/brochure.pdf"][target="_blank"]`).count(), 1);
             await page.goto(path + "#brand-models");
             continue;
           }
