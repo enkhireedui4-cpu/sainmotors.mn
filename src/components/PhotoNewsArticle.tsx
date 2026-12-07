@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import { newsCover, newsDate, newsCategoryLabels } from "@/lib/news";
 import { contentHref, newsHref, pageHref } from "@/lib/routes";
 import { articleGraph } from "@/lib/structured-data";
+import { workspaceVideo } from "@/lib/workspace-content";
 import { JsonLd } from "./JsonLd";
 import { Picture, fallbackSrc } from "./Picture";
 import { NewsList } from "./NewsList";
@@ -19,6 +20,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
   const original = article.original?.language === locale ? article.original : undefined;
   const image = article.publication?.image;
   const galleryOverride = article.publication?.gallery;
+  const video = workspaceVideo(article.publication?.video, article.film?.full);
   const originalCover = !image && original?.blocks[0]?.kind === "photo" ? original.blocks[0] : undefined;
   const coverPhoto = newsCover(article, locale);
   const cover = getPhoto(coverPhoto.key);
@@ -86,7 +88,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
             <li key={href}><Link href={contentHref(locale, href)} prefetch={false}>{label[locale]}</Link></li>
           ))}</ul>
         </section>}
-        {article.film && <section className="news-feature__film" aria-labelledby="news-film-heading"><h2 id="news-film-heading">{text.film}</h2><video controls playsInline preload="none" poster={fallbackSrc(article.film.poster.key)} aria-label={article.title[locale]}><source src={article.film.full} type="video/mp4" /></video></section>}
+        {video && <section className="news-feature__film" aria-labelledby="news-film-heading"><h2 id="news-film-heading">{text.film}</h2><video src={video} controls playsInline preload="none" poster={image ?? fallbackSrc(article.film?.poster.key ?? coverPhoto.key)} aria-label={article.title[locale]} /></section>}
         <Link className="news-feature__back" href={pageHref(locale, "news")} prefetch={false}>← {text.back}</Link>
       </div>
     </div>

@@ -158,7 +158,7 @@ export interface Location {
   /** Brands serviced here. Showroom brands come from each brand's `location`. */
   serviceBrands?: string[];
   photo?: Photo;
-  publication?: Pick<WorkspaceEntry, "description" | "image" | "gallery">;
+  publication?: Pick<WorkspaceEntry, "description" | "image" | "gallery" | "video">;
   status: ContentStatus;
   source: string;
 }
@@ -250,7 +250,7 @@ export interface NewsArticle {
   location?: Localized;
   cover: Photo;
   coverNote?: Localized;
-  publication?: Pick<WorkspaceEntry, "description" | "image" | "gallery">;
+  publication?: Pick<WorkspaceEntry, "description" | "image" | "gallery" | "video">;
   sections: {
     heading?: Localized;
     body?: Localized;

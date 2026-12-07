@@ -8,6 +8,7 @@ import { draftAttr } from "@/lib/content-status";
 import { workspaceEntry } from "@/lib/workspace-content";
 import { formatPriceMnt } from "@/content/vehicle-prices";
 import { WorkspaceGallery } from "./WorkspaceGallery";
+import { WorkspaceVideo } from "./WorkspaceVideo";
 
 const actions = {
   sales: { intent: "sales", label: ui.services.salesAction },
@@ -35,6 +36,7 @@ export function ServiceList({ locale, headingLevel = "h3" }: { locale: Locale; h
               {published?.priceMnt !== undefined && <p><data value={published.priceMnt}>{formatPriceMnt(published.priceMnt, locale)}</data></p>}
               {published?.image && <img src={published.image} alt={title} className="my-3 aspect-video w-full object-cover" loading="lazy" decoding="async" />}
               <WorkspaceGallery images={published?.gallery} title={title} />
+              <WorkspaceVideo src={published?.video} title={title} poster={published?.image} />
               {published?.brochure && <a className="text-link service__action" href={published.brochure} target="_blank" rel="noopener">{locale === "mn" ? "PDF товхимол" : "PDF brochure"}</a>}
               <Link className="text-link service__action" href={actionHref} prefetch={false}>
                 {label[locale]}<Icon name="chevronRight" size={18} />

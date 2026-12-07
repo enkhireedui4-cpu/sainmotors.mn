@@ -14,6 +14,8 @@ import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { ModelEnquiry } from "./ModelEnquiry";
 import { ModelHeroFilm } from "./ModelHeroFilm";
+import { WorkspaceGallery } from "./WorkspaceGallery";
+import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
 import { SoueastConfigurator, SoueastRotation } from "./SoueastConfigurator";
 import { SoueastGalleryRail } from "./SoueastGalleryRail";
 import { SoueastPhotoPicker } from "./SoueastPhotoPicker";
@@ -60,14 +62,17 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
   brand: Brand;
 }) {
   const text = copy[locale];
-  const title = `${brand.name} ${model.name}`;
+  const published = workspaceEntry("model", id);
+  const title = published?.title?.[locale] ?? `${brand.name} ${model.name}`;
   const brandPath = localePath(locale, "brands/soueast");
   const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
-  const brochure = brochureDocuments[id] && catalogBrochureHref(locale, id);
+  const brochure = published?.brochure ?? (brochureDocuments[id] && catalogBrochureHref(locale, id));
   const chapters = soueastChapters(model);
   const isS07 = model.name === "S07";
   const heroFilm = model.name === "S08" ? model.films[0] : undefined;
+  const video = workspaceVideo(published?.video, heroFilm?.src);
+  const poster = published?.image ?? model.hero.src;
 
   const labels = {
     dimensions: isS07 ? text.dimensionsLabel : text.overview,
@@ -83,6 +88,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
   const order: SectionId[] = isS07
     ? ["exterior", "interior", "performance", "safety", "configurator", "dimensions", "specifications", "gallery"]
     : ["dimensions", "configurator", "exterior", "interior", "performance", "safety", "gallery", "specifications"];
+  const visibleSections = order.filter(section => section !== "gallery" || published?.gallery?.length !== 0);
   const sectionId = (key: SectionId) => id + "-" + key;
 
   const visualSection = (
@@ -176,7 +182,8 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
     </section>,
     gallery: <section id={sectionId("gallery")} className={`container ${styles.gallery}`} aria-labelledby={id + "-gallery-heading"}>
       <h2 id={id + "-gallery-heading"}>{text.gallery}</h2>
-      {isS07 ? <SoueastPhotoPreview photos={model.gallery} locale={locale} /> :
+      {published?.gallery !== undefined ? <WorkspaceGallery images={published.gallery} title={title} />
+        : isS07 ? <SoueastPhotoPreview photos={model.gallery} locale={locale} /> :
         <SoueastGalleryRail label={text.gallery} locale={locale}>
           <SoueastPhotoPreview photos={model.gallery} locale={locale} />
         </SoueastGalleryRail>}
@@ -196,9 +203,9 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
           <Link className={styles.brandLink} href={brandPath} prefetch={false}>
             <Icon name="arrowLeft" size={16} />{brand.name}
           </Link>
-          <h1 translate="no" aria-label={title}>{model.name}</h1>
+          <h1 translate={published?.title?.[locale] ? undefined : "no"} aria-label={title}>{published?.title?.[locale] ?? model.name}</h1>
           <p className={styles.trim} translate="no">{model.trim}</p>
-          <p className={styles.intro}>{model.intro[locale]}</p>
+          <p className={styles.intro}>{published?.description?.[locale] ?? model.intro[locale]}</p>
           <div className="actions">
             <a className="button button--primary" href={`#${id}-enquiry-test-drive`}>
               {text.drive}<Icon name="arrowRight" size={17} />
@@ -212,18 +219,18 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
           </Link>
         </div>
         <div className={styles.heroImage}>
-          {heroFilm
-            ? <ModelHeroFilm className={styles.heroFilm} src={heroFilm.src} poster={model.hero.src} label={heroFilm.name[locale]}
+          {video
+            ? <ModelHeroFilm className={styles.heroFilm} src={video} poster={poster} label={heroFilm?.name[locale] ?? title}
                 locale={locale} width={1920} height={1080} autoplayOnMobile />
-            : <Image className={styles.heroPhoto} src={model.hero.src} width={model.hero.width} height={model.hero.height}
+            : <Image className={styles.heroPhoto} src={poster} width={model.hero.width} height={model.hero.height}
                 alt={model.hero.alt[locale]} loading="eager" fetchPriority="high" />}
           {model.logo && <Image className={styles.heroMark} src={model.logo.src} width={model.logo.width}
             height={model.logo.height} alt="" />}
         </div>
       </header>
       <BrandSectionNav label={title} phone={phone} phoneLabel={text.sales}
-        items={order.map(key => ({ id: sectionId(key), label: labels[key] }))} />
-      {order.map(key => <Fragment key={key}>{content[key]}</Fragment>)}
+        items={visibleSections.map(key => ({ id: sectionId(key), label: labels[key] }))} />
+      {visibleSections.map(key => <Fragment key={key}>{content[key]}</Fragment>)}
       <ModelEnquiry id={id + "-enquiry"} locale={locale} brandName={brand.name} modelName={title} requestName={title}
         phone={phone} showroom={brand.location} topicIds={isS07 ? ["quote", "test-drive", "information"] : ["test-drive", "information"]} />
     </article>

@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 
+export const r8HeroSrc = "/rely-r8/hero-1-clean.webp";
+
 export type R8Metric = { label: string; value: string; unit?: string };
 export type R8Detail = { title: string; text?: string; image: number; metrics?: R8Metric[]; points?: string[] };
 export type R8Feature = { key: string; name: string; translation: string; details: R8Detail[] };

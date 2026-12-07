@@ -36,7 +36,7 @@ export function newsCover(article: NewsArticle, locale: Locale): Photo {
 }
 
 /** General articles and event reports share a template, preserving all existing event URLs. */
-export function getNewsArticles(): NewsArticle[] {
+export function getBundledNewsArticles(): NewsArticle[] {
   const events: NewsArticle[] = driveEvents.filter(event => event.published !== false).map(event => {
     const paragraphs = { mn: event.story?.value.mn.split("\n\n") ?? [], en: event.story?.value.en.split("\n\n") ?? [] };
     return {
@@ -50,14 +50,17 @@ export function getNewsArticles(): NewsArticle[] {
   });
   return [...newsArticles, ...events]
     .sort((a, b) => (b.date?.value ?? "").localeCompare(a.date?.value ?? "")
-      || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? ""))
-    .map(article => {
-      const published = workspaceEntry("news", article.id);
-      if (!published) return article;
-      const { title, description, image, gallery } = published;
-      const summary = description ? { mn: article.summary?.mn ?? "", en: article.summary?.en ?? "", ...description } : article.summary;
-      return { ...article, title: { ...article.title, ...title }, summary, publication: { image, gallery, description } };
-    });
+      || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? ""));
+}
+
+export function getNewsArticles(): NewsArticle[] {
+  return getBundledNewsArticles().map(article => {
+    const published = workspaceEntry("news", article.id);
+    if (!published) return article;
+    const { title, description, image, gallery, video } = published;
+    const summary = description ? { mn: article.summary?.mn ?? "", en: article.summary?.en ?? "", ...description } : article.summary;
+    return { ...article, title: { ...article.title, ...title }, summary, publication: { image, gallery, description, video } };
+  });
 }
 
 export function newsDate(article: NewsArticle, locale: Locale): string {

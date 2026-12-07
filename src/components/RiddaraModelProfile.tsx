@@ -6,12 +6,14 @@ import type { RiddaraModel } from "@/content/riddara-models";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { showroomHref } from "@/lib/routes";
+import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
 import { BrandSectionNav } from "./BrandSectionNav";
 import { Icon } from "./Icon";
 import { Model212Exterior } from "./Model212Exterior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import { ModelHeroFilm } from "./ModelHeroFilm";
 import { SoueastPhotoPreview } from "./SoueastPhotoPreview";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 import "@/app/brands.css";
 import styles from "./riddara-model.module.css";
 
@@ -34,7 +36,13 @@ function ModelPhoto({ photo, locale, priority = false }: { photo: RiddaraModel["
 
 export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; model: RiddaraModel; brand: Brand; locale: Locale }) {
   const labels = copy[locale];
-  const pdf = brochureDocuments[id] && catalogBrochureHref(locale, id);
+  const published = workspaceEntry("model", id);
+  const name = published?.title?.[locale] ?? model.name;
+  const hero = published?.image ? { ...model.hero, image: { ...model.hero.image, src: published.image } } : model.hero;
+  const editsFeatureFilm = Boolean(model.feature.film && !model.film);
+  const heroVideo = workspaceVideo(editsFeatureFilm ? undefined : published?.video, model.film?.src);
+  const featureVideo = workspaceVideo(editsFeatureFilm ? published?.video : undefined, model.feature.film?.src);
+  const pdf = published?.brochure ?? (brochureDocuments[id] && catalogBrochureHref(locale, id));
   const phone = brandPhone(brand);
   const brandPath = localePath(locale, "brands/riddara");
   const enquiryId = `${id}-enquiry`;
@@ -42,15 +50,15 @@ export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; 
     { id: `${id}-overview`, label: labels.overview }, { id: `${id}-exterior`, label: labels.exterior },
     { id: `${id}-features`, label: labels.features }, { id: `${id}-gallery`, label: labels.gallery },
     { id: `${id}-specifications`, label: labels.specs },
-  ];
+  ].filter(section => section.id !== `${id}-gallery` || published?.gallery?.length !== 0);
 
   return <article className={styles.profile} data-model={id} data-riddara-model>
     <header id={`${id}-overview`}>
       <div className={styles.hero}>
         <div className={styles.heroCopy}>
           <Link href={brandPath} className={styles.back} prefetch={false}><Icon name="arrowLeft" size={16} /> RIDDARA</Link>
-          <h1 translate="no">{model.name}</h1>
-          <p>{model.intro[locale]}</p>
+          <h1 translate={published?.title?.[locale] ? undefined : "no"}>{name}</h1>
+          <p>{published?.description?.[locale] ?? model.intro[locale]}</p>
           <div className="actions">
             <a className="button button--primary" href={`#${enquiryId}-test-drive`}>
               {labels.drive}<Icon name="arrowRight" size={17} />
@@ -61,9 +69,9 @@ export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; 
           </div>
         </div>
         <div className={styles.heroMedia}>
-          {model.film ? <ModelHeroFilm className={styles.film} locale={locale} label={model.name}
-            src={model.film.src} poster={model.film.poster.image.src} width={960} height={540} />
-            : <ModelPhoto photo={model.hero} locale={locale} priority />}
+          {heroVideo ? <ModelHeroFilm className={styles.film} locale={locale} label={name}
+            src={heroVideo} poster={published?.image ?? model.film?.poster.image.src ?? hero.image.src} width={960} height={540} />
+            : <ModelPhoto photo={hero} locale={locale} priority />}
         </div>
       </div>
       <dl className={`container ${styles.metrics}`}>
@@ -84,17 +92,17 @@ export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; 
           <p>{model.feature.description[locale]}</p>
         </div>
         <div className={styles.featureMedia}>
-          {model.feature.film ? <ModelHeroFilm className={styles.film} locale={locale} label={model.feature.title[locale]}
-            src={model.feature.film.src} poster={model.feature.film.poster.image.src} width={960} height={540} />
+          {featureVideo ? <ModelHeroFilm className={styles.film} locale={locale} label={model.feature.title[locale]}
+            src={featureVideo} poster={model.feature.film?.poster.image.src ?? model.feature.photo.image.src} width={960} height={540} />
             : <ModelPhoto photo={model.feature.photo} locale={locale} />}
         </div>
       </div>
     </section>
 
-    <section className={`container ${styles.section}`} id={`${id}-gallery`} aria-labelledby={`${id}-gallery-title`}>
+    {published?.gallery?.length !== 0 && <section className={`container ${styles.section}`} id={`${id}-gallery`} aria-labelledby={`${id}-gallery-title`}>
       <h2 id={`${id}-gallery-title`}>{labels.gallery}</h2>
-      <SoueastPhotoPreview locale={locale} photos={model.photos} />
-    </section>
+      {published?.gallery ? <WorkspaceGallery images={published.gallery} title={name} /> : <SoueastPhotoPreview locale={locale} photos={model.photos} />}
+    </section>}
 
     <section className={styles.specs} id={`${id}-specifications`} aria-labelledby={`${id}-specifications-title`}>
       <div className={`container ${styles.specsLayout}`}>

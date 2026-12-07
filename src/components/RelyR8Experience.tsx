@@ -27,7 +27,9 @@ function FeatureDetails({ feature }: { feature: R8Feature }) {
   </div>;
 }
 
-export function RelyR8Experience({ locale, children, pricing }: { locale: Locale; children?: ReactNode; pricing?: ReactNode }) {
+export function RelyR8Experience({ locale, children, pricing, title, image, brochure }: {
+  locale: Locale; children?: ReactNode; pricing?: ReactNode; title?: string; image?: string; brochure?: string;
+}) {
   const copy = r8Content[locale];
   const [terrain, setTerrain] = useState(0);
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
@@ -83,9 +85,9 @@ export function RelyR8Experience({ locale, children, pricing }: { locale: Locale
   }
 
   return <div className="r8-experience" lang={locale}>
-    <section className="r8-hero" aria-label={copy.label}>
-      <R8Image name="hero-1-clean" alt={copy.heroAlt} eager />
-      <div className="r8-hero__copy"><h1 className="r8-hero__brand" translate="no">RELY R8</h1><p className="r8-hero__tagline">{copy.heroTagline}</p></div>
+    <section className="r8-hero" aria-label={title ?? copy.label}>
+      {image ? <picture><img src={image} alt={title ?? copy.label} fetchPriority="high" /></picture> : <R8Image name="hero-1-clean" alt={copy.heroAlt} eager />}
+      <div className="r8-hero__copy"><h1 className="r8-hero__brand" translate={title ? undefined : "no"}>{title ?? copy.label}</h1><p className="r8-hero__tagline">{copy.heroTagline}</p></div>
     </section>
 
     {pricing}
@@ -143,12 +145,12 @@ export function RelyR8Experience({ locale, children, pricing }: { locale: Locale
     </section>
     <dialog ref={specifications} id="r8-specifications" className="r8-specifications r8-dialog" aria-labelledby="r8-specifications-heading">
       <div className="r8-specifications__top"><h2 id="r8-specifications-heading">{copy.specifications}</h2><button type="button" className="r8-close" aria-label={copy.close} onClick={() => specifications.current?.close()}><span aria-hidden="true">×</span></button></div>
-      <div className="r8-specifications__body"><p>{copy.brochureNote}</p><div className="r8-specifications__links"><a href={localePath(locale, "brochures/rely-r8")} target="_blank" rel="noopener">{copy.openPdf} ↗</a><a href="/rely-r8/RELY-R8-brochure.pdf" download="RELY-R8-brochure.pdf">{copy.download} ↓</a></div>
-        <div className="r8-brochure-pages">{[1, 2].map(page => <figure key={page}>
+      <div className="r8-specifications__body"><p>{copy.brochureNote}</p><div className="r8-specifications__links"><a href={localePath(locale, "brochures/rely-r8")} target="_blank" rel="noopener">{copy.openPdf} ↗</a><a href={brochure ?? "/rely-r8/RELY-R8-brochure.pdf"} download="RELY-R8-brochure.pdf">{copy.download} ↓</a></div>
+        {!brochure && <div className="r8-brochure-pages">{[1, 2].map(page => <figure key={page}>
           <a href={`/rely-r8/RELY-R8-brochure.pdf#page=${page}`} target="_blank" rel="noopener" aria-label={`${copy.openPdf}: ${copy.page} ${page}`}>
             <img src={`/rely-r8/brochure-page-${page}.webp`} alt={`${copy.specifications} — ${copy.page} ${page}`} width="1800" height="2546" loading="lazy" />
           </a><figcaption>{copy.page} {page} / 2</figcaption>
-        </figure>)}</div>
+        </figure>)}</div>}
       </div>
     </dialog>
     <div className="r8-enquiry">{children}<TestDriveForm locale={locale} /></div>

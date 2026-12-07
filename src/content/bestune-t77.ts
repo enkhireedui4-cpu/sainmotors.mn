@@ -2,6 +2,9 @@ import type { Localized } from "@/lib/i18n";
 import media from "./generated/bestune-t77-media.json";
 
 export const t77Reference = "https://kngloo.eu/es/en/brands/bestune/t77/";
+export const t77FilmSrc = "/bestune-t77/film.mp4";
+export const t77Intro = { mn: "Хотын хэрэглээнд зориулсан компакт SUV.", en: "A compact SUV for everyday city driving." };
+export const t77Poster = { src: "/bestune-t77/poster.webp", width: 900, height: 550 };
 
 type T77Image = { src: string; width: number; height: number };
 export const t77Images: Record<string, T77Image> = {

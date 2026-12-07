@@ -6,12 +6,14 @@ import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
+import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
 import { AitoImage } from "./AitoImage";
 import { AitoSwitcher } from "./AitoSwitcher";
 import { AitoVideo } from "./AitoVideo";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { ModelEnquiry } from "./ModelEnquiry";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 import styles from "./aito-model.module.css";
 
 export type AitoModelCopy = {
@@ -60,11 +62,16 @@ function FeatureGrid({ id, title, features, locale }: {
 
 export function AitoModelProfile({ brand, locale, model }: { brand: InternalBrand; locale: Locale; model: AitoModel }) {
   const text = model.copy[locale];
+  const published = workspaceEntry("model", model.brochureId);
+  const title = published?.title?.[locale] ?? text.title;
+  const hero = published?.image ? { ...model.hero, src: published.image, mobile: undefined } : model.hero;
+  const video = workspaceVideo(published?.video, model.film.src);
+  const film = video ? { ...model.film, src: video } : undefined;
   const id = "aito-" + model.number;
   const brandPath = localePath(locale, "brands/aito");
   const showroom = showroomHref(locale, brand.location, brand.slug);
   const phone = brandPhone(brand);
-  const brochure = brochureDocuments[model.brochureId] && catalogBrochureHref(locale, model.brochureId);
+  const brochure = published?.brochure ?? (brochureDocuments[model.brochureId] && catalogBrochureHref(locale, model.brochureId));
   const specificationColumns = model.specificationColumns ?? ["RWD", "AWD"];
   const drive = "#" + id + "-enquiry-test-drive";
   const information = "#" + id + "-enquiry-information";
@@ -92,17 +99,17 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
     <header className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.category}>{text.category}</p>
-        <h1 translate="no">{text.title}</h1>
-        <p className={styles.intro}>{text.intro}</p>
+        <h1 translate={published?.title?.[locale] ? undefined : "no"}>{title}</h1>
+        <p className={styles.intro}>{published?.description?.[locale] ?? text.intro}</p>
         <div className={styles.actions}>
           <a className="button button--primary" href={drive}>{text.drive}<Icon name="arrowRight" size={17} /></a>
           <a className="button button--outline" href={information}>{text.information}</a>
         </div>
       </div>
       <div className={styles.heroPhoto}>
-        {model.heroFilm
-          ? <AitoVideo film={{ ...model.film, poster: model.hero.src }} label={text.film} />
-          : <AitoImage photo={model.hero} locale={locale} priority />}
+        {model.heroFilm && film
+          ? <AitoVideo film={{ ...film, poster: hero.src }} label={text.film} />
+          : <AitoImage photo={hero} locale={locale} priority />}
       </div>
     </header>
     <dl className={`container ${styles.metrics}`}>
@@ -146,10 +153,11 @@ export function AitoModelProfile({ brand, locale, model }: { brand: InternalBran
         </div>
       </div>
     </section>
-    {!model.heroFilm && <section id={id + "-film"} className={`container ${styles.film}`} aria-labelledby={id + "-film-heading"}>
+    {!model.heroFilm && film && <section id={id + "-film"} className={`container ${styles.film}`} aria-labelledby={id + "-film-heading"}>
       <h2 id={id + "-film-heading"}>{text.film}</h2>
-      <AitoVideo film={model.film} labelledBy={id + "-film-heading"} />
+      <AitoVideo film={film} labelledBy={id + "-film-heading"} />
     </section>}
+    {Boolean(published?.gallery?.length) && <div className="container"><WorkspaceGallery images={published?.gallery} title={title} /></div>}
 
     <section className={styles.visit} aria-labelledby={id + "-visit-heading"}>
       <AitoImage photo={model.showroom} locale={locale} />

@@ -1,8 +1,8 @@
 export const workspaceFields = {
-  model: ["title", "description", "priceMnt", "image", "gallery", "brochure"],
-  news: ["title", "description", "image", "gallery"],
-  showroom: ["title", "description", "image", "gallery"],
-  offer: ["title", "description", "priceMnt", "image", "gallery", "brochure"],
+  model: ["title", "description", "priceMnt", "image", "gallery", "brochure", "video"],
+  news: ["title", "description", "image", "gallery", "video"],
+  showroom: ["title", "description", "image", "gallery", "video"],
+  offer: ["title", "description", "priceMnt", "image", "gallery", "brochure", "video"],
 } as const;
 
 export type WorkspaceKind = keyof typeof workspaceFields;
@@ -15,6 +15,7 @@ export type WorkspaceEntry = {
   image?: string;
   gallery?: string[];
   brochure?: string;
+  video?: string | null;
 };
 export type WorkspaceSnapshot = { version: string; entries: Record<string, WorkspaceEntry> };
 
@@ -22,6 +23,7 @@ const maxSnapshotBytes = 2_000_000;
 const siteOrigin = "https://sainmotors.mn";
 const workspaceMediaOrigin = "https://jetour.mn";
 const workspaceMediaPath = /^\/cms-media\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/iu;
+const publicBlobHost = /^[a-z\d](?:[a-z\d-]*[a-z\d])?\.public\.blob\.vercel-storage\.com$/u;
 
 function invalid(field: string): never {
   throw new Error(`Invalid workspace content (${field})`);
@@ -41,7 +43,7 @@ function translated(value: unknown, field: "title" | "description"): Translation
   return Object.fromEntries(entries) as Translation;
 }
 
-function mediaUrl(value: unknown, field: "image" | "gallery" | "brochure"): string {
+function mediaUrl(value: unknown, field: "image" | "gallery" | "brochure" | "video"): string {
   if (typeof value !== "string" || value.length > 2000 || /[\u0000-\u0020\u007f\\?#]/u.test(value)
     || /%(?:2f|5c|25)/iu.test(value)) invalid(field);
   const relative = value.startsWith("/") && !value.startsWith("//");
@@ -54,6 +56,10 @@ function mediaUrl(value: unknown, field: "image" | "gallery" | "brochure"): stri
     invalid(field);
   }
   if (url.username || url.password || url.pathname.startsWith("//")) invalid(field);
+  if (field === "video") {
+    if (!/\.(?:mp4|webm)$/iu.test(url.pathname) || (!relative && (url.port || !publicBlobHost.test(url.hostname)))) invalid(field);
+    return relative ? url.pathname : url.href;
+  }
   const own = url.origin === siteOrigin || url.origin === "https://www.sainmotors.mn";
   if (!own && (url.origin !== workspaceMediaOrigin || !url.pathname.startsWith("/cms-media/"))) invalid(field);
   const canonicalMedia = url.origin === workspaceMediaOrigin && workspaceMediaPath.test(url.pathname);
@@ -85,6 +91,7 @@ export function parseWorkspaceSnapshot(value: unknown): WorkspaceSnapshot {
     }
     if ("image" in entry) clean.image = mediaUrl(entry.image, "image");
     if ("brochure" in entry) clean.brochure = mediaUrl(entry.brochure, "brochure");
+    if ("video" in entry) clean.video = entry.video === null ? null : mediaUrl(entry.video, "video");
     if ("gallery" in entry) {
       if (!Array.isArray(entry.gallery) || entry.gallery.length > 12) invalid("gallery");
       clean.gallery = [...new Set(entry.gallery.map(image => mediaUrl(image, "gallery")))];

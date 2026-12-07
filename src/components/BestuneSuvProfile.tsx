@@ -4,6 +4,7 @@ import { bestuneMeasure, type BestuneEquipmentValue, type BestuneMeasure, type B
 import { brandCatalogueModels, catalogBrochureHref, type CatalogModel } from "@/content/brochures";
 import type { Brand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
+import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
 import { BestuneModelColourPreview } from "./BestuneModelColourPreview";
 import { ModelEnquiry } from "./ModelEnquiry";
 import { BestuneModelGallery } from "./BestuneModelGallery";
@@ -12,6 +13,7 @@ import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BestuneRelatedModels } from "./BestuneRelatedModels";
 import { Icon } from "./Icon";
 import { VehiclePricing } from "./VehiclePricing";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 import shared from "./bestune-t77.module.css";
 import styles from "./bestune-suv.module.css";
 
@@ -73,10 +75,13 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
   const story = data.story[locale];
   const labels = copy[locale];
   const phone = brandPhone(brand);
-  const brochure = catalogBrochureHref(locale, model.id);
+  const published = workspaceEntry("model", model.id);
+  const name = published?.title?.[locale] ?? model.name;
+  const video = workspaceVideo(published?.video, film?.src);
+  const brochure = published?.brochure ?? catalogBrochureHref(locale, model.id);
   const related = brandCatalogueModels(brand.slug).filter(item => data.related.includes(item.name));
   const hasColourPreview = data.colours.some(colour => colour.photo);
-  const navigation = sections.filter(section => section !== "colours" || hasColourPreview);
+  const navigation = sections.filter(section => (section !== "colours" || hasColourPreview) && (section !== "gallery" || published?.gallery?.length !== 0));
   const sectionId = (name: string) => slug + "-" + name;
   const equipmentValue = (value: BestuneEquipmentValue) => {
     if (typeof value !== "boolean") return value[locale];
@@ -85,9 +90,9 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
 
   return <article {...{ ["data-bestune-" + slug]: "" }} className={styles.page}>
     <BestuneModelNavigation brand={brand} modelId={model.id} locale={locale} showroom={showroom} />
-    <BestuneModelHero brand={brand} modelName={model.name} slug={slug} locale={locale} description={description[locale]}
-      specsId={sectionId("specs")} cover={{ ...photos.hero, alt: photos.hero.alt[locale] }}
-      film={film && { ...film, label: film.label[locale] }} wordmark={wordmark}
+    <BestuneModelHero brand={brand} modelName={name} slug={slug} locale={locale} description={published?.description?.[locale] ?? description[locale]}
+      specsId={sectionId("specs")} cover={{ ...photos.hero, src: published?.image ?? photos.hero.src, alt: photos.hero.alt[locale] }}
+      film={video ? { src: video, width: film?.width ?? 1280, height: film?.height ?? 720, label: film?.label[locale] ?? name } : undefined} wordmark={wordmark}
       highlights={data.highlights.map(measure => bestuneMeasure(measure, locale))} />
     <VehiclePricing locale={locale} phone={phone} enquiryHref={"#" + sectionId("enquiry")} />
     <nav className={shared.sectionNav} aria-label={labels.nav(model.name)}>
@@ -162,7 +167,8 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
         </tr>)}</tbody>
       </table>
     </section>
-    <BestuneModelGallery id={sectionId("gallery")} locale={locale} photos={photos.gallery.map(photo => ({ ...photo, alt: photo.alt[locale] }))} />
+    {published?.gallery === undefined ? <BestuneModelGallery id={sectionId("gallery")} locale={locale} photos={photos.gallery.map(photo => ({ ...photo, alt: photo.alt[locale] }))} />
+      : published.gallery.length > 0 && <section id={sectionId("gallery")} className="container"><h2>{labels.gallery}</h2><WorkspaceGallery images={published.gallery} title={name} /></section>}
     <BestuneRelatedModels id={sectionId("related")} locale={locale} models={related} />
     <ModelEnquiry id={sectionId("enquiry")} brandName="BESTUNE" modelName={model.name} locale={locale} phone={phone} showroom={brand.location} />
   </article>;

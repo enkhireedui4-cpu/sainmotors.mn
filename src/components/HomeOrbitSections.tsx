@@ -6,6 +6,7 @@ import type { PhotoKey } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { getNewsArticles } from "@/lib/news";
 import { carBlogHref, contentHref, pageHref } from "@/lib/routes";
+import { workspaceEntry } from "@/lib/workspace-content";
 import { Icon } from "./Icon";
 import { HomeOrbitBrands } from "./HomeOrbitBrands";
 import { NewsList } from "./NewsList";
@@ -59,6 +60,7 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
     { value: new Set(showrooms.map(location => location.city.en)).size, label: text.cities },
   ];
   const servicePhotos = [...sitePhotos.homeServiceCards, sitePhotos.serviceGallery[1]];
+  const financing = workspaceEntry("offer", "financing");
   const featuredGuides = getNewsArticles().filter(article => article.category === "guide").slice(0, 3);
   return (
     <OrbitScrollScene>
@@ -117,8 +119,10 @@ export function HomeOrbitSections({ locale }: { locale: Locale }) {
         <div className="orbit-services__grid">
           {services.map((service, index) => (
             <Link key={service.id} className="orbit-service-card" href={pageHref(locale, "services") + "#service-" + service.id} prefetch={false}>
-              <Picture photo={servicePhotos[index]} locale={locale} sizes="(max-width: 63.99rem) 50vw, 25vw" />
-              <div className="orbit-service-card__label"><h3>{text.serviceLabels[index]}</h3></div>
+              {service.id === "financing" && financing?.image
+                ? <img src={financing.image} alt="" loading="lazy" decoding="async" />
+                : <Picture photo={servicePhotos[index]} locale={locale} sizes="(max-width: 63.99rem) 50vw, 25vw" />}
+              <div className="orbit-service-card__label"><h3>{(service.id === "financing" ? financing?.title?.[locale] : undefined) ?? text.serviceLabels[index]}</h3></div>
             </Link>
           ))}
         </div>

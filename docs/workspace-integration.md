@@ -4,7 +4,7 @@
 
 Set `WORKSPACE_CONTENT_URL` as a server-side build environment variable on the Sain Motors Vercel project. The ordinary build fetches one published JSON snapshot and writes the result into the bilingual static export. Omitting the variable serves the bundled content. A bad response, unknown ID, or kind mismatch fails the build.
 
-`/workspace-content.json` lists editable IDs, fields, labels, and locale-relative paths. Prefix each `path` with `/en` or `/mn`. `/workspace-version.json` reports the snapshot version in the active deployment. Both return `bundled` when the build uses the repository content.
+`/workspace-content.json` lists editable IDs, fields, labels, locale-relative paths, and each record’s `defaults` from the bundled site. Published overrides leave those defaults intact. Prefix each `path` with `/en` or `/mn`. `/workspace-version.json` reports the snapshot version in the active deployment. Both return `bundled` when the build uses the repository content.
 
 The snapshot uses existing IDs as keys. For example:
 
@@ -21,14 +21,14 @@ The snapshot uses existing IDs as keys. For example:
 }
 ```
 
-Missing locales and fields fall back to the site's existing content. Publish a new snapshot after removing a draft override to restore its fallback. Use the workspace upload URL `https://jetour.mn/cms-media/<uuid>` for managed assets. Existing media paths accept AVIF, GIF, JPEG, PNG, and WebP images and PDF brochures via root-relative links, Sain Motors HTTPS links, or HTTPS links under `https://jetour.mn/cms-media/`. Gallery updates accept up to 12 images.
+Missing locales and fields fall back to the site's existing content. Publish a new snapshot after removing a draft override to restore its fallback. Use the workspace upload URL `https://jetour.mn/cms-media/<uuid>` for managed images and brochures. Existing media paths accept AVIF, GIF, JPEG, PNG, and WebP images and PDF brochures via root-relative links, Sain Motors HTTPS links, or HTTPS links under `https://jetour.mn/cms-media/`. Gallery updates accept up to 12 images. An empty array clears the editable gallery slot. Video accepts MP4 or WebM at a root-relative path or an HTTPS public Vercel Blob URL. Set `video` to `null` to hide the video in its editable placement.
 
 | Kind | Public placement |
 | --- | --- |
-| `model` | Vehicle catalogue cards and the brochure link. The RELY R8 profile uses its published model price when supplied. |
-| `news` | News cards and the article page. The description supplies the article summary. |
-| `showroom` | Location directory title, description, photo, and gallery. |
-| `offer` | The existing financing section, with the editable ID `financing`. |
+| `model` | Vehicle catalogue cards, brochure links, and editable profile media slots. The RELY R8 profile uses its published model price when supplied. |
+| `news` | News cards and the article page. The description supplies the article summary. Gallery edits apply to the site’s article photo sections. |
+| `showroom` | Location directory title, landmark text, and optional media. Street addresses remain the source for directions. |
+| `offer` | The existing financing section, with the editable ID `financing`. The linked home-page card shares its image and title edits. |
 
 ## Lead source
 

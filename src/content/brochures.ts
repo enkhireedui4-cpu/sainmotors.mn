@@ -175,6 +175,7 @@ export function catalogCard(locale: Locale, model: CatalogModel) {
     description: published?.description?.[locale],
     image: published?.image,
     gallery: published?.gallery,
+    video: published?.video,
     priceMnt: published?.priceMnt,
     specification: [power, model.specifications?.drive].filter(Boolean).join(" · "),
     brochureHref: published?.brochure ?? (brochureDocuments[model.id] ? catalogBrochureHref(locale, model.id) : undefined),

@@ -1,3 +1,4 @@
+import { aitoIntros } from "@/content/aito";
 import {
   aito5Cockpit, aito5Comfort, aito5Design, aito5Exterior, aito5Film, aito5Hero, aito5Interior,
   aito5Performance, aito5Safety, aito5Showroom, aito5Specifications, aito5Technology, aito5Twilight,
@@ -8,7 +9,7 @@ import { AitoModelProfile, type AitoModel, type AitoModelCopy } from "./AitoMode
 
 const copy: Record<Locale, AitoModelCopy> = {
   mn: {
-    title: "AITO 5", category: "Цэнэглэдэг хайбрид SUV", intro: "Өдөр тутам цахилгаанаар. Холын замд генераторын дэмжлэгтэй.",
+    title: "AITO 5", category: "Цэнэглэдэг хайбрид SUV", intro: aitoIntros["aito-m5"].mn,
     drive: "Туршилтын жолоодлого", information: "Мэдээлэл авах", showroom: "Шоурум",
     appearance: "Гадна өнгө", interior: "Салоны өнгө", technology: "Технологи", specs: "Үзүүлэлт",
     colourIntro: "AITO 5-ын кузовыг дөрвөн өнгөөр харна уу.",
@@ -25,7 +26,7 @@ const copy: Record<Locale, AitoModelCopy> = {
     visit: "AITO 5-ыг жолоодож үзээрэй",
   },
   en: {
-    title: "AITO 5", category: "Range-extended electric SUV", intro: "Electric drive for the everyday, with an onboard generator for longer journeys.",
+    title: "AITO 5", category: "Range-extended electric SUV", intro: aitoIntros["aito-m5"].en,
     drive: "Book a test drive", information: "Request information", showroom: "Showroom",
     appearance: "Exterior colours", interior: "Interior colours", technology: "Technology", specs: "Specifications",
     colourIntro: "Explore the AITO 5 in four exterior finishes.",

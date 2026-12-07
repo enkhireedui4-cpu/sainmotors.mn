@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { AitoModelProfile, type AitoModel } from "@/components/AitoModelProfile";
+import { aitoIntros } from "@/content/aito";
 import { getInternalBrand } from "@/content";
 import {
   aito9Cockpit, aito9Comfort, aito9Design, aito9Exterior, aito9Film, aito9Hero, aito9Safety,
@@ -32,7 +33,7 @@ const aito9: AitoModel = {
     mn: {
       title: "AITO 9",
       category: "Цэнэглэдэг хайбрид SUV",
-      intro: "Цахилгаан хөтлөгчтэй дээд ангиллын SUV.",
+      intro: aitoIntros["aito-m9"].mn,
       drive: "Туршилтын жолоодлого", information: "Мэдээлэл авах", showroom: "Шоурум",
       appearance: "Гадна өнгө", interior: "Салоны өнгө", technology: "Технологи", specs: "Үзүүлэлт",
       colourIntro: "Кузовын таван өнгийг харьцуулж үзээрэй. Бэлэн өнгийг шоурумаас лавлана уу.",
@@ -55,7 +56,7 @@ const aito9: AitoModel = {
     en: {
       title: "AITO 9",
       category: "Range-extended electric SUV",
-      intro: "A flagship electric-drive SUV with five- and six-seat cabin layouts.",
+      intro: aitoIntros["aito-m9"].en,
       drive: "Book a test drive", information: "Request information", showroom: "Showroom",
       appearance: "Exterior colours", interior: "Interior colours", technology: "Technology", specs: "Specifications",
       colourIntro: "Compare five paint finishes. Check current colour availability with the showroom.",

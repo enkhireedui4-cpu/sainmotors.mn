@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BestuneT77Page, t77Poster } from "@/components/BestuneT77Page";
+import { BestuneT77Page } from "@/components/BestuneT77Page";
 import { BestuneSuvProfile } from "@/components/BestuneSuvProfile";
+import { WorkspaceGallery } from "@/components/WorkspaceGallery";
+import { WorkspaceVideo } from "@/components/WorkspaceVideo";
 import { PageBand } from "@/components/PageBand";
 import { SoueastModelProfile } from "@/components/SoueastModelProfile";
 import { Model212Profile } from "@/components/Model212Profile";
@@ -11,6 +13,7 @@ import { brandPhone, getBrand, ui } from "@/content";
 import type { BestuneSuvData } from "@/content/bestune-suv";
 import { bestuneB70Profile } from "@/content/bestune-b70";
 import { bestuneNatProfile } from "@/content/bestune-nat";
+import { t77Poster } from "@/content/bestune-t77";
 import { bestuneT90Profile } from "@/content/bestune-t90";
 import { bestuneT99Profile } from "@/content/bestune-t99";
 import { brandCatalogueModels, brochureDocuments, catalogBrochureHref, catalogGalleries, catalogModelPath, catalogModels, catalogueModelPhoto, hasCatalogModelPage } from "@/content/brochures";
@@ -22,6 +25,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { brandHref, pageHref, showroomHref } from "@/lib/routes";
 import { brandLinkLabel } from "@/lib/brand-sites";
 import { pageMetadata } from "@/lib/seo";
+import { workspaceEntry } from "@/lib/workspace-content";
 import "@/app/[lang]/brochures/brochures.css";
 
 const bestuneProfiles: Readonly<Record<string, BestuneSuvData | undefined>> = {
@@ -45,18 +49,22 @@ export function catalogModelMetadata(lang: Locale, id: string): Metadata {
   const soueast = soueastModels[id];
   const terrain = models212[id];
   const riddara = riddaraModels[id];
+  const published = workspaceEntry("model", id);
   const image = id === "bestune-t77" ? t77Poster : riddara?.hero.image ?? terrain?.hero.image ?? soueast?.hero ?? profile?.photos.hero ?? photo;
   return pageMetadata({
     locale: lang,
     path: catalogModelPath(id),
-    title: riddara?.name ?? terrain?.name ?? [title, model.trim].filter(Boolean).join(" "),
-    description: riddara?.intro[lang] ?? terrain?.summary[lang] ?? soueast?.intro[lang] ?? profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
-    image: image && { ...image, alt: riddara?.hero.image.alt[lang] ?? terrain?.hero.image.alt[lang] ?? soueast?.hero.alt[lang] ?? title },
+    title: published?.title?.[lang] ?? riddara?.name ?? terrain?.name ?? [title, model.trim].filter(Boolean).join(" "),
+    description: published?.description?.[lang] ?? riddara?.intro[lang] ?? terrain?.summary[lang] ?? soueast?.intro[lang] ?? profile?.description[lang] ?? model.overview?.[lang] ?? title + " · " + catalogCopy[lang].sales,
+    image: published?.image ? { src: published.image, alt: published.title?.[lang] ?? title }
+      : image && { ...image, alt: riddara?.hero.image.alt[lang] ?? terrain?.hero.image.alt[lang] ?? soueast?.hero.alt[lang] ?? title },
   });
 }
 
 export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) {
-  const { model, brand, title, photo, gallery } = getPageData(id);
+  const { model, brand, title: bundledTitle, photo, gallery } = getPageData(id);
+  const published = workspaceEntry("model", id);
+  const title = published?.title?.[lang] ?? bundledTitle;
   const soueast = soueastModels[id];
   if (soueast) return <SoueastModelProfile id={id} model={soueast} brand={brand} locale={lang} />;
   const terrain = models212[id];
@@ -64,7 +72,9 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const riddara = riddaraModels[id];
   if (riddara) return <RiddaraModelProfile id={id} model={riddara} brand={brand} locale={lang} />;
   const copy = catalogCopy[lang];
-  const galleryPhotos = gallery.length > 0 && <ul role="list">
+  const galleryPhotos = published?.gallery !== undefined
+    ? published.gallery.length > 0 && <WorkspaceGallery images={published.gallery} title={title} />
+    : gallery.length > 0 && <ul role="list">
     {gallery.map((image, index) => (
       <li key={image.src}>
         <a href={image.src} target="_blank" rel="noopener">
@@ -80,7 +90,8 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
   const brandCatalogue = brandCatalogueModels(brand.slug).length ? localePath(lang, `brands/${brand.slug}`) : undefined;
   const brandSite = brandCatalogue ?? brandHref(lang, brand.slug);
   const destination = showroomHref(lang, brand.location, brand.slug);
-  const pdfHref = brochureDocuments[id] && catalogBrochureHref(lang, id);
+  const pdfHref = published?.brochure ?? (brochureDocuments[id] && catalogBrochureHref(lang, id));
+  const description = published?.description?.[lang] ?? model.overview?.[lang];
   const specs = model.specifications;
   const crumbs = brandCatalogue
     ? [{ href: pageHref(lang, "brands"), label: ui.nav.brands[lang] }, { href: brandCatalogue, label: brand.name }]
@@ -99,14 +110,14 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
       <PageBand locale={lang} title={title} translate="no" crumbs={crumbs}>
         {model.trim && <p className="brochure-model-trim" translate="no">{model.trim}</p>}
       </PageBand>
-      <section className={photo ? "container brochure-model" : "container brochure-model brochure-model--text"} aria-label={title}>
-        {photo && (
+      <section className={published?.image || photo ? "container brochure-model" : "container brochure-model brochure-model--text"} aria-label={title}>
+        {published?.image ? <div className="brochure-model__photo"><img src={published.image} alt={title} /></div> : photo && (
           <div className="brochure-model__photo">
             <img src={photo.src} width={photo.width} height={photo.height} alt={title} />
           </div>
         )}
         <div className="brochure-model__info">
-          {model.overview && <p className="brochure-model__overview">{model.overview[lang]}</p>}
+          {description && <p className="brochure-model__overview">{description}</p>}
           {specs && (
             <section className="brochure-model__specs" aria-labelledby="model-specifications">
               <h2 id="model-specifications">{labels.specs}</h2>
@@ -125,6 +136,7 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
           </a>}
         </div>
       </section>
+      {published?.video && <div className="container"><WorkspaceVideo src={published.video} poster={published.image ?? photo?.src} title={title} /></div>}
       {gallerySection}
     </>
   );

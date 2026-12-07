@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { AitoModelProfile, type AitoModel } from "@/components/AitoModelProfile";
+import { aitoIntros } from "@/content/aito";
 import { getInternalBrand } from "@/content";
 import {
   aito7Cockpit, aito7Exterior, aito7Film, aito7Hero, aito7Interior, aito7Safety, aito7Showroom,
@@ -29,7 +30,7 @@ const aito7: AitoModel = {
     mn: {
       title: "AITO 7",
       category: "Цэнэглэдэг хайбрид SUV",
-      intro: "Тав болон зургаан суудлын сонголттой, цахилгаан хөтлөгчтэй SUV.",
+      intro: aitoIntros["aito-m7"].mn,
       drive: "Туршилтын жолоодлого", information: "Мэдээлэл авах", showroom: "Шоурум",
       appearance: "Гадна өнгө", interior: "Салоны өнгө", technology: "Технологи", specs: "Үзүүлэлт",
       colourIntro: "Таван өнгийг харьцуулж үзээрэй. Бэлэн өнгийг шоурумаас лавлана уу.",
@@ -50,7 +51,7 @@ const aito7: AitoModel = {
     en: {
       title: "AITO 7",
       category: "Range-extended electric SUV",
-      intro: "An electric-drive SUV with five- and six-seat configurations.",
+      intro: aitoIntros["aito-m7"].en,
       drive: "Book a test drive", information: "Request information", showroom: "Showroom",
       appearance: "Exterior colours", interior: "Interior colours", technology: "Technology", specs: "Specifications",
       colourIntro: "Compare five exterior colours. Check current colour availability with the showroom.",

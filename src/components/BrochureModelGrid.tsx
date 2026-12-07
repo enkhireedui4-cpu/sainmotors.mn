@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { formatPriceMnt } from "@/content/vehicle-prices";
 import { Icon } from "./Icon";
 import { WorkspaceGallery } from "./WorkspaceGallery";
+import { WorkspaceVideo } from "./WorkspaceVideo";
 
 export type BrochureGroup = {
   id: string;
@@ -49,6 +50,7 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
               </div>
             </Link>
             <WorkspaceGallery images={model.gallery} title={fullName} />
+            <WorkspaceVideo src={model.video} title={fullName} poster={model.image ?? model.photo?.src} />
             {model.brochureHref && <a className="brochure-card__pdf" href={model.brochureHref} target="_blank" rel="noopener"
               aria-label={`${copy.pdfBrochure} · ${fullName}`} aria-describedby={pdfNote}>
               <Icon name="document" size={18} /><span>{copy.pdfBrochure}</span><Icon name="arrowUpRight" size={14} />
