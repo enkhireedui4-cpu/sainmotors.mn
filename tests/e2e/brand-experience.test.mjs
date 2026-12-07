@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://localhost:3300";
 const executablePath = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
-test("the BYD brand opens directly on the first model without JavaScript", async () => {
+test("the BYD brand uses the shared brand navigation, hero and catalogue without JavaScript", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     const page = await browser.newPage({
@@ -13,42 +13,50 @@ test("the BYD brand opens directly on the first model without JavaScript", async
     await page.goto(`${base}/mn/brands/`);
     await page.locator('a[href="/mn/brands/byd/"]').filter({ hasText: "Загварууд үзэх" }).click();
     await page.waitForURL("**/mn/brands/byd/");
-    const lineup = page.getByRole("region", { name: "BYD загварууд" });
-    await lineup.waitFor({ timeout: 5000 });
-    assert.deepEqual(await lineup.getByRole("heading", { level: 2 }).allTextContents(), [
-      "BYD TI 7", "BYD SHARK 6", "BYD ATTO 3", "BYD SEALION 6",
+    const navigation = page.getByRole("navigation", { name: "BYD загварууд", exact: true });
+    const lineup = page.getByRole("region", { name: "BYD загварууд", exact: true });
+    const hero = page.locator("main").getByRole("region", { name: /^BYD Цахилгаан/ });
+    await navigation.waitFor({ timeout: 5000 });
+    assert.deepEqual(await lineup.getByRole("heading", { level: 3 }).allTextContents(), [
+      "TI 7", "SHARK 6", "ATTO 3", "SEALION 6",
     ]);
-
     const headerBottom = await page.locator(".site-header").evaluate(header => header.getBoundingClientRect().bottom);
-    const firstModelTop = await page.locator("#ti-7").evaluate(model => model.getBoundingClientRect().top);
-    assert.ok(Math.abs(firstModelTop - headerBottom) < 2, "TI 7 begins immediately below the site header");
-    assert.equal(await lineup.getByRole("navigation").count(), 0);
+    assert.ok(Math.abs((await navigation.boundingBox()).y - headerBottom) < 2, "the BYD navigation follows the site header");
+    assert.match(await hero.getByRole("img").evaluate(async img => {
+      await img.decode();
+      return new URL(img.currentSrc).pathname;
+    }), /\/media\/brand-byd-ti7-\d+\.webp$/);
+    assert.equal(await hero.getByRole("link", { name: "BYD TI 7", exact: true }).getAttribute("href"),
+      "/mn/brands/byd/ti-7/");
+    assert.equal(await hero.getByRole("link", { name: "Шоурум үзэх", exact: true }).getAttribute("href"),
+      await navigation.getByRole("link", { name: "Шоурум үзэх", exact: true }).getAttribute("href"));
     assert.equal(await page.locator("#byd-overview, #byd-design, #byd-technical").count(), 0,
       "the SEALION 6 details only appear on the model page");
+
+    await hero.getByRole("link", { name: "Загварууд үзэх", exact: true }).click();
+    await page.waitForURL("**/mn/brands/byd/#byd-models");
+    assert.ok((await lineup.boundingBox()).y >= headerBottom - 2);
+    assert.equal(await lineup.locator('a[href="tel:+97672508855"]').count(), 1);
+    assert.equal(await lineup.locator('a[target="_blank"][href*="/brochures/byd-"]').count(), 3);
 
     for (const [name, hash] of [["TI 7", "#ti-7"], ["SHARK 6", "#shark-6"], ["ATTO 3", "#atto-3"], ["SEALION 6", "#sealion-6"]]) {
       await page.goto(`${base}/mn/brands/byd/${hash}`);
       assert.equal(new URL(page.url()).hash, hash);
-      const panel = lineup.getByRole("region", { name: `BYD ${name}`, exact: true });
-      const desktopSource = await panel.getByRole("img").evaluate(async img => {
+      const card = lineup.locator(hash);
+      await card.waitFor({ timeout: 5000 });
+      assert.equal(await card.getByRole("heading").textContent(), name);
+      const source = await card.locator("img").evaluate(async img => {
         await img.decode();
         return new URL(img.currentSrc).pathname;
       });
-      assert.equal(desktopSource, `/byd-lineup/${hash.slice(1)}-desktop.webp`);
-      const top = await panel.evaluate(section => section.getBoundingClientRect().top);
-      assert.ok(top >= headerBottom - 2 && top < headerBottom + 40, `${name} begins beneath the site header`);
-      const photo = await panel.getByRole("img").boundingBox();
-      const title = await panel.getByRole("heading").boundingBox();
-      const action = await panel.getByRole("link").boundingBox();
-      assert.ok(title.y >= photo.y && title.y + title.height < photo.y + photo.height / 2,
-        `${name} title sits over the upper half of the photo`);
-      assert.ok(action.y > photo.y + photo.height / 2 && action.y + action.height <= photo.y + photo.height,
-        `${name} action sits over the lower half of the photo`);
-
+      assert.match(source, /^\/brochure-vehicles\/cutouts\/byd-/);
+      assert.ok((await card.boundingBox()).y >= headerBottom - 2, `${name} is clear of the site header`);
+      const modelHref = `/mn/brands/byd/${hash.slice(1)}/`;
+      assert.equal(await navigation.getByRole("link", { name, exact: true }).getAttribute("href"), modelHref);
+      assert.equal(await card.locator(".brochure-model-link").getAttribute("href"), modelHref);
     }
 
-    await lineup.getByRole("region", { name: "BYD SEALION 6", exact: true })
-      .getByRole("link", { name: /Загвартай танилцах/ }).click();
+    await lineup.locator("#sealion-6 .brochure-model-link").click();
     await page.waitForURL("**/mn/brands/byd/sealion-6/");
     assert.equal(await page.getByRole("heading", { level: 1 }).textContent(), "BYD SEALION 6");
     assert.equal(await page.locator("#byd-overview-heading").textContent(), "BYD DM-i");
@@ -70,22 +78,11 @@ test("mobile SEALION 6 has local specifications, working colour selection and re
     await page.goto(`${base}/en/brands/byd/`);
     const overview = page.locator("#byd-overview");
     const specs = page.locator("#byd-technical");
-    const headerBottom = await page.locator(".site-header").evaluate(header => header.getBoundingClientRect().bottom);
-    const firstModelTop = await page.locator("#ti-7").evaluate(model => model.getBoundingClientRect().top);
-    assert.ok(Math.abs(firstModelTop - headerBottom) < 2, "the first model begins immediately below the mobile header");
-    const mobileSources = [];
-    for (const image of await page.locator(".byd-model img").all()) {
-      await image.scrollIntoViewIfNeeded();
-      mobileSources.push(await image.evaluate(async img => {
-        await img.decode();
-        return new URL(img.currentSrc).pathname;
-      }));
-    }
-    assert.deepEqual(mobileSources, [
-      "/byd-lineup/ti-7-mobile.webp", "/byd-lineup/shark-6-mobile.webp",
-      "/byd-lineup/atto-3-mobile.webp", "/byd-lineup/sealion-6-mobile.webp",
-    ]);
-    await page.locator("#sealion-6").getByRole("link", { name: /Explore the model/ }).tap();
+    const navigation = page.getByRole("navigation", { name: "BYD models", exact: true });
+    await navigation.waitFor({ timeout: 5000 });
+    assert.equal(await navigation.locator("li").count(), 4);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.locator("#sealion-6 .brochure-model-link").tap();
     await page.waitForURL("**/en/brands/byd/sealion-6/");
     assert.match(await overview.innerText(), /18\.3\s*kWh/);
     assert.match(await overview.innerText(), /300\s*hp/);
@@ -166,7 +163,7 @@ test("the SEALION 6 page sends a tagged BYD test-drive lead after consent", asyn
     await page.goto(`${base}/en/brands/byd/`);
     const section = page.locator("#byd-test-drive");
     assert.equal(await section.count(), 0, "the BYD lineup does not include the form");
-    await page.locator("#sealion-6").getByRole("link", { name: /Explore the model/ }).click();
+    await page.locator("#sealion-6 .brochure-model-link").click();
     await page.waitForURL("**/en/brands/byd/sealion-6/");
     assert.equal(await page.locator(".byd-details + #byd-test-drive").count(), 1);
     await section.getByRole("img").scrollIntoViewIfNeeded();
@@ -196,13 +193,13 @@ test("the BYD lineup opens the localized TI 7, ATTO 3 and SHARK 6 model pages", 
   try {
     for (const [locale, width, height, imageVariant] of [["mn", 1440, 900, "desktop"], ["en", 390, 844, "mobile"]]) {
       const page = await browser.newPage({ viewport: { width, height }, javaScriptEnabled: false, reducedMotion: "reduce" });
-      for (const [id, name, action, stories] of [
-        ["ti-7", "BYD TI 7", locale === "mn" ? /Загвартай танилцах/ : /Explore the model/, ["exterior", "hybrid", "cabin", "storage"]],
-        ["atto-3", "BYD ATTO 3", locale === "mn" ? /Дэлгэрэнгүй үзэх/ : /View details/, ["exterior", "cabin", "platform", "battery", "heat-pump", "charging", "connectivity"]],
-        ["shark-6", "BYD SHARK 6", locale === "mn" ? /Дэлгэрэнгүй үзэх/ : /View details/, []],
+      for (const [id, name, stories] of [
+        ["ti-7", "BYD TI 7", ["exterior", "hybrid", "cabin", "storage"]],
+        ["atto-3", "BYD ATTO 3", ["exterior", "cabin", "platform", "battery", "heat-pump", "charging", "connectivity"]],
+        ["shark-6", "BYD SHARK 6", []],
       ]) {
         await page.goto(`${base}/${locale}/brands/byd/`);
-        await page.getByRole("region", { name, exact: true }).getByRole("link", { name: action }).click({ timeout: 4000 });
+        await page.locator(`#${id} .brochure-model-link`).click({ timeout: 4000 });
         await page.waitForURL(`**/${locale}/brands/byd/${id}/`);
         const hero = page.getByRole("region", { name, exact: true });
         assert.equal(await hero.getByRole("heading", { level: 1 }).textContent(), name);

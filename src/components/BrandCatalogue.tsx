@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { brandPhone, getPhoto, ui } from "@/content";
-import { brandCatalogueModels, catalogCard, catalogueModelPhoto } from "@/content/brochures";
+import { brandCatalogueModels, catalogCard, catalogueModelPhoto, type CatalogModel } from "@/content/brochures";
 import { catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -13,15 +13,18 @@ import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { PageBand } from "./PageBand";
 
-export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-models", modelsHeading }: {
+export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-models", modelsHeading,
+  models: catalogueModels = brandCatalogueModels(brand.slug), modelAnchors }: {
   brand: InternalBrand; locale: Locale; introduction?: ReactNode; modelsId?: string; modelsHeading?: string;
+  models?: readonly CatalogModel[]; modelAnchors?: Readonly<Record<string, string>>;
 }) {
   const copy = catalogCopy[locale];
   const index = pageHref(locale, "brands");
   const phone = brandPhone(brand);
-  const models = brandCatalogueModels(brand.slug).map(model => ({
+  const models = catalogueModels.map(model => ({
     ...catalogCard(locale, model),
     photo: catalogueModelPhoto(model),
+    anchor: modelAnchors?.[model.id],
   }));
   const withPhoto = models.filter(model => model.photo);
   const withoutPhoto = models.filter(model => !model.photo);

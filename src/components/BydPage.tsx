@@ -1,59 +1,55 @@
 import "@/app/byd.css";
-import { ui } from "@/content";
-import { bydModels } from "@/content/byd";
+import { getPhoto } from "@/content";
+import { catalogCopy } from "@/content/brochure-copy";
+import { catalogCard, catalogModels } from "@/content/brochures";
 import type { InternalBrand } from "@/content/types";
-import { localePath, type Locale } from "@/lib/i18n";
-import { enquiryHref } from "@/lib/enquiries";
-import { breadcrumbGraph } from "@/lib/structured-data";
-import { pageHref } from "@/lib/routes";
+import type { Locale } from "@/lib/i18n";
+import { showroomHref } from "@/lib/routes";
+import { BrandCatalogue } from "./BrandCatalogue";
+import { BrandPhotoHero } from "./BrandPhotoHero";
+import { BrandRangeNavigation } from "./BrandRangeNavigation";
 import { BydFaq } from "./BydFaq";
-import { Icon } from "./Icon";
-import { JsonLd } from "./JsonLd";
+
+const heroKey = "brand-byd-ti7";
+const modelsId = "byd-models";
+const copy = {
+  mn: {
+    headline: ["Цахилгаан ба", "хосолмол загварууд."],
+    intro: "Сайн Моторс 2025 оноос BYD-ийн цахилгаан болон цэнэглэдэг хосолмол автомашиныг Монголд албан ёсоор борлуулж байна.",
+    models: "BYD загварууд",
+    browse: "Загварууд үзэх",
+    photoAlt: "Уулын замын хажууд зогсож буй BYD TI 7",
+  },
+  en: {
+    headline: ["Electric and", "plug-in hybrid."],
+    intro: "Sain Motors has been the official distributor of BYD electric and plug-in hybrid vehicles in Mongolia since 2025.",
+    models: "BYD models",
+    browse: "Explore models",
+    photoAlt: "BYD TI 7 parked on a mountain trail",
+  },
+};
 
 export function BydPage({ brand, locale }: { brand: InternalBrand; locale: Locale }) {
-  const brands = pageHref(locale, "brands");
-  const mn = locale === "mn";
-  const sales = enquiryHref(locale, "sales", brand.slug);
-  const modelHeading = mn ? "BYD загварууд" : "BYD models";
+  const labels = copy[locale];
+  const models = catalogModels.filter(model => model.brand === brand.slug);
+  const links = models.map(model => ({ label: model.name, href: catalogCard(locale, model).href }));
+  const featured = links.find(model => model.label === "TI 7");
+  const showroom = { href: showroomHref(locale, brand.location, brand.slug), label: catalogCopy[locale].showroom };
+  const photoPosition = brand.gallery?.find(photo => photo.key === heroKey)?.focus;
+  // Keep links to the previous model sections working on the new model cards.
+  const modelAnchors = Object.fromEntries(models.map(({ id }) => [id, id.slice("byd-".length)]));
 
   return <div className="byd-page">
-    <JsonLd data={breadcrumbGraph([
-      { name: "Sain Motors", path: `/${locale}/` },
-      { name: ui.nav.brands[locale], path: brands },
-      { name: brand.name, path: `${brands}byd/` },
-    ])} />
-    <section className="byd-lineup" aria-labelledby="byd-lineup-heading">
-      <h1 className="sr-only" id="byd-lineup-heading">{modelHeading}</h1>
-      {bydModels.map((model, index) => {
-        const name = `BYD ${model.name}`;
-        const headingId = `${model.id}-heading`;
-        const poster = `/byd-lineup/${model.id}`;
-        const action = model.detailsLabel?.[locale] ?? (model.details
-          ? (mn ? "Загвартай танилцах" : "Explore the model")
-          : (mn ? "Мэдээлэл" : "Information"));
-        return <section className="byd-model" key={model.id} id={model.id} aria-labelledby={headingId}>
-          <picture className="byd-model__media">
-            <source media="(max-aspect-ratio: 4/5)" srcSet={`${poster}-mobile.webp`} width={960} height={1920} />
-            <img
-              src={`${poster}-desktop.webp`}
-              width={2400}
-              height={1350}
-              alt={model.alt[locale]}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : undefined}
-              decoding="async"
-            />
-          </picture>
-          <div className="byd-shell byd-model__overlay">
-            <h2 className="byd-model__heading" id={headingId} translate="no">{name}</h2>
-            <a className="byd-button byd-button--primary" href={model.details ? localePath(locale, model.details) : sales}>
-              {action}<span className="sr-only" translate="no"> · {name}</span>
-              <Icon name="arrowRight" size={18} />
-            </a>
-          </div>
-        </section>;
-      })}
-    </section>
+    <BrandCatalogue brand={brand} locale={locale} models={models} modelAnchors={modelAnchors}
+      modelsId={modelsId} modelsHeading={labels.models} introduction={
+        <>
+          <BrandRangeNavigation brand={brand} locale={locale} label={labels.models} models={links} showroom={showroom} />
+          <BrandPhotoHero id="byd-brand-title" brandName={brand.name} headline={labels.headline} intro={labels.intro}
+            photo={getPhoto(heroKey)} photoAlt={labels.photoAlt} photoPosition={photoPosition} strongShade
+            modelLink={{ href: "#" + modelsId, label: labels.browse }} showroom={showroom}
+            featured={featured && { href: featured.href, label: "BYD TI 7" }} />
+        </>
+      } />
     <BydFaq brand={brand} locale={locale} />
   </div>;
 }

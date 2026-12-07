@@ -71,7 +71,7 @@ test("ready brand pages show model imagery and keep sales channels",async()=>{
   await page.goto(BASE+"/mn/brands/"+brand+"/");
   assert.ok(await page.locator("main a[href^='tel:+976']").count()>0,brand);
   if (brand === "byd") {
-   assert.equal(await page.locator(".byd-lineup .byd-model img").count(), 4);
+   assert.equal(await page.locator('[data-brand-catalogue="byd"] [data-model] img').count(), 4);
   } else if (brand === "rely") {
    assert.ok(await page.locator(".r8-hero img").count()>0);
   } else if (brand === "hongqi") {

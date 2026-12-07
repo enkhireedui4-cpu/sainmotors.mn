@@ -99,7 +99,8 @@
 .brochure-filters button[aria-pressed="true"]:hover { border-color: var(--sm-red-hover); background: var(--sm-red-hover); }
 
 .brochure-catalog { padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--sm-section-space); }
-.brand-catalogue { scroll-margin-top: var(--header-h); }
+.brand-catalogue,
+.brand-catalogue .brochure-card[id] { scroll-margin-top: var(--header-h); }
 .brand-catalogue[tabindex="-1"]:focus-visible { outline: none; }
 .brand-catalogue[tabindex="-1"]:focus-visible .brochure-catalog__heading h2 {
   outline: 2px solid var(--sm-red);

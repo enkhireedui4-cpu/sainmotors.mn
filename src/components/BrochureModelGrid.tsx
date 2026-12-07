@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 export type BrochureGroup = {
   id: string;
   name: string;
-  models: readonly ReturnType<typeof catalogCard>[];
+  models: readonly (ReturnType<typeof catalogCard> & { anchor?: string })[];
 };
 
 export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
@@ -25,7 +25,7 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
         const action = { model: copy.viewModel, manufacturer: copy.manufacturer, sales: copy.contactSales }[model.action];
         const pdfNote = "brochure-pdf-note-" + model.id;
         return (
-          <li key={model.id} data-model={model.id} className={model.photo ? "brochure-card" : "brochure-card brochure-card--text"}>
+          <li key={model.id} id={model.anchor} data-model={model.id} className={model.photo ? "brochure-card" : "brochure-card brochure-card--text"}>
             <Link className="brochure-card__main brochure-model-link" href={model.href} prefetch={false}
               aria-label={`${action} · ${fullName}`}>
               {model.photo && <div className="brochure-card__media" data-layout={model.photo.layout}>
