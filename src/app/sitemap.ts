@@ -1,7 +1,7 @@
 import { isBrandSiteAvailable } from "@/lib/routes";
 import type { MetadataRoute } from "next";
 import { getInternalBrands } from "@/content";
-import { brandCatalogueModels, catalogModelPath, catalogModels, hasCatalogModelPage } from "@/content/brochures";
+import { brandCatalogueModels, brochureDocuments, catalogModelPath, catalogModels, hasCatalogModelPage } from "@/content/brochures";
 import { sealionPath } from "@/content/byd";
 import { bydProfilePath, bydProfiles } from "@/content/byd-profiles";
 import { getNewsArticles } from "@/lib/news";
@@ -11,7 +11,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** Every page in both languages, each entry listing its language alternates. */
+/** Localized content pages and the published brochure documents. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...Object.values(pagePaths),
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bydProfiles.map(profile => bydProfilePath(profile.id)),
     ...getNewsArticles().map(article => `news/${article.id}`),
   ];
-  return [...new Set(paths)].flatMap((path) => {
+  const pages = [...new Set(paths)].flatMap((path) => {
     const languages = {
       ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(localePath(l, path))])),
       "x-default": absoluteUrl(localePath("mn", path)),
@@ -31,4 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+  const documents = [...new Set(Object.values(brochureDocuments))].flatMap((path) =>
+    path ? [{ url: absoluteUrl(path) }] : [],
+  );
+  return [...pages, ...documents];
 }

@@ -11,6 +11,7 @@ import sizes from "@/content/generated/brochure-sizes.json";
 import type { Locale } from "@/lib/i18n";
 import { pageHref } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { IS_INDEXABLE } from "@/lib/site";
 import "../brochures.css";
 
 type Props = { params: Promise<{ lang: Locale; model: string }> };
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, model: id } = await params;
   const { title, copy, pdf } = getPageData(id, lang);
   const metadata = pageMetadata({ locale: lang, path: brochurePath(id), title: title + " · " + copy.brochure, description: pdf ? copy.intro : copy.pending });
-  return pdf ? metadata : { ...metadata, robots: { index: false, follow: true } };
+  return { ...metadata, robots: { index: false, follow: IS_INDEXABLE } };
 }
 
 export default async function BrochurePage({ params }: Props) {

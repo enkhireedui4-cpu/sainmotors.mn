@@ -41,7 +41,8 @@ for (const file of files.filter((name) => name.endsWith(".html"))) {
   if (/^(mn|en)\//.test(relative)) {
     if ((html.match(/<h1(?:\s|>)/g) ?? []).length !== 1) errors.push(`${relative}: expected one h1`);
     const noindex = /<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
-    if (release ? noindex : !noindex) errors.push(`${relative}: wrong ${release ? "release" : "preview"} robots metadata`);
+    const brochureReader = /^(mn|en)\/brochures\/[^/]+\/index\.html$/.test(relative);
+    if (noindex !== (!release || brochureReader)) errors.push(`${relative}: wrong ${release ? "release" : "preview"} robots metadata`);
     if (release && /rel=["']canonical["'][^>]*href=["'](?!https:\/\/sainmotors\.mn\/)/i.test(html)) errors.push(`${relative}: canonical is not production`);
   }
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)) {
