@@ -2,6 +2,7 @@ import { BrandLink } from "./BrandLink";
 import { brandPhone, brandsAt, ui } from "@/content";
 import type { Location } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
+import { publishedShowroom } from "@/lib/workspace-content";
 import { Icon } from "./Icon";
 
 interface LocationCardProps {
@@ -15,7 +16,8 @@ interface LocationCardProps {
  * how to reach each, when it is open, and how to get there. Locations with
  * their own line show it once; showrooms without one list each brand's line.
  */
-export function LocationCard({ location, locale, headingLevel = "h3" }: LocationCardProps) {
+export function LocationCard({ location: source, locale, headingLevel = "h3" }: LocationCardProps) {
+  const location = publishedShowroom(source);
   const Heading = headingLevel;
   const brands = brandsAt(location);
   const mapLabel = location.map.precision === "pin" ? ui.location.directions[locale] : ui.location.viewMap[locale];

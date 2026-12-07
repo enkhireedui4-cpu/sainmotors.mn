@@ -40,7 +40,7 @@ export function BrochureCatalog({ groups, locale }: { groups: BrochureGroup[]; l
   const brandGroups = selectedGroup ? [selectedGroup] : groups;
   const results = modelKey ? brandGroups.map(group => ({
     ...group,
-    models: group.models.filter(model => searchKey(`${group.name} ${model.name} ${model.trim ?? ""}`).includes(modelKey)),
+    models: group.models.filter(model => searchKey(`${group.name} ${model.name} ${model.title ?? ""} ${model.trim ?? ""}`).includes(modelKey)),
   })).filter(group => group.models.length) : brandGroups;
   const modelCount = results.reduce((count, group) => count + group.models.length, 0);
 

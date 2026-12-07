@@ -26,8 +26,8 @@ export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-
     photo: catalogueModelPhoto(model),
     anchor: modelAnchors?.[model.id],
   }));
-  const withPhoto = models.filter(model => model.photo);
-  const withoutPhoto = models.filter(model => !model.photo);
+  const withPhoto = models.filter(model => model.image || model.photo);
+  const withoutPhoto = models.filter(model => !model.image && !model.photo);
   const groups = [withPhoto, withoutPhoto].filter(cards => cards.length);
   const photo = brand.photo ?? brand.cardPhoto;
   const headline = brand.headline?.value[locale] ?? brand.cardCopy?.value[locale].split("\n")[0];

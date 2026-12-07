@@ -9,6 +9,7 @@ import { officialBrandSite } from "@/lib/brand-sites";
 import { enquiryHref } from "@/lib/enquiries";
 import type { Locale, Localized } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
+import { workspaceEntry } from "@/lib/workspace-content";
 
 export type CatalogPhoto = {
   src: string;
@@ -156,6 +157,7 @@ export function catalogModelHref(locale: Locale, model: CatalogModel): string | 
 }
 
 export function catalogCard(locale: Locale, model: CatalogModel) {
+  const published = workspaceEntry("model", model.id);
   const modelHref = catalogModelHref(locale, model);
   const hasSummary = hasLocalCatalogueDetails(model) ||
     ((model.overview || model.specifications) && hasCatalogModelPage(model));
@@ -169,8 +171,13 @@ export function catalogCard(locale: Locale, model: CatalogModel) {
     name: model.name,
     trim: model.trim,
     photo: verifiedCataloguePhoto(model),
+    title: published?.title?.[locale],
+    description: published?.description?.[locale],
+    image: published?.image,
+    gallery: published?.gallery,
+    priceMnt: published?.priceMnt,
     specification: [power, model.specifications?.drive].filter(Boolean).join(" · "),
-    brochureHref: brochureDocuments[model.id] ? catalogBrochureHref(locale, model.id) : undefined,
+    brochureHref: published?.brochure ?? (brochureDocuments[model.id] ? catalogBrochureHref(locale, model.id) : undefined),
     href: localHref ?? manufacturerHref ?? enquiryHref(locale, "sales", model.brand),
     action: localHref ? "model" as const : manufacturerHref ? "manufacturer" as const : "sales" as const,
   };

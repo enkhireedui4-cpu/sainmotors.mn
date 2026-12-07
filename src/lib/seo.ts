@@ -13,7 +13,7 @@ interface PageMetaInput {
   description: string;
   /** Use the title as-is instead of applying the "| Sain Motors" template. */
   absoluteTitle?: boolean;
-  image?: { src: string; width: number; height: number; alt: string };
+  image?: { src: string; width?: number; height?: number; alt: string };
 }
 
 /**

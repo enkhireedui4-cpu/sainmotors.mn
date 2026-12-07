@@ -1,4 +1,9 @@
-import type { Localized } from "@/lib/i18n";
+import type { Locale, Localized } from "@/lib/i18n";
+
+export function formatPriceMnt(price: number, locale: Locale): string {
+  const number = new Intl.NumberFormat(locale === "mn" ? "mn-MN" : "en", { maximumFractionDigits: 0 });
+  return `${number.format(price)}\u00a0₮`;
+}
 
 export type VehiclePrice = {
   amountMnt: number;

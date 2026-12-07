@@ -5,6 +5,7 @@ import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { getLocationBrands } from "@/lib/locations";
 import { Icon } from "./Icon";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 
 /** Sourced contact details stay in the static HTML, including when the map is unavailable. */
 export function LocationContact({ location, brands, locale, activeBrand }: { location: Location; brands: Brand[]; locale: Locale; activeBrand?: string }) {
@@ -16,6 +17,9 @@ export function LocationContact({ location, brands, locale, activeBrand }: { loc
   return (
     <>
       <address>{location.address[locale]}{location.landmark && <small>{location.landmark[locale]}</small>}</address>
+      {location.publication?.description?.[locale] && <p>{location.publication.description[locale]}</p>}
+      {location.publication?.image && <img src={location.publication.image} alt={location.name[locale]} className="my-3 aspect-video w-full object-cover" loading="lazy" decoding="async" />}
+      <WorkspaceGallery images={location.publication?.gallery} title={location.name[locale]} />
       <div className="location-directory__contacts">
         {locationPhone ? (
           <>

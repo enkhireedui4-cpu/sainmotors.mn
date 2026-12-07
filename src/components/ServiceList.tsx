@@ -5,6 +5,9 @@ import { pageHref, showroomHref } from "@/lib/routes";
 import { Icon } from "./Icon";
 import type { Locale } from "@/lib/i18n";
 import { draftAttr } from "@/lib/content-status";
+import { workspaceEntry } from "@/lib/workspace-content";
+import { formatPriceMnt } from "@/content/vehicle-prices";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 
 const actions = {
   sales: { intent: "sales", label: ui.services.salesAction },
@@ -20,13 +23,19 @@ export function ServiceList({ locale, headingLevel = "h3" }: { locale: Locale; h
   return (
     <ul className="service-list">
       {services.map((service) => {
+        const published = service.id === "financing" ? workspaceEntry("offer", service.id) : undefined;
+        const title = published?.title?.[locale] ?? service.title[locale];
         const { intent, label } = actions[service.id];
         const actionHref = service.id === "sales" ? pageHref(locale, "brochures") : enquiryHref(locale, intent);
         return (
           <li key={service.id} id={`service-${service.id}`} className="service" tabIndex={-1} data-status={draftAttr(service)}>
-            <Heading className="service__title">{service.title[locale]}</Heading>
+            <Heading className="service__title">{title}</Heading>
             <div className="service__detail">
-              <p>{service.body[locale]}</p>
+              <p>{published?.description?.[locale] ?? service.body[locale]}</p>
+              {published?.priceMnt !== undefined && <p><data value={published.priceMnt}>{formatPriceMnt(published.priceMnt, locale)}</data></p>}
+              {published?.image && <img src={published.image} alt={title} className="my-3 aspect-video w-full object-cover" loading="lazy" decoding="async" />}
+              <WorkspaceGallery images={published?.gallery} title={title} />
+              {published?.brochure && <a className="text-link service__action" href={published.brochure} target="_blank" rel="noopener">{locale === "mn" ? "PDF товхимол" : "PDF brochure"}</a>}
               <Link className="text-link service__action" href={actionHref} prefetch={false}>
                 {label[locale]}<Icon name="chevronRight" size={18} />
               </Link>

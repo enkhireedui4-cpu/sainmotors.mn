@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { pageHref } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { IS_INDEXABLE } from "@/lib/site";
+import { workspaceEntry } from "@/lib/workspace-content";
 import "../brochures.css";
 
 type Props = { params: Promise<{ lang: Locale; model: string }> };
@@ -29,21 +30,25 @@ function getPageData(id: string, locale: Locale) {
   const brand = model && getBrand(model.brand);
   if (!model || !brand) notFound();
   const name = catalogModelTitle(brand.name, model.name);
-  const title = [name, model.trim].filter(Boolean).join(" ");
-  return { model, title, brand, copy: catalogCopy[locale], pdf: brochureDocuments[id] };
+  const published = workspaceEntry("model", id);
+  const title = published?.title?.[locale] ?? [name, model.trim].filter(Boolean).join(" ");
+  return { model, title, brand, copy: catalogCopy[locale], pdf: published?.brochure ?? brochureDocuments[id], published };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, model: id } = await params;
-  const { title, copy, pdf } = getPageData(id, lang);
-  const metadata = pageMetadata({ locale: lang, path: brochurePath(id), title: title + " · " + copy.brochure, description: pdf ? copy.intro : copy.pending });
+  const { title, copy, pdf, published } = getPageData(id, lang);
+  const metadata = pageMetadata({ locale: lang, path: brochurePath(id), title: title + " · " + copy.brochure, description: published?.description?.[lang] ?? (pdf ? copy.intro : copy.pending) });
   return { ...metadata, robots: { index: false, follow: IS_INDEXABLE } };
 }
 
 export default async function BrochurePage({ params }: Props) {
   const { lang, model: id } = await params;
-  const { model, title, brand, copy, pdf } = getPageData(id, lang);
-  if (pdf) return <BrochureDocument locale={lang} title={title} pdf={pdf} bytes={brochureSizes[id]} />;
+  const { model, title, brand, copy, pdf, published } = getPageData(id, lang);
+  if (pdf?.startsWith("https://")) {
+    return <section className="container brochure-reader__pending"><h1>{title}</h1><a className="text-link" href={pdf}>{copy.pdfBrochure}</a></section>;
+  }
+  if (pdf) return <BrochureDocument locale={lang} title={title} pdf={pdf} bytes={published?.brochure ? undefined : brochureSizes[id]} />;
 
   const index = pageHref(lang, "brochures");
   const phone = brandPhone(brand);

@@ -11,15 +11,18 @@ import { Picture, fallbackSrc } from "./Picture";
 import { NewsList } from "./NewsList";
 import { GuideComparison } from "./GuideComparison";
 import { GuideOriginal, OriginalCaption } from "./GuideOriginal";
+import { WorkspaceGallery } from "./WorkspaceGallery";
 import "./news-system.css";
 
 export function PhotoNewsArticle({ article, related, locale }: { article: NewsArticle; related: NewsArticle[]; locale: Locale }) {
   const guide = article.category === "guide";
   const original = article.original?.language === locale ? article.original : undefined;
-  const originalCover = original?.blocks[0]?.kind === "photo" ? original.blocks[0] : undefined;
+  const image = article.publication?.image;
+  const galleryOverride = article.publication?.gallery;
+  const originalCover = !image && original?.blocks[0]?.kind === "photo" ? original.blocks[0] : undefined;
   const coverPhoto = newsCover(article, locale);
   const cover = getPhoto(coverPhoto.key);
-  const portraitCover = guide && cover.height > cover.width;
+  const portraitCover = !image && guide && cover.height > cover.width;
   const sections = original ? article.sections.filter(section => section.comparison) : article.sections;
   const sourceLinks = original ? article.sections.flatMap(section => section.links ?? []) : [];
   const text = locale === "mn"
@@ -31,28 +34,28 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
   const photoSizes = guide ? "(min-width: 85rem) 880px, (min-width: 68rem) 63vw, 90vw" : standardPhotoSizes;
   return <article className={guide ? "news-feature news-feature--guide" : "news-feature"} data-news-id={article.id}>
     {guide && <JsonLd data={articleGraph({
-      path: newsHref(locale, article.id), title: article.title[locale], locale, image: fallbackSrc(coverPhoto.key),
+      path: newsHref(locale, article.id), title: article.title[locale], locale, image: image ?? fallbackSrc(coverPhoto.key),
       description: article.summary?.[locale], sourceUrl: article.sourceUrl, author: original ? article.sourceAuthor?.[locale] : undefined,
     })} />}
     <header className="news-feature__header"><div className={portraitCover ? "news-feature__column news-feature__portrait" : "news-feature__column"}>
       <div>
         <nav className="news-feature__crumbs" aria-label={ui.breadcrumb[locale]}><Link href={pageHref(locale,"home")} prefetch={false}>{ui.homeCrumb[locale]}</Link><span aria-hidden="true">/</span><Link href={pageHref(locale,"news")} prefetch={false}>{ui.nav.news[locale]}</Link><span aria-hidden="true">/</span></nav>
         <h1>{article.title[locale]}</h1>
-        {article.summary && <p className="news-feature__summary">{article.summary[locale]}</p>}
+        {article.summary?.[locale] && <p className="news-feature__summary">{article.summary[locale]}</p>}
         {(article.date || article.category !== "news") && <div className="news-feature__meta">
           {article.date && <time dateTime={article.original?.publishedAt ?? article.date.value}>{newsDate(article, locale)}</time>}
           {article.category !== "news" && <span>{newsCategoryLabels[article.category][locale]}</span>}
           {article.sourceAuthor && <p>{text.author} {article.sourceAuthor[locale]}</p>}
         </div>}
       </div>
-      <figure className="news-feature__cover" style={guide && !portraitCover && cover.width < 900 ? { maxWidth: cover.width } : undefined}>
-        <Picture photo={coverPhoto} locale={locale} sizes={coverSizes} priority />
-        <figcaption>
+      <figure className="news-feature__cover" style={!image && guide && !portraitCover && cover.width < 900 ? { maxWidth: cover.width } : undefined}>
+        {image ? <img src={image} alt={article.title[locale]} fetchPriority="high" decoding="async" /> : <Picture photo={coverPhoto} locale={locale} sizes={coverSizes} priority />}
+        {!image && <figcaption>
           {!guide && <span aria-hidden="true">✳</span>}
           {originalCover
             ? originalCover.caption && <OriginalCaption caption={originalCover.caption} href={originalCover.captionHref} />
             : article.coverNote?.[locale] ?? text.credit}
-        </figcaption>
+        </figcaption>}
       </figure>
     </div></header>
     <div className="news-feature__body news-feature__column">
@@ -69,7 +72,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
           {section.links && <ul className="news-feature__links">{section.links.map(({ href, label }) => (
             <li key={href}><Link href={contentHref(locale, href)} prefetch={false}>{label[locale]}</Link></li>
           ))}</ul>}
-          {section.photos && <div className={gallery ? "news-feature__gallery" : undefined}>
+          {!galleryOverride && section.photos && <div className={gallery ? "news-feature__gallery" : undefined}>
             {section.photos.map(photo => <figure className="news-feature__photo" key={photo.key}>
               <Picture photo={photo} locale={locale} sizes={sizes} />
               {photo.captionText && <figcaption>{photo.captionText[locale]}</figcaption>}
@@ -77,6 +80,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
           </div>}
           </section>;
         })}
+        <WorkspaceGallery images={galleryOverride} title={article.title[locale]} />
         {sourceLinks.length > 0 && <section className="news-feature__section news-guide-sources" aria-label={locale === "mn" ? "Холбогдох холбоосууд" : "Related links"}>
           <ul className="news-feature__links">{sourceLinks.map(({ href, label }) => (
             <li key={href}><Link href={contentHref(locale, href)} prefetch={false}>{label[locale]}</Link></li>

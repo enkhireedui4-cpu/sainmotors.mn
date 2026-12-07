@@ -1,5 +1,5 @@
 import type { Phone } from "@/content/types";
-import type { VehiclePrice } from "@/content/vehicle-prices";
+import { formatPriceMnt, type VehiclePrice } from "@/content/vehicle-prices";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import "./vehicle-pricing.css";
@@ -13,7 +13,6 @@ type Props = {
 
 export function VehiclePricing({ locale, phone, prices = [], enquiryHref }: Props) {
   const mn = locale === "mn";
-  const number = new Intl.NumberFormat(mn ? "mn-MN" : "en", { maximumFractionDigits: 0 });
 
   return (
     <section className="vehicle-pricing" aria-labelledby="vehicle-pricing-heading">
@@ -27,7 +26,7 @@ export function VehiclePricing({ locale, phone, prices = [], enquiryHref }: Prop
                   <dt>{trim?.[locale] ?? (mn ? "Борлуулах үнэ" : "Sale price")}</dt>
                   <dd>
                     {startingAt && <span>{mn ? "Эхлэх үнэ" : "From"}</span>}
-                    <data value={amountMnt}>{number.format(amountMnt)}&nbsp;₮</data>
+                    <data value={amountMnt}>{formatPriceMnt(amountMnt, locale)}</data>
                   </dd>
                 </div>
               ))}

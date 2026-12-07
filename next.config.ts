@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { loadWorkspaceSnapshot } from "./src/lib/workspace-content-schema";
 
 /**
  * Static export: the site is plain HTML/CSS/JS in `out/`, so it runs on the
@@ -23,4 +24,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default async function configure() {
+  const snapshot = await loadWorkspaceSnapshot(process.env.WORKSPACE_CONTENT_URL);
+  return {
+    ...nextConfig,
+    // The validated publication data is public. The feed URL stays in the build process.
+    env: { SAIN_WORKSPACE_PUBLIC_SNAPSHOT: JSON.stringify(snapshot) },
+  } satisfies NextConfig;
+}

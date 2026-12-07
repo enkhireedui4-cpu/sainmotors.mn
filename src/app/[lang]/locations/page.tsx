@@ -4,6 +4,7 @@ import { getBrands, getLocations, pages } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { locationGraph } from "@/lib/structured-data";
+import { publishedShowroom } from "@/lib/workspace-content";
 import { JsonLd } from "@/components/JsonLd";
 import "../../locations.css";
 
@@ -17,10 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LocationsPage({ params }: Props) {
   const locale = (await params).lang as Locale;
+  const locations = getLocations().map(publishedShowroom);
   return (
     <>
-      <JsonLd data={locationGraph(locale)} />
-      <LocationDirectory locale={locale} locations={getLocations()} brands={getBrands()} />
+      <JsonLd data={locationGraph(locale, locations)} />
+      <LocationDirectory locale={locale} locations={locations} brands={getBrands()} />
     </>
   );
 }

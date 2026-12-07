@@ -4,6 +4,7 @@ import { newsArticles } from "@/content/news-articles";
 import { sitePhotos } from "@/content/photos";
 import { eventDays } from "./events";
 import type { Locale } from "./i18n";
+import { workspaceEntry } from "./workspace-content";
 
 /** Calendar dates, never converted through the visitor's timezone: "2026.10.09–10" in Mongolian as on the posters, "9–10 Oct 2026" in English. */
 export function eventDate(event: DriveEvent, locale: Locale): string {
@@ -47,10 +48,16 @@ export function getNewsArticles(): NewsArticle[] {
       film: event.film, source: event.source, status: event.story?.status ?? event.status,
     };
   });
-  return [...newsArticles, ...events].sort((a, b) =>
-    (b.date?.value ?? "").localeCompare(a.date?.value ?? "")
-    || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? "")
-  );
+  return [...newsArticles, ...events]
+    .sort((a, b) => (b.date?.value ?? "").localeCompare(a.date?.value ?? "")
+      || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? ""))
+    .map(article => {
+      const published = workspaceEntry("news", article.id);
+      if (!published) return article;
+      const { title, description, image, gallery } = published;
+      const summary = description ? { mn: article.summary?.mn ?? "", en: article.summary?.en ?? "", ...description } : article.summary;
+      return { ...article, title: { ...article.title, ...title }, summary, publication: { image, gallery, description } };
+    });
 }
 
 export function newsDate(article: NewsArticle, locale: Locale): string {

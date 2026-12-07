@@ -4,6 +4,7 @@ import { relyR8Prices } from "@/content/vehicle-prices";
 import type { Locale } from "@/lib/i18n";
 import { pageHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
+import { workspaceEntry } from "@/lib/workspace-content";
 import { CorporateBrands } from "./CorporateBrands";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
@@ -14,6 +15,7 @@ import { VehiclePricing } from "./VehiclePricing";
 export function RelyR8Page({ brand, locale }: { brand: InternalBrand; locale: Locale }) {
   const location = brand.location ? getLocation(brand.location) : undefined;
   const phone = brandPhone(brand);
+  const price = workspaceEntry("model", "rely-r8")?.priceMnt;
   return <div className="brand-detail brand-detail--rely">
     <JsonLd data={breadcrumbGraph([
       { name: "Sain Motors", path: `/${locale}/` },
@@ -21,7 +23,7 @@ export function RelyR8Page({ brand, locale }: { brand: InternalBrand; locale: Lo
       { name: brand.name, path: `/${locale}/brands/rely/` },
     ])} />
     <div id="brand-models"><RelyR8Experience locale={locale} pricing={
-      <VehiclePricing locale={locale} phone={phone} prices={relyR8Prices} />
+      <VehiclePricing locale={locale} phone={phone} prices={price === undefined ? relyR8Prices : [{ amountMnt: price }]} />
     }>
       <section className="r8-intro" id="brand-overview" aria-labelledby="rely-local-heading">
         <div className="r8-intro__grid">

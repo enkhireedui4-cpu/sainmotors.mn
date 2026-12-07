@@ -18,8 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = newsCover(article, locale);
   const photo = getPhoto(cover.key);
   const width = photo.srcset.find(([size]) => size >= 1080)?.[0] ?? photo.srcset.at(-1)![0];
-  const description = article.summary?.[locale] ?? article.sections.find(section => section.body)?.body?.[locale] ?? article.title[locale];
-  return pageMetadata({ locale, path: "news/" + slug, title: article.title[locale], description: excerpt(description), image: { src: fallbackSrc(cover.key), width, height: Math.round(width*photo.height/photo.width), alt: cover.alt[locale] } });
+  const description = article.summary?.[locale] || article.sections.find(section => section.body)?.body?.[locale] || article.title[locale];
+  const image = article.publication?.image
+    ? { src: article.publication.image, alt: article.title[locale] }
+    : { src: fallbackSrc(cover.key), width, height: Math.round(width*photo.height/photo.width), alt: cover.alt[locale] };
+  return pageMetadata({ locale, path: "news/" + slug, title: article.title[locale], description: excerpt(description), image });
 }
 export default async function NewsDetail({ params }: Props) {
   const { lang, slug } = await params;

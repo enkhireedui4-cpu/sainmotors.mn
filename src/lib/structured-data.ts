@@ -17,13 +17,15 @@ export function organizationGraph() {
   ] };
 }
 
-export function locationGraph(locale: Locale) {
-  return { "@context": "https://schema.org", "@type": "ItemList", itemListElement: getLocations().map((location, index) => ({
+export function locationGraph(locale: Locale, locations = getLocations()) {
+  return { "@context": "https://schema.org", "@type": "ItemList", itemListElement: locations.map((location, index) => ({
     "@type": "ListItem", position: index + 1,
     item: { "@type": location.kind === "service" ? "AutoRepair" : "AutoDealer", "@id": absoluteUrl(`/${locale}/locations/#${location.id}`),
       name: location.name[locale], url: absoluteUrl(`/${locale}/locations/#${location.id}`),
       address: { "@type": "PostalAddress", streetAddress: location.address[locale], addressLocality: location.city[locale], addressCountry: "MN" },
       ...(location.phone ? { telephone: location.phone.href.slice(4) } : {}), hasMap: location.map.url,
+      ...(location.publication?.description?.[locale] && { description: location.publication.description[locale] }),
+      ...(location.publication?.image && { image: absoluteUrl(location.publication.image) }),
       parentOrganization: { "@id": absoluteUrl("/#organization") },
     },
   })) };
