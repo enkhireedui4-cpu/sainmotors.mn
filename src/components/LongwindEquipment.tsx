@@ -9,8 +9,9 @@ import styles from "./terrain-212.module.css";
 
 type Trim = "standard" | "full";
 
+/** Only Full has its own preview image; Standard keeps the selected paint in view. */
 const trims = {
-  standard: { title: "Standard", src: "/brochure-vehicles/cutouts/212-standard.webp" },
+  standard: { title: "Standard", src: undefined },
   full: { title: "Full", src: "/brochure-vehicles/cutouts/212-full-black.webp" },
 } as const;
 
@@ -46,7 +47,8 @@ export function LongwindShowcase({ initial, locale, title, finishes }: {
   const text = copy[locale];
   const trim = useLongwindTrim(initial);
   const [previewMode, setPreviewMode] = useState<"trim" | "paint">();
-  const showTrim = previewMode === "trim" || (previewMode === undefined && trim === "full");
+  const trimSrc = trims[trim].src;
+  const showTrim = trimSrc !== undefined && (previewMode === "trim" || (previewMode === undefined && trim === "full"));
 
   function select(next: Trim) {
     setPreviewMode("trim");
@@ -59,7 +61,7 @@ export function LongwindShowcase({ initial, locale, title, finishes }: {
 
   return <div id="longwind-equipment">
     <Model212Exterior id="longwind-exterior" title={title} model="212 Longwind" locale={locale} finishes={finishes}
-      preview={showTrim ? { src: trims[trim].src, label: trims[trim].title } : undefined}
+      preview={showTrim ? { src: trimSrc, label: trims[trim].title } : undefined}
       onPaintChange={() => setPreviewMode("paint")}
       additionalControls={<div className={styles.trimOptions} role="group" aria-label={text.equipment}>
         <p>{text.equipment}</p>
