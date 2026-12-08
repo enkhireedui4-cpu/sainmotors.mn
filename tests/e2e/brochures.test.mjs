@@ -97,8 +97,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
         ["ti-7", "shark-6", "atto-3", "sealion-6"].map(id => "/" + locale + "/brands/byd/" + id + "/"));
       assert.equal(await page.locator('#catalog-rely + ul .brochure-model-link').getAttribute("href"), "/" + locale + "/brands/rely/");
       const brand212 = page.locator('#catalog-212 + ul');
-      assert.deepEqual(await brand212.locator("h4").allTextContents(), ["212", "212", "Adventurer", "T01", "Pickup", "Highland"]);
-      assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-standard/"]`).count(), 1);
+      assert.deepEqual(await brand212.locator("h4").allTextContents(), ["Longwind", "Adventurer", "Pickup", "Highland"]);
       assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-full/"]`).count(), 1);
       assert.equal(await brand212.locator(`a[target="_blank"][href="/${locale}/brochures/212-adventurer/"]`).count(), 1);
       const pickup = brand212.locator(".brochure-card").filter({ has: page.getByRole("heading", { name: "Pickup", exact: true }) });
@@ -113,7 +112,7 @@ test("catalogue navigation, brand filters and all card destinations work in both
         ["jetour", ["t2", "t1", "x50", "t1-phev", "t2-phev", "g700", "x70-plus", "x1"]],
         ["soueast", ["s06", "s07", "s08"]],
         ["bestune", ["t77", "t90", "t99", "b70", "nat"]],
-        ["212", ["standard", "full", "adventurer", "pickup-diesel", "highland"]],
+        ["212", ["full", "adventurer", "pickup-diesel", "highland"]],
       ]) {
         const urls = await page.locator(`#catalog-${brand} + ul a.brochure-card__pdf[target="_blank"]`).evaluateAll(links =>
           links.map(link => link.pathname));

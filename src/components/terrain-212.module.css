@@ -38,45 +38,30 @@
 
 .heroImage { object-fit: cover; object-position: center 59%; }
 
-.heroFilm { position: absolute; inset: 0; }
-.heroFilm video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.heroFilm button {
-  position: absolute;
-  z-index: 3;
-  inset-block-start: clamp(.75rem, 2vw, 1.5rem);
-  inset-inline-end: var(--sm-gutter);
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: var(--sm-control-height);
-  padding-inline: .85rem;
-  border-radius: var(--sm-radius-control);
-  background: rgb(12 15 13 / .72);
-  color: var(--sm-white);
-  font-size: .875rem;
-}
-.heroFilm button:hover { background: var(--sm-ink); }
+/* The Adventurer film keeps its full frame: only the bottom shade under the title, no side fade. */
+.profile[data-212-model="adventurer"] .heroVisual::after { background: linear-gradient(0deg, rgb(12 15 13 / .91), transparent 55%); }
+
 
 @media (min-width: 1051px) {
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual {
+  .profile[data-212-model="highland"] .heroVisual {
     overflow: clip;
     min-height: clamp(29rem, min(calc(100svh - 13.5rem), 57vw), 47rem);
   }
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroImage {
+  .profile[data-212-model="highland"] .heroImage {
     transform: translateX(clamp(7.25rem, calc(21rem - 11.5vw), 13rem));
     mask-image: linear-gradient(to right, transparent, black 19%);
   }
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .hero h1 { font-size: clamp(3.25rem, 6.65vw, 6rem); }
+  .profile[data-212-model="highland"] .hero h1 { font-size: clamp(3.25rem, 6.65vw, 6rem); }
 }
 
 @media (721px <= width <= 1050px) {
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual { min-height: auto; padding-top: min(50vw, 29rem); }
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroImage,
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual::after { max-height: min(55vw, 32rem); }
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual::after {
+  .profile[data-212-model="highland"] .heroVisual { min-height: auto; padding-top: min(50vw, 29rem); }
+  .profile[data-212-model="highland"] .heroImage,
+  .profile[data-212-model="highland"] .heroVisual::after { max-height: min(55vw, 32rem); }
+  .profile[data-212-model="highland"] .heroVisual::after {
     background: linear-gradient(to top, #151815, transparent 55%);
   }
-  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroContent { padding-block-start: 0; }
+  .profile[data-212-model="highland"] .heroContent { padding-block-start: 0; }
 }
 
 .heroContent {
@@ -227,6 +212,27 @@
 .comparison :is(th, td) { padding: .7rem clamp(.45rem, 1.6vw, 1.05rem); text-align: start; border-bottom: 1px solid #d3d8d1; }
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
 .comparison [data-selected="true"] { background: #f0f2ef; }
+
+/* Film: the official clip in its own dark section, framed like the cabin photos. */
+.filmSection { padding-block: var(--section-space) 0; color: var(--sm-white); background: var(--sm-ink); }
+.film { position: relative; overflow: hidden; border-radius: var(--sm-radius-card); background: #000; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.film button {
+  position: absolute;
+  inset-inline-end: clamp(.6rem, 1.6vw, 1.25rem);
+  inset-block-end: clamp(.6rem, 1.6vw, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: var(--sm-control-height);
+  padding-inline: .85rem;
+  border-radius: var(--sm-radius-control);
+  background: rgb(12 15 13 / .72);
+  color: var(--sm-white);
+  font-size: .875rem;
+}
+.film button:hover { background: var(--sm-ink); }
+.film button:focus-visible { outline: 2px solid var(--sm-white); outline-offset: 2px; }
 
 /* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
 .cabin { padding-block: var(--section-space); color: var(--sm-white); background: var(--sm-ink); }

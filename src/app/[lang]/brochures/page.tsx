@@ -3,7 +3,7 @@ import { BrochureCatalog } from "@/components/BrochureCatalog";
 import type { BrochureGroup } from "@/components/BrochureModelGrid";
 import { PageBand } from "@/components/PageBand";
 import { getBrands } from "@/content";
-import { catalogCard, catalogModels } from "@/content/brochures";
+import { catalogModels, catalogueRangeCard, listedInRange } from "@/content/brochures";
 import { catalogCopy } from "@/content/brochure-copy";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -22,9 +22,9 @@ export default async function BrochuresPage({ params }: Props) {
   const copy = catalogCopy[lang];
   const brands = new Map(getBrands().map(brand => [brand.slug, brand]));
   const groups = new Map<string, BrochureGroup>();
-  for (const model of catalogModels) {
+  for (const model of catalogModels.filter(listedInRange)) {
     const group = groups.get(model.brand) ?? { id: model.brand, name: brands.get(model.brand)?.name ?? model.brand, models: [] };
-    const card = catalogCard(lang, model);
+    const card = catalogueRangeCard(lang, model);
     groups.set(model.brand, { ...group, models: [...group.models, card] });
   }
   const brandOrder = (id: string) => brands.get(id)?.order ?? Number.MAX_SAFE_INTEGER;

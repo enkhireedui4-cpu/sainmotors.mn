@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { brandPhone, getPhoto, ui } from "@/content";
-import { brandCatalogueModels, catalogCard, catalogueModelPhoto, type CatalogModel, type CatalogPhoto } from "@/content/brochures";
+import { brandCatalogueModels, catalogueModelPhoto, catalogueRangeCard, listedInRange, type CatalogModel } from "@/content/brochures";
 import { catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -15,13 +15,6 @@ import { PageBand } from "./PageBand";
 
 type BrandCatalogueCard = BrochureGroup["models"][number] & { navigationLabel?: string };
 
-const catalogue212Photos: Partial<Record<string, CatalogPhoto>> = {
-  "212-full": { src: "/212-models/catalogue-longwind.webp", width: 1200, height: 604, layout: "cutout" },
-  "212-adventurer": { src: "/212-models/catalogue-adventurer.webp", width: 1200, height: 629, layout: "cutout" },
-  "212-pickup-diesel": { src: "/212-models/catalogue-pickup.webp", width: 1200, height: 545, layout: "cutout" },
-  "212-highland": { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629, layout: "cutout" },
-};
-
 export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-models", modelsHeading,
   models: catalogueModels = brandCatalogueModels(brand.slug), modelAnchors }: {
   brand: InternalBrand; locale: Locale; introduction?: ReactNode; modelsId?: string; modelsHeading?: string;
@@ -30,19 +23,10 @@ export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-
   const copy = catalogCopy[locale];
   const index = pageHref(locale, "brands");
   const phone = brandPhone(brand);
-  const models = catalogueModels
-    .filter(model => model.id !== "212-standard" && model.id !== "212-t01-diesel")
-    .map<BrandCatalogueCard>(model => {
-      const card = {
-        ...catalogCard(locale, model),
-        photo: catalogue212Photos[model.id] ?? catalogueModelPhoto(model),
-        anchor: modelAnchors?.[model.id],
-      };
-      if (model.id === "212-full") {
-        return { ...card, name: "Longwind", trim: "Standard / Full", navigationLabel: "Longwind" };
-      }
-      return card;
-    });
+  const models = catalogueModels.filter(listedInRange).map<BrandCatalogueCard>(model => {
+    const card = catalogueRangeCard(locale, model);
+    return { ...card, photo: card.photo ?? catalogueModelPhoto(model), anchor: modelAnchors?.[model.id] };
+  });
   const withPhoto = models.filter(model => model.image || model.photo);
   const withoutPhoto = models.filter(model => !model.image && !model.photo);
   const groups = [withPhoto, withoutPhoto].filter(cards => cards.length);

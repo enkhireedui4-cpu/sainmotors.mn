@@ -11,8 +11,8 @@ export type Model212 = {
   summary: Text;
   hero: SoueastView;
   heroFocus?: string;
-  /** Muted loop that replaces the hero photo; the photo stays as fallback for the poster. */
-  film?: { src: string; poster: string };
+  /** Muted film shown in its own section below the exterior. */
+  film?: { src: string; poster: string; title: Text };
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
@@ -80,6 +80,7 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       "An off-roader with a 2.0-litre turbo engine, selectable 4WD and 235 mm of ground clearance.",
     ),
     hero: photo("adventurer-hero", 1920, 1080, "Хар 212 Adventurer", "Black 212 Adventurer"),
+    film: { src: "/video/212-adventurer.mp4", poster: "/video/212-adventurer-poster.webp", title: text("Бартаат замд", "Off road") },
     facts: [torque(410), wading(850), angles("40.3° / 35.5°"), clearance(235)],
     specs: [engine("2.0T"), gearbox("8AT"), drive, size("4705 × 1895 × 1936"), wheelbase(2860), tyres("265/70 R17 HT")],
     exterior: [
@@ -118,7 +119,6 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     ),
     hero: photo("diesel-hero", 2000, 1608, "212 T01 Diesel-ийн урд дүрс", "212 T01 Diesel front view"),
     heroFocus: "66% 53%",
-    film: { src: "/video/hero/212-t01.mp4", poster: "/video/hero/212-t01-poster.webp" },
     facts: [engine("2.3T"), drive],
     specs: [engine("2.3T"), drive, fact("Түлш", "Fuel", "Diesel")],
   },

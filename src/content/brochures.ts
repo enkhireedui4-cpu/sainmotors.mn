@@ -156,6 +156,28 @@ export function catalogModelHref(locale: Locale, model: CatalogModel): string | 
   return new URL(prefix + "models/" + model.officialModel, official.url).href;
 }
 
+/**
+ * The 212 range is sold as four models. Longwind covers the Standard and Full
+ * brochures, and the Adventurer covers the T01, so those entries stay off the lists.
+ */
+const rangeAliases = new Set(["212-standard", "212-t01-diesel"]);
+export const listedInRange = (model: CatalogModel) => !rangeAliases.has(model.id);
+
+const range212Photos: Partial<Record<string, CatalogPhoto>> = {
+  "212-full": { src: "/212-models/catalogue-longwind.webp", width: 1200, height: 604, layout: "cutout" },
+  "212-adventurer": { src: "/212-models/catalogue-adventurer.webp", width: 1200, height: 629, layout: "cutout" },
+  "212-pickup-diesel": { src: "/212-models/catalogue-pickup.webp", width: 1200, height: 545, layout: "cutout" },
+  "212-highland": { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629, layout: "cutout" },
+};
+
+/** A catalogue card as the brand page and the catalogue both list it. */
+export function catalogueRangeCard(locale: Locale, model: CatalogModel) {
+  const card = catalogCard(locale, model);
+  const photo = range212Photos[model.id] ?? card.photo;
+  if (model.id === "212-full") return { ...card, photo, name: "Longwind", trim: "Standard / Full", navigationLabel: "Longwind" };
+  return { ...card, photo, navigationLabel: undefined as string | undefined };
+}
+
 export function catalogCard(locale: Locale, model: CatalogModel) {
   const published = workspaceEntry("model", model.id);
   const modelHref = catalogModelHref(locale, model);

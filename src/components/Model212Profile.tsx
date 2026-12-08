@@ -66,12 +66,9 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     ])} />
     <header id={slug + "-overview"} className={styles.hero}>
       <div className={styles.heroVisual}>
-        {model.film
-          ? <ModelHeroFilm className={styles.heroFilm} locale={locale} label={model.name}
-            src={model.film.src} poster={model.film.poster} width={1920} height={1080} />
-          : <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="100vw"
-            loading="eager" fetchPriority="high" className={styles.heroImage}
-            style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />}
+        <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="100vw"
+          loading="eager" fetchPriority="high" className={styles.heroImage}
+          style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
         <div className={`container ${styles.heroContent}`}>
           <Link href={brandPath} className={styles.heroBack} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
           <h1 translate="no">{model.name}</h1>
@@ -95,6 +92,13 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
+    {model.film && <section id={slug + "-film"} className={styles.filmSection} aria-labelledby={slug + "-film-title"}>
+      <div className="container">
+        <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
+        <ModelHeroFilm className={styles.film} locale={locale} label={model.name + " · " + model.film.title[locale]}
+          src={model.film.src} poster={model.film.poster} width={1600} height={900} />
+      </div>
+    </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
 
