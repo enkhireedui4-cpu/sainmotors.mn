@@ -12,11 +12,11 @@ const counts = { mn: ["", "нэг", "хоёр", "гурван", "дөрвөн", 
 const copy = {
   mn: {
     colors: "Гадна өнгө", angle: "Харах өнцөг", previous: "Өмнөх өнцөг", next: "Дараах өнцөг", full: "Бүтэн дэлгэц", exit: "Бүтэн дэлгэцээс гарах",
-    intro: (_model: string, count: number) => `Кузовын ${counts.mn[count] ?? count} өнгөөс сонгож харна уу.`,
+    intro: (_model: string, count: number) => `212-ын кузовыг ${counts.mn[count] ?? count} өнгөөр харна уу.`,
   },
   en: {
     colors: "Exterior colour", angle: "Viewing angle", previous: "Previous angle", next: "Next angle", full: "Full screen", exit: "Exit full screen",
-    intro: (model: string, count: number) => `Explore the ${model} in ${counts.en[count] ?? count} exterior colours.`,
+    intro: (model: string, count: number) => `Explore the ${model} in ${counts.en[count] ?? count} exterior finishes.`,
   },
 };
 

@@ -128,17 +128,17 @@
 
 .viewer, .specSection { padding-block: var(--section-space); }
 /* Exterior colours follow the AITO colour switcher: choices on the left, a large stage on the right. */
-.viewer { background: #f1f2f2; }
+.viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }
 
 .viewerLayout {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 6.5rem);
+  gap: clamp(1.25rem, 5vw, 4.5rem);
 }
 
 .angleFigure { min-width: 0; margin: 0; }
-.angleStage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--vehicle-stage, #e5e7e7); }
+.angleStage { position: relative; aspect-ratio: 1.65; overflow: hidden; background: var(--vehicle-stage, #e5e7e7); }
 /* Multiply drops the white studio backdrop of older frames onto the stage, so they sit like the transparent cutouts. */
 .angleStage img { object-fit: contain; touch-action: pan-y; mix-blend-mode: multiply; }
 .angleStage:has(.angleNext) img { cursor: grab; }
@@ -167,7 +167,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .25rem 1.1rem;
-  padding-block-start: .85rem;
+  padding-block-start: .65rem;
   font-size: .875rem;
   font-weight: 650;
 }
@@ -182,16 +182,16 @@
 
 .paintPanel { min-width: 0; }
 .profile .paintPanel h2 { margin-block-end: 0; }
-.paintIntro { max-width: 46ch; margin-top: 1rem; color: #4c5154; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.56; }
+.paintIntro { max-width: 46ch; margin-top: .8rem; color: #4c5154; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.56; }
 
-.swatches, .trimOptions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.swatches { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.swatches, .trimOptions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.swatches { margin-top: 1.4rem; }
 .swatches button, .trimOptions button {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  min-height: 3.25rem;
-  padding: .6rem .85rem;
+  gap: .55rem;
+  min-height: 3rem;
+  padding: .55rem .65rem;
   border: 1px solid #bfc1c0;
   background: var(--sm-white);
   color: #252829;
@@ -204,8 +204,8 @@
 .swatches button[aria-pressed="true"] { border-color: #181b1d; box-shadow: inset 0 0 0 1px #181b1d; }
 .swatch { flex: 0 0 1.125rem; height: 1.125rem; border: 1px solid #737577; border-radius: 50%; }
 
-.trimOptions { margin-block-start: clamp(1.75rem, 3vw, 2.25rem); }
-.trimOptions p { margin-block-end: .65rem; color: #4c5154; font-size: .86rem; font-weight: 650; }
+.trimOptions { margin-block-start: 1.2rem; }
+.trimOptions p { margin-block-end: .45rem; color: #4c5154; font-size: .86rem; font-weight: 650; }
 .trimOptions button { justify-content: center; }
 .trimOptions button[aria-pressed="true"] { border-color: var(--sm-ink); background: var(--sm-ink); color: var(--sm-white); }
 
