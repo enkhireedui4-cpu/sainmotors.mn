@@ -761,28 +761,28 @@
     ],
     "films": [
       {
-        "src": "/soueast-models/s07/source/S07-NEGRO-360.mp4",
+        "src": "/soueast-models/s07/rotation/black.mp4",
         "name": {
           "mn": "Хар өнгө",
           "en": "Black"
         },
-        "poster": "/soueast-models/s07/s07-black-poster.webp"
+        "poster": "/soueast-models/s07/rotation/black-poster.webp"
       },
       {
-        "src": "/soueast-models/s07/source/S07-GRIS-360.mp4",
+        "src": "/soueast-models/s07/rotation/grey.mp4",
         "name": {
           "mn": "Саарал өнгө",
           "en": "Grey"
         },
-        "poster": "/soueast-models/s07/s07-grey-poster.webp"
+        "poster": "/soueast-models/s07/rotation/grey-poster.webp"
       },
       {
-        "src": "/soueast-models/s07/source/S07-BLANCO-360.mp4",
+        "src": "/soueast-models/s07/rotation/white.mp4",
         "name": {
           "mn": "Цагаан өнгө",
           "en": "White"
         },
-        "poster": "/soueast-models/s07/s07-white-poster.webp"
+        "poster": "/soueast-models/s07/rotation/white-poster.webp"
       }
     ]
   },

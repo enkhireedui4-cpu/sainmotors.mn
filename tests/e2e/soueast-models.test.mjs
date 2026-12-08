@@ -76,7 +76,10 @@ test("SOUEAST model profiles live under Brands and use local images, specificati
         }
         const films = profile.locator("header video");
         assert.equal(await films.count(), Number(hasHeroFilm));
-        if (name === "S07") assert.equal(await profile.locator("video").count(), 1);
+        if (name === "S07") {
+          assert.equal(await profile.locator("#soueast-s07-configurator img").getAttribute("src"),
+            "/soueast-models/s07/rotation/black-poster.webp");
+        }
         for (const film of await films.all()) {
           const src = await film.getAttribute("src");
           assert.ok(src.startsWith(sourcePath));
@@ -171,18 +174,30 @@ test("S06 and S08 omit the 360° viewer and S07 keeps rotation and colours in vi
     });
     assert.ok(layout.headingTop >= layout.navigationBottom, "The heading clears the sticky navigation");
     assert.ok(layout.coloursBottom <= layout.viewportHeight, "All colour controls are visible after opening the tab");
-    const white = section.getByRole("button", { name: "White", exact: true });
-    await white.click();
-    assert.equal(await white.getAttribute("aria-pressed"), "true");
     const video = section.locator("video");
-    assert.match(await video.getAttribute("src"), /S07-BLANCO-360\.mp4$/);
+    await video.waitFor();
+    assert.match(await video.getAttribute("src"), /\/rotation\/black\.mp4$/);
     assert.equal(await section.getByRole("slider").count(), 0);
     const car = section.getByRole("button", { name: /^Rotate the car/ });
     await car.click();
     assert.match(await car.getAttribute("aria-label"), /12°$/);
     await car.press("ArrowRight");
     assert.match(await car.getAttribute("aria-label"), /24°$/);
-    await page.waitForFunction(() => document.querySelector("#soueast-s07-configurator video").currentTime > 0);
+    await page.waitForFunction(() => {
+      const player = document.querySelector("#soueast-s07-configurator video");
+      return !player.seeking && Number.isFinite(player.duration) &&
+        Math.abs(player.currentTime / player.duration * 360 - 24) < 2;
+    });
+    const white = section.getByRole("button", { name: "White", exact: true });
+    await white.click();
+    assert.equal(await white.getAttribute("aria-pressed"), "true");
+    assert.match(await car.getAttribute("aria-label"), /White · 24°$/);
+    assert.match(await video.getAttribute("src"), /\/rotation\/white\.mp4$/);
+    await page.waitForFunction(() => {
+      const player = document.querySelector("#soueast-s07-configurator video");
+      return !player.seeking && Number.isFinite(player.duration) &&
+        Math.abs(player.currentTime / player.duration * 360 - 24) < 2;
+    });
     await video.scrollIntoViewIfNeeded();
     const frame = await video.boundingBox();
     assert.ok(frame);
@@ -195,6 +210,60 @@ test("S06 and S08 omit the 360° viewer and S07 keeps rotation and colours in vi
 
     await page.getByRole("link", { name: "Request a quote" }).click();
     await page.locator('#soueast-s07-enquiry input[name="topic"][value="quote"]:checked').waitFor();
+  } finally {
+    await browser.close();
+  }
+});
+
+test("S07 mobile rotation finishes the latest touch angle without overlapping video seeks", async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference",
+    });
+    await page.addInitScript(() => {
+      window.s07OverlappingSeeks = 0;
+      const time = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime");
+      Object.defineProperty(HTMLMediaElement.prototype, "currentTime", {
+        ...time,
+        set(value) {
+          if (this.seeking && this.closest("#soueast-s07-configurator")) window.s07OverlappingSeeks++;
+          time.set.call(this, value);
+        },
+      });
+    });
+    await page.goto(`${base}/en/brands/soueast/s07/`);
+    const selector = "#soueast-s07-configurator";
+    const section = page.locator(selector);
+    assert.equal(await section.locator("video").count(), 0);
+    await page.locator(`a[href="${selector}"]`).tap();
+    const video = section.locator("video");
+    await page.waitForFunction(id => {
+      const player = document.querySelector(id + " video");
+      return player?.currentTime > .1 && !player.paused;
+    }, selector);
+    await section.getByRole("button", { name: "Pause automatic rotation" }).tap();
+    await page.waitForFunction(id => document.querySelector(id + " video")?.paused, selector);
+    const initialTime = await video.evaluate(player => player.currentTime);
+    const stage = section.getByRole("button", { name: /^Rotate the car/ });
+    const box = await stage.boundingBox();
+    assert.ok(box);
+    const x = Math.round(box.x + box.width * .72);
+    const y = Math.round(box.y + box.height * .5);
+    const device = await page.context().newCDPSession(page);
+    await device.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await device.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 12; i++) {
+      await device.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x - 10 * i, y }] });
+    }
+    await device.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    const angle = Number((await stage.getAttribute("aria-label")).match(/(\d+)°$/)[1]);
+    await page.waitForFunction(({ id, angle }) => {
+      const player = document.querySelector(id + " video");
+      return !player.seeking && Math.abs(player.currentTime / player.duration * 360 - angle) < 2;
+    }, { id: selector, angle });
+    assert.ok(Math.abs(await video.evaluate(player => player.currentTime) - initialTime) > 1);
+    assert.equal(await page.evaluate(() => window.s07OverlappingSeeks), 0);
   } finally {
     await browser.close();
   }
