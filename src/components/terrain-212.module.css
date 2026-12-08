@@ -214,8 +214,10 @@
 .comparison [data-selected="true"] { background: #f0f2ef; }
 
 /* Film: a plain full-width player with native controls, as on the AITO model pages. */
-.filmSection { padding-block: 0 var(--section-space); background: var(--sm-white); }
-.filmSection h2 { margin-block-end: clamp(1rem, 2vw, 1.25rem); }
+.filmSection { padding-block: 0 var(--section-space); background: var(--sm-white); scroll-margin-top: 8rem; }
+/* Heading and player fit one screen under the sticky site and section bars: the 16:9 frame narrows on short viewports. */
+.filmFrame { max-width: min(100%, max(28rem, calc((100svh - 16rem) * 16 / 9))); }
+.profile .filmSection h2 { margin-block-end: clamp(.75rem, 1.5vw, 1rem); font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
 .filmSection video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #161819; }
 
 /* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
