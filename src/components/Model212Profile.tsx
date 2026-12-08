@@ -51,7 +51,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const initialTrim = id === "212-full" ? "full" : "standard";
   const enquiry = { id: enquiryId, brandName: brand.name, modelName: model.name, locale, phone, showroom: brand.location };
   const specs = [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
-  const specPhoto = model.gallery?.[2] ?? model.hero.image;
+  const specPhoto = model.specPhoto ?? model.gallery?.[2] ?? model.hero.image;
   const links = [
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
@@ -112,7 +112,8 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
         <div className={aito.specIntro}>
           <h2 id={specId + "-title"}>{text.specs}</h2>
           <p>{text.specIntro}</p>
-          <img src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt="" loading="lazy" decoding="async" />
+          <img src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt="" loading="lazy" decoding="async"
+            className={model.specPhoto ? styles.specCutout : undefined} />
         </div>
         <div>
           <table className={aito.specTable} aria-labelledby={specId + "-title"}>

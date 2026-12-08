@@ -6,6 +6,8 @@
 .profile header h1 { white-space: normal; font-size: clamp(2.75rem, 4.2vw, 4.75rem); line-height: .94; text-wrap: balance; }
 .profile .cabin h2, .profile .gallery h2 { margin-block-end: 1.5rem; }
 .specBrochure { margin-top: 1.25rem; }
+/* A transparent side profile sits straight on the beige spec ground instead of the AITO dark photo plate. */
+.profile img.specCutout { background: none; }
 
 /* Exterior colours follow the AITO colour switcher: choices on the left, a large stage on the right. */
 .viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }

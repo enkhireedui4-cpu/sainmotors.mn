@@ -19,6 +19,8 @@ export type Model212 = {
   exterior?: readonly Model212Finish[];
   /** Official cabin photography, each with a short note on what it shows. */
   interior?: readonly Model212Photo[];
+  /** Transparent side profile shown beside the specification table. */
+  specPhoto?: { src: string; width: number; height: number };
   /** Official studio set in the supplied order: full-car angles first, then details. */
   gallery?: readonly Model212GalleryPhoto[];
 };
@@ -115,6 +117,7 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
         "Хойд суудлыг эвхэхэд тэгш шалтай урт ачааны зай гарна.",
         "Fold the rear seats for a long, flat load floor.")),
     ],
+    specPhoto: { src: "/212-models/adventurer-side.webp", width: 1600, height: 760 },
     gallery: [
       galleryPhoto(1, 950, "Урд тал", "Front"),
       galleryPhoto(2, 950, "Урд талаас хажуу", "Front three-quarter"),
