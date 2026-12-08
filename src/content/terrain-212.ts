@@ -33,12 +33,11 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
   return { name, image: { src: "/212-models/" + file + ".webp", width, height, alt: name } };
 }
 
-function finish(model: "adventure" | "pickup", key: string, mn: string, en: string, color: string, angles: number): Model212Finish {
-  return {
-    name: text(mn, en), color,
-    frames: Array.from({ length: angles }, (_, index) =>
-      `/212-models/${model}-${key}-${String(index + 1).padStart(2, "0")}.webp`),
-  };
+/** Studio angles for one paint. `lead` puts the three-quarter cutout first, so the viewer opens on it. */
+function finish(model: "adventure" | "pickup", key: string, mn: string, en: string, color: string, angles: number, lead = false): Model212Finish {
+  const studio = Array.from({ length: angles }, (_, index) =>
+    `/212-models/${model}-${key}-${String(index + 1).padStart(2, "0")}.webp`);
+  return { name: text(mn, en), color, frames: lead ? [`/212-models/${model}-${key}-hero.webp`, ...studio] : studio };
 }
 
 const longwind: Model212 = {
@@ -94,16 +93,16 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     slug: "pickup-diesel",
     name: "212 Pickup Diesel",
     summary: text(
-      "2.3 турбо дизель хөдөлгүүр, ZF 8AT хурдны хайрцагтай P01. Тэвш болон кузовыг долоон өнцгөөс үзээрэй.",
-      "The P01 combines a 2.3-litre turbo diesel with a ZF eight-speed automatic. Explore the body and load bed from seven angles.",
+      "2.3 турбо дизель хөдөлгүүр, ZF 8AT хурдны хайрцагтай P01. Өнгө бүрийг олон өнцгөөс үзээрэй.",
+      "The P01 combines a 2.3-litre turbo diesel with a ZF eight-speed automatic. Explore each colour from every angle.",
     ),
     hero: photo("pickup-hero", 2160, 1273, "Саарал 212 P01 Pickup", "Grey 212 P01 Pickup"),
     facts: [torque(500), wading(800), clearance(254), engine("2.3T")],
     specs: [gearbox("ZF 8AT"), drive, wheelbase(3488), tyres("LT 285/65 R18 AT"), fact("Түлшний сав", "Fuel tank", "80 L")],
     exterior: [
-      finish("pickup", "black", "Хар", "Black", "#242725", 7),
-      finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7),
-      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 5),
+      finish("pickup", "black", "Хар", "Black", "#242725", 7, true),
+      finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7, true),
+      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 5, true),
       finish("pickup", "desert_beige", "Элсэн шаргал", "Desert beige", "#b7a380", 7),
     ],
   },

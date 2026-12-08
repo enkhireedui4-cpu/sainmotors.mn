@@ -134,7 +134,8 @@
 
 .angleFigure { min-width: 0; margin: 0; }
 .angleStage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--vehicle-stage, #f2f4f1); }
-.angleStage img { object-fit: contain; touch-action: pan-y; }
+/* Multiply drops the white studio backdrop of older frames onto the stage, so they sit like the transparent cutouts. */
+.angleStage img { object-fit: contain; touch-action: pan-y; mix-blend-mode: multiply; }
 .angleStage:has(.angleNext) img { cursor: grab; }
 .angleStage:has(.angleNext) img:active { cursor: grabbing; }
 
