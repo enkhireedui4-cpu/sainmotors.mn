@@ -14,6 +14,7 @@ import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
+import { ModelHeroFilm } from "./ModelHeroFilm";
 import "@/app/brands.css";
 import styles from "./terrain-212.module.css";
 
@@ -65,9 +66,12 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     ])} />
     <header id={slug + "-overview"} className={styles.hero}>
       <div className={styles.heroVisual}>
-        <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="100vw"
-          loading="eager" fetchPriority="high" className={styles.heroImage}
-          style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
+        {model.film
+          ? <ModelHeroFilm className={styles.heroFilm} locale={locale} label={model.name}
+            src={model.film.src} poster={model.film.poster} width={1920} height={1080} />
+          : <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="100vw"
+            loading="eager" fetchPriority="high" className={styles.heroImage}
+            style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />}
         <div className={`container ${styles.heroContent}`}>
           <Link href={brandPath} className={styles.heroBack} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
           <h1 translate="no">{model.name}</h1>

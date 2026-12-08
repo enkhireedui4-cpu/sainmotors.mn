@@ -38,6 +38,25 @@
 
 .heroImage { object-fit: cover; object-position: center 59%; }
 
+.heroFilm { position: absolute; inset: 0; }
+.heroFilm video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.heroFilm button {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: clamp(.75rem, 2vw, 1.5rem);
+  inset-inline-end: var(--sm-gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: var(--sm-control-height);
+  padding-inline: .85rem;
+  border-radius: var(--sm-radius-control);
+  background: rgb(12 15 13 / .72);
+  color: var(--sm-white);
+  font-size: .875rem;
+}
+.heroFilm button:hover { background: var(--sm-ink); }
+
 @media (min-width: 1051px) {
   .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual {
     overflow: clip;

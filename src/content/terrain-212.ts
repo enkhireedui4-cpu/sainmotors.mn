@@ -11,6 +11,8 @@ export type Model212 = {
   summary: Text;
   hero: SoueastView;
   heroFocus?: string;
+  /** Muted loop that replaces the hero photo; the photo stays as fallback for the poster. */
+  film?: { src: string; poster: string };
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
@@ -104,6 +106,7 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     ),
     hero: photo("diesel-hero", 2000, 1608, "212 T01 Diesel-ийн урд дүрс", "212 T01 Diesel front view"),
     heroFocus: "66% 53%",
+    film: { src: "/video/hero/212-t01.mp4", poster: "/video/hero/212-t01-poster.webp" },
     facts: [engine("2.3T"), drive],
     specs: [engine("2.3T"), drive, fact("Түлш", "Fuel", "Diesel")],
   },
