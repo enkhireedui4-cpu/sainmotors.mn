@@ -95,7 +95,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.colours} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.colours} model={model.name} locale={locale} finishes={model.exterior} />)}
     {model.film && <section id={slug + "-film"} className={styles.filmSection} aria-labelledby={slug + "-film-title"}>
-      <div className={`container ${styles.filmFrame}`}>
+      <div className="container">
         <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
         <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: 1600, height: 900 }} labelledBy={slug + "-film-title"} />
       </div>
