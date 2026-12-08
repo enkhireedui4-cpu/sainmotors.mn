@@ -39,25 +39,25 @@
 .heroImage { object-fit: cover; object-position: center 59%; }
 
 @media (min-width: 1051px) {
-  .profile[data-212-model="highland"] .heroVisual {
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual {
     overflow: clip;
     min-height: clamp(29rem, min(calc(100svh - 13.5rem), 57vw), 47rem);
   }
-  .profile[data-212-model="highland"] .heroImage {
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroImage {
     transform: translateX(clamp(7.25rem, calc(21rem - 11.5vw), 13rem));
     mask-image: linear-gradient(to right, transparent, black 19%);
   }
-  .profile[data-212-model="highland"] .hero h1 { font-size: clamp(3.25rem, 6.65vw, 6rem); }
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .hero h1 { font-size: clamp(3.25rem, 6.65vw, 6rem); }
 }
 
 @media (721px <= width <= 1050px) {
-  .profile[data-212-model="highland"] .heroVisual { min-height: auto; padding-top: min(50vw, 29rem); }
-  .profile[data-212-model="highland"] .heroImage,
-  .profile[data-212-model="highland"] .heroVisual::after { max-height: min(55vw, 32rem); }
-  .profile[data-212-model="highland"] .heroVisual::after {
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual { min-height: auto; padding-top: min(50vw, 29rem); }
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroImage,
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual::after { max-height: min(55vw, 32rem); }
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroVisual::after {
     background: linear-gradient(to top, #151815, transparent 55%);
   }
-  .profile[data-212-model="highland"] .heroContent { padding-block-start: 0; }
+  .profile:is([data-212-model="highland"], [data-212-model="adventurer"]) .heroContent { padding-block-start: 0; }
 }
 
 .heroContent {
