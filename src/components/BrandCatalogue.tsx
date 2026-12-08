@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { brandPhone, getPhoto, ui } from "@/content";
-import { brandCatalogueModels, catalogCard, catalogueModelPhoto, type CatalogModel } from "@/content/brochures";
+import { brandCatalogueModels, catalogCard, catalogueModelPhoto, type CatalogModel, type CatalogPhoto } from "@/content/brochures";
 import { catalogCopy, catalogModelTitle } from "@/content/brochure-copy";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -8,10 +8,19 @@ import { pageHref, showroomHref } from "@/lib/routes";
 import { BrandPhotoHero } from "./BrandPhotoHero";
 import { BrandRangeNavigation } from "./BrandRangeNavigation";
 import { breadcrumbGraph } from "@/lib/structured-data";
-import { BrochureModelGrid } from "./BrochureModelGrid";
+import { BrochureModelGrid, type BrochureGroup } from "./BrochureModelGrid";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { PageBand } from "./PageBand";
+
+type BrandCatalogueCard = BrochureGroup["models"][number] & { navigationLabel?: string };
+
+const catalogue212Photos: Partial<Record<string, CatalogPhoto>> = {
+  "212-full": { src: "/212-models/catalogue-longwind.webp", width: 1200, height: 604, layout: "cutout" },
+  "212-adventurer": { src: "/212-models/catalogue-adventurer.webp", width: 1200, height: 629, layout: "cutout" },
+  "212-pickup-diesel": { src: "/212-models/catalogue-pickup.webp", width: 1200, height: 545, layout: "cutout" },
+  "212-highland": { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629, layout: "cutout" },
+};
 
 export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-models", modelsHeading,
   models: catalogueModels = brandCatalogueModels(brand.slug), modelAnchors }: {
@@ -21,11 +30,19 @@ export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-
   const copy = catalogCopy[locale];
   const index = pageHref(locale, "brands");
   const phone = brandPhone(brand);
-  const models = catalogueModels.map(model => ({
-    ...catalogCard(locale, model),
-    photo: catalogueModelPhoto(model),
-    anchor: modelAnchors?.[model.id],
-  }));
+  const models = catalogueModels
+    .filter(model => model.id !== "212-standard" && model.id !== "212-t01-diesel")
+    .map<BrandCatalogueCard>(model => {
+      const card = {
+        ...catalogCard(locale, model),
+        photo: catalogue212Photos[model.id] ?? catalogueModelPhoto(model),
+        anchor: modelAnchors?.[model.id],
+      };
+      if (model.id === "212-full") {
+        return { ...card, name: "Longwind", trim: "Standard / Full", navigationLabel: "Longwind" };
+      }
+      return card;
+    });
   const withPhoto = models.filter(model => model.image || model.photo);
   const withoutPhoto = models.filter(model => !model.image && !model.photo);
   const groups = [withPhoto, withoutPhoto].filter(cards => cards.length);
@@ -45,13 +62,17 @@ export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-
       {introduction ?? (standardHero ? <>
         <BrandRangeNavigation brand={brand} locale={locale} label={`${brand.name} ${copy.models.toLowerCase()}`}
           models={models.map(model => ({
-            label: model.trim && model.name === brand.name ? model.trim : [model.name, model.trim].filter(Boolean).join(" "),
+            label: model.navigationLabel ?? (model.trim && model.name === brand.name
+              ? model.trim : [model.name, model.trim].filter(Boolean).join(" ")),
             href: model.href,
           }))}
           showroom={showroom} />
         <BrandPhotoHero id={brand.slug + "-brand-title"} brandName={brand.name} headline={headline}
           intro={brand.statement?.value[locale] ?? brand.teaser.value[locale]}
           photo={getPhoto(photo.key)} photoAlt={photo.alt[locale]} photoPosition={photo.focus} strongShade
+          film={brand.slug === "212" ? {
+            locale, src: "/video/hero/212-brand.mp4", poster: "/video/hero/212-brand-poster.webp", width: 1920, height: 824,
+          } : undefined}
           modelLink={{ href: "#" + modelsId, label: locale === "mn" ? "Загварууд үзэх" : "Explore models" }}
           showroom={showroom} featured={matchingPhoto && photo.caption ? { href: matchingPhoto.href, label: photo.caption } : undefined} />
       </> : <PageBand className="brand-catalogue-hero" locale={locale} title={brand.name} translate="no" crumbs={[{ href: index, label: ui.nav.brands[locale] }]} />)}

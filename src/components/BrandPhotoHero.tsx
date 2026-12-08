@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import Link from "next/link";
 import type { getPhoto } from "@/content";
 import { Icon } from "./Icon";
+import { ModelHeroFilm } from "./ModelHeroFilm";
 import styles from "./brand-photo-hero.module.css";
 
 type HeroLink = { href: string; label: string };
@@ -15,21 +16,25 @@ type Props = {
   photoAlt: string;
   photoPosition?: string;
   strongShade?: boolean;
+  film?: Pick<ComponentProps<typeof ModelHeroFilm>, "locale" | "src" | "poster" | "width" | "height">;
   modelLink: HeroLink;
   showroom: HeroLink;
   featured?: HeroLink & { accessibleLabel?: string };
 };
 
-export function BrandPhotoHero({ id, brandName, headline, intro, photo, photoAlt, photoPosition, strongShade, modelLink, showroom, featured }: Props) {
+export function BrandPhotoHero({ id, brandName, headline, intro, photo, photoAlt, photoPosition, strongShade, film, modelLink, showroom, featured }: Props) {
   const photoStyle = photoPosition ? { "--brand-photo-position": photoPosition } as CSSProperties : undefined;
 
   return (
-    <section className={styles.hero} aria-labelledby={id} style={photoStyle} data-strong-shade={strongShade || undefined}>
+    <section className={styles.hero} aria-labelledby={id} style={photoStyle} data-strong-shade={strongShade || undefined}
+      data-film={film ? true : undefined}>
       <div className={styles.visual}>
-        <img src={photo.srcset.find(([width]) => width === 1440)?.[1] ?? photo.srcset[0][1]}
-          srcSet={photo.srcset.map(([width, src]) => `${src} ${width}w`).join(", ")}
-          sizes="(width < 800px) 100vw, 78vw" width={photo.width} height={photo.height}
-          alt={photoAlt} decoding="async" fetchPriority="high" />
+        {film
+          ? <ModelHeroFilm {...film} className={styles.film} label={brandName} autoplayOnMobile />
+          : <img src={photo.srcset.find(([width]) => width === 1440)?.[1] ?? photo.srcset[0][1]}
+              srcSet={photo.srcset.map(([width, src]) => `${src} ${width}w`).join(", ")}
+              sizes="(width < 800px) 100vw, 78vw" width={photo.width} height={photo.height}
+              alt={photoAlt} decoding="async" fetchPriority="high" />}
         {featured && <Link className={styles.feature} href={featured.href} aria-label={featured.accessibleLabel} prefetch={false}>
           <strong translate="no">{featured.label}</strong><Icon name="arrowUpRight" size={17} />
         </Link>}

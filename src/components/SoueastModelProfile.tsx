@@ -16,7 +16,7 @@ import { ModelEnquiry } from "./ModelEnquiry";
 import { ModelHeroFilm } from "./ModelHeroFilm";
 import { WorkspaceGallery } from "./WorkspaceGallery";
 import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
-import { SoueastConfigurator, SoueastRotation } from "./SoueastConfigurator";
+import { SoueastRotation } from "./SoueastConfigurator";
 import { SoueastGalleryRail } from "./SoueastGalleryRail";
 import { SoueastPhotoPicker } from "./SoueastPhotoPicker";
 import { SoueastPhotoPreview } from "./SoueastPhotoPreview";
@@ -87,7 +87,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
   type SectionId = keyof typeof labels;
   const order: SectionId[] = isS07
     ? ["exterior", "interior", "performance", "safety", "configurator", "dimensions", "specifications", "gallery"]
-    : ["dimensions", "configurator", "exterior", "interior", "performance", "safety", "gallery", "specifications"];
+    : ["dimensions", "exterior", "interior", "performance", "safety", "gallery", "specifications"];
   const visibleSections = order.filter(section => section !== "gallery" || published?.gallery?.length !== 0);
   const sectionId = (key: SectionId) => id + "-" + key;
 
@@ -122,9 +122,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
       </div>
       <SoueastPhotoPreview photos={model.dimensionViews} locale={locale} />
     </section>,
-    configurator: model.configurator
-      ? <SoueastConfigurator id={sectionId("configurator")} modelName={model.name} locale={locale} src={model.configurator} />
-      : <SoueastRotation id={sectionId("configurator")} locale={locale} films={model.films} />,
+    configurator: <SoueastRotation id={sectionId("configurator")} locale={locale} films={model.films} />,
     exterior: <section id={sectionId("exterior")} aria-labelledby={id + "-exterior-options-heading"}>
       {chapters.designCover && <div className={`container ${styles.designCover}`}>
         <ChapterImage view={chapters.designCover} locale={locale} />

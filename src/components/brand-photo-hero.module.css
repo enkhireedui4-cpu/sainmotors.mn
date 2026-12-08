@@ -27,6 +27,41 @@
   pointer-events: none;
 }
 
+.hero[data-film] .visual { width: 100%; }
+
+.hero[data-film] .visual::after { display: none; }
+
+.film {
+  position: absolute;
+  inset: 0;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.film button {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: var(--sm-gutter);
+  inset-block-end: clamp(.75rem, 2vw, 1.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: var(--sm-control-height);
+  padding-inline: .85rem;
+  border-radius: var(--sm-radius-control);
+  background: var(--sm-ink);
+  color: var(--sm-white);
+  font-size: .875rem;
+}
+
+.film button:focus-visible { outline: 2px solid var(--sm-white); outline-offset: -4px; }
+
 .heroInner {
   position: relative;
   display: flex;
@@ -58,6 +93,9 @@
   line-height: 1.55;
 }
 
+.hero[data-film] .heroCopy :is(h1, p) { text-shadow: 0 1px 3px #101113, 0 2px 12px #101113d9; }
+.hero[data-film] .heroCopy p { color: var(--sm-white); }
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -67,6 +105,7 @@
 
 .actions a { min-height: var(--sm-control-height); }
 .actions :global(.button--outline) { border-color: var(--sm-on-dark-line); color: var(--sm-white); }
+.hero[data-film] .actions :global(.button--outline):not(:hover) { background: var(--sm-ink); }
 .actions :global(.button--outline):hover { border-color: var(--sm-white); background: var(--sm-white); color: var(--sm-ink); }
 
 .feature {

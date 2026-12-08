@@ -540,8 +540,7 @@
         }
       }
     ],
-    "films": [],
-    "configurator": "https://nmesis.up.railway.app/Soueast/Soueasts06/"
+    "films": []
   },
   "s07": {
     "hero": {
@@ -785,8 +784,7 @@
         },
         "poster": "/soueast-models/s07/s07-white-poster.webp"
       }
-    ],
-    "configurator": null
+    ]
   },
   "s08": {
     "hero": {
@@ -1533,7 +1531,6 @@
         },
         "poster": "/soueast-models/s08/source/1767718850874_S08_DM_Scenario_04_1_11zon_f59ec8ab15.webp"
       }
-    ],
-    "configurator": "https://nmesis.up.railway.app/Soueast/Soueasts08dm/"
+    ]
   }
 }

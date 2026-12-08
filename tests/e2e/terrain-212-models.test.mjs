@@ -12,13 +12,22 @@ test("212 catalogue links open the brand models and select the Longwind trim", a
     for (const lang of ["mn", "en"]) {
       await page.goto(`${base}/${lang}/brands/212/`);
       const lineup = page.locator('[data-brand-catalogue="212"]');
-      for (const [id, path] of [
-        ["212-standard", "longwind/"], ["212-full", "longwind/?trim=full"],
-        ["212-adventurer", "adventurer/"], ["212-t01-diesel", "t01-diesel/"],
-        ["212-pickup-diesel", "pickup-diesel/"], ["212-highland", "highland/"],
+      assert.equal(await lineup.locator(".brochure-card").count(), 4);
+      assert.equal(await lineup.locator('img[src$="/212-standard.webp"]').count(), 0);
+      const navigation = page.locator('nav[data-brand-range="212"]');
+      assert.equal(await navigation.locator("li a").count(), 4);
+      assert.equal(await navigation.getByRole("link", { name: "Adventurer", exact: true }).count(), 1);
+      assert.equal(await page.locator(`a[href="/${lang}/brands/212/t01-diesel/"]`).count(), 0);
+      for (const [id, path, photo] of [
+        ["212-full", "longwind/?trim=full", "longwind"], ["212-adventurer", "adventurer/", "adventurer"],
+        ["212-pickup-diesel", "pickup-diesel/", "pickup"], ["212-highland", "highland/", "highland"],
       ]) {
         const link = lineup.locator(`[data-model="${id}"] .brochure-model-link`);
         assert.equal(await link.getAttribute("href"), `/${lang}/brands/212/${path}`);
+        const image = link.locator("img");
+        await image.scrollIntoViewIfNeeded();
+        assert.equal(await image.evaluate(async img => { await img.decode(); return img.getAttribute("src"); }),
+          `/212-models/catalogue-${photo}.webp`);
       }
       await lineup.locator('[data-model="212-full"] .brochure-model-link').click();
       await page.waitForURL(`${base}/${lang}/brands/212/longwind/?trim=full`);
@@ -48,12 +57,7 @@ test("212 cards align, angle controls work, and specifications stay on the model
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
     await page.goto(`${base}/en/brands/212/#brand-models`);
     const card = (id) => page.locator(`[data-brand-catalogue="212"] [data-model="${id}"]`);
-    const diesel = card("212-t01-diesel");
-    const [dieselPhoto, mediaFrame] = await Promise.all([
-      diesel.locator("img").boundingBox(), diesel.locator(".brochure-card__media").boundingBox(),
-    ]);
-    assert.ok(dieselPhoto.width < mediaFrame.width * .76);
-    const buttons = await Promise.all(["212-t01-diesel", "212-pickup-diesel", "212-highland"].map(
+    const buttons = await Promise.all(["212-full", "212-adventurer", "212-pickup-diesel", "212-highland"].map(
       id => card(id).locator(".brochure-card__cta").boundingBox(),
     ));
     assert.ok(Math.max(...buttons.map(box => box.y)) - Math.min(...buttons.map(box => box.y)) <= 1);

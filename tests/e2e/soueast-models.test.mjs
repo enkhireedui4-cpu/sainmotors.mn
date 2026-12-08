@@ -141,22 +141,22 @@ test("S08 plays the muted film in its hero on mobile and lets the visitor pause 
   }
 });
 
-test("SOUEAST 360° views open in place and the S07 rotates directly", async () => {
+test("S06 and S08 omit the 360° viewer and S07 still rotates directly", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
-    const regional = [
-      ["s06", "https://nmesis.up.railway.app/Soueast/Soueasts06/"],
-      ["s08", "https://nmesis.up.railway.app/Soueast/Soueasts08dm/"],
-    ];
-    for (const [model, viewer] of regional) {
-      await page.route(viewer, route => route.fulfill({ body: "Viewer", contentType: "text/plain" }));
-      await page.goto(`${base}/en/brands/soueast/${model}/`);
-      const section = page.locator(`#soueast-${model}-configurator`);
-      assert.equal(await section.locator("iframe").getAttribute("src"), viewer);
-      assert.equal(await section.getByRole("button", { name: "Open 360° viewer" }).count(), 0);
-      await section.locator("iframe").scrollIntoViewIfNeeded();
-      await section.frameLocator("iframe").getByText("Viewer").waitFor();
+    await page.route("**/nmesis.up.railway.app/**", route => route.abort());
+    for (const locale of ["mn", "en"]) {
+      for (const model of ["s06", "s08"]) {
+        const id = `soueast-${model}`;
+        const response = await page.goto(`${base}/${locale}/brands/soueast/${model}/`);
+        assert.equal(response.status(), 200);
+        const profile = page.locator(`[data-model="${id}"]`);
+        assert.equal(await profile.count(), 1);
+        assert.equal(await profile.locator(`a[href="#${id}-configurator"]`).count(), 0);
+        assert.equal(await profile.locator(`#${id}-configurator`).count(), 0);
+        assert.equal(await page.locator('iframe[src*="nmesis.up.railway.app"]').count(), 0);
+      }
     }
 
     await page.goto(`${base}/en/brands/soueast/s07/`);

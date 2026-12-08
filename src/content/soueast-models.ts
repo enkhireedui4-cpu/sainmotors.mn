@@ -26,7 +26,6 @@ type SoueastMedia = {
   safetyPhotos: readonly SoueastView[];
   gallery: readonly SoueastView[];
   films: readonly SoueastFilm[];
-  configurator: string | null;
 };
 
 export type SoueastModel = SoueastMedia & {

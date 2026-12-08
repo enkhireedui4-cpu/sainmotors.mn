@@ -11,36 +11,14 @@ const copy = {
     paint: "Гадна өнгө",
     rotate: "Машин дээр дарж эсвэл чирж эргүүлнэ.",
     turn: "Машин эргүүлэх",
-    variant: (model: string) => `${model} DM хувилбар`,
   },
   en: {
     title: "360° view",
     paint: "Exterior colour",
     rotate: "Click or drag the car to rotate it.",
     turn: "Rotate the car",
-    variant: (model: string) => `${model} DM version`,
   },
 };
-
-export function SoueastConfigurator({ id, modelName, locale, src }: {
-  id: string; modelName: string; locale: Locale; src: string;
-}) {
-  const text = copy[locale];
-  const coverProviderMark = modelName === "S06" || modelName === "S08";
-
-  return (
-    <section id={id} className={`container ${styles.configurator}`} aria-labelledby={id + "-heading"}>
-      <div className={styles.configuratorHeader}>
-        <h2 id={id + "-heading"}>{text.title}</h2>
-        <p>{text.variant(modelName)}</p>
-      </div>
-      <div className={styles.configuratorViewport} data-cover-provider-mark={coverProviderMark || undefined}>
-        <iframe className={styles.configuratorFrame} src={src} title={text.title} loading="lazy" allowFullScreen
-          sandbox="allow-scripts allow-same-origin allow-pointer-lock" referrerPolicy="no-referrer" />
-      </div>
-    </section>
-  );
-}
 
 export function SoueastRotation({ id, locale, films }: {
   id: string; locale: Locale; films: readonly SoueastFilm[];
