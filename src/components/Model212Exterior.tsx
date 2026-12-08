@@ -7,9 +7,17 @@ import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import styles from "./terrain-212.module.css";
 
+const counts = { mn: ["", "нэг", "хоёр", "гурван", "дөрвөн", "таван", "зургаан"], en: ["", "one", "two", "three", "four", "five", "six"] };
+
 const copy = {
-  mn: { preview: "Харагдац", colors: "Гадна өнгө", angle: "Харах өнцөг", previous: "Өмнөх өнцөг", next: "Дараах өнцөг", full: "Бүтэн дэлгэц", exit: "Бүтэн дэлгэцээс гарах" },
-  en: { preview: "Preview", colors: "Exterior colour", angle: "Viewing angle", previous: "Previous angle", next: "Next angle", full: "Full screen", exit: "Exit full screen" },
+  mn: {
+    colors: "Гадна өнгө", angle: "Харах өнцөг", previous: "Өмнөх өнцөг", next: "Дараах өнцөг", full: "Бүтэн дэлгэц", exit: "Бүтэн дэлгэцээс гарах",
+    intro: (_model: string, count: number) => `Кузовын ${counts.mn[count] ?? count} өнгөөс сонгож харна уу.`,
+  },
+  en: {
+    colors: "Exterior colour", angle: "Viewing angle", previous: "Previous angle", next: "Next angle", full: "Full screen", exit: "Exit full screen",
+    intro: (model: string, count: number) => `Explore the ${model} in ${counts.en[count] ?? count} exterior colours.`,
+  },
 };
 
 export function Model212Exterior({ id, title, model, locale, finishes, preview, onPaintChange, additionalControls, children }: {
@@ -48,11 +56,27 @@ export function Model212Exterior({ id, title, model, locale, finishes, preview, 
 
   return <section ref={viewer} id={id} className={styles.viewer} aria-labelledby={id + "-title"}>
     <div className="container">
-      <h2 id={id + "-title"}>{title}</h2>
       <div className={styles.viewerLayout}>
+        <div className={styles.paintPanel}>
+          <h2 id={id + "-title"}>{title}</h2>
+          <p className={styles.paintIntro}>{text.intro(model, finishes.length)}</p>
+          <div className={styles.swatches} role="group" aria-label={text.colors}>
+            {finishes.map((finish, index) => <button key={finish.name.en} type="button" aria-pressed={!preview && selected === index}
+                aria-controls={id + "-stage"}
+                onClick={() => {
+                  setSelected(index);
+                  setAngle(current => Math.min(current, finish.frames.length - 1));
+                  onPaintChange?.();
+                }}>
+              <span className={styles.swatch} style={{ background: finish.color }} aria-hidden="true" />
+              {finish.name[locale]}
+            </button>)}
+          </div>
+          {additionalControls}
+        </div>
         <figure className={styles.angleFigure}>
-          <div className={styles.angleStage}>
-            <Image src={preview?.src ?? frames[angle]} alt={model + " · " + label} fill sizes="(max-width: 720px) 100vw, 900px"
+          <div id={id + "-stage"} className={styles.angleStage}>
+            <Image src={preview?.src ?? frames[angle]} alt={model + " · " + label} fill sizes="(max-width: 920px) 100vw, 66vw"
               draggable={false} data-angle-image
               onPointerDown={event => {
                 if (!canRotate || event.button !== 0) return;
@@ -74,35 +98,22 @@ export function Model212Exterior({ id, title, model, locale, finishes, preview, 
               </button>
             </>}
           </div>
-          {canRotate && <figcaption className={styles.angleControls}>
-            <label className={styles.angleRange}>
-              <span className="sr-only">{text.angle}</span>
-              <input type="range" min="1" max={frames.length} value={angle + 1}
-                aria-valuetext={`${angle + 1} / ${frames.length}`}
-                onChange={event => setAngle(Number(event.target.value) - 1)} />
-              <output>{angle + 1} / {frames.length}</output>
-            </label>
-            <button type="button" className={styles.fullscreen} onClick={() => void toggleFullScreen()}>
-              {fullscreen ? text.exit : text.full}
-            </button>
-          </figcaption>}
+          <figcaption className={styles.angleControls}>
+            <span className={styles.paintName} aria-live="polite">{label}</span>
+            {canRotate && <>
+              <label className={styles.angleRange}>
+                <span className="sr-only">{text.angle}</span>
+                <input type="range" min="1" max={frames.length} value={angle + 1}
+                  aria-valuetext={`${angle + 1} / ${frames.length}`}
+                  onChange={event => setAngle(Number(event.target.value) - 1)} />
+                <output>{angle + 1} / {frames.length}</output>
+              </label>
+              <button type="button" className={styles.fullscreen} onClick={() => void toggleFullScreen()}>
+                {fullscreen ? text.exit : text.full}
+              </button>
+            </>}
+          </figcaption>
         </figure>
-        <div className={styles.paintPanel}>
-          <p className={styles.paintLabel}>{preview ? text.preview : text.colors}</p>
-          <h3 aria-live="polite">{label}</h3>
-          <div className={styles.swatches} role="group" aria-label={text.colors}>
-            {finishes.map((finish, index) => <button key={finish.name.en} type="button"
-                aria-label={finish.name[locale]} title={finish.name[locale]} aria-pressed={!preview && selected === index}
-                onClick={() => {
-                  setSelected(index);
-                  setAngle(current => Math.min(current, finish.frames.length - 1));
-                  onPaintChange?.();
-                }}>
-              <span className={styles.swatch} style={{ background: finish.color }} aria-hidden="true" />
-            </button>)}
-          </div>
-          {additionalControls}
-        </div>
       </div>
       {children}
     </div>

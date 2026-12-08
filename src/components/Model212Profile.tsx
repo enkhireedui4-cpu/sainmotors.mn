@@ -20,11 +20,11 @@ import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
-    overview: "Тойм", exterior: "Гадна төрх", interior: "Салон", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
+    overview: "Тойм", exterior: "Гадна төрх", colours: "Гадна өнгө", interior: "Салон", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
     drive: "Туршилтын жолоодлого", brochure: "PDF брошур үзэх", showroom: "Шоурум",
   },
   en: {
-    overview: "Overview", exterior: "Exterior", interior: "Interior", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
+    overview: "Overview", exterior: "Exterior", colours: "Exterior colours", interior: "Interior", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
     drive: "Book a test drive", brochure: "View PDF brochure", showroom: "Showroom",
   },
 };
@@ -90,8 +90,8 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     <BrandSectionNav label={model.name} items={items} phone={phone} phoneLabel={text.sales} />
 
     {model.exterior && (isLongwind
-      ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
-      : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
+      ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.colours} finishes={model.exterior} />
+      : <Model212Exterior id={slug + "-exterior"} title={text.colours} model={model.name} locale={locale} finishes={model.exterior} />)}
     {model.film && <section id={slug + "-film"} className={styles.filmSection} aria-labelledby={slug + "-film-title"}>
       <div className={`container ${styles.filmFrame}`}>
         <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>

@@ -127,17 +127,18 @@
 .heroFacts dd { margin: 0; font-size: clamp(1.25rem, 3vw, 2.65rem); font-weight: 700; line-height: 1; }
 
 .viewer, .specSection { padding-block: var(--section-space); }
-.viewer { background: var(--sm-white); }
+/* Exterior colours follow the AITO colour switcher: choices on the left, a large stage on the right. */
+.viewer { background: #f1f2f2; }
 
 .viewerLayout {
   display: grid;
-  grid-template-columns: minmax(0, 2.35fr) minmax(13rem, 1fr);
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
   align-items: center;
-  gap: clamp(1.35rem, 4vw, 4rem);
+  gap: clamp(1.25rem, 5vw, 4.5rem);
 }
 
 .angleFigure { min-width: 0; margin: 0; }
-.angleStage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--vehicle-stage, #f2f4f1); }
+.angleStage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--vehicle-stage, #e5e7e7); }
 /* Multiply drops the white studio backdrop of older frames onto the stage, so they sit like the transparent cutouts. */
 .angleStage img { object-fit: contain; touch-action: pan-y; mix-blend-mode: multiply; }
 .angleStage:has(.angleNext) img { cursor: grab; }
@@ -166,10 +167,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .25rem 1.1rem;
-  padding-block-start: .45rem;
-  font-size: .85rem;
+  padding-block-start: .65rem;
+  font-size: .875rem;
   font-weight: 650;
 }
+.paintName { margin-inline-end: auto; }
 .angleRange { display: flex; align-items: center; gap: .65rem; width: min(17rem, 100%); min-height: 2.75rem; }
 .angleRange input { min-width: 0; flex: 1; accent-color: var(--sm-red); }
 .angleRange output { flex: none; min-width: 3rem; font-variant-numeric: tabular-nums; }
@@ -178,40 +180,39 @@
 .viewer:fullscreen { padding-block: 1rem; overflow: auto; }
 .viewer:fullscreen .angleStage { height: 66dvh; aspect-ratio: auto; }
 
-.paintPanel { padding-block: .25rem; }
-.paintLabel, .trimOptions p { color: var(--sm-muted); font-size: .86rem; font-weight: 650; }
-.paintPanel h3 { margin-block: .3rem .85rem; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.12; }
+.paintPanel { min-width: 0; }
+.profile .paintPanel h2 { margin-block-end: 0; }
+.paintIntro { max-width: 46ch; margin-top: .8rem; color: #4c5154; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.56; }
 
-.swatches { display: flex; flex-wrap: wrap; gap: .55rem; }
-.swatches button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid transparent;
-  border-radius: 50%;
+.swatches, .trimOptions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.swatches { margin-top: 1.4rem; }
+.swatches button, .trimOptions button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3rem;
+  padding: .55rem .65rem;
+  border: 1px solid #bfc1c0;
+  background: var(--sm-white);
+  color: #252829;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
 }
-.swatches button:hover { border-color: #929a90; }
-.swatches button[aria-pressed="true"] { border: 2px solid var(--sm-red); }
-.swatch { width: 1.92rem; height: 1.92rem; border: 1px solid rgb(0 0 0 / .22); border-radius: 50%; }
+.swatches button:hover, .trimOptions button:hover { border-color: #64696c; }
+.swatches button[aria-pressed="true"] { border-color: #181b1d; box-shadow: inset 0 0 0 1px #181b1d; }
+.swatch { flex: 0 0 1.125rem; height: 1.125rem; border: 1px solid #737577; border-radius: 50%; }
 
-.trimOptions { margin-block-start: 1.35rem; padding-block-start: 1.15rem; border-top: 1px solid #d9ded7; }
-.trimOptions p { margin-block-end: .45rem; }
-.trimOptions > div { display: flex; flex-wrap: wrap; gap: .5rem; }
-.trimOptions button {
-  min-height: 2.75rem;
-  padding-inline: .85rem;
-  border: 1px solid #a9aca4;
-  border-radius: 100vw;
-  font-size: .9rem;
-  font-weight: 650;
-}
+.trimOptions { margin-block-start: 1.25rem; }
+.trimOptions p { margin-block-end: .45rem; color: #4c5154; font-size: .86rem; font-weight: 650; }
+.trimOptions button { justify-content: center; }
 .trimOptions button[aria-pressed="true"] { border-color: var(--sm-ink); background: var(--sm-ink); color: var(--sm-white); }
 
 .comparison { width: 100%; margin-block-start: clamp(1.5rem, 3vw, 2.5rem); border-collapse: collapse; }
 .comparison :is(th, td) { padding: .7rem clamp(.45rem, 1.6vw, 1.05rem); text-align: start; border-bottom: 1px solid #d3d8d1; }
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
-.comparison [data-selected="true"] { background: #f0f2ef; }
+.comparison [data-selected="true"] { background: #e5e7e7; }
 
 /* Film: a plain full-width player with native controls, as on the AITO model pages. */
 .filmSection { padding-block: 0 var(--section-space); background: var(--sm-white); scroll-margin-top: 8rem; }
@@ -231,6 +232,8 @@
 .cabin :focus-visible { outline-color: var(--sm-white); }
 @media (max-width: 740px) { .cabinGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 530px) { .cabinGrid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 920px) { .viewerLayout { grid-template-columns: minmax(0, 1fr); } }
 
 .specSection { background: #f3f4f0; }
 .specLayout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(1.25rem, 6vw, 6rem); }
