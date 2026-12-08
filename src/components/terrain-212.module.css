@@ -213,26 +213,10 @@
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
 .comparison [data-selected="true"] { background: #f0f2ef; }
 
-/* Film: the official clip in its own dark section, framed like the cabin photos. */
-.filmSection { padding-block: var(--section-space) 0; color: var(--sm-white); background: var(--sm-ink); }
-.film { position: relative; overflow: hidden; border-radius: var(--sm-radius-card); background: #000; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.film button {
-  position: absolute;
-  inset-inline-end: clamp(.6rem, 1.6vw, 1.25rem);
-  inset-block-end: clamp(.6rem, 1.6vw, 1.25rem);
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: var(--sm-control-height);
-  padding-inline: .85rem;
-  border-radius: var(--sm-radius-control);
-  background: rgb(12 15 13 / .72);
-  color: var(--sm-white);
-  font-size: .875rem;
-}
-.film button:hover { background: var(--sm-ink); }
-.film button:focus-visible { outline: 2px solid var(--sm-white); outline-offset: 2px; }
+/* Film: a plain full-width player with native controls, as on the AITO model pages. */
+.filmSection { padding-block: 0 var(--section-space); background: var(--sm-white); }
+.filmSection h2 { margin-block-end: clamp(1rem, 2vw, 1.25rem); }
+.filmSection video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #161819; }
 
 /* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
 .cabin { padding-block: var(--section-space); color: var(--sm-white); background: var(--sm-ink); }

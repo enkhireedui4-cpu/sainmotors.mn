@@ -8,13 +8,13 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BrandSectionNav } from "./BrandSectionNav";
+import { AitoVideo } from "./AitoVideo";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
-import { ModelHeroFilm } from "./ModelHeroFilm";
 import "@/app/brands.css";
 import styles from "./terrain-212.module.css";
 
@@ -95,8 +95,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.film && <section id={slug + "-film"} className={styles.filmSection} aria-labelledby={slug + "-film-title"}>
       <div className="container">
         <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
-        <ModelHeroFilm className={styles.film} locale={locale} label={model.name + " · " + model.film.title[locale]}
-          src={model.film.src} poster={model.film.poster} width={1600} height={900} />
+        <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: 1600, height: 900 }} labelledBy={slug + "-film-title"} />
       </div>
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
