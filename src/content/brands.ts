@@ -50,6 +50,11 @@ export const brands: Brand[] = [
   },
   {
     slug: "soueast",
+    photo: {
+      key: "brand-soueast-s08-city", status: "sourced", caption: "SOUEAST S08", focus: "57% 64%",
+      alt: { mn: "Хотын гудамжаар явж буй хар SOUEAST S08 PHEV", en: "A black SOUEAST S08 PHEV driving along a city street" },
+      note: "Campaign photograph supplied by the user in the S08 PHEV archive on 2026-12-08.",
+    },
     cardPhoto: {
       key: "brand-soueast-s08", status: "sourced", caption: "SOUEAST S08", focus: "50% 55%",
       alt: { mn: "Студид зогсож буй цэнхэр ногоон өнгийн SOUEAST S08", en: "A teal SOUEAST S08 in a studio" },

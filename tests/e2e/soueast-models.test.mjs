@@ -141,10 +141,10 @@ test("S08 plays the muted film in its hero on mobile and lets the visitor pause 
   }
 });
 
-test("S06 and S08 omit the 360° viewer and S07 still rotates directly", async () => {
+test("S06 and S08 omit the 360° viewer and S07 keeps rotation and colours in view", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
-    const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
     await page.route("**/nmesis.up.railway.app/**", route => route.abort());
     for (const locale of ["mn", "en"]) {
       for (const model of ["s06", "s08"]) {
@@ -161,6 +161,16 @@ test("S06 and S08 omit the 360° viewer and S07 still rotates directly", async (
 
     await page.goto(`${base}/en/brands/soueast/s07/`);
     const section = page.locator("#soueast-s07-configurator");
+    await page.locator('a[href="#soueast-s07-configurator"]').click();
+    await page.waitForURL("**/#soueast-s07-configurator");
+    const layout = await section.evaluate(viewer => {
+      const heading = viewer.querySelector("h2").getBoundingClientRect();
+      const navigation = document.querySelector(".brand-section-nav").getBoundingClientRect();
+      const colours = viewer.querySelector('[role="group"]').getBoundingClientRect();
+      return { headingTop: heading.top, navigationBottom: navigation.bottom, coloursBottom: colours.bottom, viewportHeight: innerHeight };
+    });
+    assert.ok(layout.headingTop >= layout.navigationBottom, "The heading clears the sticky navigation");
+    assert.ok(layout.coloursBottom <= layout.viewportHeight, "All colour controls are visible after opening the tab");
     const white = section.getByRole("button", { name: "White", exact: true });
     await white.click();
     assert.equal(await white.getAttribute("aria-pressed"), "true");

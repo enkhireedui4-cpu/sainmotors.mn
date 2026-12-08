@@ -305,15 +305,16 @@
 .cabin a:focus-visible { outline-color: var(--sm-white); }
 
 .configurator {
-  padding-block: var(--model-space);
+  padding-block: clamp(1.5rem, 3vw, 3rem);
 }
-.configuratorHeader { margin-bottom: 1.25rem; }
+.configuratorHeader { margin-bottom: .75rem; text-align: center; }
+.configuratorHeader h2 { margin-bottom: .35rem; }
 .configuratorHeader p { color: var(--sm-muted); }
-.rotation { max-width: 68rem; margin-inline: auto; }
-.rotationStage { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: grab; overflow: hidden; background: var(--sm-white); }
+.rotation { max-width: min(64rem, 105svh); margin-inline: auto; }
+.rotationStage { display: block; width: 100%; aspect-ratio: 2.15; touch-action: pan-y; cursor: grab; overflow: hidden; background: var(--sm-white); }
 .rotationStage:active { cursor: grabbing; }
-.rotationStage video { width: 100%; height: 100%; object-fit: contain; transform: scale(1.2); pointer-events: none; }
-.rotationControls .options { justify-content: center; margin-top: 1rem; }
+.rotationStage video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); pointer-events: none; }
+.rotationControls .options { justify-content: center; margin-top: .5rem; }
 
 .driving {
   display: grid;

@@ -72,6 +72,7 @@ const PHOTOS = {
   "brand-byd-ti7": { file: "brands/byd-ti7.webp" },
   // Square studio render supplied by the user; cropped to the brand page frame (1.3:1) around the car and its reflection.
   "brand-soueast-s08": { file: "brands/soueast-s08-teal.webp", crop: { left: 0, top: 236, width: 2048, height: 1576 } },
+  "brand-soueast-s08-city": { file: "brands/soueast-s08-city.jpg" },
   // User-supplied 37620.png: frame the complete vehicle, excluding excess architecture above it.
   "brand-chery-tiggo7-promax": { file: "brands/chery-tiggo7-promax.png", crop: { left: 700, top: 450, width: 1680, height: 1050 } },
   "brand-riddara-rd6": { file: "brands/riddara-rd6.webp" },

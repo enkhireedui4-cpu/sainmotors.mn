@@ -179,7 +179,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" });
   const brands = [
     { slug: "maxus", photo: "brand-maxus", showroom: "darkhan", cards: 5, images: 4 },
-    { slug: "soueast", photo: "brand-soueast-s08", showroom: "jetour-c1", cards: 3, images: 3 },
+    { slug: "soueast", photo: "brand-soueast-s08-city", showroom: "jetour-c1", cards: 3, images: 3 },
     { slug: "212", film: "/video/hero/212-brand.mp4", showroom: "dolgoon-nuur", cards: 4, images: 4 },
     { slug: "riddara", photo: "brand-riddara-rd6", showroom: "dolgoon-nuur", cards: 3, images: 3 },
   ];
