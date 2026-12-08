@@ -37,6 +37,7 @@ const size = (value: string) => fact("Урт × өргөн × өндөр", "Leng
 const wheelbase = (value: number) => fact("Тэнхлэг хоорондын зай", "Wheelbase", value + " mm");
 const tyres = (value: string) => fact("Дугуй", "Tyres", value);
 const drive = fact("Хөтлөгч", "Drivetrain", "4WD");
+const power = (value: number) => fact("Морины хүч", "Power", value + " hp");
 
 function photo(file: string, width: number, height: number, mn: string, en: string): SoueastView {
   const name = text(mn, en);
@@ -84,13 +85,22 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     slug: "adventurer",
     name: "212 Adventurer",
     summary: text(
-      "2.0 турбо хөдөлгүүр, залгаж салгадаг 4WD, 235 мм газрын зайтай бартаат замын загвар.",
-      "An off-roader with a 2.0-litre turbo engine, selectable 4WD and 235 mm of ground clearance.",
+      "2.0 турбо хөдөлгүүр, 252 морины хүч, part-time 4WD хөтлөгчтэй бартаат замын загвар.",
+      "An off-roader with a 2.0-litre turbo engine, 252 hp and part-time 4WD.",
     ),
     hero: photo("adventurer-hero", 1920, 1080, "Хар 212 Adventurer", "Black 212 Adventurer"),
     film: { src: "/video/212-adventurer.mp4", poster: "/video/212-adventurer-poster.webp", title: text("212 Adventurer-ийн танилцуулга видео", "212 Adventurer vehicle film") },
-    facts: [torque(410), wading(850), angles("40.3° / 35.5°"), clearance(235)],
-    specs: [engine("2.0T"), gearbox("8AT"), drive, size("4705 × 1895 × 1936"), wheelbase(2860), tyres("265/70 R17 HT")],
+    facts: [power(252), torque(410), wading(850), angles("40.3° / 35.5°")],
+    // Full sheet in the order of the 212 team's Adventurer specification table (supplied 2026-12-08).
+    specs: [
+      engine("2.0T"), power(252), torque(410), wading(850), angles("40.3° / 35.5°"),
+      fact("Өгсөх дээд өнцөг", "Maximum climbing angle", "38.7°"),
+      fact("Газраас тэнхлэг хүртэлх зай", "Ground clearance at the axle", "256 mm"),
+      gearbox("8AT"), fact("Хөтлөгч тэнхлэг", "Drivetrain", "Part-time 4WD"), wheelbase(2860),
+      fact("Дугуй ба обудны хэмжээ", "Tyres and wheels", "265/70 R17 HT"),
+      fact("Түлшний сав", "Fuel tank", "80 L"), fact("Машины цэвэр жин", "Kerb weight", "2150 kg"),
+      size("4705 × 1895 × 1936"),
+    ],
     exterior: [
       paint("adventure-green", "Ногоон", "Green", "#596044"),
       paint("adventure-white", "Цагаан", "White", "#f1f0e8"),

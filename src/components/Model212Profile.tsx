@@ -34,8 +34,9 @@ const copy = {
   },
 };
 
-const localValue = (value: string, locale: Locale) =>
-  locale === "mn" ? value.replace(" mm", " мм").replace(" N·m", " Н·м").replace(" kW", " кВт") : value;
+const localValue = (value: string, locale: Locale) => locale === "mn"
+  ? value.replace(" mm", " мм").replace(" N·m", " Н·м").replace(" kW", " кВт").replace(" hp", " м.х.").replace(" kg", " кг").replace(/ L$/, " л")
+  : value;
 
 /** A 212 model page laid out like the AITO model pages: split hero, key figures, switcher, specs, visit banner. */
 export function Model212Profile({ id, model, brand, locale }: { id: string; model: Model212; brand: Brand; locale: Locale }) {
@@ -50,7 +51,10 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const enquiryId = slug + "-enquiry";
   const initialTrim = id === "212-full" ? "full" : "standard";
   const enquiry = { id: enquiryId, brandName: brand.name, modelName: model.name, locale, phone, showroom: brand.location };
-  const specs = [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
+  // A full sheet that already lists every key figure keeps its own order; shorter lists lead with the key figures.
+  const fullSheet = model.facts.every(fact => model.specs.some(item => item.label.en === fact.label.en));
+  const specs = fullSheet ? model.specs
+    : [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
   const specPhoto = model.specPhoto ?? model.gallery?.[2] ?? model.hero.image;
   const links = [
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
