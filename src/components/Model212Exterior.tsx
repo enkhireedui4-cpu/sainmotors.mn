@@ -20,10 +20,8 @@ const copy = {
   },
 };
 
-export function Model212Exterior({ id, title, model, locale, finishes, preview, onPaintChange, additionalControls, children }: {
+export function Model212Exterior({ id, title, model, locale, finishes, additionalControls, children }: {
   id: string; title: string; model: string; locale: Locale; finishes: readonly Model212Finish[];
-  preview?: { src: string; label: string };
-  onPaintChange?: () => void;
   additionalControls?: ReactNode;
   children?: ReactNode;
 }) {
@@ -34,8 +32,8 @@ export function Model212Exterior({ id, title, model, locale, finishes, preview, 
   const [angle, setAngle] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const { name, frames } = finishes[selected];
-  const canRotate = !preview && frames.length > 1;
-  const label = preview?.label ?? name[locale];
+  const canRotate = frames.length > 1;
+  const label = name[locale];
 
   useEffect(() => {
     const update = () => setFullscreen(document.fullscreenElement === viewer.current);
@@ -61,12 +59,11 @@ export function Model212Exterior({ id, title, model, locale, finishes, preview, 
           <h2 id={id + "-title"}>{title}</h2>
           <p className={styles.paintIntro}>{text.intro(model, finishes.length)}</p>
           <div className={styles.swatches} role="group" aria-label={text.colors}>
-            {finishes.map((finish, index) => <button key={finish.name.en} type="button" aria-pressed={!preview && selected === index}
+            {finishes.map((finish, index) => <button key={finish.name.en} type="button" aria-pressed={selected === index}
                 aria-controls={id + "-stage"}
                 onClick={() => {
                   setSelected(index);
                   setAngle(current => Math.min(current, finish.frames.length - 1));
-                  onPaintChange?.();
                 }}>
               <span className={styles.swatch} style={{ background: finish.color }} aria-hidden="true" />
               {finish.name[locale]}
@@ -76,7 +73,7 @@ export function Model212Exterior({ id, title, model, locale, finishes, preview, 
         </div>
         <figure className={styles.angleFigure}>
           <div id={id + "-stage"} className={styles.angleStage}>
-            <Image src={preview?.src ?? frames[angle]} alt={model + " · " + label} fill sizes="(max-width: 920px) 100vw, 66vw"
+            <Image src={frames[angle]} alt={model + " · " + label} fill sizes="(max-width: 920px) 100vw, 66vw"
               draggable={false} data-angle-image
               onPointerDown={event => {
                 if (!canRotate || event.button !== 0) return;

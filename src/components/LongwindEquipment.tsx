@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ComponentProps } from "react";
+import { useSyncExternalStore, type ComponentProps } from "react";
 import type { Model212Finish } from "@/content/terrain-212";
 import type { Locale } from "@/lib/i18n";
 import { Model212Exterior } from "./Model212Exterior";
@@ -9,11 +9,8 @@ import styles from "./terrain-212.module.css";
 
 type Trim = "standard" | "full";
 
-/** Only Full has its own preview image; Standard keeps the selected paint in view. */
-const trims = {
-  standard: { title: "Standard", src: undefined },
-  full: { title: "Full", src: "/brochure-vehicles/cutouts/212-full-black.webp" },
-} as const;
+/** Trims change the equipment table only; the stage always shows the selected paint. */
+const trims = { standard: { title: "Standard" }, full: { title: "Full" } } as const;
 
 const copy = {
   mn: { heading: "Тоноглол харьцуулах", equipment: "Тоноглол", roof: "Шилэн дээвэр", winch: "Цахилгаан татлага", included: "Багтсан", missing: "—", optional: "Сонголтоор" },
@@ -46,12 +43,8 @@ export function LongwindShowcase({ initial, locale, title, finishes }: {
 }) {
   const text = copy[locale];
   const trim = useLongwindTrim(initial);
-  const [previewMode, setPreviewMode] = useState<"trim" | "paint">();
-  const trimSrc = trims[trim].src;
-  const showTrim = trimSrc !== undefined && (previewMode === "trim" || (previewMode === undefined && trim === "full"));
 
   function select(next: Trim) {
-    setPreviewMode("trim");
     const url = new URL(window.location.href);
     if (next === initial) url.searchParams.delete("trim");
     else url.searchParams.set("trim", next);
@@ -61,8 +54,6 @@ export function LongwindShowcase({ initial, locale, title, finishes }: {
 
   return <div id="longwind-equipment">
     <Model212Exterior id="longwind-exterior" title={title} model="212 Longwind" locale={locale} finishes={finishes}
-      preview={showTrim ? { src: trimSrc, label: trims[trim].title } : undefined}
-      onPaintChange={() => setPreviewMode("paint")}
       additionalControls={<div className={styles.trimOptions} role="group" aria-label={text.equipment}>
         <p>{text.equipment}</p>
         <div>

@@ -37,7 +37,7 @@ test("212 catalogue links open the brand models and select the Longwind trim", a
       assert.equal(await trim.getByRole("table").count(), 1);
       assert.equal(await page.locator('article figure img').count(), 1);
       const preview = trim.locator("[data-angle-image]");
-      assert.match(await preview.getAttribute("src"), /212-full-black/);
+      assert.match(await preview.getAttribute("src"), /longwind-black/);
       await trim.getByRole("button", { name: "Standard", exact: true }).click();
       assert.equal(await full.getAttribute("aria-pressed"), "false");
       assert.match(await preview.getAttribute("src"), /longwind-black/);
