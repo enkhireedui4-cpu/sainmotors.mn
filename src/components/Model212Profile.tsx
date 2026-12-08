@@ -9,6 +9,7 @@ import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BrandSectionNav } from "./BrandSectionNav";
 import { AitoVideo } from "./AitoVideo";
+import { BestuneModelGallery } from "./BestuneModelGallery";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
@@ -20,11 +21,11 @@ import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
-    overview: "Тойм", exterior: "Гадна төрх", colours: "Гадна өнгө", interior: "Салон", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
+    overview: "Тойм", exterior: "Гадна төрх", colours: "Гадна өнгө", interior: "Салон", gallery: "Зургийн цомог", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
     drive: "Туршилтын жолоодлого", brochure: "PDF брошур үзэх", showroom: "Шоурум",
   },
   en: {
-    overview: "Overview", exterior: "Exterior", colours: "Exterior colours", interior: "Interior", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
+    overview: "Overview", exterior: "Exterior", colours: "Exterior colours", interior: "Interior", gallery: "Gallery", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
     drive: "Book a test drive", brochure: "View PDF brochure", showroom: "Showroom",
   },
 };
@@ -54,6 +55,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     { id: slug + "-overview", label: text.overview },
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
+    ...(model.gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
     { id: specId, label: text.specs },
   ];
 
@@ -101,6 +103,10 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
 
+    {model.gallery && <div className={styles.gallery}>
+      <BestuneModelGallery id={slug + "-gallery"} locale={locale}
+        photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
+    </div>}
     <section id={specId} className={styles.specSection} aria-labelledby={specId + "-title"}>
       <div className={`container ${styles.specLayout}`}>
         <div className={styles.specIntro}>

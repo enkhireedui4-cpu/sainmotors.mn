@@ -5,6 +5,7 @@ type Fact = { label: Text; value: string };
 
 export type Model212Finish = { name: Text; color: string; frames: readonly string[] };
 export type Model212Photo = { src: string; width: number; height: number; caption: Text; body: Text };
+export type Model212GalleryPhoto = { src: string; width: number; height: number; alt: Text };
 export type Model212 = {
   slug: string;
   name: string;
@@ -18,6 +19,8 @@ export type Model212 = {
   exterior?: readonly Model212Finish[];
   /** Official cabin photography, each with a short note on what it shows. */
   interior?: readonly Model212Photo[];
+  /** Official studio set in the supplied order: full-car angles first, then details. */
+  gallery?: readonly Model212GalleryPhoto[];
 };
 
 const text = (mn: string, en: string): Text => ({ mn, en });
@@ -51,6 +54,9 @@ const paint = (file: string, mn: string, en: string, color: string): Model212Fin
 
 const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
   ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
+
+const galleryPhoto = (index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
+  ({ src: `/212-models/adventurer-gallery-${String(index).padStart(2, "0")}.webp`, width: 1800, height, alt: text(mn, en) });
 
 const longwind: Model212 = {
   slug: "longwind",
@@ -108,6 +114,18 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       cabin("boot", 1400, 933, text("Ачааны тасалгаа", "Load space"), text(
         "Хойд суудлыг эвхэхэд тэгш шалтай урт ачааны зай гарна.",
         "Fold the rear seats for a long, flat load floor.")),
+    ],
+    gallery: [
+      galleryPhoto(1, 950, "Урд тал", "Front"),
+      galleryPhoto(2, 950, "Урд талаас хажуу", "Front three-quarter"),
+      galleryPhoto(3, 893, "Хажуу тал", "Side"),
+      galleryPhoto(4, 950, "Арын талаас хажуу", "Rear three-quarter"),
+      galleryPhoto(5, 934, "Ар тал", "Rear"),
+      galleryPhoto(6, 1200, "Урд нүүр", "Front face"),
+      galleryPhoto(7, 1200, "Капот", "Bonnet"),
+      galleryPhoto(8, 1200, "Гэрэл ба сараалж", "Headlamp and grille"),
+      galleryPhoto(9, 1200, "Капот дээрх гэрэл", "Bonnet-mounted lamp"),
+      galleryPhoto(10, 1199, "Нөөц дугуй ба арын гэрэл", "Spare wheel and tail lamps"),
     ],
   },
   "212-t01-diesel": {
