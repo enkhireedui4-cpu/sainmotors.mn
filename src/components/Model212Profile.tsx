@@ -12,17 +12,18 @@ import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { Model212Exterior } from "./Model212Exterior";
+import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import "@/app/brands.css";
 import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
-    overview: "Тойм", exterior: "Гадна төрх", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
+    overview: "Тойм", exterior: "Гадна төрх", interior: "Салон", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
     drive: "Туршилтын жолоодлого", brochure: "PDF брошур үзэх", showroom: "Шоурум",
   },
   en: {
-    overview: "Overview", exterior: "Exterior", specs: "Specifications", sales: "Sales",
+    overview: "Overview", exterior: "Exterior", interior: "Interior", specs: "Specifications", sales: "Sales",
     drive: "Book a test drive", brochure: "View PDF brochure", showroom: "Showroom",
   },
 };
@@ -51,6 +52,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const items = [
     { id: slug + "-overview", label: text.overview },
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
+    ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
     { id: specId, label: text.specs },
   ];
 
@@ -89,6 +91,8 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
+    {model.interior && <Model212Interior id={slug + "-interior"} title={text.interior} model={model.name}
+      photos={model.interior} locale={locale} />}
 
     <section id={specId} className={styles.specSection} aria-labelledby={specId + "-title"}>
       <div className={`container ${styles.specLayout}`}>

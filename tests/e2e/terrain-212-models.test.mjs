@@ -40,7 +40,7 @@ test("212 catalogue links open the brand models and select the Longwind trim", a
       assert.match(await preview.getAttribute("src"), /212-full-black/);
       await trim.getByRole("button", { name: "Standard", exact: true }).click();
       assert.equal(await full.getAttribute("aria-pressed"), "false");
-      assert.match(await preview.getAttribute("src"), /212-standard/);
+      assert.match(await preview.getAttribute("src"), /longwind-black/);
       await trim.getByRole("button", { name: lang === "mn" ? "Цэнхэр" : "Blue", exact: true }).click();
       assert.match(await preview.getAttribute("src"), /longwind-blue/);
       assert.equal(new URL(page.url()).searchParams.has("trim"), false);
@@ -72,14 +72,15 @@ test("212 cards align, angle controls work, and specifications stay on the model
     const angle = viewer.getByRole("slider", { name: "Viewing angle" });
     await angle.focus();
     await page.keyboard.press("End");
-    assert.equal(await angle.inputValue(), "7");
+    assert.equal(await angle.inputValue(), "8");
     assert.match(await image.getAttribute("src"), /pickup-black-07/);
     assert.equal(await image.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }), true);
 
     await page.goto(`${base}/en/brands/212/adventurer/`, { waitUntil: "networkidle" });
     const exterior = page.locator("#adventurer-exterior");
     await exterior.getByRole("button", { name: "Green", exact: true }).click();
-    assert.match(await exterior.locator("[data-angle-image]").getAttribute("src"), /adventure-green-/);
+    assert.match(await exterior.locator("[data-angle-image]").getAttribute("src"), /adventure-green.webp$/);
+    assert.equal(await page.locator("#adventurer-interior figure").count(), 6);
     assert.match(await page.locator("#adventurer-specifications").innerText(), /850 mm/);
   } finally {
     await browser.close();

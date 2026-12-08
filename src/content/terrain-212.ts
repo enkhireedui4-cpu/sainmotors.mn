@@ -4,6 +4,7 @@ type Text = { mn: string; en: string };
 type Fact = { label: Text; value: string };
 
 export type Model212Finish = { name: Text; color: string; frames: readonly string[] };
+export type Model212Photo = { src: string; width: number; height: number; caption: Text };
 export type Model212 = {
   slug: string;
   name: string;
@@ -13,6 +14,8 @@ export type Model212 = {
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
+  /** Official cabin photography; the first photo leads the grid. */
+  interior?: readonly Model212Photo[];
 };
 
 const text = (mn: string, en: string): Text => ({ mn, en });
@@ -34,11 +37,18 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
 }
 
 /** Studio angles for one paint. `lead` puts the three-quarter cutout first, so the viewer opens on it. */
-function finish(model: "adventure" | "pickup", key: string, mn: string, en: string, color: string, angles: number, lead = false): Model212Finish {
+function finish(model: "pickup", key: string, mn: string, en: string, color: string, angles: number, lead = false): Model212Finish {
   const studio = Array.from({ length: angles }, (_, index) =>
     `/212-models/${model}-${key}-${String(index + 1).padStart(2, "0")}.webp`);
   return { name: text(mn, en), color, frames: lead ? [`/212-models/${model}-${key}-hero.webp`, ...studio] : studio };
 }
+
+/** One clean three-quarter cutout per paint. */
+const paint = (file: string, mn: string, en: string, color: string): Model212Finish =>
+  ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`] });
+
+const cabin = (key: string, width: number, height: number, mn: string, en: string): Model212Photo =>
+  ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption: text(mn, en) });
 
 const longwind: Model212 = {
   slug: "longwind",
@@ -67,14 +77,22 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       "2.0 турбо хөдөлгүүр, залгаж салгадаг 4WD, 235 мм газрын зайтай бартаат замын загвар.",
       "An off-roader with a 2.0-litre turbo engine, selectable 4WD and 235 mm of ground clearance.",
     ),
-    hero: photo("adventure-green-02", 1560, 823, "Ногоон 212 Adventurer", "Green 212 Adventurer"),
+    hero: photo("adventurer-hero", 1560, 823, "Ногоон 212 Adventurer", "Green 212 Adventurer"),
     facts: [torque(410), wading(850), angles("40.3° / 35.5°"), clearance(235)],
     specs: [engine("2.0T"), gearbox("8AT"), drive, size("4705 × 1895 × 1936"), wheelbase(2860), tyres("265/70 R17 HT")],
     exterior: [
-      finish("adventure", "black", "Хар", "Black", "#242725", 5),
-      finish("adventure", "green", "Ногоон", "Green", "#596044", 5),
-      finish("adventure", "gray", "Саарал", "Grey", "#747875", 5),
-      finish("adventure", "white", "Цагаан", "White", "#f1f0e8", 5),
+      paint("adventure-green", "Ногоон", "Green", "#596044"),
+      paint("adventure-white", "Цагаан", "White", "#f1f0e8"),
+      paint("adventure-gray", "Саарал", "Grey", "#5f615c"),
+      paint("adventure-black", "Хар", "Black", "#242725"),
+    ],
+    interior: [
+      cabin("cabin", 2000, 1330, "Урд салон", "Front cabin"),
+      cabin("console", 1400, 933, "Төв консол", "Centre console"),
+      cabin("buttons", 1400, 933, "Механик товчлуур", "Physical controls"),
+      cabin("front-seats", 1400, 933, "Урд суудал", "Front seats"),
+      cabin("rear-seats", 1400, 934, "Хойд суудал", "Rear seats"),
+      cabin("boot", 1400, 933, "Ачааны тасалгаа", "Load space"),
     ],
   },
   "212-t01-diesel": {
