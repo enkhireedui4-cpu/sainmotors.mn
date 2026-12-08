@@ -91,14 +91,12 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     hero: photo("adventurer-hero", 1920, 1080, "Хар 212 Adventurer", "Black 212 Adventurer"),
     film: { src: "/video/212-adventurer.mp4", poster: "/video/212-adventurer-poster.webp", title: text("212 Adventurer-ийн танилцуулга видео", "212 Adventurer vehicle film") },
     facts: [power(252), torque(410), wading(850), angles("40.3° / 35.5°")],
-    // Full sheet in the order of the 212 team's Adventurer specification table (supplied 2026-12-08).
+    // Ten key rows from the 212 team's Adventurer specification sheet (supplied 2026-12-08), in its order.
     specs: [
       engine("2.0T"), power(252), torque(410), wading(850), angles("40.3° / 35.5°"),
-      fact("Өгсөх дээд өнцөг", "Maximum climbing angle", "38.7°"),
       fact("Газраас тэнхлэг хүртэлх зай", "Ground clearance at the axle", "256 mm"),
-      gearbox("8AT"), fact("Хөтлөгч тэнхлэг", "Drivetrain", "Part-time 4WD"), wheelbase(2860),
+      gearbox("8AT"), fact("Хөтлөгч тэнхлэг", "Drivetrain", "Part-time 4WD"),
       fact("Дугуй ба обудны хэмжээ", "Tyres and wheels", "265/70 R17 HT"),
-      fact("Түлшний сав", "Fuel tank", "80 L"), fact("Машины цэвэр жин", "Kerb weight", "2150 kg"),
       size("4705 × 1895 × 1936"),
     ],
     exterior: [
