@@ -23,6 +23,8 @@ export type Model212 = {
   specPhoto?: { src: string; width: number; height: number };
   /** Official studio set in the supplied order: full-car angles first, then details. */
   gallery?: readonly Model212GalleryPhoto[];
+  /** Gallery columns on wide screens, so each set of photos fills its own row. */
+  galleryColumns?: number;
 };
 
 const text = (mn: string, en: string): Text => ({ mn, en });
@@ -58,8 +60,8 @@ const paint = (file: string, mn: string, en: string, color: string): Model212Fin
 const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
   ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
 
-const galleryPhoto = (index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
-  ({ src: `/212-models/adventurer-gallery-${String(index).padStart(2, "0")}.webp`, width: 1800, height, alt: text(mn, en) });
+const galleryPhoto = (model: "adventurer" | "highland", index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
+  ({ src: `/212-models/${model}-gallery-${String(index).padStart(2, "0")}.webp`, width: 1800, height, alt: text(mn, en) });
 
 const longwind: Model212 = {
   slug: "longwind",
@@ -127,16 +129,16 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     ],
     specPhoto: { src: "/212-models/adventurer-side.webp", width: 1600, height: 760 },
     gallery: [
-      galleryPhoto(1, 950, "Урд тал", "Front"),
-      galleryPhoto(2, 950, "Урд талаас хажуу", "Front three-quarter"),
-      galleryPhoto(3, 893, "Хажуу тал", "Side"),
-      galleryPhoto(4, 950, "Арын талаас хажуу", "Rear three-quarter"),
-      galleryPhoto(5, 934, "Ар тал", "Rear"),
-      galleryPhoto(6, 1200, "Урд нүүр", "Front face"),
-      galleryPhoto(7, 1200, "Капот", "Bonnet"),
-      galleryPhoto(8, 1200, "Гэрэл ба сараалж", "Headlamp and grille"),
-      galleryPhoto(9, 1200, "Капот дээрх гэрэл", "Bonnet-mounted lamp"),
-      galleryPhoto(10, 1199, "Нөөц дугуй ба арын гэрэл", "Spare wheel and tail lamps"),
+      galleryPhoto("adventurer", 1, 950, "Урд тал", "Front"),
+      galleryPhoto("adventurer", 2, 950, "Урд талаас хажуу", "Front three-quarter"),
+      galleryPhoto("adventurer", 3, 893, "Хажуу тал", "Side"),
+      galleryPhoto("adventurer", 4, 950, "Арын талаас хажуу", "Rear three-quarter"),
+      galleryPhoto("adventurer", 5, 934, "Ар тал", "Rear"),
+      galleryPhoto("adventurer", 6, 1200, "Урд нүүр", "Front face"),
+      galleryPhoto("adventurer", 7, 1200, "Капот", "Bonnet"),
+      galleryPhoto("adventurer", 8, 1200, "Гэрэл ба сараалж", "Headlamp and grille"),
+      galleryPhoto("adventurer", 9, 1200, "Капот дээрх гэрэл", "Bonnet-mounted lamp"),
+      galleryPhoto("adventurer", 10, 1199, "Нөөц дугуй ба арын гэрэл", "Spare wheel and tail lamps"),
     ],
   },
   "212-t01-diesel": {
@@ -178,6 +180,22 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     hero: photo("highland-hero", 2160, 1215, "Алтлаг өнгөтэй 212 Highland", "Gold 212 Highland"),
     facts: [torque(410), wading(910), engine("2.0T"), tyres("285/70 R17")],
     specs: [gearbox("8AT"), drive, wheelbase(2860)],
+    // Official Highland studio set (supplied 2026-12-08): six full-vehicle angles, then six details.
+    galleryColumns: 6,
+    gallery: [
+      galleryPhoto("highland", 1, 1120, "Урд тал", "Front"),
+      galleryPhoto("highland", 2, 982, "Урд талаас хажуу", "Front three-quarter"),
+      galleryPhoto("highland", 3, 1010, "Баруун урдаас, доороос", "Low front three-quarter"),
+      galleryPhoto("highland", 4, 983, "Хажуу тал", "Side"),
+      galleryPhoto("highland", 5, 1009, "Арын талаас хажуу", "Rear three-quarter"),
+      galleryPhoto("highland", 6, 1120, "Ар тал", "Rear"),
+      galleryPhoto("highland", 7, 1200, "Урд бампер", "Front bumper"),
+      galleryPhoto("highland", 8, 1200, "Гэрэл", "Headlamp"),
+      galleryPhoto("highland", 9, 1200, "Шноркел", "Snorkel"),
+      galleryPhoto("highland", 10, 1200, "Хаалганы бариул", "Door handle"),
+      galleryPhoto("highland", 11, 1200, "Хажуугийн гишгүүр", "Side step"),
+      galleryPhoto("highland", 12, 1200, "ATLAS амортизатор", "ATLAS off-road dampers"),
+    ],
   },
 };
 

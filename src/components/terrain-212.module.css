@@ -110,9 +110,9 @@
 
 @media (max-width: 920px) { .viewerLayout { grid-template-columns: minmax(0, 1fr); } }
 
-/* Gallery: the BESTUNE T77 gallery, five across so the angles and the details each fill one row. */
+/* Gallery: the BESTUNE T77 gallery; columns per model so the angles and the details each fill one row. */
 .gallery section { padding-block: var(--section-space); scroll-margin-top: 7rem; }
-.gallery ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gallery ul { grid-template-columns: repeat(var(--gallery-columns, 5), minmax(0, 1fr)); }
 @media (max-width: 740px) { .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (max-width: 720px) {

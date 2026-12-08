@@ -106,7 +106,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
-    {model.gallery && <div className={styles.gallery}>
+    {model.gallery && <div className={styles.gallery} style={{ "--gallery-columns": model.galleryColumns ?? 5 } as React.CSSProperties}>
       <BestuneModelGallery id={slug + "-gallery"} locale={locale}
         photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
     </div>}
