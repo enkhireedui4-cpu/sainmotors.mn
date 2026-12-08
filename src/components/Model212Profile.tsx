@@ -20,11 +20,11 @@ import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
-    overview: "Тойм", exterior: "Гадна төрх", interior: "Салон", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
+    overview: "Тойм", exterior: "Гадна төрх", interior: "Салон", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
     drive: "Туршилтын жолоодлого", brochure: "PDF брошур үзэх", showroom: "Шоурум",
   },
   en: {
-    overview: "Overview", exterior: "Exterior", interior: "Interior", specs: "Specifications", sales: "Sales",
+    overview: "Overview", exterior: "Exterior", interior: "Interior", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
     drive: "Book a test drive", brochure: "View PDF brochure", showroom: "Showroom",
   },
 };
@@ -95,7 +95,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
-    {model.interior && <Model212Interior id={slug + "-interior"} title={text.interior} model={model.name}
+    {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
 
     <section id={specId} className={styles.specSection} aria-labelledby={specId + "-title"}>

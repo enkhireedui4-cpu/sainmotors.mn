@@ -228,23 +228,17 @@
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
 .comparison [data-selected="true"] { background: #f0f2ef; }
 
-/* Cabin: one lead photo and the details around it, on the hero's dark ground. */
-.cabin { padding-block: var(--section-space); color: var(--sm-white); background: #151815; }
-.cabinGrid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.5rem, 1.2vw, 1rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.cabinGrid li { grid-column: span 2; min-width: 0; }
-.cabinGrid li:first-child { grid-column: span 4; grid-row: span 2; }
-.cabinGrid figure { display: flex; flex-direction: column; height: 100%; margin: 0; }
-.cabinGrid img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #222824; }
-.cabinGrid li:first-child img { flex: 1; min-height: 0; height: 100%; aspect-ratio: auto; }
-.cabinGrid figcaption { padding-block-start: .55rem; color: #c9cec7; font-size: .875rem; font-weight: 600; }
+/* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
+.cabin { padding-block: var(--section-space); color: var(--sm-white); background: var(--sm-ink); }
+.cabinGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 32px); }
+.cabinGrid figure { margin: 0; }
+.cabinGrid img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--sm-radius-card); }
+.cabinGrid figcaption { padding-top: 12px; }
+.cabinGrid h3 { margin: 0; font-size: 1.2rem; font-weight: 630; }
+.cabinGrid p { margin-block: .3rem 0; color: var(--sm-on-dark-muted); }
 .cabin :focus-visible { outline-color: var(--sm-white); }
+@media (max-width: 740px) { .cabinGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 530px) { .cabinGrid { grid-template-columns: minmax(0, 1fr); } }
 
 .specSection { background: #f3f4f0; }
 .specLayout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(1.25rem, 6vw, 6rem); }
@@ -254,10 +248,6 @@
 .specLink { display: inline-flex; gap: .35rem; align-items: center; margin-block-start: 1rem; text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 720px) {
-  .cabinGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cabinGrid li { grid-column: span 1; }
-  .cabinGrid li:first-child, .cabinGrid li:last-child { grid-column: span 2; grid-row: auto; }
-  .cabinGrid li:first-child img { aspect-ratio: 3 / 2; height: auto; }
   .profile { --brand-nav-h: 3.25rem; }
   .heroVisual { min-height: auto; padding-top: min(56vw, 20rem); }
   .heroVisual::after { inset-block-end: auto; height: min(64vw, 23rem); background: linear-gradient(0deg, #151815, transparent 62%); }

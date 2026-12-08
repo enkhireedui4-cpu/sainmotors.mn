@@ -4,7 +4,7 @@ type Text = { mn: string; en: string };
 type Fact = { label: Text; value: string };
 
 export type Model212Finish = { name: Text; color: string; frames: readonly string[] };
-export type Model212Photo = { src: string; width: number; height: number; caption: Text };
+export type Model212Photo = { src: string; width: number; height: number; caption: Text; body: Text };
 export type Model212 = {
   slug: string;
   name: string;
@@ -16,7 +16,7 @@ export type Model212 = {
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
-  /** Official cabin photography; the first photo leads the grid. */
+  /** Official cabin photography, each with a short note on what it shows. */
   interior?: readonly Model212Photo[];
 };
 
@@ -49,8 +49,8 @@ function finish(model: "pickup", key: string, mn: string, en: string, color: str
 const paint = (file: string, mn: string, en: string, color: string): Model212Finish =>
   ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`] });
 
-const cabin = (key: string, width: number, height: number, mn: string, en: string): Model212Photo =>
-  ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption: text(mn, en) });
+const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
+  ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
 
 const longwind: Model212 = {
   slug: "longwind",
@@ -89,12 +89,24 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       paint("adventure-black", "Хар", "Black", "#242725"),
     ],
     interior: [
-      cabin("cabin", 2000, 1330, "Урд салон", "Front cabin"),
-      cabin("console", 1400, 933, "Төв консол", "Centre console"),
-      cabin("buttons", 1400, 933, "Механик товчлуур", "Physical controls"),
-      cabin("front-seats", 1400, 933, "Урд суудал", "Front seats"),
-      cabin("rear-seats", 1400, 934, "Хойд суудал", "Rear seats"),
-      cabin("boot", 1400, 933, "Ачааны тасалгаа", "Load space"),
+      cabin("cabin", 2000, 1330, text("Урд салон", "Front cabin"), text(
+        "Хэвтээ хэлбэрийн хяналтын самбар, төвдөө мэдрэгчтэй дэлгэцтэй.",
+        "A horizontal dashboard built around a central touchscreen.")),
+      cabin("console", 1400, 933, text("Төв консол", "Centre console"), text(
+        "Хурдны хайрцгийн бариул, жолоодлогын горимын товчлуурууд жолоочийн гарт ойр байрлана.",
+        "The gear selector and drive-mode controls sit within the driver’s reach.")),
+      cabin("buttons", 1400, 933, text("Механик товчлуур", "Physical controls"), text(
+        "Агааржуулалт болон 2H, 4H, 4L хөтлөгчийн горимыг тусдаа товчлуураар шууд сонгоно.",
+        "Climate and the 2H, 4H and 4L drive modes each have their own button.")),
+      cabin("front-seats", 1400, 933, text("Урд суудал", "Front seats"), text(
+        "Зөгийн сархинаган хээтэй оёдол, 212 тэмдэгтэй толгойн түшлэг.",
+        "Honeycomb stitching and 212-embossed headrests.")),
+      cabin("rear-seats", 1400, 934, text("Хойд суудал", "Rear seats"), text(
+        "Гурван зорчигчийн хойд эгнээ, урд суудалтай ижил оёдолтой.",
+        "A three-seat rear bench with the same stitching as the front.")),
+      cabin("boot", 1400, 933, text("Ачааны тасалгаа", "Load space"), text(
+        "Хойд суудлыг эвхэхэд тэгш шалтай урт ачааны зай гарна.",
+        "Fold the rear seats for a long, flat load floor.")),
     ],
   },
   "212-t01-diesel": {
