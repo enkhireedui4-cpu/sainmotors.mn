@@ -7,7 +7,6 @@ import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
-import { BrandSectionNav } from "./BrandSectionNav";
 import { AitoVideo } from "./AitoVideo";
 import { BestuneModelGallery } from "./BestuneModelGallery";
 import { Icon } from "./Icon";
@@ -17,28 +16,28 @@ import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import "@/app/brands.css";
+import aito from "./aito-model.module.css";
 import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
-    overview: "Тойм", exterior: "Гадна төрх", colours: "Гадна өнгө", interior: "Салон", gallery: "Зургийн цомог", interiorTitle: "Салон ба тав тух", specs: "Техникийн үзүүлэлт", sales: "Борлуулалт",
-    drive: "Туршилтын жолоодлого", brochure: "PDF брошур үзэх", showroom: "Шоурум",
+    exterior: "Гадна өнгө", interior: "Салон", gallery: "Зургийн цомог", interiorTitle: "Салон ба тав тух", specs: "Үзүүлэлт",
+    drive: "Туршилтын жолоодлого", information: "Мэдээлэл авах", brochure: "PDF брошур", showroom: "Шоурум",
+    pickup: "Бартаат замын пикап", suv: "Бартаат замын SUV",
+    specIntro: "Хөдөлгүүр, хөтлөгч болон бартаат замын гол үзүүлэлтүүд.", visit: "Шоурумд ирж жолоодож үзээрэй",
   },
   en: {
-    overview: "Overview", exterior: "Exterior", colours: "Exterior colours", interior: "Interior", gallery: "Gallery", interiorTitle: "Cabin and comfort", specs: "Specifications", sales: "Sales",
-    drive: "Book a test drive", brochure: "View PDF brochure", showroom: "Showroom",
+    exterior: "Exterior colours", interior: "Interior", gallery: "Gallery", interiorTitle: "Cabin and comfort", specs: "Specifications",
+    drive: "Book a test drive", information: "Request information", brochure: "PDF brochure", showroom: "Showroom",
+    pickup: "Off-road pickup", suv: "Off-road SUV",
+    specIntro: "Engine, drivetrain and the key off-road figures.", visit: "Come and drive it at the showroom",
   },
 };
 
-function Figures({ facts, locale, className }: { facts: Model212["facts"]; locale: Locale; className?: string }) {
-  return <dl className={className}>
-    {facts.map(({ label, value }) => <div key={label.en}>
-      <dt>{label[locale]}</dt>
-      <dd>{locale === "mn" ? value.replace(" mm", " мм").replace(" N·m", " Н·м").replace(" kW", " кВт") : value}</dd>
-    </div>)}
-  </dl>;
-}
+const localValue = (value: string, locale: Locale) =>
+  locale === "mn" ? value.replace(" mm", " мм").replace(" N·m", " Н·м").replace(" kW", " кВт") : value;
 
+/** A 212 model page laid out like the AITO model pages: split hero, key figures, switcher, specs, visit banner. */
 export function Model212Profile({ id, model, brand, locale }: { id: string; model: Model212; brand: Brand; locale: Locale }) {
   const text = copy[locale];
   const slug = model.slug;
@@ -51,72 +50,87 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const enquiryId = slug + "-enquiry";
   const initialTrim = id === "212-full" ? "full" : "standard";
   const enquiry = { id: enquiryId, brandName: brand.name, modelName: model.name, locale, phone, showroom: brand.location };
-  const items = [
-    { id: slug + "-overview", label: text.overview },
+  const specs = [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
+  const specPhoto = model.gallery?.[2] ?? model.hero.image;
+  const links = [
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
     ...(model.gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
     { id: specId, label: text.specs },
   ];
 
-  return <article className={styles.profile} data-model={id} data-212-model={slug}>
+  return <article className={`${aito.model} ${styles.profile}`} data-model={id} data-212-model={slug}>
     <JsonLd data={breadcrumbGraph([
       { name: "Sain Motors", path: pageHref(locale, "home") },
       { name: ui.nav.brands[locale], path: pageHref(locale, "brands") },
       { name: brand.name, path: brandPath },
       { name: model.name, path: localePath(locale, catalogModelPath(id)) },
     ])} />
-    <header id={slug + "-overview"} className={styles.hero}>
-      <div className={styles.heroVisual}>
-        <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="100vw"
-          loading="eager" fetchPriority="high" className={styles.heroImage}
-          style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
-        <div className={`container ${styles.heroContent}`}>
-          <Link href={brandPath} className={styles.heroBack} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
-          <h1 translate="no">{model.name}</h1>
-          <div className={styles.heroBar}>
-            <p>{model.summary[locale]}</p>
-            <div className="actions">
-              <a href={`#${enquiryId}-test-drive`} className="button button--primary">{text.drive}<Icon name="arrowRight" size={17} /></a>
-              {brochure && <a href={brochure} target="_blank" rel="noopener" className={`button button--outline ${styles.heroBrochure}`}>
-                {text.brochure}<Icon name="arrowUpRight" size={16} />
-              </a>}
-            </div>
-          </div>
+    <nav className={aito.modelNav} aria-label={model.name}>
+      <div className={`container ${aito.navInner}`}>
+        <Link className={aito.brandLink} href={brandPath} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
+        <ul role="list">{links.map(link => <li key={link.id}><a href={"#" + link.id}>{link.label}</a></li>)}</ul>
+        <Link className={aito.showroom} href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={16} /></Link>
+      </div>
+    </nav>
+
+    <header id={slug + "-overview"} className={aito.hero}>
+      <div className={aito.heroCopy}>
+        <p className={aito.category}>{slug === "pickup-diesel" ? text.pickup : text.suv}</p>
+        <h1 translate="no">{model.name}</h1>
+        <p className={aito.intro}>{model.summary[locale]}</p>
+        <div className={aito.actions}>
+          <a className="button button--primary" href={`#${enquiryId}-test-drive`}>{text.drive}<Icon name="arrowRight" size={17} /></a>
+          <a className="button button--outline" href={`#${enquiryId}-information`}>{text.information}</a>
         </div>
       </div>
-      <div className={styles.strip}>
-        <Figures facts={model.facts} locale={locale} className={`container ${styles.heroFacts}`} />
+      <div className={aito.heroPhoto}>
+        <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="(max-width: 920px) 100vw, 63vw"
+          loading="eager" fetchPriority="high" style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
       </div>
     </header>
-    <BrandSectionNav label={model.name} items={items} phone={phone} phoneLabel={text.sales} />
+    <dl className={`container ${aito.metrics}`} style={{ gridTemplateColumns: `repeat(${model.facts.length}, minmax(0, 1fr))` }}>
+      {model.facts.map(({ label, value }) => <div key={label.en}><dt>{label[locale]}</dt><dd>{localValue(value, locale)}</dd></div>)}
+    </dl>
 
     {model.exterior && (isLongwind
-      ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.colours} finishes={model.exterior} />
-      : <Model212Exterior id={slug + "-exterior"} title={text.colours} model={model.name} locale={locale} finishes={model.exterior} />)}
-    {model.film && <section id={slug + "-film"} className={styles.filmSection} aria-labelledby={slug + "-film-title"}>
-      <div className="container">
-        <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
-        <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: 1600, height: 900 }} labelledBy={slug + "-film-title"} />
-      </div>
+      ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
+      : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
+    {model.film && <section id={slug + "-film"} className={`container ${aito.film}`} aria-labelledby={slug + "-film-title"}>
+      <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
+      <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: 1600, height: 900 }} labelledBy={slug + "-film-title"} />
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
-
     {model.gallery && <div className={styles.gallery}>
       <BestuneModelGallery id={slug + "-gallery"} locale={locale}
         photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
     </div>}
-    <section id={specId} className={styles.specSection} aria-labelledby={specId + "-title"}>
-      <div className={`container ${styles.specLayout}`}>
-        <div className={styles.specIntro}>
+
+    <section id={specId} className={aito.specs} aria-labelledby={specId + "-title"}>
+      <div className={`container ${aito.specLayout}`}>
+        <div className={aito.specIntro}>
           <h2 id={specId + "-title"}>{text.specs}</h2>
-          <Link href={showroom} className={styles.specLink} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={15} /></Link>
+          <p>{text.specIntro}</p>
+          <img src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt="" loading="lazy" decoding="async" />
         </div>
         <div>
-          <Figures facts={[...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))]}
-            locale={locale} className={styles.specFacts} />
+          <table className={aito.specTable} aria-labelledby={specId + "-title"}>
+            <thead><tr><td /><th scope="col" translate="no">{model.name}</th></tr></thead>
+            <tbody>{specs.map(row => <tr key={row.label.en}><th scope="row">{row.label[locale]}</th><td>{localValue(row.value, locale)}</td></tr>)}</tbody>
+          </table>
+          {brochure && <a className={`button button--outline ${styles.specBrochure}`} href={brochure} target="_blank" rel="noopener">
+            {text.brochure}<Icon name="arrowUpRight" size={17} />
+          </a>}
         </div>
+      </div>
+    </section>
+
+    <section className={aito.visit} aria-labelledby={slug + "-visit-title"}>
+      <picture><img src={model.hero.image.src} width={model.hero.image.width} height={model.hero.image.height} alt="" loading="lazy" decoding="async" /></picture>
+      <div className={aito.visitCopy}>
+        <h2 id={slug + "-visit-title"}>{text.visit}</h2>
+        <Link className="button button--outline" href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={17} /></Link>
       </div>
     </section>
     {isLongwind ? <LongwindEnquiry {...enquiry} compact initial={initialTrim} /> : <ModelEnquiry {...enquiry} compact />}

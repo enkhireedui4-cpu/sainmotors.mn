@@ -1,132 +1,12 @@
-.profile {
-  --brand-nav-h: 3.75rem;
-  --section-space: clamp(3rem, 6.5vw, 6rem);
-  color: var(--sm-ink);
-  background: var(--sm-white);
-}
+/* 212 model pages share the AITO model layout (aito-model.module.css); this file adds the 212-only parts. */
+/* No sticky section bar any more: .75rem cancels the enquiry anchor offset so the compact form still fills the screen. */
+.profile { --section-space: clamp(2.75rem, 6vw, 5.5rem); --brand-nav-h: .75rem; }
+.profile [id="longwind-equipment"] { scroll-margin-top: 7rem; }
+/* 212 names are longer than "AITO 5": let the AITO hero title wrap at a slightly smaller size. */
+.profile header h1 { white-space: normal; font-size: clamp(2.75rem, 4.2vw, 4.75rem); line-height: .94; text-wrap: balance; }
+.profile .cabin h2, .profile .gallery h2 { margin-block-end: 1.5rem; }
+.specBrochure { margin-top: 1.25rem; }
 
-.profile :is(header, section)[id], .profile [id="longwind-equipment"] {
-  scroll-margin-top: calc(var(--brand-nav-h) + .5rem);
-}
-
-.profile h2 {
-  margin-block-end: clamp(1.25rem, 3vw, 2.5rem);
-  font-size: clamp(2rem, 4vw, 3.75rem);
-  line-height: 1.03;
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
-
-.hero { color: var(--sm-white); background: #151815; }
-
-.heroVisual {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: clamp(29rem, calc(100svh - 13.5rem), 47rem);
-}
-
-.heroVisual::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, rgb(12 15 13 / .82), rgb(12 15 13 / .34) 52%, transparent 87%),
-    linear-gradient(0deg, rgb(12 15 13 / .91), transparent 52%);
-  content: "";
-}
-
-.heroImage { object-fit: cover; object-position: center 59%; }
-
-/* The Adventurer film keeps its full frame: only the bottom shade under the title, no side fade. */
-.profile[data-212-model="adventurer"] .heroVisual::after { background: linear-gradient(0deg, rgb(12 15 13 / .91), transparent 55%); }
-
-
-@media (min-width: 1051px) {
-  .profile[data-212-model="highland"] .heroVisual {
-    overflow: clip;
-    min-height: clamp(29rem, min(calc(100svh - 13.5rem), 57vw), 47rem);
-  }
-  .profile[data-212-model="highland"] .heroImage {
-    transform: translateX(clamp(7.25rem, calc(21rem - 11.5vw), 13rem));
-    mask-image: linear-gradient(to right, transparent, black 19%);
-  }
-  .profile[data-212-model="highland"] .hero h1 { font-size: clamp(3.25rem, 6.65vw, 6rem); }
-}
-
-@media (721px <= width <= 1050px) {
-  .profile[data-212-model="highland"] .heroVisual { min-height: auto; padding-top: min(50vw, 29rem); }
-  .profile[data-212-model="highland"] .heroImage,
-  .profile[data-212-model="highland"] .heroVisual::after { max-height: min(55vw, 32rem); }
-  .profile[data-212-model="highland"] .heroVisual::after {
-    background: linear-gradient(to top, #151815, transparent 55%);
-  }
-  .profile[data-212-model="highland"] .heroContent { padding-block-start: 0; }
-}
-
-.heroContent {
-  position: relative;
-  z-index: 2;
-  padding-block: clamp(2rem, 6vw, 6rem) clamp(1.45rem, 3vw, 2.5rem);
-}
-
-.heroBack {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 2.75rem;
-  font-weight: 650;
-}
-.heroBack:hover { text-decoration: underline; text-underline-offset: .25em; }
-
-.hero h1 {
-  max-width: 15ch;
-  margin-block: .4rem clamp(1.1rem, 3vw, 2.4rem);
-  font-size: clamp(3.25rem, 7.55vw, 6rem);
-  line-height: .96;
-  letter-spacing: -.04em;
-}
-
-.heroBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .9rem 1.75rem;
-  border-top: 1px solid rgb(255 255 255 / .34);
-  padding-top: 1.2rem;
-}
-
-.heroBar p {
-  max-width: 49ch;
-  color: #f0f2ed;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-}
-
-.heroBrochure { border-color: #c6cac3; color: var(--sm-white); }
-.heroBrochure:hover { background: var(--sm-white); color: var(--sm-ink); }
-.hero :focus-visible { outline-color: var(--sm-white); }
-
-.strip { border-top: 1px solid #404540; background: #222824; }
-
-.heroFacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
-  padding-block: clamp(1.05rem, 2.2vw, 1.9rem);
-  font-variant-numeric: tabular-nums;
-}
-.heroFacts > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: .35rem;
-  padding-inline: clamp(.75rem, 2.15vw, 2rem);
-  border-inline-start: 1px solid #555c55;
-}
-.heroFacts > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.heroFacts dt { color: #d1d6d0; font-size: .85rem; }
-.heroFacts dd { margin: 0; font-size: clamp(1.25rem, 3vw, 2.65rem); font-weight: 700; line-height: 1; }
-
-.viewer, .specSection { padding-block: var(--section-space); }
 /* Exterior colours follow the AITO colour switcher: choices on the left, a large stage on the right. */
 .viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }
 
@@ -214,11 +94,6 @@
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
 .comparison [data-selected="true"] { background: #e5e7e7; }
 
-/* Film: identical to the AITO vehicle film section (padding, heading, 38rem player cap). */
-.filmSection { padding-block: clamp(2.75rem, 6vw, 5.5rem); background: var(--sm-white); scroll-margin-top: 8rem; }
-.profile .filmSection h2 { margin: 0; font: 550 clamp(1.875rem, 4vw, 3.65rem)/1.04 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
-.filmSection video { display: block; width: 100%; max-height: 38rem; height: auto; margin-top: 1.25rem; background: #161819; }
-
 /* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
 .cabin { padding-block: var(--section-space); color: var(--sm-white); background: var(--sm-ink); }
 .cabinGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 32px); }
@@ -234,28 +109,10 @@
 @media (max-width: 920px) { .viewerLayout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Gallery: the BESTUNE T77 gallery, five across so the angles and the details each fill one row. */
-.gallery { padding-block: clamp(1rem, 3vw, 2.5rem); background: var(--sm-white); }
-.gallery section { scroll-margin-top: 8rem; }
+.gallery section { padding-block: var(--section-space); scroll-margin-top: 7rem; }
 .gallery ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 740px) { .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.specSection { background: #f3f4f0; }
-.specLayout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(1.25rem, 6vw, 6rem); }
-.specFacts > div { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding-block: .65rem; border-bottom: 1px solid #d2d8d0; }
-.specFacts dt { color: #41473f; }
-.specFacts dd { margin: 0; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
-.specLink { display: inline-flex; gap: .35rem; align-items: center; margin-block-start: 1rem; text-decoration: underline; text-underline-offset: .2em; }
-
 @media (max-width: 720px) {
-  .profile { --brand-nav-h: 3.25rem; }
-  .heroVisual { min-height: auto; padding-top: min(56vw, 20rem); }
-  .heroVisual::after { inset-block-end: auto; height: min(64vw, 23rem); background: linear-gradient(0deg, #151815, transparent 62%); }
-  .heroImage { max-height: min(64vw, 23rem); }
-  .heroContent { padding-block: 0 1.35rem; }
-  .hero h1 { font-size: clamp(2.75rem, 11vw, 4rem); }
-  .heroBar { padding-top: .85rem; }
-  .heroFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 0; }
-  .heroFacts > div:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
-  .viewerLayout, .specLayout { grid-template-columns: minmax(0, 1fr); }
   .angleRange { width: min(12rem, 100%); }
 }

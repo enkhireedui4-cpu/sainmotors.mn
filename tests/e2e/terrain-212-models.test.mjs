@@ -135,7 +135,7 @@ test("212 test-drive links reveal a full-height enquiry form in one column", asy
         const section = document.getElementById(id);
         return {
           heading: section.querySelector("h2").getBoundingClientRect().top,
-          nav: document.querySelector(".brand-section-nav").getBoundingClientRect().bottom,
+          nav: document.querySelector(".site-header").getBoundingClientRect().bottom,
           submit: section.querySelector('button[type="submit"]').getBoundingClientRect().bottom,
           bottom: section.getBoundingClientRect().bottom,
           name: section.querySelector('input[name="name"]').getBoundingClientRect().toJSON(),

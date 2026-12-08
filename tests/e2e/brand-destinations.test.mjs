@@ -244,9 +244,9 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
           assert.equal(await page.locator("main h1").count(), 1);
           if (brand.slug === "212") {
             const profile = page.locator("article[data-212-model]");
-            assert.equal(await profile.locator(`header a[href="/${locale}/brands/212/"]`).count(), 1);
-            assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 1);
-            assert.equal(await profile.locator(`header a[href^="/${locale}/brochures/"][target="_blank"]`).count(), 1);
+            assert.equal(await profile.locator(`nav a[href="/${locale}/brands/212/"]`).count(), 1);
+            assert.equal(await profile.locator(`a[href="${showroom}"]`).count(), 2);
+            assert.equal(await profile.locator(`section[id$="-specifications"] a[href^="/${locale}/brochures/"][target="_blank"]`).count(), 1);
             await page.goto(path + "#brand-models");
             continue;
           }
