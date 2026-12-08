@@ -153,8 +153,8 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     exterior: [
       finish("pickup", "black", "Хар", "Black", "#242725", 7, true),
       finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7, true),
-      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 5, true),
-      finish("pickup", "desert_beige", "Элсэн шаргал", "Desert beige", "#b7a380", 7),
+      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 4, true),
+      finish("pickup", "desert_beige", "Элсэн шаргал", "Desert beige", "#b7a380", 6),
     ],
   },
   "212-highland": {
