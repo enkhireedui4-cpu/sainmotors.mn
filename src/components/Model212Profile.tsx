@@ -43,7 +43,6 @@ const localValue = (value: string, locale: Locale) => locale === "mn"
 
 const longwindNavigation = ["powertrain", "interior", "safety", "chassis", "off-road", "design"] as const;
 
-/** A 212 model page laid out like the AITO model pages: split hero, key figures, switcher, specs, visit banner. */
 export function Model212Profile({ id, model, brand, locale }: { id: string; model: Model212; brand: Brand; locale: Locale }) {
   const text = copy[locale];
   const slug = model.slug;

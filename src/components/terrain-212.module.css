@@ -1,15 +1,13 @@
-/* 212 model pages share the AITO model layout (aito-model.module.css); this file adds the 212-only parts. */
 /* No sticky section bar any more: .75rem cancels the enquiry anchor offset so the compact form still fills the screen. */
 .profile { --section-space: clamp(2.75rem, 6vw, 5.5rem); --brand-nav-h: .75rem; }
 .profile [id="longwind-equipment"] { scroll-margin-top: 7rem; }
-/* 212 names are longer than "AITO 5": let the AITO hero title wrap at a slightly smaller size. */
+/* Allow longer model names to wrap in the hero. */
 .profile header h1 { white-space: normal; font-size: clamp(2.75rem, 4.2vw, 4.75rem); line-height: .94; text-wrap: balance; }
 .profile .cabin h2, .profile .gallery h2 { margin-block-end: 1.5rem; }
 .specBrochure { margin-top: 1.25rem; }
-/* A transparent side profile sits straight on the beige spec ground instead of the AITO dark photo plate. */
+/* Display the transparent side profile directly on the specifications background. */
 .profile img.specCutout { background: none; }
 
-/* Exterior colours follow the AITO colour switcher: choices on the left, a large stage on the right. */
 .viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }
 
 .viewerLayout {
