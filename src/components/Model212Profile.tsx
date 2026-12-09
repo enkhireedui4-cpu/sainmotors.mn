@@ -22,20 +22,19 @@ import { ModelEnquiry } from "./ModelEnquiry";
 import "@/app/brands.css";
 import aito from "./aito-model.module.css";
 import longwind from "./longwind-2026.module.css";
-import story from "./model-212-story.module.css";
 import styles from "./terrain-212.module.css";
 
 const copy = {
   mn: {
     exterior: "Гадна өнгө", interior: "Салон", gallery: "Зургийн цомог", interiorTitle: "Салон ба тав тух", specs: "Үзүүлэлт",
     drive: "Туршилтын жолоодлого", information: "Мэдээлэл авах", brochure: "PDF брошур", showroom: "Шоурум",
-    pickup: "Бартаат замын пикап", suv: "Бартаат замын SUV",
+    suv: "Бартаат замын SUV",
     specIntro: "Хөдөлгүүр, хөтлөгч болон бартаат замын гол үзүүлэлтүүд.", visit: "Шоурумд ирж жолоодож үзээрэй",
   },
   en: {
     exterior: "Exterior colours", interior: "Interior", gallery: "Gallery", interiorTitle: "Cabin and comfort", specs: "Specifications",
     drive: "Book a test drive", information: "Request information", brochure: "PDF brochure", showroom: "Showroom",
-    pickup: "Off-road pickup", suv: "Off-road SUV",
+    suv: "Off-road SUV",
     specIntro: "Engine, drivetrain and the key off-road figures.", visit: "Come and drive it at the showroom",
   },
 };
@@ -51,6 +50,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const slug = model.slug;
   const isLongwind = slug === "longwind";
   const hasEquipment = slug === "highland" || slug === "pickup-diesel";
+  const hasDarkHero = isLongwind || hasEquipment || slug === "adventurer";
   const brochure = brochureDocuments[id] && catalogBrochureHref(locale, id);
   const brandPath = localePath(locale, "brands/212");
   const showroom = showroomHref(locale, brand.location, "212");
@@ -97,9 +97,9 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
       </div>
     </nav>
 
-    <header id={slug + "-overview"} className={`${aito.hero}${isLongwind ? ` ${longwind.hero}` : ""}${hasEquipment ? ` ${story.hero}` : ""}`}>
+    <header id={slug + "-overview"} className={`${aito.hero}${hasDarkHero ? ` ${longwind.hero}` : ""}`}>
       <div className={aito.heroCopy}>
-        {!isLongwind && <p className={aito.category}>{slug === "pickup-diesel" ? text.pickup : text.suv}</p>}
+        {!hasDarkHero && <p className={aito.category}>{text.suv}</p>}
         <h1 translate="no">{model.name}</h1>
         <p className={aito.intro}>{model.summary[locale]}</p>
         <div className={aito.actions}>
