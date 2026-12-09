@@ -126,7 +126,7 @@ test("Longwind highlights display the 2026 equipment and work on mobile and desk
   }
 });
 
-test("212 factory model features follow each model's section order", async () => {
+test("212 Highland and Pickup display their equipment sections in order", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     for (const { lang, width, slug, chapters } of [
@@ -150,6 +150,7 @@ test("212 factory model features follow each model's section order", async () =>
         assert.ok(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }));
       }
       if (slug === "highland") {
+        assert.deepEqual(await page.locator(`#${id} ul`).evaluateAll(lists => lists.map(list => list.children.length)), [3, 4]);
         const cabin = page.locator("#highland-cabin");
         assert.equal(await cabin.locator("figure figcaption").count(), 5);
         assert.equal(await cabin.locator("button[aria-pressed]").count(), 0);
@@ -178,11 +179,53 @@ test("212 factory model features follow each model's section order", async () =>
         assert.match(await interior.getByRole("img").getAttribute("src"), /p01-brown-interior\.webp$/);
         await interior.getByRole("button", { name: "Black", exact: true }).click();
         assert.match(await interior.getByRole("img").getAttribute("src"), /p01-cabin\.webp$/);
-        const cargoSpecs = page.locator('#pickup-diesel-specifications details').filter({ hasText: "Cargo bed" });
-        await cargoSpecs.locator("summary").click();
-        assert.match(await cargoSpecs.innerText(), /1555 × 1520 × 490 mm/);
+        const features = page.locator("#pickup-diesel-specifications details");
+        await features.locator("summary").click();
+        assert.match(await features.innerText(), /220 V/);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test("Highland and Pickup specifications fit on desktop with the vehicle centered beside the table", async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    for (const [slug, lang, width, height, expected] of [
+      ["pickup-diesel", "mn", 1920, 940, /1555 × 1520 × 490 мм/],
+      ["pickup-diesel", "en", 1366, 768, /1555 × 1520 × 490 mm/],
+      ["highland", "mn", 1920, 940, /910 мм/],
+      ["highland", "en", 1366, 768, /910 mm/],
+    ]) {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+      const id = `${slug}-specifications`;
+      await page.goto(`${base}/${lang}/brands/212/${slug}/`);
+      const specs = page.locator(`#${id}`);
+      await page.locator(`nav a[href="#${id}"]`).click();
+      await page.waitForFunction(sectionId => document.getElementById(sectionId).getBoundingClientRect().top < 125, id);
+      await specs.locator("img").evaluate(image => image.decode());
+      assert.equal(await specs.locator("tbody tr").count(), 10);
+      assert.match(await specs.getByRole("table").innerText(), expected);
+      assert.equal(await specs.locator("details:not([open])").count(), 1);
+
+      const layout = await specs.evaluate(section => {
+        const bounds = section.getBoundingClientRect();
+        const { bottom: header } = document.querySelector(".site-header").getBoundingClientRect();
+        const image = section.querySelector("img");
+        const picture = image.getBoundingClientRect();
+        const column = image.parentElement.getBoundingClientRect();
+        const copy = image.previousElementSibling.getBoundingClientRect();
+        return {
+          top: bounds.top, bottom: bounds.bottom, header,
+          horizontalOffset: Math.abs((picture.left + picture.right - column.left - column.right) / 2),
+          verticalOffset: Math.abs((picture.top + picture.bottom - copy.bottom - column.bottom) / 2),
+        };
+      });
+      assert.ok(layout.top >= layout.header - 1 && layout.bottom <= height + 1, JSON.stringify(layout));
+      assert.ok(layout.horizontalOffset < 2 && layout.verticalOffset < 2, JSON.stringify(layout));
       await page.close();
     }
   } finally {

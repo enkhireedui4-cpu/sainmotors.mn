@@ -8,6 +8,22 @@
 /* Display the transparent side profile directly on the specifications background. */
 .profile img.specCutout { background: none; }
 
+.profile section.compactSpecs[id] { scroll-margin-top: 0; }
+.compactSpecs .specCutout { width: min(100%, 32rem); margin-inline: auto; }
+.compactSpecs .specBrochure { margin-inline-end: .75rem; vertical-align: top; }
+
+@media (min-width: 921px) {
+  section.compactSpecs {
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--header-h) - 1rem);
+    padding-block: clamp(1.25rem, 3.4svh, 3rem);
+  }
+
+  section.compactSpecs table :is(th, td) { padding-block: clamp(.45rem, 1.12svh, .875rem); }
+  .compactSpecs img.specCutout { align-self: center; margin-block-start: 0; }
+}
+
 .viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }
 
 .viewerLayout {

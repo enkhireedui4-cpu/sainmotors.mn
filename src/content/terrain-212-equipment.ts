@@ -15,10 +15,6 @@ const highland = {
   exterior: {
     label: text("Гадна дизайн", "Exterior design"),
     title: text("Алтлаг кузов, бартаат замын тоноглол", "Gold bodywork with off-road fittings"),
-    body: text(
-      "Кузовын алтлаг өнгийг хар дугуйн хүрээ, хажуугийн график тодотгоно. Дээврийн ачааны тавцан, нэмэлт гэрэл, шноркел болон хажуугийн гишгүүртэй.",
-      "Black wheel arches and side graphics frame the gold bodywork. The Highland features a roof platform, auxiliary lights, a snorkel and side steps.",
-    ),
     photo: "highland-exterior",
   },
   gear: {
@@ -57,7 +53,7 @@ const highland = {
     ),
     photo: "highland-safety",
   },
-} satisfies Record<string, EquipmentItem>;
+} as const;
 
 const pickup = {
   exterior: {
@@ -183,7 +179,6 @@ export const terrain212TechnicalDetails = {
       spec("Арын суудал", "Rear seats", "Түшлэгийн 3 байрлал", "Three backrest positions"),
     ] },
     { label: pickup.cargo.label, rows: [
-      spec("Тэвшний дотор хэмжээ", "Cargo bed dimensions", "1555 × 1520 × 490 мм", "1555 × 1520 × 490 mm"),
       spec("Цахилгаан залгуур", "Power outlet", "220 В", "220 V"),
       spec("Тоноглол", "Cargo equipment", "Доторлогоо, бэхэлгээ, гэрэл, эвхэгддэг гишгүүр", "Liner, tie-downs, lighting and retractable step"),
     ] },

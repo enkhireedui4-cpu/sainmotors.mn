@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { Model212GalleryPhoto } from "@/content/terrain-212";
+import { pickupCargoDimensions, type Model212GalleryPhoto } from "@/content/terrain-212";
 import { pickupDriveModes, terrain212Equipment, terrain212TechnicalDetails, type EquipmentItem } from "@/content/terrain-212-equipment";
 import { highlandCabinPhotos, terrain212Photos } from "@/content/terrain-212-photos";
 import type { Locale } from "@/lib/i18n";
@@ -52,14 +52,39 @@ export function Model212Equipment({ slug, locale }: { slug: keyof typeof terrain
   const mn = locale === "mn";
 
   if (slug === "highland") return <>
-    <Chapter id="highland-equipment" item={highland.exterior} locale={locale} wide>
-      <ul className={styles.designDetails} role="list">
-        {highlandDetails.map(([file, mongolian, english]) => <li key={file}>
-          <Image src={`/212-models/${file}.webp`} width={1800} height={1200} alt="" loading="lazy" />
-          <p>{mn ? mongolian : english}</p>
-        </li>)}
-      </ul>
-    </Chapter>
+    <section id="highland-equipment" data-model-chapter className={`${styles.chapter} ${styles.dark} ${styles.highlandDesign}`}
+      aria-labelledby="highland-equipment-title">
+      <div className="container">
+        <div className={styles.designHeading}>
+          <p className={styles.topic}>{highland.exterior.label[locale]}</p>
+          <h2 id="highland-equipment-title">{highland.exterior.title[locale]}</h2>
+        </div>
+        <ul className={styles.designHighlights} role="list">
+          <li>
+            <span className={styles.goldPaint} aria-hidden="true" />
+            <p>{mn ? "Алтлаг өнгө" : "Gold paint"}</p>
+          </li>
+          <li>
+            <div className={styles.designPattern}>
+              <Image src="/212-models/highland-gallery-10.webp" width={1800} height={1200} alt="" loading="lazy" />
+            </div>
+            <p>{mn ? "Газрын зурагны хээ" : "Topographic graphics"}</p>
+          </li>
+          <li>
+            <div className={styles.designVehicle}>
+              <Photo photo={terrain212Photos[highland.exterior.photo]} locale={locale} />
+            </div>
+            <p>{mn ? "Бартаат замын хийц" : "Off-road stance"}</p>
+          </li>
+        </ul>
+        <ul className={styles.designDetails} role="list">
+          {highlandDetails.map(([file, mongolian, english]) => <li key={file}>
+            <Image src={`/212-models/${file}.webp`} width={1800} height={1200} alt="" loading="lazy" />
+            <p>{mn ? mongolian : english}</p>
+          </li>)}
+        </ul>
+      </div>
+    </section>
     <Chapter id="highland-gear" item={highland.gear} locale={locale} dark />
     <Model212Interior id="highland-cabin" title={mn ? "Салон ба тав тух" : "Cabin and comfort"} model="212 Highland"
       photos={highlandCabinPhotos} locale={locale} />
@@ -110,7 +135,7 @@ export function Model212Equipment({ slug, locale }: { slug: keyof typeof terrain
         <Photo photo={terrain212Photos["pickup-bed"]} locale={locale} />
         <div>
           <h3>{mn ? "Тэвшний дотор хэмжээ" : "Cargo bed dimensions"}</h3>
-          <p>{mn ? "1555 × 1520 × 490 мм" : "1555 × 1520 × 490 mm"}</p>
+          <p>{pickupCargoDimensions} {mn ? "мм" : "mm"}</p>
         </div>
       </div>
     </Chapter>
@@ -150,13 +175,18 @@ export function Pickup212InteriorColours({ locale }: { locale: Locale }) {
 }
 
 export function Model212DetailedSpecs({ slug, locale }: { slug: keyof typeof terrain212Equipment; locale: Locale }) {
-  return <div className={styles.specGroups}>
-    <h3>{locale === "mn" ? "Тоноглолын дэлгэрэнгүй" : "Detailed equipment"}</h3>
-    {terrain212TechnicalDetails[slug].map(group => <details key={group.label.en}>
-      <summary>{group.label[locale]}</summary>
-      <dl>{group.rows.map(row => <div key={row.label.en}>
-        <dt>{row.label[locale]}</dt><dd>{row.value[locale]}</dd>
-      </div>)}</dl>
-    </details>)}
-  </div>;
+  return <details className={styles.specMore}>
+    <summary className="button button--outline">
+      {locale === "mn" ? "Дэлгэрэнгүй үзүүлэлт" : "Detailed specifications"}
+      <span aria-hidden="true" />
+    </summary>
+    <div className={styles.specGroups}>
+      {terrain212TechnicalDetails[slug].map(group => <div key={group.label.en}>
+        <h3>{group.label[locale]}</h3>
+        <dl>{group.rows.map(row => <div key={row.label.en}>
+          <dt>{row.label[locale]}</dt><dd>{row.value[locale]}</dd>
+        </div>)}</dl>
+      </div>)}
+    </div>
+  </details>;
 }
