@@ -103,7 +103,10 @@ export const longwindSafety = [
 
 export const longwindOffRoad = {
   title: text("Бартаат замд туулах чадвар", "Off-road capability"),
-  image: photo("geometry", 1440, 849, text("212 Longwind-ийн хажуу талаас харуулсан туулах өнцгийн зураг", "Side profile showing the 212 Longwind clearance angles")),
+  image: photo("geometry-mn", 1800, 1061, text(
+    "212 Longwind-ийн урд тулах өнцөг 43°, хойд тулах өнцөг 39°, ус туулах гүн 910 мм",
+    "212 Longwind with a 43° approach angle, 39° departure angle and 910 mm wading depth",
+  )),
   facts: [
     { label: text("Ус туулах гүн", "Wading depth"), value: text("910 мм", "910 mm") },
     { label: text("Газраас туулах зай", "Ground clearance"), value: text("256 мм", "256 mm") },

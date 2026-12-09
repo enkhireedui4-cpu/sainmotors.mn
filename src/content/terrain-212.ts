@@ -60,7 +60,7 @@ const paint = (file: string, mn: string, en: string, color: string): Model212Fin
 const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
   ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
 
-const galleryPhoto = (model: "adventurer" | "highland", index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
+const galleryPhoto = (model: "longwind" | "adventurer" | "highland", index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
   ({ src: `/212-models/${model}-gallery-${String(index).padStart(2, "0")}.webp`, width: 1800, height, alt: text(mn, en) });
 
 const longwind: Model212 = {
@@ -87,6 +87,21 @@ const longwind: Model212 = {
     { name: text("Хар", "Black"), color: "#242725", frames: ["/212-models/longwind-black.webp"] },
     { name: text("Ногоон", "Green"), color: "#596044", frames: ["/212-models/longwind-green.webp"] },
     { name: text("Цэнхэр", "Blue"), color: "#5091b7", frames: ["/212-models/longwind-blue.webp"] },
+  ],
+  galleryColumns: 6,
+  gallery: [
+    galleryPhoto("longwind", 1, 947, "Урд тал", "Front view"),
+    galleryPhoto("longwind", 2, 1075, "Зүүн урд талаас", "Front left three-quarter view"),
+    galleryPhoto("longwind", 3, 849, "Баруун урд талаас", "Front right three-quarter view"),
+    galleryPhoto("longwind", 4, 899, "Хажуу тал", "Side profile"),
+    galleryPhoto("longwind", 5, 947, "Арын талаас хажуу", "Rear three-quarter view"),
+    galleryPhoto("longwind", 6, 947, "Ар тал", "Rear view"),
+    galleryPhoto("longwind", 7, 1199, "Урд сараалж, дугуй гэрэл", "Front grille and round headlamps"),
+    galleryPhoto("longwind", 8, 1199, "Урд бампер, манангийн гэрэл", "Front bumper and fog lamps"),
+    galleryPhoto("longwind", 9, 1199, "Капотын агаарын нээлхий", "Bonnet air vent"),
+    galleryPhoto("longwind", 10, 1199, "Шноркель", "Snorkel"),
+    galleryPhoto("longwind", 11, 1199, "Урд дугуй, обуд", "Front tyre and wheel"),
+    galleryPhoto("longwind", 12, 1199, "Капот дээрх нэмэлт гэрэл", "Bonnet-mounted auxiliary lamp"),
   ],
 };
 

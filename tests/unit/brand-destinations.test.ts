@@ -5,6 +5,8 @@ import { BrandLink } from "@/components/BrandLink";
 import sitemap from "@/app/sitemap";
 import { getBrands, getInternalBrands } from "@/content";
 import { brandCatalogueModels, catalogModels, catalogModelHref } from "@/content/brochures";
+import { longwindOffRoad } from "@/content/longwind-2026";
+import { models212 } from "@/content/terrain-212";
 import { brandHref } from "@/lib/routes";
 
 describe("brand destinations", () => {
@@ -40,6 +42,16 @@ describe("brand destinations", () => {
 
 
 describe("brand navigation availability", () => {
+  it("shows the twelve Longwind studio photos and the localized off-road diagram for both trims", () => {
+    const standard = models212["212-standard"];
+    const full = models212["212-full"];
+    expect(standard?.gallery?.map(photo => photo.src)).toEqual(
+      Array.from({ length: 12 }, (_, index) => `/212-models/longwind-gallery-${String(index + 1).padStart(2, "0")}.webp`),
+    );
+    expect(full?.gallery).toEqual(standard?.gallery);
+    expect(longwindOffRoad.image.src).toBe("/212-models/longwind-2026-geometry-mn.webp");
+  });
+
   it("keeps the logo accessible and opens the brand landing page", () => {
     const html = renderToStaticMarkup(createElement(BrandLink, {
       locale: "en", slug: "soueast", className: "brand-logo", title: "SOUEAST", tabIndex: 0,
