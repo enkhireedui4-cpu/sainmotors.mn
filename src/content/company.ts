@@ -255,8 +255,8 @@ export const services: Service[] = [
     id: "after-sales",
     title: { mn: "Үйлдвэрийн баталгаа", en: "Factory warranty" },
     body: {
-      mn: "Баталгааны нөхцөл, борлуулалтын дараах үйлчилгээг шоурумаас лавлаарай.",
-      en: "Ask your showroom about warranty terms and after-sales support.",
+      mn: "Доорх брэндийн автомашинууд үйлдвэрийн баталгаа, борлуулалтын дараах үйлчилгээтэй.",
+      en: "Vehicles from the brands listed below come with factory warranty and after-sales support.",
     },
     brands: ["jetour", "chery", "hongqi", "byd", "aito", "riddara", "212", "rely", "soueast"],
     status: "draft",

@@ -350,8 +350,8 @@ const guides: NewsArticle[] = [
             text("AITO M9", "AITO M9")),
         ],
         body: text(
-          "Монголд санал болгож буй загварууд үйлдвэрлэгч бүрийн чиглэлийг харуулдаг. BYD бүрэн цахилгаан болон залгадаг хайбрид, JETOUR аяллын SUV, 212 бартаат замын 4×4 загвараар танигдсан. CHERY RELY болон RIDDARA пикаптай бол MAXUS фургон, олон суудалтай автомашины сонголттой. Үйлдвэрлэгчийн дэлхийн каталогтой танилцаад Монгол дахь тоноглол, баталгаа, засвар үйлчилгээ авах байршлыг тусад нь нягтлаарай.",
-          "Vehicles offered in Mongolia show how varied these lineups are. BYD offers battery-electric and plug-in hybrid models, JETOUR builds travel SUVs, and 212 focuses on off-road 4×4s. CHERY RELY and RIDDARA make pickups, while MAXUS offers vans and people carriers. When a model catches your eye in a global catalogue, confirm the local trim, warranty and service location.",
+          "Монголд санал болгож буй загварууд үйлдвэрлэгч бүрийн чиглэлийг харуулдаг. BYD бүрэн цахилгаан болон залгадаг хайбрид, JETOUR аяллын SUV, 212 бартаат замын 4×4 загвараар танигдсан. CHERY RELY болон RIDDARA пикаптай бол MAXUS фургон, олон суудалтай автомашины сонголттой.",
+          "Vehicles offered in Mongolia show how varied these lineups are. BYD offers battery-electric and plug-in hybrid models, JETOUR builds travel SUVs, and 212 focuses on off-road 4×4s. CHERY RELY and RIDDARA make pickups, while MAXUS offers vans and people carriers.",
         ),
         links: [
           link("brands", "Сайн Моторсын брэндүүд", "Sain Motors brands"),

@@ -99,8 +99,8 @@ export const newsArticles: NewsArticle[] = [
           "en": "Technology backed by after-sales support"
         },
         "body": {
-          "mn": "BYD-ийн Blade Battery зэрэг батарей, хөдөлгүүрийн технологийг Сайн Моторсын орон нутгийн туршлага, борлуулалтын дараах үйлчилгээтэй хослуулснаар хэрэглэгчдэд автомашинаа сонгохоос эхлээд ашиглах хугацаанд нь зөвлөгөө, дэмжлэг үзүүлэх зорилготой. Загвар бүрийн тоноглол, үйлдвэрийн баталгаа, засвар үйлчилгээний нөхцөлийг BYD-ийн багаас дэлгэрэнгүй лавлах боломжтой.",
-          "en": "The partnership combines BYD battery and powertrain technologies, including the Blade Battery, with Sain Motors’ local experience and after-sales infrastructure. Customers can speak with the BYD team about model specifications, manufacturer warranties and the service terms available for their vehicle."
+          "mn": "BYD-ийн Blade Battery зэрэг батарей, хөдөлгүүрийн технологийг Сайн Моторсын орон нутгийн туршлага, борлуулалтын дараах үйлчилгээтэй хослуулснаар хэрэглэгчдэд автомашинаа сонгохоос эхлээд ашиглах хугацаанд нь зөвлөгөө, дэмжлэг үзүүлэх зорилготой.",
+          "en": "The partnership combines BYD battery and powertrain technologies, including the Blade Battery, with Sain Motors’ local experience and after-sales infrastructure."
         },
         "photos": [
           {

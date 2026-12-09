@@ -538,8 +538,8 @@ export const brands: Brand[] = [
       status: "draft",
       source: `MN condensed from ${DRIVE_212} / FAW HONGQI Мэдээлэл; EN by the web team`,
       value: {
-        mn: "Сайн Моторс 2024 оноос HONGQI брэндийн Монгол дахь албан ёсны дистрибьютороор ажиллаж байна. Сансар шоурумд зочлон Монголд худалдаалагдаж буй загваруудтай танилцаж, үйлдвэрийн баталгаа болон борлуулалтын дараах үйлчилгээний талаар зөвлөгөө аваарай.",
-        en: "Sain Motors has been Hongqi’s official distributor in Mongolia since 2024. Visit the Sansar showroom to explore the models available locally and speak to the team about factory warranty and after-sales service.",
+        mn: "Сайн Моторс 2024 оноос HONGQI брэндийн Монгол дахь албан ёсны дистрибьютороор ажиллаж байна. Та Сансар шоурумд зочлон худалдаалагдаж буй загваруудтай танилцаарай.",
+        en: "Sain Motors has been Hongqi’s official distributor in Mongolia since 2024. Visit the Sansar showroom to explore the models available locally.",
       },
     },
     headline: {

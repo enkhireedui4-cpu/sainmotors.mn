@@ -87,6 +87,53 @@ test("212 cards align, angle controls work, and specifications stay on the model
   }
 });
 
+test("Longwind highlights display the 2026 equipment and work on mobile and desktop", async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    for (const [lang, width] of [["mn", 390], ["en", 1440]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const response = await page.goto(`${base}/${lang}/brands/212/longwind/`);
+      assert.equal(response.status(), 200);
+      const model = page.locator('article[data-212-model="longwind"]');
+      for (const section of ["powertrain", "interior", "safety", "chassis", "off-road", "design"]) {
+        const id = `longwind-${section}`;
+        assert.equal(await model.locator(`#${id}`).count(), 1, id);
+      }
+      assert.equal(await model.locator("#longwind-ownership").count(), 0);
+      assert.doesNotMatch(await model.innerText(), /үйлдвэрийн техникийн мэдээлэл|Technical figures are for the 2026 factory model/i);
+      const chassisLink = model.locator('nav a[href="#longwind-chassis"]');
+      await chassisLink.click();
+      assert.equal(new URL(page.url()).hash, "#longwind-chassis");
+      assert.equal(await model.locator("#longwind-chassis h3").count(), 4);
+      assert.match(await model.locator("#longwind-powertrain").innerText(), /185 (?:кВт|kW)/);
+
+      for (const [section, name, expected] of [
+        ["interior", lang === "mn" ? "Суудал, тав тух" : "Seats and comfort", /Халаалт|халаалт|Heated/],
+        ["safety", lang === "mn" ? "Шат хэлбэрийн рам" : "Ladder frame", /96%/],
+      ]) {
+        const feature = model.locator(`#longwind-${section}`);
+        const button = feature.getByRole("button", { name, exact: true });
+        await button.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await button.getAttribute("aria-pressed"), "true");
+        assert.match(await feature.getByRole("heading", { level: 3 }).innerText(), expected);
+        const photo = feature.getByRole("img");
+        await photo.scrollIntoViewIfNeeded();
+        assert.equal(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }), true);
+      }
+
+      const diagram = model.locator("#longwind-off-road img");
+      await diagram.scrollIntoViewIfNeeded();
+      assert.equal(await diagram.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }), true);
+      assert.match(await model.locator("#longwind-off-road").innerText(), /910 (?:мм|mm)/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 test("212 specifications present model data without source comparisons", async () => {
   const browser = await chromium.launch({ executablePath });
   try {

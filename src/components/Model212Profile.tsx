@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { brandPhone, ui } from "@/content";
 import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
+import { longwindSections } from "@/content/longwind-2026";
 import type { Model212 } from "@/content/terrain-212";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -12,11 +13,13 @@ import { BestuneModelGallery } from "./BestuneModelGallery";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
+import { LongwindHighlights } from "./LongwindHighlights";
 import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import "@/app/brands.css";
 import aito from "./aito-model.module.css";
+import longwind from "./longwind-2026.module.css";
 import styles from "./terrain-212.module.css";
 
 const copy = {
@@ -38,6 +41,8 @@ const localValue = (value: string, locale: Locale) => locale === "mn"
   ? value.replace(" mm", " мм").replace(" N·m", " Н·м").replace(" kW", " кВт").replace(" hp", " м.х.").replace(" kg", " кг").replace(/ L$/, " л")
   : value;
 
+const longwindNavigation = ["powertrain", "interior", "safety", "chassis", "off-road", "design"] as const;
+
 /** A 212 model page laid out like the AITO model pages: split hero, key figures, switcher, specs, visit banner. */
 export function Model212Profile({ id, model, brand, locale }: { id: string; model: Model212; brand: Brand; locale: Locale }) {
   const text = copy[locale];
@@ -57,6 +62,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     : [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
   const specPhoto = model.specPhoto ?? model.gallery?.[2] ?? model.hero.image;
   const links = [
+    ...(isLongwind ? longwindNavigation.map(section => ({ id: `longwind-${section}`, label: longwindSections[section][locale] })) : []),
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
     ...(model.gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
@@ -71,16 +77,16 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
       { name: model.name, path: localePath(locale, catalogModelPath(id)) },
     ])} />
     <nav className={aito.modelNav} aria-label={model.name}>
-      <div className={`container ${aito.navInner}`}>
+      <div className={`container ${aito.navInner}${isLongwind ? ` ${longwind.navigation}` : ""}`}>
         <Link className={aito.brandLink} href={brandPath} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
         <ul role="list">{links.map(link => <li key={link.id}><a href={"#" + link.id}>{link.label}</a></li>)}</ul>
         <Link className={aito.showroom} href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={16} /></Link>
       </div>
     </nav>
 
-    <header id={slug + "-overview"} className={aito.hero}>
+    <header id={slug + "-overview"} className={`${aito.hero}${isLongwind ? ` ${longwind.hero}` : ""}`}>
       <div className={aito.heroCopy}>
-        <p className={aito.category}>{slug === "pickup-diesel" ? text.pickup : text.suv}</p>
+        {!isLongwind && <p className={aito.category}>{slug === "pickup-diesel" ? text.pickup : text.suv}</p>}
         <h1 translate="no">{model.name}</h1>
         <p className={aito.intro}>{model.summary[locale]}</p>
         <div className={aito.actions}>
@@ -93,10 +99,12 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
           loading="eager" fetchPriority="high" style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
       </div>
     </header>
-    <dl className={`container ${aito.metrics}`} style={{ gridTemplateColumns: `repeat(${model.facts.length}, minmax(0, 1fr))` }}>
+    <dl className={`container ${aito.metrics}${isLongwind ? ` ${longwind.metrics}` : ""}`}
+      style={isLongwind ? undefined : { gridTemplateColumns: `repeat(${model.facts.length}, minmax(0, 1fr))` }}>
       {model.facts.map(({ label, value }) => <div key={label.en}><dt>{label[locale]}</dt><dd>{localValue(value, locale)}</dd></div>)}
     </dl>
 
+    {isLongwind && <LongwindHighlights locale={locale} />}
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
