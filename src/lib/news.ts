@@ -25,6 +25,7 @@ export const newsCategoryLabels = {
 };
 
 export function newsCover(article: NewsArticle, locale: Locale): Photo {
+  if (article.preferArticleCover) return article.cover;
   const first = article.original?.language === locale ? article.original.blocks[0] : undefined;
   if (first?.kind !== "photo") return article.cover;
   return {

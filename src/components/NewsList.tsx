@@ -20,7 +20,7 @@ export function NewsList({ articles, locale, headingLevel = "h3", showCategory =
         <div className="news-card__media">
           {article.publication?.image
             ? <img src={article.publication.image} alt="" loading="lazy" decoding="async" />
-            : <Picture photo={article.cardCover ?? article.cover} locale={locale} sizes={guide ? "(min-width: 64rem) 44vw, (min-width: 48rem) 50vw, 90vw" : "(min-width: 64rem) 28vw, (min-width: 48rem) 44vw, 90vw"} />}
+            : <Picture photo={article.cover} locale={locale} sizes={guide ? "(min-width: 64rem) 44vw, (min-width: 48rem) 50vw, 90vw" : "(min-width: 64rem) 28vw, (min-width: 48rem) 44vw, 90vw"} />}
           {showCategory && <span className="news-card__category">{newsCategoryLabels[article.category][locale]}</span>}
         </div>
         <div className="news-card__body">

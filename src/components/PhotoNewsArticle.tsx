@@ -54,7 +54,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
         {image ? <img src={image} alt={article.title[locale]} fetchPriority="high" decoding="async" /> : <Picture photo={coverPhoto} locale={locale} sizes={coverSizes} priority />}
         {!image && <figcaption>
           {!guide && <span aria-hidden="true">✳</span>}
-          {originalCover
+          {originalCover?.key === coverPhoto.key
             ? originalCover.caption && <OriginalCaption caption={originalCover.caption} href={originalCover.captionHref} />
             : article.coverNote?.[locale] ?? text.credit}
         </figcaption>}

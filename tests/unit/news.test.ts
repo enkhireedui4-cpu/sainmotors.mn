@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getNewsArticles, newsDate } from "@/lib/news";
+import { getNewsArticles, newsCover, newsDate } from "@/lib/news";
 import type { NewsArticle } from "@/content/types";
 import sitemap from "@/app/sitemap";
 
@@ -33,6 +33,14 @@ describe("news catalogue", () => {
     for (const id of ids) for (const locale of ["mn", "en"]) {
       expect(paths).toContain(`/${locale}/news/${id}/`);
     }
+  });
+
+  it("uses the BAW 212 card image as the cover in both languages", () => {
+    const article = getNewsArticles().find(item => item.id === "212-4x4-buying-guide")!;
+    for (const locale of ["mn", "en"] as const) {
+      expect(newsCover(article, locale).key).toBe("news-guide-baw-cover");
+    }
+    expect(article.cover.key).toBe("news-guide-baw-cover");
   });
 
   it("never turns an unspecified date or a partial date into a made-up day", () => {

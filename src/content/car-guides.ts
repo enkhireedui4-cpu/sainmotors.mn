@@ -130,16 +130,13 @@ const guides: NewsArticle[] = [
       "1960-аад оны BJ212-оос улбаатай шинэ 212 нь тусдаа рам, хатуу тэнхлэгээ хадгалжээ. Уг хийц бартаанд ямар учиртай, хотод хэр мэдрэгддэгийг танилцуулъя.",
       "The modern 212 carries forward a design that dates to the BJ212 of the 1960s. Here’s what its ladder frame, solid axles and equipment mean on a rough track and around town.",
     ),
-    cover: {
-      ...photo("news-guide-baw-01", offRoad, text("Уулын бэлд зогсох хар 212 автомашинтай Longwind сурталчилгааны зураг", "Longwind promotional artwork showing a black 212 in the mountains")),
-      focus: "50% 57%",
-    },
-    cardCover: photo(
+    cover: photo(
       "news-guide-baw-cover",
-      "Image supplied by Sain Motors for the article card",
+      "Image supplied by Sain Motors for the article",
       text("Уулын горхи гаталж буй ногоон BAW 212", "A green BAW 212 crossing a mountain stream"),
     ),
-    coverNote: text("212 Longwind. Эх нийтлэлд ашигласан Сайн Моторсын зураг.", "212 Longwind. Sain Motors artwork from the original article."),
+    preferArticleCover: true,
+    coverNote: text("BAW 212. Танилцуулгын дүрслэл.", "BAW 212. Illustrative image."),
     sections: [
       {
         heading: text("BJ212-оос өнөөгийн T01 хүртэл", "From the BJ212 to today’s T01"),

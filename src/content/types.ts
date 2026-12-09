@@ -249,7 +249,7 @@ export interface NewsArticle {
   date?: { value: string; precision: "day" | "month" | "year"; end?: string };
   location?: Localized;
   cover: Photo;
-  cardCover?: Photo;
+  preferArticleCover?: boolean;
   coverNote?: Localized;
   publication?: Pick<WorkspaceEntry, "description" | "image" | "gallery" | "video">;
   sections: {
