@@ -73,14 +73,9 @@ const longwind: Model212 = {
   hero: photo("longwind-hero", 2160, 1206, "Уулын зам дээрх 212 Longwind", "212 Longwind on a mountain track"),
   facts: [torque(410), wading(910), angles("43° / 39°"), clearance(256)],
   specs: [
-    engine("2.0T"), power(252), gearbox("8AT"),
-    fact("Хөтлөгч", "Drivetrain", "Part-time 4WD"),
-    size("4749 × 1945 × 1999"), wheelbase(2860), tyres("285/70 R17 LT"),
-    fact("Тэнхлэг хоорондын үл тулах өнцөг", "Breakover angle", "28.1°"),
-    fact("Өгсөх дээд өнцөг", "Maximum grade angle", "45°"),
-    fact("Шатахууны сав", "Fuel tank", "80 L"),
-    fact("Цэвэр жин", "Kerb weight", "2265 kg"),
-    fact("Суудлын тоо", "Seats", "5"),
+    engine("2.0T"), power(252), torque(410), wading(910), angles("43° / 39°"), clearance(256),
+    gearbox("8AT"), fact("Хөтлөгч", "Drivetrain", "Part-time 4WD"),
+    tyres("285/70 R17 LT"), size("4749 × 1945 × 1999"),
   ],
   specPhoto: { src: "/212-models/longwind-blue.webp", width: 1450, height: 760 },
   exterior: [

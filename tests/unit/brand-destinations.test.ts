@@ -42,6 +42,17 @@ describe("brand destinations", () => {
 
 
 describe("brand navigation availability", () => {
+  it("keeps the ten key Longwind specifications in display order for both trims", () => {
+    const standard = models212["212-standard"]?.specs;
+    expect(standard?.map(spec => [spec.label.en, spec.value])).toEqual([
+      ["Engine", "2.0T"], ["Power", "252 hp"], ["Torque", "410 N·m"],
+      ["Wading depth", "910 mm"], ["Approach / departure", "43° / 39°"], ["Ground clearance", "256 mm"],
+      ["Transmission", "8AT"], ["Drivetrain", "Part-time 4WD"], ["Tyres", "285/70 R17 LT"],
+      ["Length × width × height", "4749 × 1945 × 1999 mm"],
+    ]);
+    expect(models212["212-full"]?.specs).toEqual(standard);
+  });
+
   it("shows the twelve Longwind studio photos and the localized off-road diagram for both trims", () => {
     const standard = models212["212-standard"];
     const full = models212["212-full"];

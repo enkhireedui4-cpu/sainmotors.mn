@@ -118,9 +118,9 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
         photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
     </div>}
 
-    <section id={specId} className={aito.specs} aria-labelledby={specId + "-title"}>
+    <section id={specId} className={`${aito.specs}${isLongwind ? ` ${longwind.specifications}` : ""}`} aria-labelledby={specId + "-title"}>
       <div className={`container ${aito.specLayout}`}>
-        <div className={aito.specIntro}>
+        <div className={`${aito.specIntro}${isLongwind ? ` ${longwind.specificationIntro}` : ""}`}>
           <h2 id={specId + "-title"}>{text.specs}</h2>
           <p>{text.specIntro}</p>
           <img src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt="" loading="lazy" decoding="async"

@@ -107,6 +107,25 @@ dl.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .design li { padding-block: .95rem; border-block-start: 1px solid var(--longwind-divider); }
 .design li:last-child { border-block-end: 1px solid var(--longwind-divider); }
 
+section.specifications[id] { scroll-margin-top: 0; }
+.specifications .specificationIntro img {
+  width: min(94%, 32rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 921px) {
+  section.specifications { padding-block: clamp(1.5rem, 5.2svh, 5.5rem); }
+  .specifications table :is(th, td) { padding-block: clamp(.55rem, 1.45svh, .875rem); }
+  .specificationIntro {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+  }
+  .specifications .specificationIntro img {
+    align-self: center;
+    margin-block-start: 1.25rem;
+  }
+}
+
 @media (max-width: 1080px) {
   div.navigation { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
   div.navigation ul {
