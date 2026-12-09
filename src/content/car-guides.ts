@@ -134,6 +134,11 @@ const guides: NewsArticle[] = [
       ...photo("news-guide-baw-01", offRoad, text("Уулын бэлд зогсох хар 212 автомашинтай Longwind сурталчилгааны зураг", "Longwind promotional artwork showing a black 212 in the mountains")),
       focus: "50% 57%",
     },
+    cardCover: photo(
+      "news-guide-baw-cover",
+      "Image supplied by Sain Motors for the article card",
+      text("Уулын горхи гаталж буй ногоон BAW 212", "A green BAW 212 crossing a mountain stream"),
+    ),
     coverNote: text("212 Longwind. Эх нийтлэлд ашигласан Сайн Моторсын зураг.", "212 Longwind. Sain Motors artwork from the original article."),
     sections: [
       {
