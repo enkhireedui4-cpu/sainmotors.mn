@@ -134,6 +134,47 @@ test("Longwind highlights display the 2026 equipment and work on mobile and desk
   }
 });
 
+test("Highland and Pickup equipment panels show the selected feature and its photo", async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    for (const { lang, width, slug, buttonName, detail } of [
+      { lang: "mn", width: 390, slug: "highland", buttonName: "Бартаат зам", detail: /910 мм/ },
+      { lang: "en", width: 1440, slug: "pickup-diesel", buttonName: "Cargo bed", detail: /220 V/ },
+    ]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      await page.goto(`${base}/${lang}/brands/212/${slug}/`);
+      const id = `${slug}-equipment`;
+      const link = page.locator(`nav a[href="#${id}"]`);
+      assert.equal(await link.count(), 1);
+      await link.click();
+      assert.equal(new URL(page.url()).hash, `#${id}`);
+      const equipment = page.locator(`#${id}`);
+      const button = equipment.getByRole("button", { name: buttonName, exact: true });
+      await button.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await button.getAttribute("aria-pressed"), "true");
+      assert.match(await equipment.innerText(), detail);
+      const image = equipment.getByRole("img");
+      await image.scrollIntoViewIfNeeded();
+      assert.ok(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }));
+      const gallery = page.locator(`#${slug}-gallery`);
+      const thumbnails = gallery.locator("li button");
+      assert.ok(await thumbnails.count() >= 15);
+      await thumbnails.last().click();
+      const lightbox = gallery.getByRole("dialog");
+      const originalPhoto = await lightbox.getByRole("img").getAttribute("src");
+      await page.keyboard.press("ArrowLeft");
+      assert.notEqual(await lightbox.getByRole("img").getAttribute("src"), originalPhoto);
+      await page.keyboard.press("Escape");
+      assert.equal(await lightbox.count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 test("212 specifications present model data without source comparisons", async () => {
   const browser = await chromium.launch({ executablePath });
   try {

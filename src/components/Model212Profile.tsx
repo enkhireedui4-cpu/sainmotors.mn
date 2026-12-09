@@ -4,6 +4,7 @@ import { brandPhone, ui } from "@/content";
 import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
 import { longwindSections } from "@/content/longwind-2026";
 import type { Model212 } from "@/content/terrain-212";
+import { terrain212DetailGallery } from "@/content/terrain-212-photos";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
@@ -14,6 +15,7 @@ import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { LongwindHighlights } from "./LongwindHighlights";
+import { equipmentLabel, Model212Equipment } from "./Model212Equipment";
 import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
@@ -47,6 +49,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const text = copy[locale];
   const slug = model.slug;
   const isLongwind = slug === "longwind";
+  const hasEquipment = slug === "highland" || slug === "pickup-diesel";
   const brochure = brochureDocuments[id] && catalogBrochureHref(locale, id);
   const brandPath = localePath(locale, "brands/212");
   const showroom = showroomHref(locale, brand.location, "212");
@@ -60,11 +63,13 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const specs = fullSheet ? model.specs
     : [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
   const specPhoto = model.specPhoto ?? model.gallery?.[2] ?? model.hero.image;
+  const gallery = hasEquipment ? [...(model.gallery ?? []), ...terrain212DetailGallery[slug]] : model.gallery;
   const links = [
     ...(isLongwind ? longwindNavigation.map(section => ({ id: `longwind-${section}`, label: longwindSections[section][locale] })) : []),
+    ...(hasEquipment ? [{ id: slug + "-equipment", label: equipmentLabel[locale] }] : []),
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
-    ...(model.gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
+    ...(gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
     { id: specId, label: text.specs },
   ];
 
@@ -104,6 +109,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     </dl>
 
     {isLongwind && <LongwindHighlights locale={locale} />}
+    {hasEquipment && <Model212Equipment slug={slug} locale={locale} />}
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
@@ -113,9 +119,9 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
-    {model.gallery && <div className={styles.gallery} style={{ "--gallery-columns": model.galleryColumns ?? 5 } as React.CSSProperties}>
+    {gallery && <div className={styles.gallery} style={{ "--gallery-columns": model.galleryColumns ?? 5 } as React.CSSProperties}>
       <BestuneModelGallery id={slug + "-gallery"} locale={locale}
-        photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
+        photos={gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
     </div>}
 
     <section id={specId} className={`${aito.specs}${isLongwind ? ` ${longwind.specifications}` : ""}`} aria-labelledby={specId + "-title"}>

@@ -182,7 +182,8 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     ),
     hero: photo("pickup-hero", 2160, 1273, "Саарал 212 P01 Pickup", "Grey 212 P01 Pickup"),
     facts: [torque(500), wading(800), clearance(254), engine("2.3T")],
-    specs: [gearbox("ZF 8AT"), drive, wheelbase(3488), tyres("LT 285/65 R18 AT"), fact("Түлшний сав", "Fuel tank", "80 L")],
+    specs: [fact("Чадал", "Power", "140 kW"), gearbox("ZF 8AT"), drive, wheelbase(3488), tyres("LT 285/65 R18 AT"), fact("Түлшний сав", "Fuel tank", "80 L")],
+    specPhoto: { src: "/212-models/catalogue-pickup.webp", width: 1200, height: 545 },
     exterior: [
       finish("pickup", "black", "Хар", "Black", "#242725", 7, true),
       finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7, true),
@@ -199,7 +200,8 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     ),
     hero: photo("highland-hero", 2160, 1215, "Алтлаг өнгөтэй 212 Highland", "Gold 212 Highland"),
     facts: [torque(410), wading(910), engine("2.0T"), tyres("285/70 R17")],
-    specs: [gearbox("8AT"), drive, wheelbase(2860)],
+    specs: [fact("Чадал", "Power", "185 kW"), gearbox("8AT"), drive, clearance(256), angles("42° / 38°"), wheelbase(2860)],
+    specPhoto: { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629 },
     // Official Highland studio set (supplied 2026-12-08): six full-vehicle angles, then six details.
     galleryColumns: 6,
     gallery: [
