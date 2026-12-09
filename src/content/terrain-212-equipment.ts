@@ -2,7 +2,7 @@ import type { Model212GalleryPhoto } from "./terrain-212";
 import type { terrain212Photos } from "./terrain-212-photos";
 
 type Text = Model212GalleryPhoto["alt"];
-type EquipmentItem = {
+export type EquipmentItem = {
   label: Text;
   title: Text;
   body: Text;
@@ -11,8 +11,8 @@ type EquipmentItem = {
 
 const text = (mn: string, en: string): Text => ({ mn, en });
 
-const highland: readonly EquipmentItem[] = [
-  {
+const highland = {
+  exterior: {
     label: text("Гадна дизайн", "Exterior design"),
     title: text("Алтлаг кузов, бартаат замын тоноглол", "Gold bodywork with off-road fittings"),
     body: text(
@@ -21,25 +21,16 @@ const highland: readonly EquipmentItem[] = [
     ),
     photo: "highland-exterior",
   },
-  {
-    label: text("Салон", "Cabin"),
-    title: text("Мэдрэгчтэй дэлгэц, товчлуурт удирдлага", "A touchscreen and physical controls"),
+  gear: {
+    label: text("Тоноглол", "Equipment"),
+    title: text("Дээврийн тавцан ба нөөц дугуй", "Roof platform and spare wheel"),
     body: text(
-      "10.25 инчийн хянах самбар, 3D дүрслэлтэй 12.3 инчийн төв дэлгэцтэй. Урд суудал халаалт, агааржуулалттай бөгөөд жолоочийн суудал массажны горимтой. Утсыг 50 Вт хүртэл чадлаар утасгүй цэнэглэнэ.",
-      "A 10.25-inch instrument cluster sits alongside a 12.3-inch touchscreen with a 3D vehicle view. Both front seats are heated and ventilated, and the driver's seat adds massage. The wireless charger delivers up to 50 W.",
+      "Дээвэрт ачааны тавцан, нэмэлт гэрэл байрлана. Бүтэн хэмжээтэй нөөц дугуйг арын хаалганы гадна талд суурилуулсан.",
+      "The roof carries a cargo platform and auxiliary lights. A full-size spare wheel mounts outside the rear door.",
     ),
-    photo: "highland-cabin",
+    photo: "highland-rear",
   },
-  {
-    label: text("Хөдөлгүүр", "Powertrain"),
-    title: text("2.0 турбо хөдөлгүүр, 8 шатлалт автомат", "2.0-litre turbo with an eight-speed automatic"),
-    body: text(
-      "Хөдөлгүүр 185 кВт чадал, 410 Н·м мушгих хүч гаргана. Найман шатлалт автомат хурдны хайрцаг нь 4WD хөтлөгчтэй хосолно.",
-      "The engine delivers 185 kW and 410 N·m through an eight-speed automatic and a four-wheel-drive system.",
-    ),
-    photo: "highland-powertrain",
-  },
-  {
+  offRoad: {
     label: text("Бартаат зам", "Off-road"),
     title: text("910 мм ус туулах гүн", "910 mm wading depth"),
     body: text(
@@ -48,7 +39,7 @@ const highland: readonly EquipmentItem[] = [
     ),
     photo: "highland-off-road",
   },
-  {
+  frame: {
     label: text("Рам, түдгэлзүүлэлт", "Frame and suspension"),
     title: text("Шат хэлбэрийн рам, хоёр цул тэнхлэг", "Ladder frame and two solid axles"),
     body: text(
@@ -57,7 +48,7 @@ const highland: readonly EquipmentItem[] = [
     ),
     photo: "highland-frame",
   },
-  {
+  safety: {
     label: text("Аюулгүй байдал", "Safety"),
     title: text("Өндөр бат бэх ган рам", "High-strength steel frame"),
     body: text(
@@ -66,10 +57,10 @@ const highland: readonly EquipmentItem[] = [
     ),
     photo: "highland-safety",
   },
-];
+} satisfies Record<string, EquipmentItem>;
 
-const pickup: readonly EquipmentItem[] = [
-  {
+const pickup = {
+  exterior: {
     label: text("Гадна дизайн", "Exterior design"),
     title: text("Давхар кабинтай P01", "P01 double cab"),
     body: text(
@@ -78,7 +69,7 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-exterior",
   },
-  {
+  cabin: {
     label: text("Салон", "Cabin"),
     title: text("Халаалт, агааржуулалттай жолоочийн суудал", "Heated and ventilated driver's seat"),
     body: text(
@@ -87,7 +78,7 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-cabin",
   },
-  {
+  powertrain: {
     label: text("Хөдөлгүүр", "Powertrain"),
     title: text("2.3 турбо дизель, ZF 8AT", "2.3-litre turbo diesel with ZF 8AT"),
     body: text(
@@ -96,16 +87,16 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-powertrain",
   },
-  {
+  offRoad: {
     label: text("Бартаат зам", "Off-road"),
     title: text("Нам араатай 4WD, арын дифференциалын түгжээ", "Low-range 4WD and rear differential lock"),
     body: text(
-      "Нам арааны харьцаа 2.64:1. Стандарт, хэмнэлт, спорт, цас, элс, хад, шавар, ус, уул, овгор замын горимтой. Ус туулах гүн 800 мм, газраас туулах зай 254 мм.",
-      "Low range has a 2.64:1 ratio. The ten modes cover standard, economy, sport, snow, sand, rock, mud, wading, mountain and uneven terrain. Wading depth is 800 mm and ground clearance is 254 mm.",
+      "Нам арааны харьцаа 2.64:1. Ус туулах гүн 800 мм, газраас туулах зай 254 мм. Замын нөхцөлд тааруулж жолоодлогын 10 горимоос сонгоно.",
+      "Low range has a 2.64:1 ratio. Wading depth is 800 mm and ground clearance is 254 mm. Ten driving modes cover everyday and off-road conditions.",
     ),
     photo: "pickup-rear",
   },
-  {
+  frame: {
     label: text("Рам, түдгэлзүүлэлт", "Frame and suspension"),
     title: text("Тусдаа рам, цул тэнхлэг", "Separate frame and solid axles"),
     body: text(
@@ -114,7 +105,7 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-wheel",
   },
-  {
+  safety: {
     label: text("Аюулгүй байдал", "Safety"),
     title: text("540° камер, доод хэсгийн хамгаалалт", "540° camera and underbody protection"),
     body: text(
@@ -123,7 +114,7 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-safety",
   },
-  {
+  cargo: {
     label: text("Ачааны тэвш", "Cargo bed"),
     title: text("Бэхэлгээтэй тэвш, 220 В залгуур", "Tie-downs and a 220 V outlet"),
     body: text(
@@ -132,9 +123,69 @@ const pickup: readonly EquipmentItem[] = [
     ),
     photo: "pickup-cargo",
   },
-];
+} satisfies Record<string, EquipmentItem>;
 
 export const terrain212Equipment = {
   highland,
   "pickup-diesel": pickup,
 } as const;
+
+export const pickupDriveModes = [
+  text("Стандарт", "Standard"), text("Хэмнэлт", "Economy"), text("Спорт", "Sport"), text("Цас", "Snow"),
+  text("Элс", "Sand"), text("Хад", "Rock"), text("Шавар", "Mud"), text("Ус", "Wading"),
+  text("Уул", "Mountain"), text("Овгор зам", "Uneven terrain"),
+];
+
+const spec = (mn: string, en: string, mnValue: string, enValue = mnValue) => ({ label: text(mn, en), value: text(mnValue, enValue) });
+
+export const terrain212TechnicalDetails = {
+  highland: [
+    { label: text("Хөдөлгүүр", "Powertrain"), rows: [
+      spec("Хөдөлгүүр ба хурдны хайрцаг", "Engine and transmission", "2.0T · 8AT"),
+      spec("Чадал, мушгих хүч", "Power and torque", "185 кВт · 410 Н·м", "185 kW · 410 N·m"),
+      spec("Шатахууны сав", "Fuel tank", "80 л", "80 L"),
+    ] },
+    { label: highland.frame.label, rows: [
+      spec("Урд, хойд түдгэлзүүлэлт", "Front and rear suspension", "Таван холбоостой цул тэнхлэг", "Five-link solid axles"),
+      spec("Дифференциалын түгжээ", "Differential locks", "Урд, хойд", "Front and rear"),
+      spec("Түдгэлзүүлэлтийн өндөрлөлт", "Suspension lift", "1.5 инч", "1.5 in"),
+    ] },
+    { label: highland.safety.label, rows: [
+      spec("Урд суудлын аюулгүйн дэр", "Front-seat airbags", "Урд болон хажуугийн", "Front and side"),
+      spec("Зогсоолын туслах", "Parking assistance", "360° камер, урд ба арын мэдрэгч", "360° camera, front and rear sensors"),
+      spec("Жолоодлогын туслах", "Driver assistance", "Дасан зохицох круиз, эгнээ орхих анхааруулга", "Adaptive cruise control and lane-departure warning"),
+    ] },
+    { label: text("Салон", "Cabin"), rows: [
+      spec("Хянах самбар, төв дэлгэц", "Instrument cluster and touchscreen", "10.25 инч · 12.3 инч", "10.25 in · 12.3 in"),
+      spec("Утасгүй цэнэглэгч", "Wireless charging", "50 Вт", "50 W"),
+      spec("Жолооны хүрд", "Steering wheel", "Халаалттай", "Heated"),
+    ] },
+  ],
+  "pickup-diesel": [
+    { label: pickup.powertrain.label, rows: [
+      spec("Хөдөлгүүр ба хурдны хайрцаг", "Engine and transmission", "2.3T дизель · ZF 8AT", "2.3T diesel · ZF 8AT"),
+      spec("Чадал, мушгих хүч", "Power and torque", "140 кВт · 500 Н·м", "140 kW · 500 N·m"),
+      spec("Шатахууны сав", "Fuel tank", "80 л", "80 L"),
+    ] },
+    { label: pickup.frame.label, rows: [
+      spec("Хөтлөгч", "Drivetrain", "Залгадаг 4WD", "Part-time 4WD"),
+      spec("Урд, хойд түдгэлзүүлэлт", "Front and rear suspension", "Таван холбоостой цул тэнхлэг", "Five-link solid axles"),
+      spec("Тоормос", "Brakes", "Урд, хойд агааржуулалттай диск", "Front and rear ventilated discs"),
+    ] },
+    { label: pickup.safety.label, rows: [
+      spec("Урд суудлын аюулгүйн дэр", "Front-seat airbags", "Урд болон хажуугийн", "Front and side"),
+      spec("Орчны камер", "Surround view", "360° камер, доод хэсгийг харах горим", "360° camera with an underbody view"),
+      spec("Жолоодлогын туслах", "Driver assistance", "Дасан зохицох круиз, өгсүүр болон уруугийн туслах", "Adaptive cruise control, hill-start assist and hill-descent control"),
+    ] },
+    { label: pickup.cabin.label, rows: [
+      spec("Хянах самбар, төв дэлгэц", "Instrument cluster and touchscreen", "10.25 инч · 12.3 инч", "10.25 in · 12.3 in"),
+      spec("Утасгүй цэнэглэгч", "Wireless charging", "50 Вт", "50 W"),
+      spec("Арын суудал", "Rear seats", "Түшлэгийн 3 байрлал", "Three backrest positions"),
+    ] },
+    { label: pickup.cargo.label, rows: [
+      spec("Тэвшний дотор хэмжээ", "Cargo bed dimensions", "1555 × 1520 × 490 мм", "1555 × 1520 × 490 mm"),
+      spec("Цахилгаан залгуур", "Power outlet", "220 В", "220 V"),
+      spec("Тоноглол", "Cargo equipment", "Доторлогоо, бэхэлгээ, гэрэл, эвхэгддэг гишгүүр", "Liner, tie-downs, lighting and retractable step"),
+    ] },
+  ],
+} satisfies Record<keyof typeof terrain212Equipment, readonly { label: Text; rows: readonly { label: Text; value: Text }[] }[]>;

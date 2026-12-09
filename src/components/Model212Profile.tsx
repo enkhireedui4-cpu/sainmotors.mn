@@ -4,7 +4,7 @@ import { brandPhone, ui } from "@/content";
 import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
 import { longwindSections } from "@/content/longwind-2026";
 import type { Model212 } from "@/content/terrain-212";
-import { terrain212DetailGallery } from "@/content/terrain-212-photos";
+import { terrain212Photos } from "@/content/terrain-212-photos";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref, showroomHref } from "@/lib/routes";
@@ -15,13 +15,14 @@ import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { LongwindHighlights } from "./LongwindHighlights";
-import { equipmentLabel, Model212Equipment } from "./Model212Equipment";
+import { equipmentLabel, Model212DetailedSpecs, Model212Equipment, Pickup212InteriorColours, Pickup212PaintColours } from "./Model212Equipment";
 import { Model212Exterior } from "./Model212Exterior";
 import { Model212Interior } from "./Model212Interior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import "@/app/brands.css";
 import aito from "./aito-model.module.css";
 import longwind from "./longwind-2026.module.css";
+import story from "./model-212-story.module.css";
 import styles from "./terrain-212.module.css";
 
 const copy = {
@@ -63,13 +64,21 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const specs = fullSheet ? model.specs
     : [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];
   const specPhoto = model.specPhoto ?? model.gallery?.[2] ?? model.hero.image;
-  const gallery = hasEquipment ? [...(model.gallery ?? []), ...terrain212DetailGallery[slug]] : model.gallery;
+  const visitPhoto = slug === "highland" ? terrain212Photos["highland-roof"] : model.hero.image;
   const links = [
     ...(isLongwind ? longwindNavigation.map(section => ({ id: `longwind-${section}`, label: longwindSections[section][locale] })) : []),
-    ...(hasEquipment ? [{ id: slug + "-equipment", label: equipmentLabel[locale] }] : []),
+    ...(hasEquipment ? [
+      { id: slug + "-equipment", label: equipmentLabel[locale] },
+      { id: slug + "-off-road", label: locale === "mn" ? "Бартаат зам" : "Off-road" },
+    ] : []),
+    ...(slug === "highland" ? [{ id: slug + "-cabin", label: text.interior }] : []),
+    ...(slug === "pickup-diesel" ? [
+      { id: slug + "-paint", label: text.exterior },
+      { id: slug + "-interior-colours", label: locale === "mn" ? "Салоны өнгө" : "Interior colours" },
+    ] : []),
     ...(model.exterior ? [{ id: slug + "-exterior", label: text.exterior }] : []),
     ...(model.interior ? [{ id: slug + "-interior", label: text.interior }] : []),
-    ...(gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
+    ...(model.gallery ? [{ id: slug + "-gallery", label: text.gallery }] : []),
     { id: specId, label: text.specs },
   ];
 
@@ -81,14 +90,14 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
       { name: model.name, path: localePath(locale, catalogModelPath(id)) },
     ])} />
     <nav className={aito.modelNav} aria-label={model.name}>
-      <div className={`container ${aito.navInner}${isLongwind ? ` ${longwind.navigation}` : ""}`}>
+      <div className={`container ${aito.navInner}${isLongwind || hasEquipment ? ` ${longwind.navigation}` : ""}`}>
         <Link className={aito.brandLink} href={brandPath} prefetch={false}><Icon name="arrowLeft" size={16} />212</Link>
         <ul role="list">{links.map(link => <li key={link.id}><a href={"#" + link.id}>{link.label}</a></li>)}</ul>
         <Link className={aito.showroom} href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={16} /></Link>
       </div>
     </nav>
 
-    <header id={slug + "-overview"} className={`${aito.hero}${isLongwind ? ` ${longwind.hero}` : ""}`}>
+    <header id={slug + "-overview"} className={`${aito.hero}${isLongwind ? ` ${longwind.hero}` : ""}${hasEquipment ? ` ${story.hero}` : ""}`}>
       <div className={aito.heroCopy}>
         {!isLongwind && <p className={aito.category}>{slug === "pickup-diesel" ? text.pickup : text.suv}</p>}
         <h1 translate="no">{model.name}</h1>
@@ -103,13 +112,17 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
           loading="eager" fetchPriority="high" style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
       </div>
     </header>
-    <dl className={`container ${aito.metrics}${isLongwind ? ` ${longwind.metrics}` : ""}`}
-      style={isLongwind ? undefined : { gridTemplateColumns: `repeat(${model.facts.length}, minmax(0, 1fr))` }}>
+    <dl className={`container ${aito.metrics}${isLongwind || hasEquipment ? ` ${longwind.metrics}` : ""}`}
+      style={isLongwind || hasEquipment ? undefined : { gridTemplateColumns: `repeat(${model.facts.length}, minmax(0, 1fr))` }}>
       {model.facts.map(({ label, value }) => <div key={label.en}><dt>{label[locale]}</dt><dd>{localValue(value, locale)}</dd></div>)}
     </dl>
 
     {isLongwind && <LongwindHighlights locale={locale} />}
     {hasEquipment && <Model212Equipment slug={slug} locale={locale} />}
+    {slug === "pickup-diesel" && <>
+      <Pickup212PaintColours locale={locale} />
+      <Pickup212InteriorColours locale={locale} />
+    </>}
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
@@ -119,9 +132,9 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}
-    {gallery && <div className={styles.gallery} style={{ "--gallery-columns": model.galleryColumns ?? 5 } as React.CSSProperties}>
+    {model.gallery && <div className={styles.gallery} style={{ "--gallery-columns": model.galleryColumns ?? 5 } as React.CSSProperties}>
       <BestuneModelGallery id={slug + "-gallery"} locale={locale}
-        photos={gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
+        photos={model.gallery.map(photo => ({ ...photo, alt: model.name + " · " + photo.alt[locale] }))} />
     </div>}
 
     <section id={specId} className={`${aito.specs}${isLongwind ? ` ${longwind.specifications}` : ""}`} aria-labelledby={specId + "-title"}>
@@ -140,12 +153,13 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
           {brochure && <a className={`button button--outline ${styles.specBrochure}`} href={brochure} target="_blank" rel="noopener">
             {text.brochure}<Icon name="arrowUpRight" size={17} />
           </a>}
+          {hasEquipment && <Model212DetailedSpecs slug={slug} locale={locale} />}
         </div>
       </div>
     </section>
 
     <section className={aito.visit} aria-labelledby={slug + "-visit-title"}>
-      <picture><img src={model.hero.image.src} width={model.hero.image.width} height={model.hero.image.height} alt="" loading="lazy" decoding="async" /></picture>
+      <picture><img src={visitPhoto.src} width={visitPhoto.width} height={visitPhoto.height} alt="" loading="lazy" decoding="async" /></picture>
       <div className={aito.visitCopy}>
         <h2 id={slug + "-visit-title"}>{text.visit}</h2>
         <Link className="button button--outline" href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={17} /></Link>

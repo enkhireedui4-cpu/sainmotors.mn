@@ -51,7 +51,7 @@ test("212 catalogue links open the brand models and select the Longwind trim", a
   }
 });
 
-test("212 cards align, angle controls work, and specifications stay on the model page", async () => {
+test("212 cards align and the model pages present the relevant views and specifications", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
@@ -63,18 +63,10 @@ test("212 cards align, angle controls work, and specifications stay on the model
     assert.ok(Math.max(...buttons.map(box => box.y)) - Math.min(...buttons.map(box => box.y)) <= 1);
 
     await page.goto(`${base}/en/brands/212/pickup-diesel/`, { waitUntil: "networkidle" });
-    const viewer = page.locator("#pickup-diesel-exterior");
-    const image = viewer.locator("[data-angle-image]");
-    const original = await image.getAttribute("src");
-    assert.match(original, /\/212-models\/pickup-black-/);
-    await viewer.getByRole("button", { name: "Next angle", exact: true }).click();
-    assert.notEqual(await image.getAttribute("src"), original);
-    const angle = viewer.getByRole("slider", { name: "Viewing angle" });
-    await angle.focus();
-    await page.keyboard.press("End");
-    assert.equal(await angle.inputValue(), "8");
-    assert.match(await image.getAttribute("src"), /pickup-black-07/);
-    assert.equal(await image.evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }), true);
+    assert.equal(await page.locator("#pickup-diesel-exterior, [data-angle-image]").count(), 0);
+    assert.equal(await page.getByRole("link", { name: "360°", exact: true }).count(), 0);
+    assert.equal(await page.locator('#pickup-diesel-gallery, a[href="#pickup-diesel-gallery"]').count(), 0);
+    assert.equal(await page.locator("#pickup-diesel-paint [aria-pressed]").count(), 4);
 
     await page.goto(`${base}/en/brands/212/adventurer/`, { waitUntil: "networkidle" });
     const exterior = page.locator("#adventurer-exterior");
@@ -134,39 +126,62 @@ test("Longwind highlights display the 2026 equipment and work on mobile and desk
   }
 });
 
-test("Highland and Pickup equipment panels show the selected feature and its photo", async () => {
+test("212 factory model features follow each model's section order", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
-    for (const { lang, width, slug, buttonName, detail } of [
-      { lang: "mn", width: 390, slug: "highland", buttonName: "Бартаат зам", detail: /910 мм/ },
-      { lang: "en", width: 1440, slug: "pickup-diesel", buttonName: "Cargo bed", detail: /220 V/ },
+    for (const { lang, width, slug, chapters } of [
+      { lang: "mn", width: 390, slug: "highland", chapters: ["equipment", "gear", "cabin", "off-road", "safety"] },
+      { lang: "en", width: 1440, slug: "pickup-diesel", chapters: ["equipment", "comfort", "powertrain", "off-road", "chassis", "safety", "cargo", "paint", "interior-colours"] },
     ]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
       await page.goto(`${base}/${lang}/brands/212/${slug}/`);
       const id = `${slug}-equipment`;
+      assert.deepEqual(await page.locator("[data-model-chapter], #highland-cabin").evaluateAll(sections => sections.map(section => section.id)),
+        chapters.map(chapter => `${slug}-${chapter}`));
       const link = page.locator(`nav a[href="#${id}"]`);
       assert.equal(await link.count(), 1);
       await link.click();
       assert.equal(new URL(page.url()).hash, `#${id}`);
-      const equipment = page.locator(`#${id}`);
-      const button = equipment.getByRole("button", { name: buttonName, exact: true });
-      await button.focus();
-      await page.keyboard.press("Enter");
-      assert.equal(await button.getAttribute("aria-pressed"), "true");
-      assert.match(await equipment.innerText(), detail);
-      const image = equipment.getByRole("img");
-      await image.scrollIntoViewIfNeeded();
-      assert.ok(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }));
-      const gallery = page.locator(`#${slug}-gallery`);
-      const thumbnails = gallery.locator("li button");
-      assert.ok(await thumbnails.count() >= 15);
-      await thumbnails.last().click();
-      const lightbox = gallery.getByRole("dialog");
-      const originalPhoto = await lightbox.getByRole("img").getAttribute("src");
-      await page.keyboard.press("ArrowLeft");
-      assert.notEqual(await lightbox.getByRole("img").getAttribute("src"), originalPhoto);
-      await page.keyboard.press("Escape");
-      assert.equal(await lightbox.count(), 0);
+      const offRoad = page.locator(`#${slug}-off-road`);
+      assert.match(await offRoad.innerText(), slug === "highland" ? /910 мм/ : /800 mm/);
+      for (const chapter of chapters) {
+        const image = page.locator(`#${slug}-${chapter}`).getByRole("img").first();
+        await image.scrollIntoViewIfNeeded();
+        assert.ok(await image.evaluate(async img => { await img.decode(); return img.naturalWidth; }));
+      }
+      if (slug === "highland") {
+        const cabin = page.locator("#highland-cabin");
+        assert.equal(await cabin.locator("figure figcaption").count(), 5);
+        assert.equal(await cabin.locator("button[aria-pressed]").count(), 0);
+        const display = cabin.getByRole("img", { name: /Цасны горим/ });
+        await display.scrollIntoViewIfNeeded();
+        assert.match(await display.getAttribute("src"), /highland-cabin-snow-mode\.webp$/);
+        assert.ok(await display.evaluate(async img => { await img.decode(); return img.naturalWidth; }));
+        const technical = page.locator("#highland-specifications details").first();
+        assert.equal(await technical.getAttribute("open"), null);
+        await technical.locator("summary").focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await technical.getAttribute("open"), "");
+        assert.match(await technical.innerText(), /185 кВт/);
+        assert.equal(await page.locator('#highland-gallery, a[href="#highland-gallery"]').count(), 0);
+      } else {
+        assert.equal(await page.locator("#pickup-diesel-powertrain img").count(), 3);
+        assert.equal(await offRoad.locator("li").count(), 10);
+        assert.match(await page.locator("#pickup-diesel-cargo").innerText(), /220 V/);
+        const paint = page.locator("#pickup-diesel-paint");
+        await paint.getByRole("button", { name: "Previous view" }).click();
+        assert.equal(await paint.getByRole("button", { name: "Dark red", exact: true }).getAttribute("aria-pressed"), "true");
+        assert.match(await paint.getByRole("img").getAttribute("src"), /p01-studio-red\.webp$/);
+        const interior = page.locator("#pickup-diesel-interior-colours");
+        await interior.getByRole("button", { name: "Next view" }).click();
+        assert.equal(await interior.getByRole("button", { name: "Brown and black", exact: true }).getAttribute("aria-pressed"), "true");
+        assert.match(await interior.getByRole("img").getAttribute("src"), /p01-brown-interior\.webp$/);
+        await interior.getByRole("button", { name: "Black", exact: true }).click();
+        assert.match(await interior.getByRole("img").getAttribute("src"), /p01-cabin\.webp$/);
+        const cargoSpecs = page.locator('#pickup-diesel-specifications details').filter({ hasText: "Cargo bed" });
+        await cargoSpecs.locator("summary").click();
+        assert.match(await cargoSpecs.innerText(), /1555 × 1520 × 490 mm/);
+      }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.close();
     }

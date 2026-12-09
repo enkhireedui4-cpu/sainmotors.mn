@@ -9,8 +9,8 @@ sharing setting was changed. Drive links are kept here, never in page markup.
 
 ## 2026 212 model pages
 
-- [212 T01 Highland](https://www.212.com.cn/t01gd.html) supplies the studio, cabin, off-road geometry and passenger-cell images in `public/212-models/highland-*.webp` added for the model profile. The 12 existing studio and detail images are from the studio set supplied on 2026-12-08.
-- [212 P01 Pickup](https://www.212.com.cn/tjz01.html) supplies the equipment and studio photographs saved as `public/212-models/p01-*.webp`. The body of the page identifies the P01 2.3T diesel. For the Sain Motors model, the published wading depth is 800 mm and the colour viewer uses the local photo set. The gallery shows the manufacturer's studio photographs.
+- [212 T01 Highland](https://www.212.com.cn/t01gd.html) supplies the studio, off-road geometry and passenger-cell images in `public/212-models/highland-*.webp`. The exterior equipment details use the studio set supplied on 2026-12-08. The five `highland-cabin-*.webp` images come from the interior archive supplied on 2026-12-09.
+- [212 P01 Pickup](https://www.212.com.cn/tjz01.html) supplies the equipment and studio photographs saved as `public/212-models/p01-*.webp`. Its [technical specifications](https://www.212.com.cn/tjz01-canshu.html) supply the detailed equipment and cargo bed dimensions. The body of the page identifies the P01 2.3T diesel. The published Sain Motors wading depth is 800 mm. Studio paint and cabin selections use the manufacturer's photographs.
 
 ## 1. Folders reviewed
 

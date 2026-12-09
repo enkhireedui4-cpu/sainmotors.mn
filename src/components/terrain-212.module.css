@@ -8,14 +8,6 @@
 /* Display the transparent side profile directly on the specifications background. */
 .profile img.specCutout { background: none; }
 
-.profile .equipment { scroll-margin-top: var(--sm-sticky-header-height, 5rem); }
-.equipmentPanel img {
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: var(--sm-ink);
-}
-.equipmentPanel > div { max-width: 46ch; }
-
 .viewer { padding-block: clamp(2.75rem, 6vw, 6.25rem); background: #f1f2f2; }
 
 .viewerLayout {
@@ -123,12 +115,4 @@
 
 @media (max-width: 720px) {
   .angleRange { width: min(12rem, 100%); }
-}
-
-@media (max-width: 620px) {
-  .equipment [role="group"] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .equipment [role="group"] button { padding-inline: .45rem; }
 }

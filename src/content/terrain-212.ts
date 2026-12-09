@@ -46,13 +46,6 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
   return { name, image: { src: "/212-models/" + file + ".webp", width, height, alt: name } };
 }
 
-/** Studio angles for one paint. `lead` puts the three-quarter cutout first, so the viewer opens on it. */
-function finish(model: "pickup", key: string, mn: string, en: string, color: string, angles: number, lead = false): Model212Finish {
-  const studio = Array.from({ length: angles }, (_, index) =>
-    `/212-models/${model}-${key}-${String(index + 1).padStart(2, "0")}.webp`);
-  return { name: text(mn, en), color, frames: lead ? [`/212-models/${model}-${key}-hero.webp`, ...studio] : studio };
-}
-
 /** One clean three-quarter cutout per paint. */
 const paint = (file: string, mn: string, en: string, color: string): Model212Finish =>
   ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`] });
@@ -60,7 +53,7 @@ const paint = (file: string, mn: string, en: string, color: string): Model212Fin
 const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
   ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
 
-const galleryPhoto = (model: "longwind" | "adventurer" | "highland", index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
+const galleryPhoto = (model: "longwind" | "adventurer", index: number, height: number, mn: string, en: string): Model212GalleryPhoto =>
   ({ src: `/212-models/${model}-gallery-${String(index).padStart(2, "0")}.webp`, width: 1800, height, alt: text(mn, en) });
 
 const longwind: Model212 = {
@@ -177,19 +170,13 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     slug: "pickup-diesel",
     name: "212 Pickup Diesel",
     summary: text(
-      "2.3 турбо дизель хөдөлгүүр, ZF 8AT хурдны хайрцагтай P01. Өнгө бүрийг олон өнцгөөс үзээрэй.",
-      "The P01 combines a 2.3-litre turbo diesel with a ZF eight-speed automatic. Explore each colour from every angle.",
+      "2.3 турбо дизель хөдөлгүүр, ZF 8AT хурдны хайрцагтай, давхар кабинтай P01.",
+      "The double-cab P01 pairs a 2.3-litre turbo diesel with a ZF eight-speed automatic.",
     ),
     hero: photo("pickup-hero", 2160, 1273, "Саарал 212 P01 Pickup", "Grey 212 P01 Pickup"),
     facts: [torque(500), wading(800), clearance(254), engine("2.3T")],
     specs: [fact("Чадал", "Power", "140 kW"), gearbox("ZF 8AT"), drive, wheelbase(3488), tyres("LT 285/65 R18 AT"), fact("Түлшний сав", "Fuel tank", "80 L")],
     specPhoto: { src: "/212-models/catalogue-pickup.webp", width: 1200, height: 545 },
-    exterior: [
-      finish("pickup", "black", "Хар", "Black", "#242725", 7, true),
-      finish("pickup", "white", "Цагаан", "White", "#f1f0e8", 7, true),
-      finish("pickup", "matt_gray", "Матт саарал", "Matte grey", "#6c6e6a", 4, true),
-      finish("pickup", "desert_beige", "Элсэн шаргал", "Desert beige", "#b7a380", 6),
-    ],
   },
   "212-highland": {
     slug: "highland",
@@ -202,22 +189,6 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
     facts: [torque(410), wading(910), engine("2.0T"), tyres("285/70 R17")],
     specs: [fact("Чадал", "Power", "185 kW"), gearbox("8AT"), drive, clearance(256), angles("42° / 38°"), wheelbase(2860)],
     specPhoto: { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629 },
-    // Official Highland studio set (supplied 2026-12-08): six full-vehicle angles, then six details.
-    galleryColumns: 6,
-    gallery: [
-      galleryPhoto("highland", 1, 1120, "Урд тал", "Front"),
-      galleryPhoto("highland", 2, 982, "Урд талаас хажуу", "Front three-quarter"),
-      galleryPhoto("highland", 3, 1010, "Баруун урдаас, доороос", "Low front three-quarter"),
-      galleryPhoto("highland", 4, 983, "Хажуу тал", "Side"),
-      galleryPhoto("highland", 5, 1009, "Арын талаас хажуу", "Rear three-quarter"),
-      galleryPhoto("highland", 6, 1120, "Ар тал", "Rear"),
-      galleryPhoto("highland", 7, 1200, "Урд бампер", "Front bumper"),
-      galleryPhoto("highland", 8, 1200, "Гэрэл", "Headlamp"),
-      galleryPhoto("highland", 9, 1200, "Шноркел", "Snorkel"),
-      galleryPhoto("highland", 10, 1200, "Хаалганы бариул", "Door handle"),
-      galleryPhoto("highland", 11, 1200, "Хажуугийн гишгүүр", "Side step"),
-      galleryPhoto("highland", 12, 1200, "ATLAS амортизатор", "ATLAS off-road dampers"),
-    ],
   },
 };
 

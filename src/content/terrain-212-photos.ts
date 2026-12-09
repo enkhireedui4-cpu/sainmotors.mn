@@ -1,4 +1,4 @@
-import type { Model212GalleryPhoto } from "./terrain-212";
+import type { Model212GalleryPhoto, Model212Photo } from "./terrain-212";
 
 function photo(file: string, width: number, height: number, mn: string, en: string): Model212GalleryPhoto {
   return { src: `/212-models/${file}.webp`, width, height, alt: { mn, en } };
@@ -6,8 +6,11 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
 
 export const terrain212Photos = {
   "highland-exterior": photo("highland-gallery-02", 1800, 982, "Алтлаг Highland-ийг урд талаас харсан байдал", "Gold Highland from the front three-quarter angle"),
-  "highland-cabin": photo("highland-cabin", 1650, 928, "Highland-ийн урд самбар, төв дэлгэц", "Highland dashboard and centre display"),
-  "highland-powertrain": photo("highland-gallery-07", 1800, 1200, "Highland-ийн капот, урд хамгаалалт", "Highland bonnet and front bumper"),
+  "highland-cabin-front": photo("highland-cabin-front", 1800, 1200, "Highland-ийн урд суудал, урд самбар, шилэн дээвэр", "Highland front seats, dashboard and panoramic roof"),
+  "highland-cabin-side": photo("highland-cabin-side", 1800, 1200, "Highland-ийн хүрэн арьсан урд суудал", "Highland tan leather front seats"),
+  "highland-cabin-controls": photo("highland-cabin-controls", 1800, 1200, "Highland-ийн төв дэлгэц, товчлуурт удирдлага", "Highland centre screen and physical controls"),
+  "highland-cabin-snow": photo("highland-cabin-snow-mode", 1800, 1200, "Цасны горимыг харуулсан Highland-ийн төв дэлгэц", "Highland centre display showing Snow mode"),
+  "highland-cabin-door": photo("highland-cabin-door", 1800, 1200, "Highland-ийн хүрэн, хар хосолсон хаалганы доторлогоо", "Highland door trim in tan and black"),
   "highland-off-road": photo("highland-off-road", 1264, 711, "Highland-ийн хажуугийн дүрс ба бартаат замын өнцөг", "Highland side profile and off-road geometry"),
   "highland-frame": photo("highland-gallery-12", 1800, 1200, "Highland-ийн ATLAS амортизатор", "An ATLAS off-road damper on the Highland"),
   "highland-safety": photo("highland-safety", 1200, 675, "Highland-ийн рам, зорчигчийн бүхээгийн бүтэц", "Highland frame and passenger cell structure"),
@@ -30,16 +33,30 @@ export const terrain212Photos = {
   "pickup-cargo": photo("p01-cargo", 1500, 854, "P01 Pickup-ийн нээлттэй ачааны тэвш, шат", "P01 Pickup with the tailgate and bed step open"),
 };
 
-export const terrain212DetailGallery = {
-  highland: [
-    terrain212Photos["highland-rear"], terrain212Photos["highland-roof"],
-    terrain212Photos["highland-cabin"], terrain212Photos["highland-off-road"], terrain212Photos["highland-safety"],
-  ],
-  "pickup-diesel": [
-    terrain212Photos["pickup-exterior"], terrain212Photos["pickup-rear"], terrain212Photos["pickup-wheel"],
-    terrain212Photos["pickup-bed"], terrain212Photos["pickup-cargo"], terrain212Photos["pickup-safety"],
-    terrain212Photos["pickup-cabin"], terrain212Photos["pickup-brown-interior"], terrain212Photos["pickup-powertrain"],
-    terrain212Photos["pickup-transmission"], terrain212Photos["pickup-transfer-case"], terrain212Photos["pickup-studio-grey"],
-    terrain212Photos["pickup-studio-gold"], terrain212Photos["pickup-studio-white"], terrain212Photos["pickup-studio-red"],
-  ],
-};
+export const highlandCabinPhotos: readonly Model212Photo[] = [
+  {
+    ...terrain212Photos["highland-cabin-front"],
+    caption: { mn: "Салоны тойм", en: "Cabin overview" },
+    body: { mn: "Хар, хүрэн хосолсон салон, шилэн дээвэр болон 10.25 инчийн хянах самбар.", en: "Black and tan trim, a panoramic roof and a 10.25-inch instrument cluster." },
+  },
+  {
+    ...terrain212Photos["highland-cabin-side"],
+    caption: { mn: "Урд суудал", en: "Front seats" },
+    body: { mn: "Урд суудлууд халаалт, агааржуулалттай. Жолоочийн суудал массажны горимтой.", en: "Both front seats are heated and ventilated. The driver's seat adds massage." },
+  },
+  {
+    ...terrain212Photos["highland-cabin-controls"],
+    caption: { mn: "Төв самбар", en: "Centre console" },
+    body: { mn: "12.3 инчийн төв дэлгэц, товчлуурт удирдлага, 50 Вт-ын утасгүй цэнэглэгч.", en: "A 12.3-inch touchscreen, physical controls and 50 W wireless charging." },
+  },
+  {
+    ...terrain212Photos["highland-cabin-snow"],
+    caption: { mn: "Цасны горим", en: "Snow mode" },
+    body: { mn: "Сонгосон жолоодлогын горимыг төв дэлгэц 3D дүрслэлээр харуулна.", en: "The centre display shows the selected driving mode in a 3D vehicle view." },
+  },
+  {
+    ...terrain212Photos["highland-cabin-door"],
+    caption: { mn: "Хаалганы доторлогоо", en: "Door trim" },
+    body: { mn: "Хүрэн түшлэг, хээтэй хар доторлогоо, төмөр өнгөлгөөтэй бариул.", en: "A tan armrest, patterned black trim and a metallic-finish handle." },
+  },
+];
