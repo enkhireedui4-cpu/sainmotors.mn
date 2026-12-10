@@ -68,11 +68,26 @@ test("Longwind's film loads after the exterior on both trim views", async () => 
       }), true);
 
       const video = film.locator("video");
-      assert.equal(await video.getAttribute("src"), "/video/212-longwind.mp4");
-      assert.equal(await video.getAttribute("poster"), "/video/212-longwind-poster.webp");
+      assert.equal(await video.getAttribute("src"), "/video/212-longwind.mp4?v=2");
+      assert.equal(await video.getAttribute("poster"), "/video/212-longwind-poster.webp?v=2");
+      assert.equal(await video.getAttribute("width"), "1600");
+      assert.equal(await video.getAttribute("height"), "720");
       await video.evaluate(player => { player.preload = "metadata"; player.load(); });
       await page.waitForFunction(() => document.querySelector("#longwind-film video")?.readyState >= 1);
-      assert.equal(await video.evaluate(player => player.controls && player.playsInline && player.videoWidth > 0), true);
+      const playback = await video.evaluate(async player => {
+        const poster = new Image();
+        poster.src = player.poster;
+        await poster.decode();
+        return {
+          controls: player.controls, playsInline: player.playsInline,
+          video: [player.videoWidth, player.videoHeight], poster: [poster.naturalWidth, poster.naturalHeight],
+        };
+      });
+      assert.deepEqual(playback, { controls: true, playsInline: true, video: [1920, 864], poster: [1600, 720] });
+      const box = await video.boundingBox();
+      const pageWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      assert.ok(box && pageWidth - box.width <= 25, "The film uses nearly the full phone width");
+      assert.ok(Math.abs(box.width / box.height - 20 / 9) < .01, "The film keeps its aspect ratio");
     }
   } finally {
     await browser.close();

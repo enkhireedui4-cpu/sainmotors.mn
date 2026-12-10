@@ -126,9 +126,11 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     {model.exterior && (isLongwind
       ? <LongwindShowcase locale={locale} initial={initialTrim} title={text.exterior} finishes={model.exterior} />
       : <Model212Exterior id={slug + "-exterior"} title={text.exterior} model={model.name} locale={locale} finishes={model.exterior} />)}
-    {model.film && <section id={slug + "-film"} className={`container ${aito.film}`} aria-labelledby={slug + "-film-title"}>
+    {model.film && <section id={slug + "-film"} className={`container ${aito.film}${isLongwind ? ` ${longwind.film}` : ""}`}
+      aria-labelledby={slug + "-film-title"}>
       <h2 id={slug + "-film-title"}>{model.film.title[locale]}</h2>
-      <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: 1600, height: 900 }} labelledBy={slug + "-film-title"} />
+      <AitoVideo film={{ src: model.film.src, poster: model.film.poster, width: model.film.width, height: model.film.height }}
+        labelledBy={slug + "-film-title"} />
     </section>}
     {model.interior && <Model212Interior id={slug + "-interior"} title={text.interiorTitle} model={model.name}
       photos={model.interior} locale={locale} />}

@@ -1,3 +1,4 @@
+import type { AitoFilm } from "./aito";
 import type { SoueastView } from "./soueast-models";
 
 type Text = { mn: string; en: string };
@@ -13,7 +14,7 @@ export type Model212 = {
   hero: SoueastView;
   heroFocus?: string;
   /** Muted film shown in its own section below the exterior. */
-  film?: { src: string; poster: string; title: Text };
+  film?: AitoFilm & { title: Text };
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
@@ -68,8 +69,10 @@ const longwind: Model212 = {
   ),
   hero: photo("longwind-hero", 2160, 1206, "Уулын зам дээрх 212 Longwind", "212 Longwind on a mountain track"),
   film: {
-    src: "/video/212-longwind.mp4",
-    poster: "/video/212-longwind-poster.webp",
+    src: "/video/212-longwind.mp4?v=2",
+    poster: "/video/212-longwind-poster.webp?v=2",
+    width: 1600,
+    height: 720,
     title: text("212 Longwind-ийн танилцуулга видео", "212 Longwind vehicle film"),
   },
   facts: [torque(410), wading(910), angles("43° / 39°"), clearance(256)],
@@ -112,7 +115,13 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       "An off-roader with a 2.0-litre turbo engine, 252 hp and part-time 4WD.",
     ),
     hero: photo("adventurer-hero", 1920, 1080, "Хар 212 Adventurer", "Black 212 Adventurer"),
-    film: { src: "/video/212-adventurer.mp4", poster: "/video/212-adventurer-poster.webp", title: text("212 Adventurer-ийн танилцуулга видео", "212 Adventurer vehicle film") },
+    film: {
+      src: "/video/212-adventurer.mp4",
+      poster: "/video/212-adventurer-poster.webp",
+      width: 1600,
+      height: 900,
+      title: text("212 Adventurer-ийн танилцуулга видео", "212 Adventurer vehicle film"),
+    },
     facts: [power(252), torque(410), wading(850), angles("40.3° / 35.5°")],
     // Ten key rows from the 212 team's Adventurer specification sheet (supplied 2026-12-08), in its order.
     specs: [

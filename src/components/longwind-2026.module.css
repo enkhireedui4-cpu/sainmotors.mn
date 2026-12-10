@@ -148,6 +148,8 @@ section.specifications[id] { scroll-margin-top: 0; }
 }
 
 @media (max-width: 620px) {
+  section.film { width: calc(100% - 1.5rem); padding-block: 1.75rem; }
+  .film video { margin-block-start: .875rem; }
   dl.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   dl.metrics > div { padding: .75rem .5rem; }
   dl.metrics > div:nth-child(odd) { border-inline-start: 0; }
