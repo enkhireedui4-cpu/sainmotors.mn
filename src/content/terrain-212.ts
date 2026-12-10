@@ -67,6 +67,11 @@ const longwind: Model212 = {
     "A body-on-frame off-roader with part-time 4WD and a 2.0-litre turbo engine.",
   ),
   hero: photo("longwind-hero", 2160, 1206, "Уулын зам дээрх 212 Longwind", "212 Longwind on a mountain track"),
+  film: {
+    src: "/video/212-longwind.mp4",
+    poster: "/video/212-longwind-poster.webp",
+    title: text("212 Longwind-ийн танилцуулга видео", "212 Longwind vehicle film"),
+  },
   facts: [torque(410), wading(910), angles("43° / 39°"), clearance(256)],
   specs: [
     engine("2.0T"), power(252), torque(410), wading(910), angles("43° / 39°"), clearance(256),

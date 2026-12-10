@@ -51,6 +51,34 @@ test("212 catalogue links open the brand models and select the Longwind trim", a
   }
 });
 
+test("Longwind's film loads after the exterior on both trim views", async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 860 }, reducedMotion: "reduce" });
+    for (const [lang, trim, title] of [
+      ["mn", "", "212 Longwind-ийн танилцуулга видео"],
+      ["en", "?trim=full", "212 Longwind vehicle film"],
+    ]) {
+      await page.goto(`${base}/${lang}/brands/212/longwind/${trim}`);
+      const film = page.locator("#longwind-film");
+      assert.equal(await film.getByRole("heading", { name: title, exact: true }).count(), 1);
+      assert.equal(await film.evaluate(section => {
+        const exterior = document.getElementById("longwind-exterior");
+        return Boolean(exterior.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }), true);
+
+      const video = film.locator("video");
+      assert.equal(await video.getAttribute("src"), "/video/212-longwind.mp4");
+      assert.equal(await video.getAttribute("poster"), "/video/212-longwind-poster.webp");
+      await video.evaluate(player => { player.preload = "metadata"; player.load(); });
+      await page.waitForFunction(() => document.querySelector("#longwind-film video")?.readyState >= 1);
+      assert.equal(await video.evaluate(player => player.controls && player.playsInline && player.videoWidth > 0), true);
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 test("212 cards align and the model pages present the relevant views and specifications", async () => {
   const browser = await chromium.launch({ executablePath });
   try {
