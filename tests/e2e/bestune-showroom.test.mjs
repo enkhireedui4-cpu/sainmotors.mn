@@ -154,7 +154,7 @@ test("T77 opens from the showroom in both languages with local specifications an
       assert.equal(await profile.locator('.vehicle-pricing a[href="tel:+97672998855"]').count(), 1);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const film = profile.locator("video");
-      assert.equal(await film.getAttribute("poster"), "/bestune-t77/poster.webp");
+      assert.equal(await film.getAttribute("poster"), "/resized/1200/bestune-t77/poster.webp");
       assert.equal(await film.evaluate(video => video.paused), true);
       const play = profile.getByRole("button", { name: locale === "mn" ? "Тоглуулах" : "Play video", exact: true });
       const pause = profile.getByRole("button", { name: locale === "mn" ? "Түр зогсоох" : "Pause video", exact: true });
@@ -295,7 +295,7 @@ test("B70 opens in both languages with local YX and ZX equipment and interactive
       assert.equal(await page.locator(`.site-header__inner > .lang-switch a[lang=${otherLocale}]`).getAttribute("href"),
         `/${otherLocale}/brands/bestune/b70/`);
       const film = profile.locator("video");
-      assert.equal(await film.getAttribute("poster"), "/bestune-b70/hero.webp");
+      assert.equal(await film.getAttribute("poster"), "/resized/1200/bestune-b70/hero.webp");
       assert.equal(await film.evaluate(video => video.paused), true);
       const bounds = await film.boundingBox();
       assert.ok(bounds && bounds.width > width * .6 && Math.abs(bounds.x + bounds.width - width) < 1);

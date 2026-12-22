@@ -18,7 +18,7 @@
 .network-hero :is(button,a):focus-visible { outline-color: var(--sm-red); box-shadow: 0 0 0 2px var(--sm-black); }
 .network-overview { position: relative; margin-top: 72px; }
 .network-country { position: relative; isolation: isolate; overflow: hidden; padding: 25px 48px 42px; background: var(--sm-black); }
-.network-country__earth { position: absolute; z-index: -1; left: 50%; top: calc(48% + 75vw); width: 110%; aspect-ratio: 16 / 9; background: url('/video/hero/sain-earth-poster.webp') center / 100% 100% no-repeat; transform: translate(-50%, -50%) rotate(90deg) scale(2); opacity: .2; filter: saturate(.45); pointer-events: none; }
+.network-country__earth { position: absolute; z-index: -1; left: 50%; top: calc(48% + 75vw); width: 110%; aspect-ratio: 16 / 9; background: url('/resized/1200/video/hero/sain-earth-poster.webp') center / 100% 100% no-repeat; transform: translate(-50%, -50%) rotate(90deg) scale(2); opacity: .2; filter: saturate(.45); pointer-events: none; }
 .network-country__canvas { position: relative; width: 100%; max-width: 1120px; aspect-ratio: 2 / 1; margin: 0 auto; color: var(--sm-white); }
 .network-country__outline { display: block; width: 100%; height: 100%; overflow: visible; }
 .network-country__border { fill: rgb(255 255 255 / 2%); stroke: rgb(255 255 255 / 48%); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
@@ -135,6 +135,7 @@
   .network-overview__next { right: 4px; }
 }
 @media (max-width: 899px) {
+  .network-country__earth { background-image: url('/resized/800/video/hero/sain-earth-poster.webp'); }
   .network-directory { display: flex; flex-direction: column; }
   .location-directory__sidebar { display: contents; }
   .location-directory .location-directory__filters { order: 0; width: 100%; padding: 32px 24px 24px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 24px; }

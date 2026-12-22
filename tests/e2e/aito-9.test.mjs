@@ -19,7 +19,7 @@ test("AITO 9 opens from the bilingual catalogue and keeps the interior colour wh
       await link.click();
       await page.waitForURL(base + route);
       const hero = page.locator('[data-model="aito-9"] header video');
-      assert.equal(await hero.getAttribute("poster"), "/aito-9/hero.webp");
+      assert.equal(await hero.getAttribute("poster"), "/resized/1200/aito-9/hero.webp");
       assert.equal(await hero.evaluate(video => video.paused && video.currentTime === 0), true);
 
       const exterior = page.locator("#aito-9-exterior");

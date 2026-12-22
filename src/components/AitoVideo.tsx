@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { AitoFilm } from "@/content/aito";
 import { isSlowConnection, savesData } from "@/lib/connection";
+import { resized } from "@/lib/photos";
 
 export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?: string; labelledBy?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,5 +55,5 @@ export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?:
     };
   }, []);
 
-  return <video ref={videoRef} {...film} controls playsInline muted loop preload="none" aria-label={label} aria-labelledby={labelledBy} />;
+  return <video ref={videoRef} {...film} poster={resized(film.poster, 1200)} controls playsInline muted loop preload="none" aria-label={label} aria-labelledby={labelledBy} />;
 }

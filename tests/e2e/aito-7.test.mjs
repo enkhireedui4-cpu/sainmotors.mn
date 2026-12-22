@@ -20,7 +20,7 @@ test("AITO 7 is reachable from the catalogue and offers localised colour, techno
       assert.equal(await page.getByRole("heading", { name: "AITO 7", level: 1 }).count(), 1);
       const hero = page.locator('[data-model="aito-7"] header video');
       assert.equal(await hero.count(), 1);
-      assert.equal(await hero.getAttribute("poster"), "/aito-7/hero.webp");
+      assert.equal(await hero.getAttribute("poster"), "/resized/1200/aito-7/hero.webp");
       assert.equal(await hero.evaluate(video => video.paused && video.currentTime === 0), true);
       assert.equal((await page.request.head(base + "/aito-7/hero.webp")).status(), 200);
       for (const [section, count, name, image] of [

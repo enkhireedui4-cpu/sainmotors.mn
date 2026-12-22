@@ -69,7 +69,7 @@ test("Longwind's film loads after the exterior on both trim views", async () => 
 
       const video = film.locator("video");
       assert.equal(await video.getAttribute("src"), "/video/212-longwind.mp4?v=2");
-      assert.equal(await video.getAttribute("poster"), "/video/212-longwind-poster.webp?v=2");
+      assert.equal(await video.getAttribute("poster"), "/resized/1200/video/212-longwind-poster.webp");
       assert.equal(await video.getAttribute("width"), "1600");
       assert.equal(await video.getAttribute("height"), "720");
       await video.evaluate(player => { player.preload = "metadata"; player.load(); });
@@ -83,7 +83,7 @@ test("Longwind's film loads after the exterior on both trim views", async () => 
           video: [player.videoWidth, player.videoHeight], poster: [poster.naturalWidth, poster.naturalHeight],
         };
       });
-      assert.deepEqual(playback, { controls: true, playsInline: true, video: [1920, 864], poster: [1600, 720] });
+      assert.deepEqual(playback, { controls: true, playsInline: true, video: [1920, 864], poster: [1200, 540] });
       const box = await video.boundingBox();
       const pageWidth = await page.evaluate(() => document.documentElement.clientWidth);
       assert.ok(box && pageWidth - box.width <= 25, "The film uses nearly the full phone width");
