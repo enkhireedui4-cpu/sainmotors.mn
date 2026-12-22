@@ -10,6 +10,8 @@ function isHeading(block: OriginalGuideBlock) {
   );
 }
 
+const both = (value: string) => ({ mn: value, en: value });
+
 function originalLink(href: string) {
   return /^https?:\/\//i.test(href) ? href : undefined;
 }
@@ -54,6 +56,12 @@ export function GuideOriginal({ original, sourceUrl }: { original: OriginalGuide
           {block.caption && <figcaption><OriginalCaption caption={block.caption} href={block.captionHref} /></figcaption>}
         </figure>;
       }
+      if (block.kind === "comparison" && block.items) return <div className="news-guide-original__comparison" key={index}>
+        <GuideComparison locale={original.language} items={block.items.map(item => ({
+          title: both(item.title), href: item.href,
+          facts: item.facts.map(fact => ({ label: both(fact.label), value: both(fact.value) })),
+        }))} />
+      </div>;
       if (block.kind === "comparison") return <div className="news-guide-original__comparison" key={index}>
         <h3>Эх нийтлэл дэх гурван загварын үзүүлэлт</h3>
         <p>Үзүүлэлт нь эх нийтлэлд харьцуулсан хувилбаруудад хамаарна.</p>

@@ -1469,6 +1469,37 @@
         ]
       ]
     },
+    "news-guide-pickup-01": {
+      "width": 2560,
+      "height": 1440,
+      "color": "#b8c8d8",
+      "srcset": [
+        [
+          480,
+          "/media/news-guide-pickup-01-480.webp"
+        ],
+        [
+          768,
+          "/media/news-guide-pickup-01-768.webp"
+        ],
+        [
+          1080,
+          "/media/news-guide-pickup-01-1080.webp"
+        ],
+        [
+          1440,
+          "/media/news-guide-pickup-01-1440.webp"
+        ],
+        [
+          1920,
+          "/media/news-guide-pickup-01-1920.webp"
+        ],
+        [
+          2560,
+          "/media/news-guide-pickup-01-2560.webp"
+        ]
+      ]
+    },
     "home-service-cars": {
       "width": 2048,
       "height": 1366,

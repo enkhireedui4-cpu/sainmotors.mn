@@ -100,6 +100,384 @@
           "text": "Дэлхийн цахилгаан автомашины салбарт шинэ стандарт тогтоож, технологийн дэвшлээрээ дэлхийг тэргүүлж буй BYD брэндийн шилдэг загваруудыг Монголын хэрэглэгчдэд албан ёсны эрхтэйгээр хүргэж буй Сайн Моторс ХХК нь эх орондоо ногоон хөдөлгөөний соёлыг түүчээлж байна. Монголын эрс тэс уур амьсгалд төгс зохицох аюулгүй байдал, өндөр гүйцэтгэл, эдийн засгийн хэмнэлтийг нэг дор цогцлоосон BYD-ийн автомашинуудтай танилцаж, ирээдүйн жолоодлогын шинэ мэдрэмжийг мэдрэхийг хүсвэл Сайн Моторс ХХК-ийн үзэсгэлэнгийн танхимаар зочлоорой."
         }
       ]
+    },
+    "pickup-lineup-guide": {
+      "title": "Гурван төрлийн хөдөлгүүр, нэг албан ёсны стандарт: Сайн Моторс ХХК Монголын пикап зах зээлийг хэрхэн шинэчилж байна вэ?",
+      "language": "mn",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-pickup-01",
+          "caption": "Монголын тал нутаг болон эрс тэс өвөлд зориулсан шийдэл: Сайн Моторс ХХК дэлхийн тэргүүлэх пикап технологийг албан ёсны 4S үйлчилгээтэй хослуулж байна. Танилцуулгын дүрслэл.",
+          "alt": "Тал газар зэрэгцэн зогсож буй саарал BYD SHARK 6, цагаан RIDDARA RD6, улбар шар RELY R8 пикап"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Олон арван жилийн турш Монголын пикап худалдан авагчид бартаат зам туулах хүчтэй ч хотын тав тух муу, түлш зарцуулалт өндөр, -30°C өвлийн өглөө асахад хүндрэлтэй уламжлалт дизель загвараас өөр сонголтгүй шахам байсан. Өнөөдөр Монгол Улс дахь автомашины 11 брэндийн албан ёсны дистрибьютер Сайн Моторс ХХК энэхүү хязгаарлагдмал сонголтыг халж, гурван өөр төрлийн хөдөлгүүрийн технологи бүхий пикап автомашинуудыг албан ёсны эрхтэйгээр нэг дор санал болгож байна."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Алсын зайд цэнэг болон шатахууны санаа зоволтгүй DMO Super Hybrid (BYD Shark 6 Premium AWD), 100% цэвэр цахилгаан (Geely Riddara RD6), эсвэл 1 тоннын даацтай уламжлалт дизель ба бензин хөдөлгүүрт (Chery RELY R8) пикапын аль нь ч хэрэгтэй бай Сайн Моторс ХХК үйлдвэрийн баталгаа, оригинал сэлбэг, Улаанбаатар, Дархан, Эрдэнэт хотуудын сүлжээгээр бүрэн дэмжин нийлүүлж байна."
+        },
+        {
+          "kind": "heading",
+          "text": "1. Нэг албан ёсны дистрибьютер — Гурван тусгай пикап платформ",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "2025 оны 3-р сараас 2026 оны хооронд Сайн Моторс ХХК Монголын хувь хүн, гэр бүл, уул уурхай болон бизнесийн байгууллагуудын ялгаатай хэрэгцээнд нийцүүлэн Хятадын тэргүүлэх гурван пикап брэндийн албан ёсны дистрибьютерийн эрхийг дараалан баталгаажуулсан:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Geely Riddara (2025 оны 3-р сараас албан ёсны дистрибьютер): 2025 оны 3-р сарын 28-нд Зайсан Хилл Эвент Холлд албан ёсоор нээлтээ хийж, Монголын анхны 100% цахилгаан пикап болох Riddara RD6-г зах зээлд нэвтрүүлсэн (Лавлах утас: 7270-8855).",
+            "BYD (2025 оны 10-р сарын 1-нээс албан ёсны дистрибьютер): BYD-ийн Ли Бинг болон Сайн Моторс ХХК-ийн Гүйцэтгэх захирал Б.Амгалантуяа нар Улаанбаатарт гэрээ байгуулж, Баянгол дүүргийн Москвагийн гудамжинд Монголын анхны Хятадын брэндийн 4S шоурумыг байгуулсан.",
+            "Chery RELY (2026 оноос албан ёсны дистрибьютер): Chery группийн пикап чиглэлийн RELY брэндийг Монголд албан ёсоор нэвтрүүлж, Дөлгөөн нуур дахь Computer Mall-ын чанх урд байрлах шоурумаар RELY R8 загварыг борлуулж байна (Лавлах утас: 7222-8855)."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Geely Riddara (2025 оны 3-р сараас албан ёсны дистрибьютер): ",
+                "strong": true
+              },
+              {
+                "text": "2025 оны 3-р сарын 28-нд Зайсан Хилл Эвент Холлд албан ёсоор нээлтээ хийж, Монголын анхны 100% цахилгаан пикап болох Riddara RD6-г зах зээлд нэвтрүүлсэн (Лавлах утас: 7270-8855)."
+              }
+            ],
+            [
+              {
+                "text": "BYD (2025 оны 10-р сарын 1-нээс албан ёсны дистрибьютер): ",
+                "strong": true
+              },
+              {
+                "text": "BYD-ийн Ли Бинг болон Сайн Моторс ХХК-ийн Гүйцэтгэх захирал Б.Амгалантуяа нар Улаанбаатарт гэрээ байгуулж, Баянгол дүүргийн Москвагийн гудамжинд Монголын анхны Хятадын брэндийн 4S шоурумыг байгуулсан."
+              }
+            ],
+            [
+              {
+                "text": "Chery RELY (2026 оноос албан ёсны дистрибьютер): ",
+                "strong": true
+              },
+              {
+                "text": "Chery группийн пикап чиглэлийн RELY брэндийг Монголд албан ёсоор нэвтрүүлж, Дөлгөөн нуур дахь Computer Mall-ын чанх урд байрлах шоурумаар RELY R8 загварыг борлуулж байна (Лавлах утас: 7222-8855)."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Энэхүү гурван загвар бүгд Борлуулалт (Sales), Засвар үйлчилгээ (Service), Сэлбэг хангамж (Spare Parts), Судалгаа ба харилцагчийн эргэх холбоо (Survey) гэсэн 4S стандарт болон Дархан, Эрдэнэт дэх бүсийн төвүүдээр дэмжигддэг тул худалдан авагчид сэлбэг, засварын эрсдэлгүйгээр өөрийн хэрэглээнд яг тохирох хөдөлгүүрийг сонгох боломжтой."
+        },
+        {
+          "kind": "heading",
+          "text": "2. BYD Shark 6 Premium AWD: -30°C өвөлд зориулсан DMO Super Hybrid",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "BYD Shark 6 Premium AWD нь рамтай бүтэц дотор 29.58 кВт.ц Blade батерейг шууд суурилуулсан Cell-to-Chassis (CTC) бүтэц бүхий Dual Mode Off-road (DMO) Super Hybrid платформ дээр бүтээгдсэн тул их биеийн мушгиралтын бат бэхийг 22%-иар нэмэгдүүлсэн. Урд (170 кВт / 310 Н·м) болон хойд (150 кВт / 340 Н·м) хос цахилгаан мотор нь 1.5 литрийн турбо бензин генератортой (135 кВт) хослон нийт 321 кВт (~431 м.х) чадал, 650 Н·м эргүүлэх хүч гаргаж, 0–100 км/ц хурдыг 5.7 секундэд авдаг. Дан цахилгаанаар 85 км (WLTP) / 100 км (NEDC), хосолсон горимоор 670 км (WLTP) / 800 км (NEDC) туулах чадвартай."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Монголын -25°C-аас -30°C өвлийн нөхцөлд дизель түлш царцах болон халаагч свечаны саатлыг арилгахын тулд Shark 6 нь цахилгаан дулааны насос (heat pump), өндөр хүчдэлийн PTC шингэн халаагуур болон Series HEV горимд бензин хөдөлгүүрийн хаягдал дулааныг батерей болон салонд зэрэг дамжуулах системээр тоноглогдсон. Ухаалаг BMS систем нь хүйтэнд AC (7 кВт) эсвэл DC (55 кВт) цэнэглэлтийн өмнө батерейг автоматаар халааж, -30°C-аас доош цэнэглэлтийг, -35°C-аас доош гадагш цахилгаан гаргалтыг хязгаарлаж батерейны насыг хамгаалдаг."
+        },
+        {
+          "kind": "heading",
+          "text": "6.6 кВт явуулын цахилгаан станц ба Давхар 5 одтой аюулгүй байдал",
+          "level": 4
+        },
+        {
+          "kind": "paragraph",
+          "text": "Shark 6 нь тэвшин дээрх 3 шүүлтүүртэй 230V/220V розетка болон салон доторх 2.2 кВт гаралт бүхий нийт 6.6 кВт V2L системтэй тул хээрийн багаж хэрэгсэл, аяллын тоног төхөөрөмжийг шууд тэжээнэ. Мөн 15.6 инчийн эргэдэг дэлгэц, 12 чанга яригчтай Dynaudio аудио, BYD App-аар алсаас салон халаах функц, ANCAP (2025) болон Euro NCAP (2026)-ын 5 одтой үнэлгээ, 6 жил / 150,000 км автомашины баталгаа, 8 жил / 160,000 км батерейны баталгаатай."
+        },
+        {
+          "kind": "heading",
+          "text": "3. Geely Riddara RD6: Монголын анхны 100% цахилгаан пикап",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Geely-ийн M.A.P (SEA) цахилгаан платформ дээр бүтээгдсэн Riddara RD6 нь уламжлалт пикапын хатуу хойд тэнхлэгийг халж, урд МакФерсон, хойд олон холбоост (multi-link) бие даасан амортизатортой тул хүндийн төв нь 20% нам, мушгиралтын бат бэх нь 30,300 Н·м/град хүрч SUV ангиллын тав тухыг мэдрүүлдэг. Сайн Моторс ХХК RD6 загварыг 2WD, 4WD болон Econ хувилбаруудаар санал болгож байгаа бөгөөд Монгол дахь брошюрт RD6 Air 2WD 124,999,900₮, RD6 Ultra 2WD 159,999,900₮ үнэтэйгээр танилцуулагдсан."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Тэргүүлэх 4WD хувилбар нь хос цахилгаан мотороор 315 кВт (428 м.х) чадал, 595 Н·м эргүүлэх хүч гаргаж, 0–100 км/ц хурдыг ердөө 4.5 секундэд авч 190 км/ц дээд хурдтай давхина. Хувилбараас хамааран 63 кВт.ц болон 73 кВт.ц LFP эсвэл 86 кВт.ц батерейтай ба 455 км хүртэлх NEDC (73/76 кВт.ц 4WD дээр 360 км WLTP) туулах зай, 100–110 кВт DC хурдан цэнэглэлтээр 30–80%-ийг ~32 минутад цэнэглэх чадвартай."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Онцгой даац ба ачааны багтаамж: 1,030 кг хүртэлх даац (хувилбараас хамаарч 865–1,235 кг), 4WD дээр 3,000 кг чирэх хүчин чадал (RWD дээр 2,500 кг), 815 мм ус гатлах гүн, 1,200 л хойд тэвш, 70 л урд багаж (frunk) болон хойд суудлын доорх 48 л нууцлагдмал хадгалах хайрцагтай.",
+            "6 кВт V2L ба Ухаалаг салон: Гадагш 6 кВт цахилгаан гаргах систем, 12.3 эсвэл 14.6 инчийн дэлгэц, Apple CarPlay, 360° камер болон экспортын 4WD хувилбар дээрх ANCAP 5 одтой аюулгүй байдлын системтэй."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Онцгой даац ба ачааны багтаамж: ",
+                "strong": true
+              },
+              {
+                "text": "1,030 кг хүртэлх даац (хувилбараас хамаарч 865–1,235 кг), 4WD дээр 3,000 кг чирэх хүчин чадал (RWD дээр 2,500 кг), 815 мм ус гатлах гүн, 1,200 л хойд тэвш, 70 л урд багаж (frunk) болон хойд суудлын доорх 48 л нууцлагдмал хадгалах хайрцагтай."
+              }
+            ],
+            [
+              {
+                "text": "6 кВт V2L ба Ухаалаг салон: ",
+                "strong": true
+              },
+              {
+                "text": "Гадагш 6 кВт цахилгаан гаргах систем, 12.3 эсвэл 14.6 инчийн дэлгэц, Apple CarPlay, 360° камер болон экспортын 4WD хувилбар дээрх ANCAP 5 одтой аюулгүй байдлын системтэй."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "4. Chery RELY R8: Хүнд ажилд зориулсан 1 тоннын рамтай пикап",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Барилга, уул уурхайн хангамж, аж ахуйн тээвэр болон боломжийн анхны үнийг эрхэмлэдэг байгууллага, жолооч нарт Сайн Моторс ХХК Chery RELY R8 загварыг санал болгож байна. Нийт хийцийн 80%-иас дээш нь өндөр бат бэх ган болох рамтай (мушгиралтын бат бэх ≥3,600 Н·м/град), урд хоёр гартай бие даасан тэнхлэг, хойд чулак (хамаарах) тэнхлэг бүхий RELY R8 нь 1,000 кг цэвэр даац, 3,000 кг чирэх хүчин чадал, тэвшин дээрх 30 гаруй бэхэлгээний цэгтэй жинхэнэ ажлын пикап юм."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Сайн Моторс ХХК Монголын зах зээлд 80 литрийн түлшний савтай дараах 4 үндсэн хувилбарыг албан ёсны үнээр борлуулж байна:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "2.4 л Бензин (4K22D4M, 5 шатлалт механик): 110–118 кВт (150–160 м.х) чадал, 230 Н·м мушгих хүчтэй — 2WD 5MT нь 69.9 сая ₮, 4WD 5MT нь 74.9 сая ₮.",
+            "2.3 л Турбо Дизель (M9T, 8 шатлалт автомат / 6MT): 120 кВт (161–163 м.х) чадал, 1,500–2,500 эрг/мин-д 420 Н·м мушгих хүчтэй — 2WD 8AT нь 84.9 сая ₮, 4WD 8AT нь 89.9 сая ₮."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "2.4 л Бензин (4K22D4M, 5 шатлалт механик): ",
+                "strong": true
+              },
+              {
+                "text": "110–118 кВт (150–160 м.х) чадал, 230 Н·м мушгих хүчтэй — 2WD 5MT нь 69.9 сая ₮, 4WD 5MT нь 74.9 сая ₮."
+              }
+            ],
+            [
+              {
+                "text": "2.3 л Турбо Дизель (M9T, 8 шатлалт автомат / 6MT): ",
+                "strong": true
+              },
+              {
+                "text": "120 кВт (161–163 м.х) чадал, 1,500–2,500 эрг/мин-д 420 Н·м мушгих хүчтэй — 2WD 8AT нь 84.9 сая ₮, 4WD 8AT нь 89.9 сая ₮."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Хэт хүйтэн нөхцөлд дизель хөдөлгүүрийг саадгүй асаахын тулд цилиндрийн температурыг агшин зуур 800°C хүргэдэг өндөр чадлын халаагч свеча суурилуулсан. Бартаат замын хувьд ≥200–210 мм газрын тэнхлэг, 32° орох ба 23° гарах өнцөг, 800 мм ус гатлах туршилт, хойд тэнхлэгийн электрон дифференциал түгжигч (EDS)-тэй. Салон дотор 12.3 инчийн дэлгэц (Limited хувилбар дээр Snapdragon 8155 чиптэй 15.6 инч), CarPlay/Android Auto, түлхүүрээр алсаас асаах, 360° камер болон Auto Hold-той цахилгаан гар тоормос багтсан."
+        },
+        {
+          "kind": "heading",
+          "text": "5. Гурван загварын харьцуулалт: Танд аль нь тохирох вэ?",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Сайн Моторс ХХК-ийн албан ёсны гурван пикап нь бие биенээ давхардуулах бус, харин гурван өөр хэрэглээний шаардлагыг яг таг нөхдөг. Доорх хүснэгтэд техникийн үндсэн үзүүлэлтүүдийг харьцуулан харуулав."
+        },
+        {
+          "kind": "comparison",
+          "items": [
+            {
+              "title": "BYD Shark 6 Premium AWD",
+              "href": "brands/byd/shark-6",
+              "facts": [
+                {
+                  "label": "Хөдөлгүүрийн төрөл",
+                  "value": "DMO Super Hybrid (PHEV, AWD)"
+                },
+                {
+                  "label": "Хөдөлгүүр / Мотор",
+                  "value": "1.5 л Турбо + Хос мотор"
+                },
+                {
+                  "label": "Нийт чадал / Мушгих хүч",
+                  "value": "321 кВт (~431 м.х) / 650 Н·м"
+                },
+                {
+                  "label": "0–100 км/ц хурдатгал",
+                  "value": "5.7 секунд"
+                },
+                {
+                  "label": "Батерей / Түлшний сав",
+                  "value": "29.58 кВт.ц Blade LFP + 60 л сав"
+                },
+                {
+                  "label": "Туулах зай / Зарцуулалт",
+                  "value": "85 км EV / 670 км WLTP\n(2.0 л/100 км цэнэгтэй үед)"
+                },
+                {
+                  "label": "Даац / Чирэх чадал",
+                  "value": "~790 кг / 2,500 кг"
+                },
+                {
+                  "label": "Газрын зай / Ус гатлах",
+                  "value": "230 мм / 700 мм"
+                },
+                {
+                  "label": "Гадагш цахилгаан (V2L)",
+                  "value": "6.6 кВт (тэвшинд 3 + салонд 1)"
+                },
+                {
+                  "label": "Монгол үнэ / Баталгаа",
+                  "value": "6 жил / 150,000 км машин;\n8 жил / 160,000 км батерей"
+                }
+              ]
+            },
+            {
+              "title": "Geely Riddara RD6 (4WD / 2WD)",
+              "href": "brands/riddara/rd6-4wd",
+              "facts": [
+                {
+                  "label": "Хөдөлгүүрийн төрөл",
+                  "value": "100% Цахилгаан (4WD / RWD)"
+                },
+                {
+                  "label": "Хөдөлгүүр / Мотор",
+                  "value": "Хос PMSM (4WD) / Хойд мотор (2WD)"
+                },
+                {
+                  "label": "Нийт чадал / Мушгих хүч",
+                  "value": "4WD: 315 кВт / 595 Н·м\n2WD: 180–200 кВт / 309–384 Н·м"
+                },
+                {
+                  "label": "0–100 км/ц хурдатгал",
+                  "value": "4.5 секунд (4WD)"
+                },
+                {
+                  "label": "Батерей / Түлшний сав",
+                  "value": "63 / 73 кВт.ц LFP эсвэл 86 кВт.ц"
+                },
+                {
+                  "label": "Туулах зай / Зарцуулалт",
+                  "value": "455 км хүртэл NEDC (360 км WLTP)"
+                },
+                {
+                  "label": "Даац / Чирэх чадал",
+                  "value": "1,030 кг хүртэл / 3,000 кг (4WD)"
+                },
+                {
+                  "label": "Газрын зай / Ус гатлах",
+                  "value": "225–230 мм / 815 мм"
+                },
+                {
+                  "label": "Гадагш цахилгаан (V2L)",
+                  "value": "6.0 кВт V2L"
+                },
+                {
+                  "label": "Монгол үнэ / Баталгаа",
+                  "value": "RD6 Air 2WD: 124.99 сая ₮\nRD6 Ultra 2WD: 159.99 сая ₮"
+                }
+              ]
+            },
+            {
+              "title": "Chery RELY R8 (2.3T Дизель / 2.4L Бензин)",
+              "href": "brands/rely",
+              "facts": [
+                {
+                  "label": "Хөдөлгүүрийн төрөл",
+                  "value": "Турбо Дизель эсвэл Бензин (4WD / 2WD)"
+                },
+                {
+                  "label": "Хөдөлгүүр / Мотор",
+                  "value": "2.3 л M9T Дизель эсвэл 2.4 л Бензин"
+                },
+                {
+                  "label": "Нийт чадал / Мушгих хүч",
+                  "value": "Дизель: 120 кВт / 420 Н·м\nБензин: 110–118 кВт / 230 Н·м"
+                },
+                {
+                  "label": "0–100 км/ц хурдатгал",
+                  "value": "Ажлын горимд тохируулсан 8AT / 5MT"
+                },
+                {
+                  "label": "Батерей / Түлшний сав",
+                  "value": "80 л Түлшний сав"
+                },
+                {
+                  "label": "Туулах зай / Зарцуулалт",
+                  "value": "80 л саваар алсын зайн тасралтгүй аялал"
+                },
+                {
+                  "label": "Даац / Чирэх чадал",
+                  "value": "1,000 кг / 3,000 кг"
+                },
+                {
+                  "label": "Газрын зай / Ус гатлах",
+                  "value": "≥200–210 мм / 800 мм"
+                },
+                {
+                  "label": "Гадагш цахилгаан (V2L)",
+                  "value": "12V + Нэмэлт цахилгаан унтраалга"
+                },
+                {
+                  "label": "Монгол үнэ / Баталгаа",
+                  "value": "69.9 – 89.9 сая ₮ (4 хувилбар)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "Сайн Моторсын аль пикапыг сонгох вэ?",
+          "level": 4
+        },
+        {
+          "kind": "list",
+          "items": [
+            "BYD Shark 6 Premium AWD: Улаанбаатарт чимээгүй цахилгаанаар зорчиж, орон нутагт 670+ км цэнэг дуусах айдасгүй явах, -30°C өвлийн халаалт болон 6.6 кВт явуулын цахилгаан хүсэж буй жолооч, гэр бүлд.",
+            "Geely Riddara RD6: Хот дотор болон цэнэглэх боломжтой бүсэд тэг утаатай, 4.5 секундийн хурдатгалтай, 70 л урд багаж болон 3,000 кг цахилгаан чирэх хүчин чадлыг ашиглах хэрэглэгчдэд.",
+            "Chery RELY R8: 69.9–89.9 сая төгрөгийн хамгийн боломжийн үнээр 1,000 кг даацтай, 30+ бэхэлгээтэй бат бөх тэвш, 2.3 л дизель эсвэл 2.4 л бензин ажлын хүлэг авах байгууллага, хувь хүнд."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "BYD Shark 6 Premium AWD:",
+                "strong": true
+              },
+              {
+                "text": " Улаанбаатарт чимээгүй цахилгаанаар зорчиж, орон нутагт 670+ км цэнэг дуусах айдасгүй явах, -30°C өвлийн халаалт болон 6.6 кВт явуулын цахилгаан хүсэж буй жолооч, гэр бүлд."
+              }
+            ],
+            [
+              {
+                "text": "Geely Riddara RD6:",
+                "strong": true
+              },
+              {
+                "text": " Хот дотор болон цэнэглэх боломжтой бүсэд тэг утаатай, 4.5 секундийн хурдатгалтай, 70 л урд багаж болон 3,000 кг цахилгаан чирэх хүчин чадлыг ашиглах хэрэглэгчдэд."
+              }
+            ],
+            [
+              {
+                "text": "Chery RELY R8:",
+                "strong": true
+              },
+              {
+                "text": " 69.9–89.9 сая төгрөгийн хамгийн боломжийн үнээр 1,000 кг даацтай, 30+ бэхэлгээтэй бат бөх тэвш, 2.3 л дизель эсвэл 2.4 л бензин ажлын хүлэг авах байгууллага, хувь хүнд."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Гурван загварыг бодитоор үзэж сонирхох, туршилтын жолоодлого захиалах болон лизинг, үйлдвэрийн баталгааны зөвлөгөө авахыг хүсвэл Баянгол дүүргийн Москвагийн гудамж дахь BYD 4S шоурум, Дөлгөөн нуур дахь Computer Mall-ын чанх урд байрлах шоурум болон Дархан, Эрдэнэт хотуудын салбар төвүүдэд хандана уу."
+        }
+      ]
     }
   },
   "en": {
@@ -1490,6 +1868,384 @@
         {
           "kind": "paragraph",
           "text": "As the official authorized distributor bringing BYD’s industry-leading models and advanced technologies to Mongolian consumers, Sain Motors LLC is spearheading the transition toward green mobility across the nation. Engineered to excel in Mongolia’s extreme climate while delivering uncompromising safety, high performance, and economic efficiency, BYD vehicles represent the future of driving. International partners and customers are warmly invited to visit the Sain Motors LLC showroom to experience the next generation of automotive innovation firsthand."
+        }
+      ]
+    },
+    "pickup-lineup-guide": {
+      "title": "Three Powertrains, One Official Standard: How Sain Motors LLC Is Redefining the Pickup Market in Mongolia",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-pickup-01",
+          "caption": "Built for Mongolia’s steppe tracks and sub-zero winters: Sain Motors LLC pairs global pickup engineering with official local 4S service. Illustrative image.",
+          "alt": "A grey BYD SHARK 6, a white RIDDARA RD6 and an orange RELY R8 pickup parked side by side on open steppe"
+        },
+        {
+          "kind": "paragraph",
+          "text": "For decades, pickup buyers in Mongolia faced a single compromise: a heavy-displacement diesel workhorse built for rough tracks at the cost of urban refinement, fuel economy, and -30°C cold-start headaches. Today, official automotive distributor Sain Motors LLC—which represents 11 international automotive brands across Mongolia—has eliminated that one-size-fits-all compromise by assembling a three-tier pickup portfolio under official factory distribution."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Whether a driver needs a long-range plug-in hybrid with onboard camp power (BYD Shark 6 Premium AWD), a zero-emission 100% electric pickup with supercar acceleration (Geely Riddara RD6), or a traditional one-ton ladder-frame diesel and petrol workhorse (Chery RELY R8), Sain Motors LLC delivers all three with official warranties, genuine parts, and regional support across Ulaanbaatar, Darkhan, and Erdenet."
+        },
+        {
+          "kind": "heading",
+          "text": "1. One Official Distributor, Three Specialized Pickup Platforms",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Between March 2025 and 2026, Sain Motors LLC systematically secured official distribution rights for three of China’s leading pickup platforms, each engineered for a distinct segment of Mongolian personal, family, and commercial driving:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Geely Riddara (Official Distributor since March 2025): Launched at Zaisan Hill Event Hall on 28 March 2025, bringing Mongolia’s first 100% electric pickup truck—the Riddara RD6—backed by dedicated Riddara consultation and service (7270-8855).",
+            "BYD (Official Distributor since 1 October 2025): Established through an official agreement signed in Ulaanbaatar by Li Bing (BYD) and B. Amgalantuya (Sain Motors LLC), anchored by Mongolia’s first 4S showroom dedicated to a Chinese automotive brand on Moscow Street in Bayangol district.",
+            "Chery RELY (Official Distributor since 2026): Added Chery Group’s dedicated pickup brand, introducing the RELY R8 in both petrol and turbo-diesel configurations through the Dulguun Nuur showroom opposite Computer Mall (7222-8855)."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Geely Riddara (Official Distributor since March 2025): ",
+                "strong": true
+              },
+              {
+                "text": "Launched at Zaisan Hill Event Hall on 28 March 2025, bringing Mongolia’s first 100% electric pickup truck—the Riddara RD6—backed by dedicated Riddara consultation and service (7270-8855)."
+              }
+            ],
+            [
+              {
+                "text": "BYD (Official Distributor since 1 October 2025): ",
+                "strong": true
+              },
+              {
+                "text": "Established through an official agreement signed in Ulaanbaatar by Li Bing (BYD) and B. Amgalantuya (Sain Motors LLC), anchored by Mongolia’s first 4S showroom dedicated to a Chinese automotive brand on Moscow Street in Bayangol district."
+              }
+            ],
+            [
+              {
+                "text": "Chery RELY (Official Distributor since 2026): ",
+                "strong": true
+              },
+              {
+                "text": "Added Chery Group’s dedicated pickup brand, introducing the RELY R8 in both petrol and turbo-diesel configurations through the Dulguun Nuur showroom opposite Computer Mall (7222-8855)."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Crucially, Sain Motors LLC backs every vehicle with its integrated 4S standard—Sales, Service, Spare Parts, and Survey—alongside regional consultation and parts ordering in Darkhan and Erdenet. Having all three powertrains under one authorized distributor allows Mongolian buyers to choose objectively based on duty cycle rather than parts availability."
+        },
+        {
+          "kind": "heading",
+          "text": "2. BYD Shark 6 Premium AWD: DMO Super Hybrid Built for -30°C Winters",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The BYD Shark 6 Premium AWD reimagines the pickup around BYD’s Dual Mode Off-road (DMO) Super Hybrid architecture and Cell-to-Chassis (CTC) integration, which embeds a 29.58 kWh Blade Battery directly into the body-on-frame chassis to boost structural rigidity by 22%. Dual electric motors (170 kW front / 150 kW rear) pair with a 1.5-liter turbocharged petrol generator (135 kW) for a combined 321 kW (~431 hp) and 650 N·m of torque—accelerating from 0 to 100 km/h in 5.7 seconds while offering 85 km of pure electric WLTP range (100 km NEDC) and 670 km of combined WLTP range (800 km NEDC)."
+        },
+        {
+          "kind": "paragraph",
+          "text": "In Mongolia’s sub-zero winters, the Shark 6 replaces diesel glow-plug delays and wax-gelling risks at -25°C with an electric heat pump, high-voltage PTC liquid heaters, and waste-heat harvesting from the petrol engine in Series HEV mode. The Battery Management System automatically pre-heats cells before AC (7 kW) or DC (55 kW) charging and enforces thermal cutoffs below -30°C (charging) and -35°C (discharging) to protect long-term battery health."
+        },
+        {
+          "kind": "heading",
+          "text": "Mobile Power & Dual Five-Star Safety",
+          "level": 4
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Shark 6 acts as a 6.6 kW Vehicle-to-Load (V2L) mobile power station via three weatherproof 230V/220V bed outlets and a 2.2 kW cabin outlet. Inside, a 15.6-inch rotating touchscreen, 12-speaker Dynaudio audio, and remote BYD App cabin pre-heating pair with 5-star ANCAP (2025) and 5-star Euro NCAP (2026) ratings—backed by a 6-year/150,000 km vehicle warranty and 8-year/160,000 km battery warranty."
+        },
+        {
+          "kind": "heading",
+          "text": "3. Geely Riddara RD6: Mongolia’s First 100% Electric Pickup",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Built on Geely’s M.A.P (Multiplex Attached Platform / SEA) electric architecture, the Riddara RD6 drops the traditional ladder frame’s harshness in favor of an SUV-like independent MacPherson front and multi-link rear suspension, achieving a 20% lower center of gravity and 30,300 N·m/deg torsional stiffness. Sain Motors LLC offers the RD6 in 2WD, 4WD, and Econ trims—with Mongolian brochure pricing starting at 124,999,900 MNT for the RD6 Air 2WD and 159,999,900 MNT for the RD6 Ultra 2WD."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Performance in flagship 4WD guise rivals sports sedans: dual permanent magnet synchronous motors produce 315 kW (428 hp) and 595 N·m of torque, launching the RD6 from 0 to 100 km/h in 4.5 seconds up to a 190 km/h top speed. Depending on variant, the RD6 pairs 63 kWh or 73 kWh LFP batteries—or an 86 kWh ternary lithium pack—delivering up to 455 km NEDC range (360 km WLTP on the 73/76 kWh 4WD) with 100–110 kW DC fast charging (30–80% in approximately 32 minutes)."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Class-Leading Utility & Storage: Up to 1,030 kg payload (865–1,235 kg across global trims), 3,000 kg braked towing capacity on 4WD models (2,500 kg on RWD), 815 mm water wading depth, a 1,200 L cargo bed, a 70 L weatherproof front trunk (frunk), and 48 L of hidden rear-bench storage.",
+            "6 kW V2L & Smart Cabin: External 6 kW power discharge runs jobsite tools or camp appliances directly from the traction battery, complemented by a 12.3-inch or 14.6-inch touchscreen, Apple CarPlay, 360° surround-view cameras, and 5-star ANCAP safety on export 4WD trims."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Class-Leading Utility & Storage: ",
+                "strong": true
+              },
+              {
+                "text": "Up to 1,030 kg payload (865–1,235 kg across global trims), 3,000 kg braked towing capacity on 4WD models (2,500 kg on RWD), 815 mm water wading depth, a 1,200 L cargo bed, a 70 L weatherproof front trunk (frunk), and 48 L of hidden rear-bench storage."
+              }
+            ],
+            [
+              {
+                "text": "6 kW V2L & Smart Cabin: ",
+                "strong": true
+              },
+              {
+                "text": "External 6 kW power discharge runs jobsite tools or camp appliances directly from the traction battery, complemented by a 12.3-inch or 14.6-inch touchscreen, Apple CarPlay, 360° surround-view cameras, and 5-star ANCAP safety on export 4WD trims."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "4. Chery RELY R8: The Heavy-Duty One-Ton Ladder-Frame Workhorse",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "For commercial fleets, construction teams, mining support, and rural operators who prefer proven internal combustion simplicity and aggressive acquisition pricing, Sain Motors LLC distributes the Chery RELY R8. Built on a rugged ladder-frame chassis with over 80% high-strength steel (torsional rigidity ≥3,600 N·m/deg), double-wishbone front suspension, and a heavy-duty rigid rear axle, the RELY R8 is engineered as a true one-ton (1,000 kg payload) pickup with up to 3,000 kg towing capacity and more than 30 cargo bed tie-down points."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sain Motors LLC offers four core configurations in Mongolia, spanning both petrol and turbo-diesel powertrains with an 80-liter fuel tank:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "2.4L Petrol (4K22D4M, 5-Speed Manual): Produces 110–118 kW (150–160 hp) and 230 N·m at 4,000 rpm—priced at 69.9 million MNT (2WD 5MT) and 74.9 million MNT (4WD 5MT).",
+            "2.3L Turbo-Diesel (M9T, 8-Speed Automatic / 6MT): Delivers 120 kW (161–163 hp) and 420 N·m of torque from 1,500–2,500 rpm—priced at 84.9 million MNT (2WD 8AT) and 89.9 million MNT (4WD 8AT)."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "2.4L Petrol (4K22D4M, 5-Speed Manual): ",
+                "strong": true
+              },
+              {
+                "text": "Produces 110–118 kW (150–160 hp) and 230 N·m at 4,000 rpm—priced at 69.9 million MNT (2WD 5MT) and 74.9 million MNT (4WD 5MT)."
+              }
+            ],
+            [
+              {
+                "text": "2.3L Turbo-Diesel (M9T, 8-Speed Automatic / 6MT): ",
+                "strong": true
+              },
+              {
+                "text": "Delivers 120 kW (161–163 hp) and 420 N·m of torque from 1,500–2,500 rpm—priced at 84.9 million MNT (2WD 8AT) and 89.9 million MNT (4WD 8AT)."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "To handle extreme winter cold, the RELY R8 diesel integrates high-power preheating plugs that bring cylinder temperatures to 800°C instantly for reliable compression ignition. Off-road geometry includes ≥200–210 mm ground clearance, 32° approach and 23° departure angles, 800 mm wading verification, and an electronically controlled rear differential lock (EDS). Inside, it elevates work-truck comfort with a 12.3-inch touchscreen (up to 15.6-inch Snapdragon 8155 on Limited trim), Apple CarPlay/Android Auto, remote engine start, 360° camera, and Electronic Parking Brake with Auto Hold."
+        },
+        {
+          "kind": "heading",
+          "text": "5. Side-by-Side Comparison: Matching the Pickup to Your Mission",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Comparing all three Sain Motors LLC pickups side by side highlights how each model occupies a distinct role rather than overlapping. The BYD Shark 6 leads in combined versatility and winter hybrid resilience; the Riddara RD6 dominates pure electric acceleration, payload, and zero-fuel urban economics; and the Chery RELY R8 delivers unbeatable entry price and traditional one-ton diesel/petrol durability."
+        },
+        {
+          "kind": "comparison",
+          "items": [
+            {
+              "title": "BYD Shark 6 Premium AWD",
+              "href": "brands/byd/shark-6",
+              "facts": [
+                {
+                  "label": "Powertrain Type",
+                  "value": "DMO Super Hybrid (PHEV, AWD)"
+                },
+                {
+                  "label": "Engine / Motors",
+                  "value": "1.5L Turbo + Dual Motors"
+                },
+                {
+                  "label": "Peak Power / Torque",
+                  "value": "321 kW (~431 hp) / 650 N·m"
+                },
+                {
+                  "label": "0–100 km/h",
+                  "value": "5.7 seconds"
+                },
+                {
+                  "label": "Battery / Fuel Tank",
+                  "value": "29.58 kWh Blade LFP + 60 L tank"
+                },
+                {
+                  "label": "Range / Consumption",
+                  "value": "85 km EV / 670 km WLTP\n(2.0 L/100 km charged)"
+                },
+                {
+                  "label": "Payload / Braked Tow",
+                  "value": "~790 kg / 2,500 kg"
+                },
+                {
+                  "label": "Ground Clear / Wade",
+                  "value": "230 mm / 700 mm"
+                },
+                {
+                  "label": "External Power (V2L)",
+                  "value": "6.6 kW (3 bed + 1 cabin outlet)"
+                },
+                {
+                  "label": "Mongolia Price / Warranty",
+                  "value": "6-yr / 150k km vehicle;\n8-yr / 160k km battery"
+                }
+              ]
+            },
+            {
+              "title": "Geely Riddara RD6 (4WD / 2WD)",
+              "href": "brands/riddara/rd6-4wd",
+              "facts": [
+                {
+                  "label": "Powertrain Type",
+                  "value": "100% Battery Electric (4WD / RWD)"
+                },
+                {
+                  "label": "Engine / Motors",
+                  "value": "Dual PMSM (4WD) / Single Rear (2WD)"
+                },
+                {
+                  "label": "Peak Power / Torque",
+                  "value": "4WD: 315 kW / 595 N·m\n2WD: 180–200 kW / 309–384 N·m"
+                },
+                {
+                  "label": "0–100 km/h",
+                  "value": "4.5 seconds (4WD)"
+                },
+                {
+                  "label": "Battery / Fuel Tank",
+                  "value": "63 / 73 kWh LFP or 86 kWh Ternary"
+                },
+                {
+                  "label": "Range / Consumption",
+                  "value": "Up to 455 km NEDC (360 km WLTP)"
+                },
+                {
+                  "label": "Payload / Braked Tow",
+                  "value": "Up to 1,030 kg / 3,000 kg (4WD)"
+                },
+                {
+                  "label": "Ground Clear / Wade",
+                  "value": "225–230 mm / 815 mm"
+                },
+                {
+                  "label": "External Power (V2L)",
+                  "value": "6.0 kW V2L"
+                },
+                {
+                  "label": "Mongolia Price / Warranty",
+                  "value": "RD6 Air 2WD: 124.99M MNT\nRD6 Ultra 2WD: 159.99M MNT"
+                }
+              ]
+            },
+            {
+              "title": "Chery RELY R8 (2.3T Diesel / 2.4L Petrol)",
+              "href": "brands/rely",
+              "facts": [
+                {
+                  "label": "Powertrain Type",
+                  "value": "ICE Turbo-Diesel or Petrol (4WD / 2WD)"
+                },
+                {
+                  "label": "Engine / Motors",
+                  "value": "2.3L M9T Diesel or 2.4L Petrol"
+                },
+                {
+                  "label": "Peak Power / Torque",
+                  "value": "Diesel: 120 kW / 420 N·m\nPetrol: 110–118 kW / 230 N·m"
+                },
+                {
+                  "label": "0–100 km/h",
+                  "value": "Work-tuned 8AT / 5MT"
+                },
+                {
+                  "label": "Battery / Fuel Tank",
+                  "value": "80 L Fuel Tank"
+                },
+                {
+                  "label": "Range / Consumption",
+                  "value": "Long-range 80 L diesel/petrol autonomy"
+                },
+                {
+                  "label": "Payload / Braked Tow",
+                  "value": "1,000 kg / 3,000 kg"
+                },
+                {
+                  "label": "Ground Clear / Wade",
+                  "value": "≥200–210 mm / 800 mm"
+                },
+                {
+                  "label": "External Power (V2L)",
+                  "value": "12V + Auxiliary Switches (ICE)"
+                },
+                {
+                  "label": "Mongolia Price / Warranty",
+                  "value": "69.9M – 89.9M MNT (4 trims)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "Which Sain Motors Pickup Fits You Best?",
+          "level": 4
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Choose the BYD Shark 6 Premium AWD if you want one vehicle for silent Ulaanbaatar electric commuting, 670 km cross-country travel without charging anxiety, -30°C thermal management, and 6.6 kW camp/worksite power.",
+            "Choose the Geely Riddara RD6 if you operate primarily within urban or regional charging corridors and want zero tailpipe emissions, 4.5-second 4WD acceleration, a 70 L frunk, and 3,000 kg electric towing.",
+            "Choose the Chery RELY R8 if your priority is a budget-friendly 69.9M–89.9M MNT entry price, a 1,000 kg heavy-duty steel bed with 30+ tie-downs, and conventional 2.3L diesel or 2.4L petrol fleet simplicity."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "",
+                "strong": true
+              },
+              {
+                "text": "Choose the BYD Shark 6 Premium AWD if you want one vehicle for silent Ulaanbaatar electric commuting, 670 km cross-country travel without charging anxiety, -30°C thermal management, and 6.6 kW camp/worksite power."
+              }
+            ],
+            [
+              {
+                "text": "",
+                "strong": true
+              },
+              {
+                "text": "Choose the Geely Riddara RD6 if you operate primarily within urban or regional charging corridors and want zero tailpipe emissions, 4.5-second 4WD acceleration, a 70 L frunk, and 3,000 kg electric towing."
+              }
+            ],
+            [
+              {
+                "text": "",
+                "strong": true
+              },
+              {
+                "text": "Choose the Chery RELY R8 if your priority is a budget-friendly 69.9M–89.9M MNT entry price, a 1,000 kg heavy-duty steel bed with 30+ tie-downs, and conventional 2.3L diesel or 2.4L petrol fleet simplicity."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "To explore all three models in person, schedule a test drive, or consult on fleet financing and official warranty coverage, visit Sain Motors LLC’s BYD 4S showroom on Moscow Street (Bayangol district), the Dulguun Nuur showroom opposite Computer Mall, or regional service hubs in Darkhan and Erdenet."
         }
       ]
     }

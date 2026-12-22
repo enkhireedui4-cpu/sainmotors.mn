@@ -228,7 +228,7 @@ export type OriginalGuideBlock =
   | { kind: "list"; items: string[]; ordered: boolean; itemRuns?: (OriginalTextRun[] | null)[] }
   | { kind: "photo"; key: PhotoKey; caption: string; alt: string; captionHref?: string }
   | { kind: "link"; href: string; text: string }
-  | { kind: "comparison" };
+  | { kind: "comparison"; items?: { title: string; href?: string; facts: { label: string; value: string }[] }[] };
 
 export interface OriginalGuide {
   title: string;

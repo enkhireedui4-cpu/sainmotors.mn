@@ -36,6 +36,23 @@ const range = text("Туулах зай", "Range");
 
 const guides: NewsArticle[] = [
   {
+    id: "pickup-lineup-guide",
+    category: "guide",
+    status: "sourced",
+    source: "Б. Батсүрэн, sain-motors-pickup-lineup-mn.docx and sain-motors-pickup-lineup-en.docx, supplied 2026-12-16",
+    sourceAuthor,
+    title: text("Сайн Моторсын пикапууд", "Sain Motors pickups"),
+    summary: text(
+      "Сайн Моторс ХХК-ийн албан ёсны пикап багц: BYD Shark 6 DMO Super Hybrid, 100% цахилгаан Geely Riddara RD6 болон хүнд даацын Chery RELY R8",
+      "Inside Sain Motors LLC’s official lineup: the BYD Shark 6 DMO Super Hybrid, the 100% electric Geely Riddara RD6, and the heavy-duty Chery RELY R8",
+    ),
+    date: { value: "2026-12-22", precision: "day" },
+    cover: photo("news-guide-pickup-01", "supplied by B. Batsuren, 2026-12-16", text("Тал газар зэрэгцэн зогсож буй саарал BYD SHARK 6, цагаан RIDDARA RD6, улбар шар RELY R8 пикап", "A grey BYD SHARK 6, a white RIDDARA RD6 and an orange RELY R8 pickup parked side by side on open steppe")),
+    sections: [
+      { links: [link("locations", "Шоурумын хаяг, цагийн хуваарь", "Showroom addresses and hours")] },
+    ],
+  },
+  {
     id: "byd-global-brand-story",
     category: "guide",
     status: "sourced",

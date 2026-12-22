@@ -18,13 +18,13 @@ test('news categories filter real stories and the footer works across languages 
         assert.equal(new Set(tops).size, 1, `${locale}/${width}: categories stay on one row`);
         assert.equal(await row.locator('[aria-pressed="true"]').evaluate(button => getComputedStyle(button).backgroundColor), 'rgb(255, 255, 255)');
       }
-      assert.equal(await page.locator('.news-list article:visible').count(),17);
+      assert.equal(await page.locator('.news-list article:visible').count(),18);
       assert.deepEqual(
         await page.locator('.news-list article').evaluateAll(cards => cards.slice(0,5).map(card => card.querySelector('time')?.dateTime)),
-        ['2026-12-22', '2026-11-23', '2026-11-06', '2026-11-02', '2026-11-02'],
+        ['2026-12-22', '2026-12-22', '2026-11-23', '2026-11-06', '2026-11-02'],
       );
       await page.locator('[data-news-category="guide"]').click();
-      assert.equal(await page.locator('.news-list article:visible').count(),6);
+      assert.equal(await page.locator('.news-list article:visible').count(),7);
       assert.equal(await page.locator('.news-list article:not([data-news-type="guide"]):visible').count(),0);
       await page.locator('[data-news-category="media"]').click();
       assert.equal(await page.locator('.news-list article:visible').count(),2);
@@ -50,7 +50,7 @@ test('news categories filter real stories and the footer works across languages 
       await blogLink.click();
       await page.waitForURL(`**/${locale}/news/?category=guide`);
       await page.locator('[data-news-category="guide"][aria-pressed="true"]').waitFor();
-      assert.equal(await page.locator('.news-list article:visible').count(),6);
+      assert.equal(await page.locator('.news-list article:visible').count(),7);
       await dealerLink.click();
       await page.waitForURL(`**/${locale}/locations/`);
     }
@@ -100,7 +100,7 @@ test('car guide pages link to official model details and retain their localized 
   }
 });
 
-test('the homepage car blog leads to all six localized guides', async () => {
+test('the homepage car blog leads to all seven localized guides', async () => {
   const browser = await chromium.launch({ executablePath: chrome });
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
@@ -116,7 +116,7 @@ test('the homepage car blog leads to all six localized guides', async () => {
         await img.decode();
         return new URL(img.currentSrc).pathname;
       });
-      assert.match(image, /^\/media\/news-guide-byd-01-\d+\.webp$/);
+      assert.match(image, /^\/media\/news-guide-pickup-01-\d+\.webp$/);
       const row = blog.locator('.news-system-grid');
       const cards = row.locator('.news-card');
       const [first, second] = await cards.evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()));
@@ -136,7 +136,7 @@ test('the homepage car blog leads to all six localized guides', async () => {
       await blog.getByRole('link', { name: locale === 'mn' ? 'Бүх нийтлэл' : 'All car articles' }).click();
       await page.waitForURL(`**/${locale}/news/?category=guide`);
       await page.locator('[data-news-category="guide"][aria-pressed="true"]').waitFor();
-      assert.equal(await page.locator('.news-list article:visible').count(), 6);
+      assert.equal(await page.locator('.news-list article:visible').count(), 7);
     }
   } finally {
     await browser.close();

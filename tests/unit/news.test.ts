@@ -20,8 +20,9 @@ describe("news catalogue", () => {
     }
   });
 
-  it("lists the six recent guides by publication time and includes their localized URLs in the sitemap", () => {
+  it("lists the seven recent guides by publication time and includes their localized URLs in the sitemap", () => {
     const ids = [
+      "pickup-lineup-guide",
       "byd-global-brand-story",
       "jetour-t1-t2-g700-212-buying-guide",
       "212-4x4-buying-guide",
@@ -31,7 +32,7 @@ describe("news catalogue", () => {
     ];
     const guides = getNewsArticles().slice(0, ids.length);
     expect(guides.map(article => article.id)).toEqual(ids);
-    expect(guides.map(article => article.date?.value)).toEqual(["2026-12-22", "2026-11-23", "2026-11-06", "2026-11-02", "2026-11-02", "2026-10-30"]);
+    expect(guides.map(article => article.date?.value)).toEqual(["2026-12-22", "2026-12-22", "2026-11-23", "2026-11-06", "2026-11-02", "2026-11-02", "2026-10-30"]);
     const paths = sitemap().map(entry => new URL(entry.url).pathname);
     for (const id of ids) for (const locale of ["mn", "en"]) {
       expect(paths).toContain(`/${locale}/news/${id}/`);

@@ -193,6 +193,9 @@ No edition has a registration link: all are over (`src/lib/events.ts`, Asia/Ulaa
   their position in the Mongolian articles.
 - `byd-global-brand-story` is the BYD article from `Дэлхийн үйлдвэр BYD blog.docx`, supplied in both languages. It is
   not on Medium, so its date is the day it went on this site.
+- `pickup-lineup-guide` comes from `sain-motors-pickup-lineup-mn.docx` and `-en.docx` (supplied 2026-12-16), wording
+  unchanged. `news-guide-pickup-01` is the image embedded in both files; its origin is not stated and it looks
+  computer-generated, so it is captioned as an illustrative image.
 - `news-guide-technology-09` (BYD Zhengzhou car carrier) replaces the Yangwang U8 photo at the author's request.
 - `news-guide-byd-01` is the BYD 4S showroom image the author supplied for the BYD article. The file is named
   `Gemini_Generated_Image_…` and shows AI artefacts (the SERVICE sign), so it is captioned as an illustrative image.

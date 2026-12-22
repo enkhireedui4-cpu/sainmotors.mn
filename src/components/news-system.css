@@ -81,7 +81,7 @@
 .news-guide-original > :is(h2,h3):not(:first-child) { margin-top:clamp(1.8rem,4vw,3.25rem); }
 .news-guide-original > h3 { margin-bottom:.8rem; font-size:clamp(1.22rem,2vw,1.6rem); }
 .news-guide-original > :is(p,ul,ol,blockquote) { margin-bottom:1.325rem; }
-.news-guide-original :is(p,li,blockquote) { white-space:pre-line; overflow-wrap:anywhere; }
+.news-guide-original :is(p,li,dd,blockquote) { white-space:pre-line; overflow-wrap:anywhere; }
 .news-guide-original > :is(ul,ol) { padding-inline-start:1.4em; }
 .news-guide-original > ul { list-style:disc; }
 .news-guide-original > ol { list-style:decimal; }
