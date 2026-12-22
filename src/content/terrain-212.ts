@@ -4,7 +4,7 @@ import type { SoueastView } from "./soueast-models";
 type Text = { mn: string; en: string };
 type Fact = { label: Text; value: string };
 
-export type Model212Finish = { name: Text; color: string; frames: readonly string[] };
+export type Model212Finish = { name: Text; color: string; frames: readonly string[]; width?: number };
 export type Model212Photo = { src: string; width: number; height: number; caption: Text; body: Text };
 export type Model212GalleryPhoto = { src: string; width: number; height: number; alt: Text };
 export type Model212 = {
@@ -46,7 +46,7 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
 }
 
 const paint = (file: string, mn: string, en: string, color: string): Model212Finish =>
-  ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`] });
+  ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`], width: 1920 });
 
 const cabin = (key: string, width: number, height: number, caption: Text, body: Text): Model212Photo =>
   ({ src: `/212-models/adventurer-interior-${key}.webp`, width, height, caption, body });
@@ -77,9 +77,9 @@ const longwind: Model212 = {
   ],
   specPhoto: { src: "/212-models/longwind-blue.webp", width: 1450, height: 760 },
   exterior: [
-    { name: text("Хар", "Black"), color: "#242725", frames: ["/212-models/longwind-black.webp"] },
-    { name: text("Ногоон", "Green"), color: "#596044", frames: ["/212-models/longwind-green.webp"] },
-    { name: text("Цэнхэр", "Blue"), color: "#5091b7", frames: ["/212-models/longwind-blue.webp"] },
+    { name: text("Хар", "Black"), color: "#242725", frames: ["/212-models/longwind-black.webp"], width: 1450 },
+    { name: text("Ногоон", "Green"), color: "#596044", frames: ["/212-models/longwind-green.webp"], width: 1450 },
+    { name: text("Цэнхэр", "Blue"), color: "#5091b7", frames: ["/212-models/longwind-blue.webp"], width: 1450 },
   ],
   galleryColumns: 6,
   gallery: [

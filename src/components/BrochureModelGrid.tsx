@@ -4,6 +4,7 @@ import type { catalogCard } from "@/content/brochures";
 import type { Locale } from "@/lib/i18n";
 import { formatPriceMnt } from "@/content/vehicle-prices";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { WorkspaceGallery } from "./WorkspaceGallery";
 import { WorkspaceVideo } from "./WorkspaceVideo";
 
@@ -34,7 +35,7 @@ export function BrochureModelGrid({ group, locale, headingLevel = 4 }: {
               {model.image ? <div className="brochure-card__media" data-layout="photo">
                 <img src={model.image} alt="" loading="lazy" decoding="async" />
               </div> : model.photo && <div className="brochure-card__media" data-layout={model.photo.layout}>
-                <img src={model.photo.src} width={model.photo.width} height={model.photo.height} alt="" loading="lazy" decoding="async" />
+                <Image src={model.photo.src} width={model.photo.width} height={model.photo.height} alt="" />
               </div>}
               <div className="brochure-card__body">
                 <div className="brochure-card__details">

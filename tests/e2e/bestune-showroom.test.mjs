@@ -28,8 +28,8 @@ test("NAT PRO uses the Bestune model layout with local EV specs and all five lis
       const gallery = profile.locator("#nat-gallery");
       assert.deepEqual(await gallery.locator("li img").evaluateAll(async images => {
         await Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); }));
-        return images.map(img => [img.getAttribute("src"), img.naturalWidth]);
-      }), [1, 2, 3, 4, 5].map(index => [`/bestune-nat/photo-${index}.webp`, 1080]));
+        return images.map(img => img.getAttribute("src"));
+      }), [1, 2, 3, 4, 5].map(index => `/bestune-nat/photo-${index}.webp`));
       await gallery.locator("li button").last().click();
       const dialog = gallery.getByRole("dialog");
       assert.ok(await dialog.isVisible());
@@ -321,7 +321,7 @@ test("B70 opens in both languages with local YX and ZX equipment and interactive
       await red.click();
       assert.equal(await red.getAttribute("aria-pressed"), "true");
       assert.equal(await colours.locator("img").getAttribute("src"), "/bestune-b70/colour-red.webp");
-      assert.ok(await colours.locator("img").evaluate(async img => { await img.decode(); return img.naturalWidth >= 1600; }));
+      assert.match(await colours.locator("img").evaluate(async img => { await img.decode(); return img.currentSrc; }), /\/bestune-b70\/colour-red\.webp$/);
 
       const gallery = profile.locator("#b70-gallery");
       await gallery.locator("li button").first().click();

@@ -2,6 +2,7 @@ import { sealion, sealionAssets, sealionCabins, sealionColors, sealionComfort, s
 import type { Locale } from "@/lib/i18n";
 import { BydFinishSelector } from "./BydFinishSelector";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 
 const sections = {
   mn: { overview: "Тойм", design: "Дизайн", technical: "Техникийн мэдээлэл", contact: "Холбоо барих" },
@@ -19,15 +20,15 @@ function SealionDesign({ locale }: { locale: Locale }) {
   return <>
     <div className="byd-design__details">
       <figure>
-        <img src={`${sealionAssets}/exterior.webp`} width="1060" height="596" alt={mn ? "BYD SEALION 6-ийн гадна хийц" : "BYD SEALION 6 exterior"} loading="lazy" />
+        <Image src={`${sealionAssets}/exterior.webp`} width={1060} height={596} alt={mn ? "BYD SEALION 6-ийн гадна хийц" : "BYD SEALION 6 exterior"} />
         <figcaption><h3>{mn ? "Гадна хийц" : "Exterior"}</h3><p>{mn ? "19 инчийн хайлшин обуд, LED их гэрэл, шилэн дээвэр." : "19-inch alloy wheels, LED headlights and a glass roof."}</p></figcaption>
       </figure>
       <figure>
-        <img src={`${sealionAssets}/cabin.webp`} width="366" height="242" alt={mn ? "BYD SEALION 6-ийн салон, жолооны хүрд, төв дэлгэц" : "SEALION 6 cabin, steering wheel and centre display"} loading="lazy" />
+        <Image src={`${sealionAssets}/cabin.webp`} width={366} height={242} alt={mn ? "BYD SEALION 6-ийн салон, жолооны хүрд, төв дэлгэц" : "SEALION 6 cabin, steering wheel and centre display"} />
         <figcaption><h3>{mn ? "Салон ба төв дэлгэц" : "Cabin and centre display"}</h3><p>{mn ? "15.6 инчийн эргэдэг дэлгэц, халаалттай болон агааржуулалттай урд суудал." : "A 15.6-inch rotating display and heated, ventilated front seats."}</p></figcaption>
       </figure>
       <figure>
-        <img src={`${sealionAssets}/digital-key.webp`} width="366" height="218" alt={mn ? "Утсаа хажуугийн толинд ойртуулж түгжээ тайлж буй нь" : "Unlocking the car with a phone at the side mirror"} loading="lazy" />
+        <Image src={`${sealionAssets}/digital-key.webp`} width={366} height={218} alt={mn ? "Утсаа хажуугийн толинд ойртуулж түгжээ тайлж буй нь" : "Unlocking the car with a phone at the side mirror"} />
         <figcaption><h3>{mn ? "Түлхүүргүй нэвтрэх" : "Keyless entry"}</h3><p>{mn ? "Түлхүүрээ гаргалгүй хаалгаа онгойлгож, машинаа асаана." : "Unlock and start the car without taking out the key."}</p></figcaption>
       </figure>
     </div>
@@ -71,32 +72,32 @@ export function BydExperience({ locale }: { locale: Locale }) {
             </dl>
             <a className="byd-button byd-button--outline" href="#byd-technical">{labels.technical}<Icon name="arrowRight" size={17} /></a>
           </div>
-          <img src={`${sealionAssets}/specifications.webp`} width="900" height="443" alt={mn ? "Цагаан BYD SEALION 6-ийн урд талын харагдац" : "White BYD SEALION 6 from the front three-quarter angle"} loading="lazy" />
+          <Image src={`${sealionAssets}/specifications.webp`} width={900} height={443} alt={mn ? "Цагаан BYD SEALION 6-ийн урд талын харагдац" : "White BYD SEALION 6 from the front three-quarter angle"} />
         </div>
         <figure className="byd-road-scene">
-          <img src={`${sealionAssets}/road-scene.webp`} width="1500" height="667"
-            alt={mn ? "Уулын замаар явж буй мөнгөлөг BYD SEALION 6" : "Silver BYD SEALION 6 driving along a mountain road"} loading="lazy" />
+          <Image src={`${sealionAssets}/road-scene.webp`} width={1500} height={667}
+            alt={mn ? "Уулын замаар явж буй мөнгөлөг BYD SEALION 6" : "Silver BYD SEALION 6 driving along a mountain road"} />
         </figure>
         <div className="byd-intro">
           <h2 id="byd-overview-heading" translate="no">BYD {sealion.series}</h2>
           <p>{sealion.description[locale]}</p>
         </div>
         <div className="byd-hybrid-photos">
-          <img src={`${sealionAssets}/hybrid-landscape.webp`} width="1500" height="962"
-            alt={mn ? "Зам дээрх BYD SEALION 6" : "BYD SEALION 6 on the road"} loading="lazy" />
-          <img src={`${sealionAssets}/hybrid-detail.webp`} width="900" height="1172"
-            alt={mn ? "BYD SEALION 6-ийн гадна хийц" : "Exterior of the BYD SEALION 6"} loading="lazy" />
+          <Image src={`${sealionAssets}/hybrid-landscape.webp`} width={1500} height={962}
+            alt={mn ? "Зам дээрх BYD SEALION 6" : "BYD SEALION 6 on the road"} />
+          <Image src={`${sealionAssets}/hybrid-detail.webp`} width={900} height={1172}
+            alt={mn ? "BYD SEALION 6-ийн гадна хийц" : "Exterior of the BYD SEALION 6"} />
         </div>
         <div className="byd-feature">
           <h2>{mn ? "Хөдөлгүүр ба жолоодлого" : "Powertrain and driving"}</h2>
           <div className="byd-feature__grid">
             <figure>
-              <img src={`${sealionAssets}/feature-hybrid.webp`} width="1400" height="1081" alt="" loading="lazy" />
+              <Image src={`${sealionAssets}/feature-hybrid.webp`} width={1400} height={1081} alt="" />
               <figcaption><h3>{mn ? "Цахилгаан ба хосолмол горим" : "Electric and hybrid driving"}</h3>
                 <p>{mn ? "Цахилгаан горимд батарей моторыг тэжээнэ. Холын замд DM-i систем бензин хөдөлгүүр, цахилгаан моторын ажиллагааг уялдуулна." : "The battery powers the motor in EV mode. On longer trips, DM-i coordinates the petrol engine and electric motor."}</p></figcaption>
             </figure>
             <figure>
-              <img src={`${sealionAssets}/feature-drive.webp`} width="1400" height="1081" alt="" loading="lazy" />
+              <Image src={`${sealionAssets}/feature-drive.webp`} width={1400} height={1081} alt="" />
               <figcaption><h3>{mn ? "Урд дугуйн хөтлөгч" : "Front-wheel drive"}</h3>
                 <p>{mn ? "1.5 литрийн бензин хөдөлгүүртэй систем 300 м.х хүчин чадалтай. Жолоодлогын горимд Eco, Normal, Sport, Snow багтана." : "The 1.5-litre plug-in hybrid system produces 300 hp. Drive modes include Eco, Normal, Sport and Snow."}</p></figcaption>
             </figure>

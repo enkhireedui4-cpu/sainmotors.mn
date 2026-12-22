@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { brandPhone, ui } from "@/content";
 import { brochureDocuments, catalogBrochureHref, catalogModelPath } from "@/content/brochures";
@@ -12,6 +11,7 @@ import { breadcrumbGraph } from "@/lib/structured-data";
 import { AitoVideo } from "./AitoVideo";
 import { BestuneModelGallery } from "./BestuneModelGallery";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { JsonLd } from "./JsonLd";
 import { LongwindEnquiry, LongwindShowcase } from "./LongwindEquipment";
 import { LongwindHighlights } from "./LongwindHighlights";
@@ -107,8 +107,8 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
         </div>
       </div>
       <div className={aito.heroPhoto}>
-        <Image src={model.hero.image.src} alt={model.hero.image.alt[locale]} fill sizes="(max-width: 920px) 100vw, 63vw"
-          loading="eager" fetchPriority="high" style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
+        <Image src={model.hero.image.src} width={model.hero.image.width} height={model.hero.image.height} alt={model.hero.image.alt[locale]} fill
+          fetchPriority="high" style={model.heroFocus ? { objectPosition: model.heroFocus } : undefined} />
       </div>
     </header>
     <dl className={`container ${aito.metrics}${isLongwind || hasEquipment ? ` ${longwind.metrics}` : ""}`}
@@ -145,7 +145,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
         <div className={`${aito.specIntro}${isLongwind || hasEquipment ? ` ${longwind.specificationIntro}` : ""}`}>
           <h2 id={specId + "-title"}>{text.specs}</h2>
           <p>{text.specIntro}</p>
-          <img src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt="" loading="lazy" decoding="async"
+          <Image src={specPhoto.src} width={specPhoto.width} height={specPhoto.height} alt=""
             className={model.specPhoto ? styles.specCutout : undefined} />
         </div>
         <div>
@@ -162,7 +162,7 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
     </section>
 
     <section className={aito.visit} aria-labelledby={slug + "-visit-title"}>
-      <picture><img src={visitPhoto.src} width={visitPhoto.width} height={visitPhoto.height} alt="" loading="lazy" decoding="async" /></picture>
+      <picture><Image src={visitPhoto.src} width={visitPhoto.width} height={visitPhoto.height} alt="" /></picture>
       <div className={aito.visitCopy}>
         <h2 id={slug + "-visit-title"}>{text.visit}</h2>
         <Link className="button button--outline" href={showroom} prefetch={false}>{text.showroom}<Icon name="arrowUpRight" size={17} /></Link>

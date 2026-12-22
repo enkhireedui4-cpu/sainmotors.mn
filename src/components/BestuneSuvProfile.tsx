@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { brandPhone } from "@/content";
 import { bestuneMeasure, type BestuneEquipmentValue, type BestuneMeasure, type BestuneSuvData } from "@/content/bestune-suv";
 import { brandCatalogueModels, catalogBrochureHref, type CatalogModel } from "@/content/brochures";
@@ -12,6 +11,7 @@ import { BestuneModelHero } from "./BestuneModelHero";
 import { BestuneModelNavigation } from "./BestuneModelNavigation";
 import { BestuneRelatedModels } from "./BestuneRelatedModels";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { VehiclePricing } from "./VehiclePricing";
 import { WorkspaceGallery } from "./WorkspaceGallery";
 import shared from "./bestune-t77.module.css";
@@ -113,7 +113,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
             <p className={styles.note}>{labels.colourNote}</p>
           </>}
         </div>
-        <Image {...photos.profile} className={styles.profile} alt={photos.profile.alt[locale]} loading="lazy" />
+        <Image {...photos.profile} className={styles.profile} alt={photos.profile.alt[locale]} />
       </div>
     </section>
     {hasColourPreview && <BestuneModelColourPreview id={sectionId("colours")} colours={data.colours} fallback={photos.profile} locale={locale} />}
@@ -122,7 +122,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
         <h2 id={sectionId("exterior-title")}>{story.exteriorTitle}</h2>
         <p>{story.exteriorText}</p>
       </div>
-      <Image {...photos.exterior} className={styles.exterior} alt={photos.exterior.alt[locale]} loading="lazy" />
+      <Image {...photos.exterior} className={styles.exterior} alt={photos.exterior.alt[locale]} />
     </section>
     <section id={sectionId("interior")} className={styles.dark} aria-labelledby={sectionId("interior-title")}>
       <div className={`container ${styles.section}`}>
@@ -131,7 +131,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
           <p>{story.interiorText}</p>
         </div>
         <div className={styles.cabin}>
-          {photos.cabin.map(photo => <Image key={photo.src} {...photo} alt={photo.alt[locale]} loading="lazy" />)}
+          {photos.cabin.map(photo => <Image key={photo.src} {...photo} alt={photo.alt[locale]} />)}
         </div>
       </div>
     </section>
@@ -141,7 +141,7 @@ export function BestuneSuvProfile({ brand, model, locale, showroom, data }: {
         <p>{story.performanceText}</p>
         <Measures measures={data.drivingFacts} locale={locale} className={styles.rows} />
       </div>
-      <Image {...photos.road} className={styles.road} alt={photos.road.alt[locale]} loading="lazy" />
+      <Image {...photos.road} className={styles.road} alt={photos.road.alt[locale]} />
     </section>
     <section id={sectionId("safety")} className={styles.surface} aria-labelledby={sectionId("safety-title")}>
       <div className={`container ${styles.split} ${styles.safety}`}>

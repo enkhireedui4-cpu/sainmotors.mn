@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { brandPhone } from "@/content";
 import { brochureDocuments, catalogBrochureHref } from "@/content/brochures";
@@ -9,6 +8,7 @@ import { showroomHref } from "@/lib/routes";
 import { workspaceEntry, workspaceVideo } from "@/lib/workspace-content";
 import { BrandSectionNav } from "./BrandSectionNav";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { Model212Exterior } from "./Model212Exterior";
 import { ModelEnquiry } from "./ModelEnquiry";
 import { ModelHeroFilm } from "./ModelHeroFilm";
@@ -30,8 +30,7 @@ const copy = {
 
 function ModelPhoto({ photo, locale, priority = false }: { photo: RiddaraModel["hero"]; locale: Locale; priority?: boolean }) {
   const { src, width, height, alt } = photo.image;
-  return <Image src={src} width={width} height={height} alt={alt[locale]}
-    sizes="(max-width: 767px) 100vw, 65vw" preload={priority} />;
+  return <Image src={src} width={width} height={height} alt={alt[locale]} fetchPriority={priority ? "high" : undefined} />;
 }
 
 export function RiddaraModelProfile({ id, model, brand, locale }: { id: string; model: RiddaraModel; brand: Brand; locale: Locale }) {

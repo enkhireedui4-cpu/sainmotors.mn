@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Model212GalleryPhoto } from "@/content/terrain-212";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import styles from "./model-212-story.module.css";
 
 type Choice = { photo: Model212GalleryPhoto; label: string; description?: string; colour?: string };
@@ -63,7 +63,7 @@ export function Model212ImageSwitcher({ id, label, choices, locale, autoRotate =
         if (Math.abs(distance) >= 50) move(distance < 0 ? 1 : -1);
       }}
       onLostPointerCapture={() => { pointerStart.current = null; }}>
-      <Image src={active.photo.src} width={active.photo.width} height={active.photo.height} alt={active.photo.alt[locale]} loading="lazy" draggable={false} />
+      <Image src={active.photo.src} width={active.photo.width} height={active.photo.height} alt={active.photo.alt[locale]} draggable={false} />
     </div>
     <div className={styles.switcherControls}>
       <div className={styles.choices} role="group" aria-label={label}>

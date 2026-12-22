@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { SoueastView } from "@/content/soueast-models";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import styles from "./soueast-model.module.css";
 
 export function SoueastPhotoPicker({ id, title, description, options, locale, kind, chapter = false, arrows = false }: {

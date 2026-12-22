@@ -26,6 +26,7 @@ import { brandHref, pageHref, showroomHref } from "@/lib/routes";
 import { brandLinkLabel } from "@/lib/brand-sites";
 import { pageMetadata } from "@/lib/seo";
 import { workspaceEntry } from "@/lib/workspace-content";
+import { Image } from "./Image";
 import "@/app/[lang]/brochures/brochures.css";
 
 const bestuneProfiles: Readonly<Record<string, BestuneSuvData | undefined>> = {
@@ -78,8 +79,7 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
     {gallery.map((image, index) => (
       <li key={image.src}>
         <a href={image.src} target="_blank" rel="noopener">
-          <img src={image.src} width={image.width} height={image.height}
-            alt={title + " · " + copy.photo(index + 1)} loading="lazy" decoding="async" />
+          <Image tile src={image.src} width={image.width} height={image.height} alt={title + " · " + copy.photo(index + 1)} />
         </a>
       </li>
     ))}
@@ -113,7 +113,7 @@ export function CatalogModelProfile({ lang, id }: { lang: Locale; id: string }) 
       <section className={published?.image || photo ? "container brochure-model" : "container brochure-model brochure-model--text"} aria-label={title}>
         {published?.image ? <div className="brochure-model__photo"><img src={published.image} alt={title} /></div> : photo && (
           <div className="brochure-model__photo">
-            <img src={photo.src} width={photo.width} height={photo.height} alt={title} />
+            <Image src={photo.src} width={photo.width} height={photo.height} alt={title} fetchPriority="high" />
           </div>
         )}
         <div className="brochure-model__info">

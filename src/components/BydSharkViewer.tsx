@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { sharkCabin, sharkPaints } from "@/content/byd-profiles";
 import type { Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 
 type View = "exterior" | "interior";
 type Angle = "front" | "side";
@@ -38,7 +39,7 @@ export function BydSharkViewer({ locale }: { locale: Locale }) {
       {views.map(option => <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}>{labels[option]}</button>)}
     </div>
     <div className="byd-shark-viewer__scene" data-view={view}>
-      <img {...photo} alt={exterior ? `BYD SHARK 6 · ${paintName} · ${labels[angle]}` : labels.cabinAlt} loading="lazy" decoding="async" />
+      <Image {...photo} alt={exterior ? `BYD SHARK 6 · ${paintName} · ${labels[angle]}` : labels.cabinAlt} />
     </div>
     {exterior && <div className="byd-shark-viewer__controls">
       <div className="byd-shark-viewer__colours">

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { Model212Photo } from "@/content/terrain-212";
 import type { Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 import styles from "./terrain-212.module.css";
 
 export function Model212Interior({ id, title, model, photos, locale }: {
@@ -11,8 +11,7 @@ export function Model212Interior({ id, title, model, photos, locale }: {
       <h2 id={id + "-title"}>{title}</h2>
       <div className={styles.cabinGrid}>
         {photos.map(photo => <figure key={photo.src}>
-          <Image src={photo.src} width={photo.width} height={photo.height} alt={model + " · " + photo.caption[locale]}
-            sizes="(max-width: 530px) 100vw, (max-width: 740px) 50vw, 33vw" loading="lazy" />
+          <Image src={photo.src} width={photo.width} height={photo.height} alt={model + " · " + photo.caption[locale]} />
           <figcaption><h3>{photo.caption[locale]}</h3><p>{photo.body[locale]}</p></figcaption>
         </figure>)}
       </div>

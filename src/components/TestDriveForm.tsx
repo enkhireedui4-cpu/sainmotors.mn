@@ -1,5 +1,6 @@
 "use client";
 
+import { Image } from "./Image";
 import "@/app/rely-r8.css";
 import { useRef, useState, type FormEvent } from "react";
 import type { Phone } from "@/content/types";
@@ -117,7 +118,7 @@ export function TestDriveForm({ locale, model, salesPhone, purpose }: Props) {
   const sectionClasses = ["r8-lead", model && "byd-lead", purpose && "byd-lead--" + purpose].filter(Boolean).join(" ");
 
   return <section className={sectionClasses} id={sectionId} aria-labelledby={prefix + "-lead-heading"}>
-    {vehicle && <div className="r8-lead__vehicle"><img src={vehicle.src} width={vehicle.width} height={vehicle.height} alt={vehicle.alt} loading="lazy" decoding="async" /></div>}
+    {vehicle && <div className="r8-lead__vehicle"><Image src={vehicle.src} width={vehicle.width} height={vehicle.height} alt={vehicle.alt} /></div>}
     <div className="r8-lead__body">
       {bydCopy ? <div className="byd-lead__head">
         <h2 id={prefix + "-lead-heading"}>{copy.title}</h2>

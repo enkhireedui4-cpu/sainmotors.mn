@@ -1,6 +1,7 @@
 import { sharkCabin } from "@/content/byd-profiles";
 import type { Locale } from "@/lib/i18n";
 import { BydSharkViewer } from "./BydSharkViewer";
+import { Image } from "./Image";
 
 const assets = "/byd-shark-6";
 
@@ -23,7 +24,7 @@ export function BydSharkDetails({ locale }: { locale: Locale }) {
       <figure className="byd-road-scene">
         <picture>
           <source media="(max-width: 48rem)" srcSet={`${assets}/family-mobile.webp`} width={780} height={347} />
-          <img src={`${assets}/family.webp`} width={1500} height={667} loading="lazy" decoding="async"
+          <Image src={`${assets}/family.webp`} width={1500} height={667}
             alt={mn ? "Далайн эрэг дээрх гурван BYD SHARK 6 пикап" : "Three BYD SHARK 6 pickups on a coastal headland"} />
         </picture>
       </figure>
@@ -34,16 +35,16 @@ export function BydSharkDetails({ locale }: { locale: Locale }) {
           : "A plug-in hybrid pickup with a 1.5-litre turbo petrol engine and a motor on each axle. It has a 1,200-litre bed and can tow a braked trailer weighing up to 2,500 kg."}</p>
       </div>
       <div className="byd-hybrid-photos">
-        <img src={`${assets}/exterior.webp`} width={1000} height={700} loading="lazy" decoding="async"
+        <Image src={`${assets}/exterior.webp`} width={1000} height={700}
           alt={mn ? "Цэнхэр SHARK 6 Premium-ийн урд болон хажуу тал" : "Blue SHARK 6 Premium from the front three-quarter angle"} />
-        <img src={`${assets}/outdoor.webp`} width={1500} height={544} loading="lazy" decoding="async"
+        <Image src={`${assets}/outdoor.webp`} width={1500} height={544}
           alt={mn ? "Нар жаргах үеэр шороон замаар явж буй SHARK 6" : "SHARK 6 travelling down a dirt road at sunset"} />
       </div>
       <div className="byd-feature">
         <h2>{mn ? "Хөдөлгүүр ба жолоодлого" : "Powertrain and driving"}</h2>
         <div className="byd-feature__grid">
           <figure className="byd-shark-architecture">
-            <img src={`${assets}/architecture.webp`} width={900} height={450} loading="lazy" decoding="async"
+            <Image src={`${assets}/architecture.webp`} width={900} height={450}
               alt={mn ? "Явах эд ангид байрлах Blade Battery" : "Blade Battery integrated into the SHARK 6 chassis"} />
             <figcaption>
               <h3>{mn ? "DMO хосолмол систем" : "DMO hybrid system"}</h3>
@@ -53,7 +54,7 @@ export function BydSharkDetails({ locale }: { locale: Locale }) {
             </figcaption>
           </figure>
           <figure>
-            <img src={`${assets}/terrain.webp`} width={1200} height={435} loading="lazy" decoding="async"
+            <Image src={`${assets}/terrain.webp`} width={1200} height={435}
               alt={mn ? "Чулуурхаг голын эрэг дээрх SHARK 6" : "SHARK 6 on a rocky riverbank"} />
             <figcaption>
               <h3>{mn ? "Бартаат замын горим" : "Off-road driving modes"}</h3>
@@ -70,7 +71,7 @@ export function BydSharkDetails({ locale }: { locale: Locale }) {
       <BydSharkViewer locale={locale} />
       <div className="byd-feature__grid">
         <figure>
-          <img {...sharkCabin} loading="lazy" decoding="async"
+          <Image {...sharkCabin}
             alt={mn ? "SHARK 6-ийн жолооны хүрд, төв дэлгэц, урд салон" : "SHARK 6 steering wheel, central display and front cabin"} />
           <figcaption>
             <h3>{mn ? "Салон ба төв дэлгэц" : "Cabin and centre display"}</h3>
@@ -78,7 +79,7 @@ export function BydSharkDetails({ locale }: { locale: Locale }) {
           </figcaption>
         </figure>
         <figure>
-          <img src={`${assets}/v2l.webp`} width={900} height={357} loading="lazy" decoding="async"
+          <Image src={`${assets}/v2l.webp`} width={900} height={357}
             alt={mn ? "SHARK 6 болон зөөврийн сууцтай аяллын буудал" : "A campsite with SHARK 6 and a camper trailer"} />
           <figcaption>
             <h3>{mn ? "V2L цахилгаан гаралт" : "V2L power outlet"}</h3>

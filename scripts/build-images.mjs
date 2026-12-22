@@ -7,9 +7,10 @@ import sharp from "sharp";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "assets");
 const OUT = path.join(ROOT, "public", "media");
+const RESIZED = path.join(ROOT, "public", "resized");
 const MANIFEST = path.join(ROOT, "src", "content", "generated", "media.json");
 
-if (process.argv.includes("--if-missing") && existsSync(MANIFEST) && existsSync(OUT)) {
+if (process.argv.includes("--if-missing") && existsSync(MANIFEST) && existsSync(OUT) && existsSync(RESIZED)) {
   console.log("media: up to date (skipped)");
   process.exit(0);
 }
@@ -118,6 +119,13 @@ const SAIN_DENSITY = 300;
 
 async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
+}
+
+async function inParallel(items, run) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: Math.max(2, os.availableParallelism() - 2) }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await run(next);
+  }));
 }
 
 async function averageColor(pipeline) {
@@ -283,6 +291,23 @@ async function buildSocialImage() {
   return { src: "/media/social-default.jpg", width: W, height: H };
 }
 
+async function buildResized() {
+  const publicDir = path.dirname(OUT);
+  const files = (await fs.readdir(publicDir, { recursive: true }))
+    .map(file => file.replaceAll(path.sep, "/"))
+    .filter(file => /\.(?:webp|png|jpe?g)$/i.test(file) && !/^(?:media|resized|vendor)\//.test(file));
+  await fs.rm(RESIZED, { recursive: true, force: true });
+  await inParallel(files, async file => {
+    const photo = sharp(path.join(publicDir, file));
+    for (const width of [400, 800, 1200]) {
+      const target = path.join(RESIZED, String(width), file.replace(/\.\w+$/, ".webp"));
+      await ensureDir(path.dirname(target));
+      await photo.clone().resize({ width, withoutEnlargement: true }).webp({ quality: 75 }).toFile(target);
+    }
+  });
+  return files.length;
+}
+
 async function buildIcons() {
   const mark = sharp(path.join(SRC, "logos", "sain-mark.png")).extract({ left: 80, top: 78, width: 290, height: 290 });
   const appDir = path.join(ROOT, "src", "app");
@@ -295,17 +320,15 @@ await ensureDir(OUT);
 await ensureDir(path.dirname(MANIFEST));
 
 const manifest = { photos: {}, logos: {}, logosOnDark: {}, sain: {}, social: null };
-const queue = Object.entries(PHOTOS);
-for (const [key] of queue) manifest.photos[key] = null;
-await Promise.all(Array.from({ length: Math.max(2, os.availableParallelism() - 2) }, async () => {
-  for (let next = queue.shift(); next; next = queue.shift()) manifest.photos[next[0]] = await buildPhoto(...next);
-}));
+for (const key of Object.keys(PHOTOS)) manifest.photos[key] = null;
+await inParallel(Object.entries(PHOTOS), async ([key, photo]) => { manifest.photos[key] = await buildPhoto(key, photo); });
 for (const [slug, def] of Object.entries(LOGOS)) manifest.logos[slug] = await buildLogo(slug, def);
 for (const [slug, def] of Object.entries(DARK_LOGOS)) manifest.logosOnDark[slug] = await buildLogo(`${slug}-on-dark`, def);
 for (const [key, file] of Object.entries(SAIN)) manifest.sain[key] = await buildSainLogo(key, file);
 manifest.social = await buildSocialImage();
 await buildIcons();
+const resized = await buildResized();
 
 await fs.writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 const files = await fs.readdir(OUT);
-console.log(`media: ${files.length} files, ${Object.keys(manifest.logos).length} brand marks`);
+console.log(`media: ${files.length} files, ${Object.keys(manifest.logos).length} brand marks, ${resized} photos resized`);

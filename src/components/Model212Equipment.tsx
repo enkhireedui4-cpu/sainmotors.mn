@@ -1,9 +1,9 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { pickupCargoDimensions, type Model212GalleryPhoto } from "@/content/terrain-212";
 import { pickupDriveModes, terrain212Equipment, terrain212TechnicalDetails, type EquipmentItem } from "@/content/terrain-212-equipment";
 import { highlandCabinPhotos, terrain212Photos } from "@/content/terrain-212-photos";
 import type { Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 import { Model212ImageSwitcher } from "./Model212ImageSwitcher";
 import { Model212Interior } from "./Model212Interior";
 import styles from "./model-212-story.module.css";
@@ -27,7 +27,7 @@ const pickupDrivetrain = [
 export const equipmentLabel = { mn: "Загварын онцлог", en: "Model highlights" };
 
 function Photo({ photo, locale }: { photo: Model212GalleryPhoto; locale: Locale }) {
-  return <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt[locale]} loading="lazy" />;
+  return <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt[locale]} />;
 }
 
 function Chapter({ id, item, locale, wide = false, dark = false, children }: {
@@ -66,7 +66,7 @@ export function Model212Equipment({ slug, locale }: { slug: keyof typeof terrain
           </li>
           <li>
             <div className={styles.designPattern}>
-              <Image src="/212-models/highland-gallery-10.webp" width={1800} height={1200} alt="" loading="lazy" />
+              <Image src="/212-models/highland-gallery-10.webp" width={1800} height={1200} alt="" />
             </div>
             <p>{mn ? "Газрын зурагны хээ" : "Topographic graphics"}</p>
           </li>
@@ -79,7 +79,7 @@ export function Model212Equipment({ slug, locale }: { slug: keyof typeof terrain
         </ul>
         <ul className={styles.designDetails} role="list">
           {highlandDetails.map(([file, mongolian, english]) => <li key={file}>
-            <Image src={`/212-models/${file}.webp`} width={1800} height={1200} alt="" loading="lazy" />
+            <Image src={`/212-models/${file}.webp`} width={1800} height={1200} alt="" />
             <p>{mn ? mongolian : english}</p>
           </li>)}
         </ul>

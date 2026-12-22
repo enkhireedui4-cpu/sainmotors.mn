@@ -76,8 +76,8 @@ export const bydProfiles: readonly BydProfile[] = [
       "A fully electric SUV with a BYD Blade Battery",
     ),
     alt: text("Тоосгон барилгын дэргэдэх цэнхэр BYD ATTO 3", "Blue BYD ATTO 3 beside a brick building"),
-    desktop: { width: 2400, height: 1138 },
-    mobile: { width: 960, height: 1920 },
+    desktop: { width: 1920, height: 910 },
+    mobile: { width: 900, height: 1800 },
     highlights: [
       fact("0–100 км/ц", "0–100 km/h", "7.3 сек", "7.3 s"),
       fact("Туулах зай · WLTP", "WLTP range", "420 км", "420 km"),

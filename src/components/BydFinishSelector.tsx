@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Locale, Localized } from "@/lib/i18n";
+import { Image } from "./Image";
 
 type Finish = { id: string; label: Localized; swatch: string; width: number; height: number };
 
@@ -24,6 +25,6 @@ export function BydFinishSelector({ locale, title, finishes, assetPath, interior
       </div>
       <p aria-live="polite">{color.label[locale]}</p>
     </div>
-    <img src={`${assetPath}/${color.id}.webp`} width={color.width} height={color.height} alt={`${title} · ${color.label[locale]}`} loading="lazy" decoding="async" />
+    <Image src={`${assetPath}/${color.id}.webp`} width={color.width} height={color.height} alt={`${title} · ${color.label[locale]}`} />
   </div>;
 }

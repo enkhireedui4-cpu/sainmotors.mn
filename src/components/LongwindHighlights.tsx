@@ -1,14 +1,14 @@
-import Image from "next/image";
 import {
   longwindCabin, longwindChassis, longwindDesign, longwindOffRoad,
   longwindPowertrain, longwindSafety, longwindSections, type LongwindImage,
 } from "@/content/longwind-2026";
 import type { Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 import { LongwindFeatureSwitch } from "./LongwindFeatureSwitch";
 import styles from "./longwind-2026.module.css";
 
 function Photo({ image, locale }: { image: LongwindImage; locale: Locale }) {
-  return <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} loading="lazy" />;
+  return <Image src={image.src} width={image.width} height={image.height} alt={image.alt[locale]} />;
 }
 
 export function LongwindHighlights({ locale }: { locale: Locale }) {

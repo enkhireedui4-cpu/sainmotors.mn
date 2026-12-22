@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 
 type HeroImage = { src: string; width: number; height: number; alt: string };
 
@@ -26,7 +27,7 @@ type StudioProps = {
 };
 
 export function BydStudioHero({ locale, backHref, headingId, name, subtitle, image, mobileImage }: StudioProps) {
-  const photo = <img src={image.src} width={image.width} height={image.height} alt={image.alt} fetchPriority="high" decoding="async" />;
+  const photo = <Image src={image.src} width={image.width} height={image.height} alt={image.alt} fetchPriority="high" />;
   return <div className="byd-shell">
     <a className="byd-profile__back" href={backHref}>
       <Icon name="arrowLeft" size={17} />{locale === "mn" ? "BYD загварууд" : "BYD models"}

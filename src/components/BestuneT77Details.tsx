@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { t77Exterior, t77Images, t77Interior } from "@/content/bestune-t77";
 import { brandCatalogueModels } from "@/content/brochures";
 import { enquiryHref } from "@/lib/enquiries";
 import type { Locale } from "@/lib/i18n";
 import { BestuneRelatedModels } from "./BestuneRelatedModels";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import styles from "./bestune-t77.module.css";
 
 export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
@@ -19,7 +19,7 @@ export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
         <h2 id={`t77-${section.id}-heading`}>{section.heading}</h2>
         <div className={styles.features}>
           {section.features.map(item => <figure key={item.image}>
-            <Image {...t77Images[item.image]} alt={`BESTUNE T77 · ${item.title[locale]}`} loading="lazy" />
+            <Image {...t77Images[item.image]} alt={`BESTUNE T77 · ${item.title[locale]}`} />
             <figcaption><h3>{item.title[locale]}</h3><p>{item.body[locale]}</p></figcaption>
           </figure>)}
         </div>
@@ -27,7 +27,7 @@ export function BestuneT77FeatureSections({ locale }: { locale: Locale }) {
     </section>)}
     <section id="t77-technology" className={styles.technology} aria-labelledby="t77-technology-heading">
       <div className={`container ${styles.featureSplit}`}>
-        <Image {...t77Images.technology} alt={mn ? "BESTUNE T77-ийн салон ба дэлгэц" : "BESTUNE T77 cabin and display"} loading="lazy" />
+        <Image {...t77Images.technology} alt={mn ? "BESTUNE T77-ийн салон ба дэлгэц" : "BESTUNE T77 cabin and display"} />
         <div>
           <h2 id="t77-technology-heading">{mn ? "Жолоодлогын технологи" : "Driving technology"}</h2>
           <p>{mn
@@ -64,7 +64,7 @@ export function BestuneT77Support({ locale, showroom, brochure, phoneHref }: {
     </section>
     <section className={styles.technology} aria-labelledby="t77-drive-heading">
       <div className={`container ${styles.featureSplit}`}>
-        <Image {...t77Images.testDrive} alt="BESTUNE T77" loading="lazy" />
+        <Image {...t77Images.testDrive} alt="BESTUNE T77" />
         <div>
           <h2 id="t77-drive-heading">{mn ? "T77-г жолоодож үзэх" : "Take the T77 for a drive"}</h2>
           <p>{mn ? "Сансар шоурумын зөвлөхтэй холбогдож туршилтын жолоодлогын цаг тохироорой." : "Contact the Sansar showroom team to arrange a test drive."}</p>

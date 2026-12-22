@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { BestuneColour, BestunePhoto } from "@/content/bestune-suv";
 import type { Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 import styles from "./bestune-t77.module.css";
 import profile from "./bestune-suv.module.css";
 
@@ -29,7 +29,7 @@ export function BestuneModelColourPreview({ id, colours, fallback, locale }: {
         <p className={styles.muted}>{mn ? "Бэлэн өнгөний сонголтыг Сансар шоурумаас лавлана уу." : "Check current colour availability with the Sansar showroom."}</p>
       </div>
       <div className={profile.colourPhoto}>
-        <Image {...photo} alt={photo.alt[locale]} loading="lazy" />
+        <Image {...photo} alt={photo.alt[locale]} />
       </div>
     </div>
   </section>;

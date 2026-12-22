@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { brandPhone, getLocation, liveLinks, socials, ui } from "@/content";
 import { hongqiHero } from "@/content/hongqi";
@@ -8,6 +7,7 @@ import { pageHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BrandMark } from "./BrandMark";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { JsonLd } from "./JsonLd";
 import styles from "./hongqi-profile.module.css";
 
@@ -45,7 +45,7 @@ export function HongqiProfile({ brand, locale }: { brand: InternalBrand; locale:
         </Link>
         <div className={styles.banner}>
           <Image src={hongqiHero.src} width={hongqiHero.width} height={hongqiHero.height}
-            alt={hongqiHero.alt[locale]} loading="eager" fetchPriority="high" />
+            alt={hongqiHero.alt[locale]} fetchPriority="high" />
           <div className={styles.heading}>
             <h1 id="hongqi-title" translate="no">HONGQI</h1>
             <nav className={styles.social} aria-label={labels.social}>

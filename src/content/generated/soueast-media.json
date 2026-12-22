@@ -2,8 +2,8 @@
   "s06": {
     "hero": {
       "src": "/soueast-models/s06/source/Hero_d501ff2663.webp",
-      "width": 3024,
-      "height": 1700,
+      "width": 2560,
+      "height": 1439,
       "alt": {
         "mn": "S06 · Гаднаас харсан зураг",
         "en": "S06 · Exterior view"
@@ -150,8 +150,8 @@
         },
         "image": {
           "src": "/soueast-models/s06/source/cockpit_cfac4cef6a.webp",
-          "width": 3024,
-          "height": 1617,
+          "width": 2560,
+          "height": 1369,
           "alt": {
             "mn": "S06 · Салоны ерөнхий төрх",
             "en": "S06 · Cabin overview"
@@ -332,8 +332,8 @@
         },
         "image": {
           "src": "/soueast-models/s06/source/Performance_445cbf212d.webp",
-          "width": 3024,
-          "height": 1617,
+          "width": 2560,
+          "height": 1369,
           "alt": {
             "mn": "S06 · Зам дээрх S06",
             "en": "S06 · S06 on the road"
@@ -379,8 +379,8 @@
         },
         "image": {
           "src": "/soueast-models/s06/source/ICA_56871cd812.jpg",
-          "width": 2928,
-          "height": 1719,
+          "width": 1920,
+          "height": 1128,
           "alt": {
             "mn": "S06 · Хурд ба зай барих туслах",
             "en": "S06 · Cruise assist"
@@ -394,8 +394,8 @@
         },
         "image": {
           "src": "/soueast-models/s06/source/LCW_9c6700cfce.jpg",
-          "width": 2928,
-          "height": 1719,
+          "width": 1920,
+          "height": 1128,
           "alt": {
             "mn": "S06 · Эгнээ солих дохио",
             "en": "S06 · Lane-change warning"
@@ -409,8 +409,8 @@
         },
         "image": {
           "src": "/soueast-models/s06/source/LKA_448e5e8558.jpg",
-          "width": 2928,
-          "height": 1719,
+          "width": 1920,
+          "height": 1128,
           "alt": {
             "mn": "S06 · Эгнээ барих туслах",
             "en": "S06 · Lane-keeping assist"
@@ -608,8 +608,8 @@
         },
         "image": {
           "src": "/soueast-models/s07/source/DSC07591(1).jpg",
-          "width": 2560,
-          "height": 1707,
+          "width": 1920,
+          "height": 1280,
           "alt": {
             "mn": "S07 · Хотын зам дээр",
             "en": "S07 · On a city street"
@@ -735,8 +735,8 @@
         },
         "image": {
           "src": "/soueast-models/s07/source/DSC07591(1).jpg",
-          "width": 2560,
-          "height": 1707,
+          "width": 1920,
+          "height": 1280,
           "alt": {
             "mn": "S07 · Зураг 2",
             "en": "S07 · Photo 2"

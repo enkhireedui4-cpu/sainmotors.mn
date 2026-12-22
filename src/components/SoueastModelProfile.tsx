@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { brandPhone, ui } from "@/content";
@@ -11,6 +10,7 @@ import { pageHref, showroomHref } from "@/lib/routes";
 import { breadcrumbGraph } from "@/lib/structured-data";
 import { BrandSectionNav } from "./BrandSectionNav";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import { JsonLd } from "./JsonLd";
 import { ModelEnquiry } from "./ModelEnquiry";
 import { ModelHeroFilm } from "./ModelHeroFilm";
@@ -221,7 +221,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
             ? <ModelHeroFilm className={styles.heroFilm} src={video} mobileSrc={video === heroFilm?.src ? heroFilm?.mobileSrc : undefined} poster={poster} label={heroFilm?.name[locale] ?? title}
                 locale={locale} width={1920} height={1080} autoplayOnMobile />
             : <Image className={styles.heroPhoto} src={poster} width={model.hero.width} height={model.hero.height}
-                alt={model.hero.alt[locale]} loading="eager" fetchPriority="high" />}
+                alt={model.hero.alt[locale]} fetchPriority="high" />}
           {model.logo && <Image className={styles.heroMark} src={model.logo.src} width={model.logo.width}
             height={model.logo.height} alt="" />}
         </div>

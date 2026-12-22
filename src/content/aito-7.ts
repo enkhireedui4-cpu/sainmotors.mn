@@ -7,7 +7,7 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
   };
 }
 
-export const aito7Hero = photo("hero", 1920, 946, "Бүрэнхийд урдаас харагдах AITO 7", "Front view of the AITO 7 at dusk", "hero-mobile");
+export const aito7Hero = photo("hero", 1920, 946, "Бүрэнхийд урдаас харагдах AITO 7", "Front view of the AITO 7 at dusk");
 export const aito7Film = { src: "/aito-7/film.mp4", poster: "/aito-7/film-poster.webp", width: 1280, height: 720 };
 
 export const aito7Exterior: readonly AitoFeature[] = [

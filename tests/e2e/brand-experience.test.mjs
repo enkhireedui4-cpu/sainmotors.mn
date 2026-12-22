@@ -314,23 +314,24 @@ test("SHARK 6 switches between all paint angles and its cabin", async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
     await page.goto(`${base}/en/brands/byd/shark-6/#byd-design`, { waitUntil: "networkidle" });
     const viewer = page.getByRole("region", { name: "SHARK 6 exterior and cabin" });
-    const checkPhoto = async (path, width) => {
+    const checkPhoto = async path => {
       const photo = viewer.locator(`img[src="/byd-shark-6/${path}.webp"]`);
       await photo.scrollIntoViewIfNeeded();
-      assert.equal(await photo.evaluate(async image => { await image.decode(); return image.naturalWidth; }), width);
+      assert.equal(await photo.evaluate(async image => { await image.decode(); return new URL(image.currentSrc).pathname; }),
+        `/resized/800/byd-shark-6/${path}.webp`);
     };
     for (const [label, colour] of [["Deep Sea Blue", "blue"], ["Great White", "white"], ["Mist Grey", "grey"], ["Tidal Black", "black"]]) {
       await viewer.getByRole("button", { name: label, exact: true }).click();
       await viewer.getByRole("button", { name: "Front", exact: true }).click();
-      await checkPhoto(`paint-${colour}`, 1600);
+      await checkPhoto(`paint-${colour}`);
       await viewer.getByRole("button", { name: "Side", exact: true }).click();
-      await checkPhoto(`paint-${colour}-side`, 1600);
+      await checkPhoto(`paint-${colour}-side`);
     }
     await viewer.getByRole("button", { name: "Interior", exact: true }).click();
-    await checkPhoto("cabin", 1000);
+    await checkPhoto("cabin");
     assert.equal(await viewer.getByRole("button", { name: "Side", exact: true }).count(), 0);
     await viewer.getByRole("button", { name: "Exterior", exact: true }).click();
-    await checkPhoto("paint-black-side", 1600);
+    await checkPhoto("paint-black-side");
     assert.equal(await viewer.getByRole("button", { name: "Side", exact: true }).getAttribute("aria-pressed"), "true");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   } finally { await browser.close(); }

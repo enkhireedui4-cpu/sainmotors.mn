@@ -44,8 +44,10 @@ for (const file of files.filter((name) => name.endsWith(".html"))) {
     if (noindex !== (!release || brochureReader)) errors.push(`${relative}: wrong ${release ? "release" : "preview"} robots metadata`);
     if (release && /rel=["']canonical["'][^>]*href=["'](?!https:\/\/sainmotors\.mn\/)/i.test(html)) errors.push(`${relative}: canonical is not production`);
   }
-  for (const match of html.matchAll(/\b(?:src|href)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)) {
-    const url = match[1].replaceAll("&amp;", "&");
+  const links = [...html.matchAll(/\b(?:src|href)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)].map(match => match[1]);
+  const candidates = [...html.matchAll(/\bsrcset="([^"]+)"/gi)].flatMap(match => match[1].split(",").map(candidate => candidate.trim().split(/\s/)[0]));
+  for (const link of new Set([...links, ...candidates])) {
+    const url = link.replaceAll("&amp;", "&");
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(url)) continue;
     let local;
     try { local = decodeURIComponent(url); } catch { errors.push(`${relative}: invalid URL ${url}`); continue; }

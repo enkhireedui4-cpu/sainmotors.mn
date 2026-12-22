@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Model212Finish } from "@/content/terrain-212";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import styles from "./terrain-212.module.css";
 
 const counts = { mn: ["", "нэг", "хоёр", "гурван", "дөрвөн", "таван", "зургаан"], en: ["", "one", "two", "three", "four", "five", "six"] };
@@ -31,7 +31,7 @@ export function Model212Exterior({ id, title, model, locale, finishes, additiona
   const [selected, setSelected] = useState(0);
   const [angle, setAngle] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
-  const { name, frames } = finishes[selected];
+  const { name, frames, width } = finishes[selected];
   const canRotate = frames.length > 1;
   const label = name[locale];
 
@@ -72,7 +72,7 @@ export function Model212Exterior({ id, title, model, locale, finishes, additiona
         </div>
         <figure className={styles.angleFigure}>
           <div id={id + "-stage"} className={styles.angleStage}>
-            <Image src={frames[angle]} alt={model + " · " + label} fill sizes="(max-width: 920px) 100vw, 66vw"
+            <Image src={frames[angle]} width={width} alt={model + " · " + label} fill
               draggable={false} data-angle-image
               onPointerDown={event => {
                 if (!canRotate || event.button !== 0) return;

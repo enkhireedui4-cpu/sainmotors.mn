@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { t77Colors, t77Gallery, t77Images } from "@/content/bestune-t77";
 import type { Locale } from "@/lib/i18n";
 import { BestuneModelGallery } from "./BestuneModelGallery";
+import { Image } from "./Image";
 import styles from "./bestune-t77.module.css";
 
 export function BestuneT77Colors({ locale }: { locale: Locale }) {
@@ -25,7 +25,7 @@ export function BestuneT77Colors({ locale }: { locale: Locale }) {
         </div>
         <p className={styles.muted}>{mn ? "Зураг дээрх өнгөнүүд жишээ болно. Бэлэн өнгийг шоурумаас лавлана уу." : "Colours are illustrative. Check availability with the showroom."}</p>
       </div>
-      <Image {...t77Images[current.image]} alt={`BESTUNE T77 · ${current.name}`} loading="lazy" />
+      <Image {...t77Images[current.image]} alt={`BESTUNE T77 · ${current.name}`} />
     </div>
   </section>;
 }

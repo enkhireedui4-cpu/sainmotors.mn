@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
 import { r8Content, type R8Feature } from "@/content/rely-r8";
 import { localePath, type Locale } from "@/lib/i18n";
+import { Image } from "./Image";
 import { TestDriveForm } from "./TestDriveForm";
 import "@/app/rely-r8.css";
 
@@ -22,7 +23,7 @@ function FeatureDetails({ feature }: { feature: R8Feature }) {
         <dt>{metric.label}</dt><dd>{metric.value}{metric.unit && <span>{metric.unit}</span>}</dd>
       </div>)}</dl>}
       {detail.points && <ul className="r8-detail__points">{detail.points.map(point => <li key={point}>{point}</li>)}</ul>}
-      <img src={`/rely-r8/detail-${detail.image}.webp`} alt={detail.title} loading="lazy" />
+      <Image src={`/rely-r8/detail-${detail.image}.webp`} width={1920} height={878} alt={detail.title} />
     </article>)}
   </div>;
 }
@@ -93,6 +94,7 @@ export function RelyR8Experience({ locale, children, pricing, title, image, broc
     {pricing}
 
     <section className="r8-mission" aria-labelledby="r8-mission-heading">
+      <R8Image name="mission-bg" className="r8-backdrop" />
       <R8Image name="mission-mark" alt="RELY" className="r8-mission__mark" />
       <div className="r8-mission__copy"><h2 id="r8-mission-heading">{copy.missionTitle}</h2><p>{copy.mission}</p></div>
       <div className="r8-mission__values">{copy.values.map(value => <div key={value.title}><h3>{value.title}</h3><p>{value.text}</p></div>)}</div>
@@ -131,11 +133,13 @@ export function RelyR8Experience({ locale, children, pricing, title, image, broc
     </section>
 
     <section className="r8-accessories" aria-labelledby="r8-accessories-heading">
+      <R8Image name="accessories-bg" className="r8-backdrop" />
       <h2 id="r8-accessories-heading">{copy.accessoriesTitle}</h2><p className="r8-accessories__intro">{copy.accessoriesText}</p>
       <ul>{copy.accessories.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
 
     <section className="r8-powertrains" aria-labelledby="r8-powertrains-heading">
+      <R8Image name="powertrain-bg" className="r8-backdrop" />
       <div className="r8-powertrains__content"><h2 id="r8-powertrains-heading">{copy.powertrainsTitle}</h2>
         <div className="r8-powertrains__options">{[{ engine: "2.3", type: "T", gears: "6", box: "MT" }, { engine: "2.3", type: "T", gears: "8", box: "AT" }, { engine: "2.4", type: "L", gears: "5", box: "MT" }].map(option => <div key={option.box + option.engine}>
           <p translate="no"><strong>{option.engine}</strong><span>{option.type}</span><strong>{option.gears}</strong><span>{option.box}</span></p><span translate="no">2WD / 4WD</span>

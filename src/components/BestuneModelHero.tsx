@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Brand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { ModelHeroFilm } from "./ModelHeroFilm";
 import { BrandMark } from "./BrandMark";
 import { Icon } from "./Icon";
+import { Image } from "./Image";
 import shared from "./bestune-t77.module.css";
 import styles from "./bestune-suv.module.css";
 

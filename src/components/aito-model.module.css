@@ -9,7 +9,7 @@
   outline-offset: 4px;
 }
 
-.model h2 {
+:where(.model) h2 {
   font: 550 clamp(1.875rem, 4vw, 3.65rem)/1.04 var(--font-display);
   letter-spacing: -.035em;
   text-wrap: balance;

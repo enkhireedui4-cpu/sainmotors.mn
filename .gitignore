@@ -11,6 +11,7 @@ next-env.d.ts
 
 # generated from /assets by scripts/build-images.mjs
 /public/media/
+/public/resized/
 /src/app/icon.png
 /src/app/apple-icon.png
 
