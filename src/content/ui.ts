@@ -1,6 +1,5 @@
 import type { Localized } from "@/lib/i18n";
 
-/** Interface labels. Reviewed with the rest of the copy, but not release-gated. */
 export const ui = {
   nav: {
     locations: { mn: "Дилерийн сүлжээ", en: "Dealer network" },

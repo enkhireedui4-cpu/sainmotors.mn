@@ -10,7 +10,6 @@ interface BrandSectionNavProps {
   phoneLabel: string;
 }
 
-/** Native section links first; scroll tracking only adds the active indicator. */
 export function BrandSectionNav({ items, label, phone, phoneLabel }: BrandSectionNavProps) {
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState(items[0]?.id);

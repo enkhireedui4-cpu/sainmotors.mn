@@ -1,11 +1,8 @@
-/* No sticky section bar any more: .75rem cancels the enquiry anchor offset so the compact form still fills the screen. */
 .profile { --section-space: clamp(2.75rem, 6vw, 5.5rem); --brand-nav-h: .75rem; }
 .profile [id="longwind-equipment"] { scroll-margin-top: 7rem; }
-/* Allow longer model names to wrap in the hero. */
 .profile header h1 { white-space: normal; font-size: clamp(2.75rem, 4.2vw, 4.75rem); line-height: .94; text-wrap: balance; }
 .profile .cabin h2, .profile .gallery h2 { margin-block-end: 1.5rem; }
 .specBrochure { margin-top: 1.25rem; }
-/* Display the transparent side profile directly on the specifications background. */
 .profile img.specCutout { background: none; }
 
 .profile section.compactSpecs[id] { scroll-margin-top: 0; }
@@ -35,7 +32,6 @@
 
 .angleFigure { min-width: 0; margin: 0; }
 .angleStage { position: relative; aspect-ratio: 1.65; overflow: hidden; background: var(--vehicle-stage, #e5e7e7); }
-/* Multiply drops the white studio backdrop of older frames onto the stage, so they sit like the transparent cutouts. */
 .angleStage img { object-fit: contain; touch-action: pan-y; mix-blend-mode: multiply; }
 .angleStage:has(.angleNext) img { cursor: grab; }
 .angleStage:has(.angleNext) img:active { cursor: grabbing; }
@@ -110,7 +106,6 @@
 .comparison [scope="row"] { width: 45%; font-weight: 600; }
 .comparison [data-selected="true"] { background: #e5e7e7; }
 
-/* Cabin: an even grid of captioned photos on a dark ground, matching the BESTUNE T77 cabin section. */
 .cabin { padding-block: var(--section-space); color: var(--sm-white); background: var(--sm-ink); }
 .cabinGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 32px); }
 .cabinGrid figure { margin: 0; }
@@ -124,7 +119,6 @@
 
 @media (max-width: 920px) { .viewerLayout { grid-template-columns: minmax(0, 1fr); } }
 
-/* Gallery: the BESTUNE T77 gallery; columns per model so the angles and the details each fill one row. */
 .gallery section { padding-block: var(--section-space); scroll-margin-top: 7rem; }
 .gallery ul { grid-template-columns: repeat(var(--gallery-columns, 5), minmax(0, 1fr)); }
 @media (max-width: 740px) { .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

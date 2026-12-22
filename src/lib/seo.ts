@@ -7,19 +7,13 @@ const OG_LOCALE: Record<Locale, string> = { mn: "mn_MN", en: "en_US" };
 
 interface PageMetaInput {
   locale: Locale;
-  /** Path below the locale, e.g. "brands/byd". Empty for the home page. */
   path: string;
   title: string;
   description: string;
-  /** Use the title as-is instead of applying the "| Sain Motors" template. */
   absoluteTitle?: boolean;
   image?: { src: string; width?: number; height?: number; alt: string };
 }
 
-/**
- * Self-referencing canonical plus reciprocal hreflang for both languages.
- * English pages canonicalise to English, never to the Mongolian version.
- */
 export function pageMetadata({ locale, path, title, description, absoluteTitle, image }: PageMetaInput): Metadata {
   const url = absoluteUrl(localePath(locale, path));
   const languages = Object.fromEntries(locales.map((l) => [l, absoluteUrl(localePath(l, path))]));
@@ -45,10 +39,6 @@ export function pageMetadata({ locale, path, title, description, absoluteTitle, 
   };
 }
 
-/**
- * Shortens copy for a search-result description: whole sentences up to
- * `max` characters, otherwise whole words with an ellipsis.
- */
 export function excerpt(text: string, max = 160): string {
   if (text.length <= max) return text;
   const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];

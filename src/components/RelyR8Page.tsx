@@ -1,3 +1,4 @@
+import "@/app/brands.css";
 import { brandPhone, getBrands, getLocation, ui } from "@/content";
 import type { InternalBrand } from "@/content/types";
 import { r8HeroSrc } from "@/content/rely-r8";

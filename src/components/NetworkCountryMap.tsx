@@ -3,7 +3,6 @@ import { mongoliaOutline, projectMongolia } from "@/content/mongolia";
 import type { Locale } from "@/lib/i18n";
 import type { NetworkCity } from "@/lib/dealer-network";
 
-// Callouts separate the three nearby cities while leader lines retain true geographic anchors.
 const callouts: Record<string, [number, number]> = {
   ulaanbaatar: [845, 390],
   darkhan: [800, 105],

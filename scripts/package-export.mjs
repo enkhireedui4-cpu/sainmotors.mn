@@ -1,5 +1,4 @@
-﻿// ZIP packaging of an existing verified export. No deployment or source mutations.
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";

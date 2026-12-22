@@ -3323,7 +3323,7 @@
   },
   "logos": {
     "212": {
-      "src": "/media/brand-212.png",
+      "src": "/media/brand-212.webp",
       "width": 369,
       "height": 160,
       "density": 0.726,
@@ -3332,7 +3332,7 @@
       "ink": "original"
     },
     "jetour": {
-      "src": "/media/brand-jetour.png",
+      "src": "/media/brand-jetour.webp",
       "width": 644,
       "height": 61,
       "density": 0.472,
@@ -3341,7 +3341,7 @@
       "ink": "original"
     },
     "soueast": {
-      "src": "/media/brand-soueast.png",
+      "src": "/media/brand-soueast.webp",
       "width": 641,
       "height": 43,
       "density": 0.446,
@@ -3350,7 +3350,7 @@
       "ink": "original"
     },
     "chery": {
-      "src": "/media/brand-chery.png",
+      "src": "/media/brand-chery.webp",
       "width": 642,
       "height": 85,
       "density": 0.473,
@@ -3359,7 +3359,7 @@
       "ink": "original"
     },
     "byd": {
-      "src": "/media/brand-byd.png",
+      "src": "/media/brand-byd.webp",
       "width": 639,
       "height": 123,
       "density": 0.414,
@@ -3368,7 +3368,7 @@
       "ink": "original"
     },
     "riddara": {
-      "src": "/media/brand-riddara.png",
+      "src": "/media/brand-riddara.webp",
       "width": 640,
       "height": 60,
       "density": 0.483,
@@ -3377,7 +3377,7 @@
       "ink": "original"
     },
     "aito": {
-      "src": "/media/brand-aito.png",
+      "src": "/media/brand-aito.webp",
       "width": 637,
       "height": 87,
       "density": 0.289,
@@ -3386,7 +3386,7 @@
       "ink": "original"
     },
     "bestune": {
-      "src": "/media/brand-bestune.png",
+      "src": "/media/brand-bestune.webp",
       "width": 638,
       "height": 149,
       "density": 0.257,
@@ -3395,7 +3395,7 @@
       "ink": "original"
     },
     "rely": {
-      "src": "/media/brand-rely.png",
+      "src": "/media/brand-rely.webp",
       "width": 639,
       "height": 127,
       "density": 0.396,
@@ -3404,7 +3404,7 @@
       "ink": "original"
     },
     "maxus": {
-      "src": "/media/brand-maxus.png",
+      "src": "/media/brand-maxus.webp",
       "width": 642,
       "height": 105,
       "density": 0.303,
@@ -3413,7 +3413,7 @@
       "ink": "original"
     },
     "hongqi": {
-      "src": "/media/brand-hongqi.png",
+      "src": "/media/brand-hongqi.webp",
       "width": 627,
       "height": 160,
       "density": 0.231,
@@ -3424,7 +3424,7 @@
   },
   "logosOnDark": {
     "212": {
-      "src": "/media/brand-212-on-dark.png",
+      "src": "/media/brand-212-on-dark.webp",
       "width": 369,
       "height": 160,
       "density": 0.726,
@@ -3433,7 +3433,7 @@
       "ink": "original"
     },
     "jetour": {
-      "src": "/media/brand-jetour-on-dark.png",
+      "src": "/media/brand-jetour-on-dark.webp",
       "width": 644,
       "height": 61,
       "density": 0.465,
@@ -3442,7 +3442,7 @@
       "ink": "original"
     },
     "soueast": {
-      "src": "/media/brand-soueast-on-dark.png",
+      "src": "/media/brand-soueast-on-dark.webp",
       "width": 536,
       "height": 36,
       "density": 0.445,
@@ -3451,7 +3451,7 @@
       "ink": "original"
     },
     "byd": {
-      "src": "/media/brand-byd-on-dark.png",
+      "src": "/media/brand-byd-on-dark.webp",
       "width": 639,
       "height": 123,
       "density": 0.414,
@@ -3460,7 +3460,7 @@
       "ink": "original"
     },
     "riddara": {
-      "src": "/media/brand-riddara-on-dark.png",
+      "src": "/media/brand-riddara-on-dark.webp",
       "width": 640,
       "height": 60,
       "density": 0.483,
@@ -3469,7 +3469,7 @@
       "ink": "original"
     },
     "aito": {
-      "src": "/media/brand-aito-on-dark.png",
+      "src": "/media/brand-aito-on-dark.webp",
       "width": 643,
       "height": 87,
       "density": 0.292,
@@ -3478,7 +3478,7 @@
       "ink": "original"
     },
     "bestune": {
-      "src": "/media/brand-bestune-on-dark.png",
+      "src": "/media/brand-bestune-on-dark.webp",
       "width": 642,
       "height": 150,
       "density": 0.248,
@@ -3487,7 +3487,7 @@
       "ink": "original"
     },
     "rely": {
-      "src": "/media/brand-rely-on-dark.png",
+      "src": "/media/brand-rely-on-dark.webp",
       "width": 639,
       "height": 127,
       "density": 0.396,
@@ -3496,7 +3496,7 @@
       "ink": "original"
     },
     "maxus": {
-      "src": "/media/brand-maxus-on-dark.png",
+      "src": "/media/brand-maxus-on-dark.webp",
       "width": 642,
       "height": 105,
       "density": 0.303,
@@ -3505,7 +3505,7 @@
       "ink": "original"
     },
     "hongqi": {
-      "src": "/media/brand-hongqi-on-dark.png",
+      "src": "/media/brand-hongqi-on-dark.webp",
       "width": 627,
       "height": 160,
       "density": 0.231,
@@ -3516,25 +3516,18 @@
   },
   "sain": {
     "sain-color": {
-      "src": "/media/sain-color.png",
+      "src": "/media/sain-color.webp",
       "width": 458,
       "height": 120
     },
     "sain-white": {
-      "src": "/media/sain-white.png",
+      "src": "/media/sain-white.webp",
       "width": 458,
       "height": 120
     },
     "sain-on-dark": {
-      "src": "/media/sain-on-dark.png",
+      "src": "/media/sain-on-dark.webp",
       "width": 458,
-      "height": 120
-    }
-  },
-  "marks": {
-    "coming-soon": {
-      "src": "/media/coming-soon.png",
-      "width": 1087,
       "height": 120
     }
   },

@@ -1,15 +1,5 @@
-// Works around a Next.js 16 static-export bug on Windows.
-//
-// The client router prefetches per-segment data from flat file names such as
-//   /mn/brands/byd/__next.$d$lang.brands.$d$slug.__PAGE__.txt
-// (next/dist/shared/lib/segment-cache/segment-value-encoding.js replaces "/"
-// with "."). On Windows the exporter gets "\"-separated paths, which that
-// replacement misses, so it writes nested folders instead:
-//   /mn/brands/byd/__next.$d$lang/brands/$d$slug/__PAGE__.txt
-// The prefetches then 404 and navigation falls back to full page loads.
-//
-// This script renames the nested files to the flat names the client asks for.
-// On Linux/macOS builds there is nothing to fix and it exits quietly.
+// On Windows the Next.js 16 exporter nests segment files the router requests by flat, dot-joined names.
+// Without this rename those prefetches 404 and navigation falls back to full page loads.
 import fs from "node:fs/promises";
 import path from "node:path";
 

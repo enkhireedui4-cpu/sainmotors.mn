@@ -1,7 +1,6 @@
 import { createR8LeadHandler } from "../_shared/r8-lead-handler.ts";
 import { createR8LeadPersistence } from "../_shared/r8-lead-persistence.ts";
 
-// Keep the static Next.js typecheck independent of Deno's runtime type package.
 declare const Deno: {
   env: { get(name: string): string | undefined };
   serve(handler: (request: Request) => Promise<Response>): unknown;

@@ -20,14 +20,13 @@ const paths = {
   directions: <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 100-4.6 2.3 2.3 0 000 4.6z" />,
 } as const;
 
-export type IconName = keyof typeof paths | "facebook" | "instagram" | "youtube";
+type IconName = keyof typeof paths | "facebook" | "instagram" | "youtube";
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   name: IconName;
   size?: number;
 }
 
-/** Inline stroke icons; decorative by default (aria-hidden). */
 export function Icon({ name, size = 20, ...rest }: IconProps) {
   if (name === "facebook" || name === "instagram" || name === "youtube") {
     return <BrandIcon name={name} size={size} {...rest} />;

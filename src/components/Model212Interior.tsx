@@ -3,7 +3,6 @@ import type { Model212Photo } from "@/content/terrain-212";
 import type { Locale } from "@/lib/i18n";
 import styles from "./terrain-212.module.css";
 
-/** Cabin photography as an even grid of captioned cards, like the BESTUNE T77 cabin section. */
 export function Model212Interior({ id, title, model, photos, locale }: {
   id: string; title: string; model: string; photos: readonly Model212Photo[]; locale: Locale;
 }) {

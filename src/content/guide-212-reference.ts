@@ -12,7 +12,6 @@ const models = [
   { title: "Ineos Grenadier", values: ["4,896 (нөөц дугуйтай)", "1,930 (тольгүй)", "2,036", "2,922", "2,700–2,800", "35.5° / 36.1°", "28.2°", "264", "100% (45°)", "45°", "800"] },
 ];
 
-/** Values transcribed from the Mongolian source figure, for the source-language guide. */
 export const offRoadReference: GuideComparisonItem[] = models.map(({ title, values }) => ({
   title: { mn: title, en: title },
   facts: labels.map((label, index) => ({ label: { mn: label, en: label }, value: { mn: values[index], en: values[index] } })),

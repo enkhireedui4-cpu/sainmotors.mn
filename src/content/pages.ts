@@ -3,8 +3,6 @@ import type { Block } from "./types";
 type Meta = Block<{ title: string; description: string }>;
 type Section = Block<{ heading: string; body: string }>;
 
-// Page copy by the web team over sourced facts (docs/content-sources.md).
-// Everything here is a draft until the content team approves or replaces it.
 export const pages = {
   home: {
     meta: {
@@ -36,7 +34,6 @@ export const pages = {
         en: { heading: "About Sain Motors", body: "" },
       },
     } satisfies Section,
-    /** Facts from the distributor statements (years per brand sheet); wording by the web team. */
     story: {
       status: "draft",
       source: "Drive brand sheets: distributor statements",
@@ -265,7 +262,6 @@ export const pages = {
         en: { title: "Privacy policy", description: "What information the Sain Motors website collects and how it is used." },
       },
     } satisfies Meta,
-    /** Describes feedback, model enquiries and external links. */
     sections: [
       {
         status: "draft",

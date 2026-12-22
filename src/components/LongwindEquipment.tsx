@@ -9,7 +9,6 @@ import styles from "./terrain-212.module.css";
 
 type Trim = "standard" | "full";
 
-/** Trims change the equipment table only; the stage always shows the selected paint. */
 const trims = { standard: { title: "Standard" }, full: { title: "Full" } } as const;
 
 const copy = {

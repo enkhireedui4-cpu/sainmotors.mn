@@ -12,10 +12,6 @@ function PrincipleSymbol({kind}:{kind:"mission"|"vision"|"values"|"development"}
  </svg>;
 }
 
-/**
- * The four principles meet at one crossroads: a 2×2 board whose gaps are two roads,
- * with Sain Motors at the junction and each card's inner corner cut around it.
- */
 export function AboutPrinciples({locale}:{locale:Locale}) {
  const text=aboutCopy.value[locale];
  const logo=sainLogos["sain-white"];

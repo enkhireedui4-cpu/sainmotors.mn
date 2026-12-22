@@ -52,7 +52,6 @@ describe("brands", () => {
         expect(link.checked, brand.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
     }
-    // The official Mongolian CHERY site was verified live on 2026-11-11.
     expect(liveLinks(brands.find((b) => b.slug === "chery")!).map((l) => l.kind)).toEqual(["website"]);
   });
 
@@ -60,7 +59,6 @@ describe("brands", () => {
     const first = (slug: string) => liveLinks(brands.find((b) => b.slug === slug)!)[0];
     expect(first("jetour").url).toBe("https://jetour.mn/");
     expect(liveLinks(brands.find((b) => b.slug === "jetour")!).map((l) => l.kind)).toEqual(["website"]);
-    // International manufacturer sites are not linked: only Mongolian channels.
     for (const brand of brands) {
       for (const link of liveLinks(brand)) {
         if (link.kind === "website") expect(link.url, brand.slug).toMatch(/^https:\/\/[a-z0-9-]+\.mn\//);
@@ -87,7 +85,6 @@ describe("brands", () => {
     expect(soueast.models).toEqual(["S06", "S07", "S08"]);
     expect(soueast.since).toBe(2026);
     expect(soueast.summary.status).toBe("sourced");
-    // The sheet supersedes the Facebook intro's separate showroom entry.
     expect(getLocations().map((l) => l.id)).not.toContain("soueast");
   });
 
@@ -231,7 +228,6 @@ describe("locations and services", () => {
     const afterSales = services.find((s) => s.id === "after-sales")!;
     for (const slug of ["bestune", "maxus"]) expect(afterSales.brands).not.toContain(slug);
     expect(afterSales.brands).toContain("soueast");
-    // CHERY: "3 years or 100,000 km" factory warranty, stated on Sain Motors' own CHERY site.
     expect(afterSales.brands).toContain("chery");
     const repair = services.find((s) => s.id === "repair")!;
     expect([...repair.brands].sort()).toEqual(["byd", "jetour", "soueast"]);
@@ -289,8 +285,8 @@ describe("release gate", () => {
   });
 
   it("gives SOUEAST its official light-background logo alongside the dark variant", () => {
-    expect(getLogo("soueast")?.src).toBe("/media/brand-soueast.png");
-    expect(getLogo("soueast", true)?.src).toBe("/media/brand-soueast-on-dark.png");
+    expect(getLogo("soueast")?.src).toBe("/media/brand-soueast.webp");
+    expect(getLogo("soueast", true)?.src).toBe("/media/brand-soueast-on-dark.webp");
     expect(releaseProblems()).not.toContain("brands.soueast: logo missing");
   });
 });

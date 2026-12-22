@@ -1,7 +1,6 @@
 import type { NewsArticle } from "./types";
 import { carGuides } from "./car-guides.ts";
 
-/** Distinct bilingual stories; photos are curated for different event moments and relevant locations. */
 export const newsArticles: NewsArticle[] = [
   ...carGuides,
   {

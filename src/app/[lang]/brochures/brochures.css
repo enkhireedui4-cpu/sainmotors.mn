@@ -308,7 +308,6 @@
 .brochure-reader__pending { padding-top: clamp(2rem, 5vw, 4rem); }
 .brochure-reader__pending p { font-size: 1.125rem; }
 
-
 .brochure-model {
   display: grid;
   grid-template-columns: minmax(0, 1.85fr) minmax(12rem, 1fr);

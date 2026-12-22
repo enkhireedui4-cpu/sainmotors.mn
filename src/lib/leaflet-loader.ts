@@ -36,7 +36,6 @@ declare global {
 
 let pending: Promise<LeafletLibrary> | null = null;
 
-/** The vendored runtime is requested only when the directory map approaches view. */
 export function loadLeaflet(): Promise<LeafletLibrary> {
   if (window.L) return Promise.resolve(window.L);
   if (pending) return pending;

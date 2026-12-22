@@ -27,7 +27,6 @@ distributor statement, official web link, sales phone, hero headline), a Logo fo
 | Brand (public name) | Sheet (Drive ID) | Sain Motors relationship, per sheet | Showroom, per sheet | Sales line | Links verified 2026-10-17 |
 |---|---|---|---|---|---|
 | JETOUR | — (no Drive folder) | Official distributor (jetour.mn page title) | C1 TV building, Chingeltei (jetour.mn) | 7010-8855 (jetour.mn) | jetour.mn ✓ |
-| “Тун удахгүй” | `assets/logos/coming-soon.png`, supplied graphic dated 2026-10-22; the caption is rendered as page text | Sain Motors | — | — | not linked |
 | JETOUR | Desktop `jetourMedeelel/JETOUR_BRAND123.xlsx` (supplied by the user, 2026-10-22) | Sheet: official distributor since 2023; introduction and distributor statement (MN/EN); hero title "JETOUR — Beyond the Horizon"; official link jetourglobal.com (not linked: brand pages link only Mongolian channels) | Showroom in front of the Holiday Inn (C1 building); service centre north-west of TPP-4, Khan-Uul | Sales 7277 8855 (sheet); showroom 7010-8855 | jetour.mn, Facebook ✓ |
 | SOUEAST | SOUEAST BRAND sheet (screenshot supplied by the user, 2026-10-22) | Sheet: founded 1995 in Fuzhou, Fujian; official distributor since 2026; models S06, S07, S08 | JETOUR showroom (sheet) | 7277-8855 (sheet; supersedes the Facebook intro's 7299-8866) | Facebook page ✓ |
 | CHERY | — (Chery team folder empty). Read 2026-10-18 from Sain Motors' own CHERY site project, Desktop `chery` (`lib/content.ts` `site`, `PRODUCT.md`, `messages/mn.json`) | Official distributor (`site.role`); TIGGO 2, 4, 7, 8; factory warranty 3 years or 100,000 km; leasing from 10% down, up to 96 months | Narny Khoroolol, Parko Riveria, 26th khoroo, Bayangol (map pin 47.904448, 106.902714); Mon–Fri 09:00–21:00, Sat 09:00–19:00 | 7255-8855 | chery.mn ✗ (no DNS on 10-17 and 10-18) |
@@ -284,6 +283,15 @@ The R8 hero uses the vehicle artwork with the title and tagline rendered as loca
 - The MAXUS S80 and C300 card images are cropped from the first pages of the supplied [S80 brochure](/brochures/maxus-s80/brochure.pdf) and [C300 brochure](/brochures/maxus-c300/brochure.pdf).
 - The RD6 2WD, 4WD and Econ cards use vehicle illustrations embedded in their respective [2WD](/brochures/riddara-rd6-2wd/brochure.pdf), [4WD](/brochures/riddara-rd6-4wd/brochure.pdf) and [Econ](/brochures/riddara-rd6-econ/brochure.pdf) brochures.
 - RD6 product photography and films are attributed to [RIDDARA Ecuador](https://riddaraec.com.ec/rd6), [Geely New Zealand](https://www.geely.nz/riddara-rd6) and [RIDDARA Global](https://www.riddara.com/rd6-econ), respectively. The model specifications follow the Sain Motors brochures for the local variants.
+
+### Other media and map data
+
+- HONGQI banner photograph: the Hongqi page at Eurokars Group, supplied as the design reference.
+- BESTUNE B70 and T77 media: [kngloo.eu](https://kngloo.eu/es/en/brands/bestune/b70/). B70 YX and ZX specifications come from the Sain Motors brochure.
+- BESTUNE NAT road photographs: [UZA Mobility](https://www.uzamobility.com/vehicles/faw-bestune-bestune-nat-2023). Specifications come from pages 1–2 of the supplied brochure.
+- Country outline and city centres: public-domain [Natural Earth](https://github.com/nvkelso/natural-earth-vector) 110m countries and 10m populated places. City centres are never dealer pins.
+- JETOUR, BYD 4S and other showroom pins: the supplied Google Maps short links, resolved on 2026-11-16.
+- CHERY showroom hours: the CHERY site's contact page and footer; its dealer page differs on Saturday.
 
 ## 5. Still needed
 

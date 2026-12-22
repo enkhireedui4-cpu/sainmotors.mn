@@ -4,10 +4,6 @@ import type { Locale } from "@/lib/i18n";
 import { brandLinkLabel } from "@/lib/brand-sites";
 import { BrandMark } from "./BrandMark";
 
-/**
- * Every brand list on the site: one white panel of large, centred marks, each
- * one click from its brand page. The mark is the label; the link carries the name.
- */
 export function CorporateBrands({ brands, locale, descriptive = false, eager = false }: { brands: Brand[]; locale: Locale; descriptive?: boolean; eager?: boolean }) {
   return <ul className={`brand-panel${descriptive ? " brand-panel--descriptive" : ""}`} data-brand-directory>
     {brands.map(brand => <li key={brand.slug}>

@@ -1,6 +1,5 @@
 import type { ContentStatus } from "../content/types";
 
-/** Pure policy shared by Next rendering and the pre-build/packaging CLI. */
 export function evaluateRelease(
   records: { path: string; status: ContentStatus }[],
   brands: { slug: string }[],

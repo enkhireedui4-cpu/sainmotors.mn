@@ -1,5 +1,4 @@
-﻿// Release builds fail before image generation while content is unapproved.
-import { spawnSync } from "node:child_process";
+﻿import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 
 const env = { ...process.env, SITE_RELEASE: "1", NEXT_PUBLIC_SITE_URL: "https://sainmotors.mn" };

@@ -12,10 +12,6 @@ function subscribeToUrl(onChange: () => void) {
 const getUrlSuffix = () => window.location.search + window.location.hash;
 const getServerSuffix = () => "";
 
-/**
- * MN / EN. Links to the same page in the other language. A plain <a> (full
- * page load) so <html lang>, metadata and hreflang always match the language.
- */
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() ?? localePath(locale);
   const suffix = useSyncExternalStore(subscribeToUrl, getUrlSuffix, getServerSuffix);

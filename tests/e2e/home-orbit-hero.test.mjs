@@ -65,7 +65,7 @@ test("a touch phone plays the Ayud Tower film in portrait and landscape", async 
     });
     assert.equal(artwork,"/art/ayud-tower-mobile.webp");
     assert.equal(requests.has("/art/ayud-tower.webp"), false);
-    await waitForPlayingFilm(page, "/video/hero/ayud-tower-mobile.mp4");
+    await waitForPlayingFilm(page, "/video/hero/ayud-tower-portrait.mp4");
     assert.equal(requests.has("/video/hero/ayud-tower.mp4"), false);
     assert.equal(await page.getByRole("heading",{level:1,name:"Sain Motors",exact:true}).count(),1);
     const pauseVideo = page.getByRole("button", { name: "Видеог түр зогсоох", exact: true });
@@ -76,7 +76,7 @@ test("a touch phone plays the Ayud Tower film in portrait and landscape", async 
     const playVideo = page.getByRole("button", { name: "Видеог тоглуулах", exact: true });
     assert.equal(await playVideo.innerText(), "Тоглуулах");
     await playVideo.tap();
-    await waitForPlayingFilm(page, "/video/hero/ayud-tower-mobile.mp4");
+    await waitForPlayingFilm(page, "/video/hero/ayud-tower-portrait.mp4");
     await page.getByRole("button",{name:"Цэс",exact:true}).click();
     assert.equal(await page.locator("#mobile-menu").isVisible(),true);
     await page.keyboard.press("Escape");
@@ -89,8 +89,6 @@ test("a touch phone plays the Ayud Tower film in portrait and landscape", async 
     assert.equal([...requests].some(path => /sain-earth|home-automotive-studio/.test(path)), false);
   }finally{await page.close();}
 });
-
-
 
 test("without JavaScript the official Sain Motors logo, artwork and readable header remain available", async () => {
   const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:1440,height:1000}});
@@ -108,8 +106,6 @@ test("without JavaScript the official Sain Motors logo, artwork and readable hea
   }finally{await page.close();}
 });
 
-
-
 test("the home header overlays the artwork transparently and becomes solid below it", async () => {
   const page=await browser.newPage({reducedMotion:"reduce"});
   try {
@@ -126,8 +122,6 @@ test("the home header overlays the artwork transparently and becomes solid below
     }
   } finally {await page.close();}
 });
-
-
 
 test("the desktop Ayud Tower hero exposes its motto and brand link during the wordmark animation", async () => {
   const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:"no-preference"});
@@ -172,7 +166,6 @@ test("the desktop Ayud Tower hero exposes its motto and brand link during the wo
     assert.ok(await film.evaluate(el => el.muted && el.playsInline && el.loop && !el.controls));
   } finally {await page.close();}
 });
-
 
 test("the Sain Motors opening shows the static wordmark and links to the localized model catalogue under reduced motion", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -223,6 +216,26 @@ test("a phone with data saving enabled shows the Ayud Tower poster without downl
       return new URL(img.currentSrc).pathname;
     }), "/art/ayud-tower-mobile.webp");
     assert.deepEqual(films, []);
+  } finally { await page.close(); }
+});
+
+test("a phone on a slow connection keeps the poster until the visitor asks for the film", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator.connection, "effectiveType", { get: () => "3g" });
+    });
+    const films = [];
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (path.endsWith(".mp4")) films.push(path);
+    });
+    await page.goto(base + "/mn/", { waitUntil: "networkidle" });
+    const playVideo = page.getByRole("button", { name: "Видеог тоглуулах", exact: true });
+    await playVideo.waitFor();
+    assert.deepEqual(films, []);
+    await playVideo.tap();
+    await waitForPlayingFilm(page, "/video/hero/ayud-tower-portrait.mp4");
   } finally { await page.close(); }
 });
 

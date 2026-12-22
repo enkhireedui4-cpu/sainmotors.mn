@@ -10,7 +10,6 @@ export interface NavLinkItem {
 
 const trim = (path: string) => path.replace(/\/+$/, "");
 
-/** True for the page itself and anything below it (a brand page keeps "Brands" active). */
 export function isCurrentSection(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   const current = trim(pathname);

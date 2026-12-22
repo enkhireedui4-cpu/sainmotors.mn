@@ -426,7 +426,6 @@
 .byd-model-requests:has(> .byd-lead--sales:target) > .byd-lead--test-drive {
   display: none;
 }
-/* Place the tightly cropped ATTO 3 cutout on the same canvas as SEALION 6. */
 .byd-model-requests[data-model="atto-3"] .r8-lead__vehicle {
   position: relative;
   aspect-ratio: 1920 / 691;
@@ -437,7 +436,6 @@
   inset-inline-start: 10.3%;
   width: 73.5%;
 }
-/* Offset the SHARK 6 cutout's transparent margins to align the visible vehicle. */
 .byd-model-requests[data-model="shark-6"] .r8-lead__vehicle img {
   translate: -1.8% 3.2%;
 }

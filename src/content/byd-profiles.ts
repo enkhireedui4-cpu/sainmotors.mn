@@ -36,7 +36,6 @@ export const sharkPaints = [
 ] as const;
 export const sharkCabin = { src: "/byd-shark-6/cabin.webp", width: 1000, height: 667 };
 
-// Model details are from Sain Motors’ TI 7 specification cards, Atto3.pdf and Shark6.pdf.
 export const bydProfiles: readonly BydProfile[] = [
   {
     id: "ti-7",

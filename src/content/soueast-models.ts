@@ -1,7 +1,7 @@
 import type { Localized } from "@/lib/i18n";
 import media from "./generated/soueast-media.json";
 
-export type SoueastImage = {
+type SoueastImage = {
   src: string;
   width: number;
   height: number;
@@ -13,7 +13,7 @@ export type SoueastView = {
   image: SoueastImage;
 };
 
-export type SoueastFilm = { src: string; poster: string; name: Localized };
+export type SoueastFilm = { src: string; mobileSrc?: string; poster: string; name: Localized };
 type Detail = { label: Localized; value: Localized };
 
 type SoueastMedia = {
@@ -54,7 +54,6 @@ const torque = (output: number) => detail("Мушгих хүч", "Torque", `${ou
 const acceleration = (seconds: number) => detail("0–100 км/ц", "0–100 km/h", `${seconds} сек`, `${seconds} s`);
 const seating = (count: number) => detail("Суудлын тоо", "Seats", String(count));
 
-// The model brochures supply the local specifications. The source-page media is kept separately.
 export const soueastModels: Readonly<Partial<Record<string, SoueastModel>>> = {
   "soueast-s06": {
     ...media.s06,

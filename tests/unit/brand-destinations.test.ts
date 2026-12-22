@@ -40,7 +40,6 @@ describe("brand destinations", () => {
   });
 });
 
-
 describe("brand navigation availability", () => {
   it("keeps the ten key Longwind specifications in display order for both trims", () => {
     const standard = models212["212-standard"]?.specs;
@@ -100,7 +99,6 @@ describe("brand navigation availability", () => {
     expect(urls.map(url => new URL(url).pathname).sort()).toEqual(
       ["en", "mn"].flatMap(locale => paths.map(path => `/${locale}/brands/${path}/`)).sort(),
     );
-    // The dedicated profiles and catalogue summaries have separate routes.
     for (const id of ["soueast-s06", "maxus-s80", "212-highland"]) {
       expect(catalogModelHref("mn", catalogModels.find(model => model.id === id)!)).toBeUndefined();
     }

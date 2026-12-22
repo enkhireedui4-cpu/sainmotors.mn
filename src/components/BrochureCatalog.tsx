@@ -18,7 +18,6 @@ function locationSnapshot() {
   return window.location.search + window.location.hash;
 }
 
-// Model names use Latin letters. Match the equivalent shapes typed on a Mongolian keyboard.
 const latinLookalikes: Readonly<Record<string, string>> = {
   а: "a", в: "b", е: "e", к: "k", м: "m", н: "h", о: "o", р: "p", с: "c", т: "t", у: "y", х: "x",
 };

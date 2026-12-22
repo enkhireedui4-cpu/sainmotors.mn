@@ -1,5 +1,3 @@
-// Run after deployment from the authenticated Windows environment.
-// Uses one synthetic request and removes only its acknowledged row.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

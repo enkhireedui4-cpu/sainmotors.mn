@@ -9,7 +9,6 @@ let browser;
 before(async () => { browser = await chromium.launch({ executablePath }); });
 after(async () => { await browser?.close(); });
 
-// Tests exercise local map behavior without automated traffic to community tile servers.
 const tile = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf1sAAAAASUVORK5CYII=", "base64");
 
 test("brand and Mongolia city controls coordinate with the bilingual directory", async () => {

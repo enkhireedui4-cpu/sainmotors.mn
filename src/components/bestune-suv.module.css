@@ -169,8 +169,7 @@
 
 .story p,
 .sectionIntro p,
-.safety p,
-.reference p {
+.safety p {
   max-width: 56ch;
   margin-block: 12px 0;
   line-height: 1.65;
@@ -205,7 +204,7 @@
   border-radius: 50%;
 }
 
-.story .note, .credit { font-size: .88rem; }
+.story .note { font-size: .88rem; }
 
 .profile, .exterior, .road { width: 100%; height: auto; }
 
@@ -329,23 +328,6 @@
 .table tbody th { font-weight: 480; }
 .table td { text-align: center; }
 
-.reference {
-  margin-top: 22px;
-  padding: 14px 16px;
-  border: 1px solid var(--sm-line);
-  border-radius: 6px;
-}
-
-.reference summary { cursor: pointer; font-weight: 620; }
-.reference a { display: inline-flex; margin-top: 6px; }
-
-.credit {
-  margin-block: -16px 36px;
-  color: var(--sm-muted);
-}
-
-.credit a { text-decoration: underline; text-underline-offset: 3px; }
-
 .related h2 { margin-bottom: clamp(1rem, 2.3vw, 2rem); }
 
 @media (max-width: 740px) {
@@ -375,5 +357,4 @@
   .cabin img { height: auto; aspect-ratio: 1.5; }
   .cabin img:first-child { grid-column: span 2; grid-row: auto; }
   .table { font-size: .86rem; }
-  .credit { margin-top: -8px; }
 }

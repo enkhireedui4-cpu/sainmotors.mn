@@ -1,5 +1,4 @@
-﻿// Validates existing static output only. No build, network request or asset mutation.
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);

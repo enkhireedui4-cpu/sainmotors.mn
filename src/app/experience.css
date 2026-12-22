@@ -1,32 +1,17 @@
-/* Sain's own photography and the angle of its wordmark lead the experience. */
 :root { --section: clamp(4rem, 7.5vw, 7rem); }
 :focus-visible { scroll-margin-block: calc(var(--header-h) + 1.5rem) 2rem; }
 .site-header { box-shadow: 0 2px 16px rgb(16 36 45 / .035); }
 .site-nav__link { font-size: .84rem; }
-.journey-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 2rem; border-bottom: 1px solid var(--line); }
-.journey-strip > a { display: flex; justify-content: space-between; gap: 1.5rem; padding: .65rem 2rem; border-right: 1px solid var(--line); }
-.journey-strip > a:first-child { padding-left: 0; }.journey-strip > a:last-child { padding-right: 0; border-right: 0; }
-.journey-strip h2 { font: 600 1.05rem/1.4 var(--font-sans); margin-bottom: .5rem; }.journey-strip p { color: var(--text-2); font-size: .85rem; max-width: 30ch; }.journey-strip svg { color: var(--red); margin-top: .15rem; }.journey-strip a:hover h2 { color: var(--red); }
 .corporate-home .home-brands { padding-block: 4.5rem 5.5rem; }
 .brand-panel--descriptive { grid-template-columns: repeat(4, minmax(0,1fr)); box-shadow: none; border: 1px solid var(--line-soft); border-radius: .25rem; }
 .brand-panel--descriptive a { aspect-ratio: auto; min-height: 10rem; gap: 1.25rem; padding: 2rem 1.25rem; align-content: center; }
 .brand-panel--descriptive .brand-mark { --mark-base: 1.6rem; max-width: 78%; }
-.brand-panel__description { font-size: .78rem; color: var(--text-2); line-height: 1.55; text-align: center; max-width: 25ch; }
-.corporate-home .brand-panel-frame:before { display: none; }
-.corporate-home .home-brands__note { max-width: 40rem; }.corporate-home .section-head--split > .text-link { flex-shrink: 0; }
-.editorial-photo { border-radius: .25rem; }.editorial-copy .display-2 { font-size: clamp(2rem, 3.1vw, 3.25rem); max-width: 16ch; }
-.company-numbers { border-top: 1px solid var(--line); padding-top: 1.5rem; gap: 4rem; }.company-numbers dd { color: var(--sm-black); font-size: 3.25rem; }.company-numbers dt { font-size: .85rem; }
+.brand-panel__description { font-size: .78rem; color: var(--text-2); line-height: 1.55; text-align: center; max-width: 25ch; }.corporate-home .section-head--split > .text-link { flex-shrink: 0; }
 .contact-invitation { background: var(--sm-black); color: #fff; --focus: #fff; }.contact-invitation p { color: #d6e1e6; }.contact-invitation .button--outline { color: #fff; border-color: #8a9ba3; }.contact-invitation .button--outline:hover { background: #fff; color: var(--sm-black); }
-.brand-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem; }.brand-actions .button { font-size: .8rem; }.brand-actions .text-link { font-size: .85rem; }
-.brand-title__row { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }.brand-title__row .brand-actions { justify-content: flex-end; margin: 0; max-width: 40rem; }.brand-title .brand-actions .button--outline { color: #fff; border-color: #8c8c8c; }.brand-title .brand-actions .button--outline:hover { background: #fff; color: var(--sm-black); }.brand-title .brand-actions .text-link { color: #fff; }
-.photo-page-hero .page-hero__lead { color: #d6e1e6; }
-.service__brands { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }.service__brands a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }.service__brands a:hover,.service__place:hover { color: var(--red); }.service__place { text-decoration: underline; text-underline-offset: .25em; }.service__action { margin-top: 1rem; }
-.section--contact { background: var(--surface); padding-block: 4rem; }.contact-more__photo img { border-radius: .25rem; }.contact-more__lists a { overflow-wrap: anywhere; }
+.brand-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem; }.brand-actions .button { font-size: .8rem; }.brand-actions .text-link { font-size: .85rem; }.brand-title .brand-actions .button--outline { color: #fff; border-color: #8c8c8c; }.brand-title .brand-actions .button--outline:hover { background: #fff; color: var(--sm-black); }.brand-title .brand-actions .text-link { color: #fff; }
+.service__brands { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }.service__brands a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }.service__brands a:hover,.service__place:hover { color: var(--red); }.service__place { text-decoration: underline; text-underline-offset: .25em; }.service__action { margin-top: 1rem; }.contact-more__photo img { border-radius: .25rem; }.contact-more__lists a { overflow-wrap: anywhere; }
 @media (max-width: 74.99rem) { .site-nav__link { font-size: .75rem; }.brand-panel--descriptive { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (max-width: 63.99rem) {.journey-strip > a { padding-inline: 1.25rem; }.journey-strip h2 { font-size: .95rem; }.journey-strip p { font-size: .8rem; }}
-@media (max-width: 39.99rem) {
-  .brand-title__row { display: block; }.brand-title__row .brand-actions { margin-top: 1.5rem; justify-content: flex-start; }.brand-actions .button { font-size: .75rem; padding-inline: .8rem; }
-  .journey-strip { grid-template-columns: 1fr; padding-block: .5rem; }.journey-strip > a,.journey-strip > a:first-child,.journey-strip > a:last-child { border-right: 0; padding: 1.25rem 0; }.journey-strip > a + a { border-top: 1px solid var(--line); }.journey-strip h2 { font-size: 1.05rem; }.journey-strip p { max-width: 34ch; font-size: .85rem; }
-  .corporate-home .home-brands { padding-block: 3.5rem; }.brand-panel--descriptive { grid-template-columns: repeat(2,minmax(0,1fr)); }.brand-panel--descriptive a { padding: 1.5rem .75rem; gap: 1rem; min-height: 9rem; }.brand-panel--descriptive .brand-mark { --mark-base: 1.25rem; }.brand-panel__description { font-size: .72rem; }.company-numbers dd { font-size: 2.75rem; }
+@media (max-width: 39.99rem) {.brand-actions .button { font-size: .75rem; padding-inline: .8rem; }
+  .corporate-home .home-brands { padding-block: 3.5rem; }.brand-panel--descriptive { grid-template-columns: repeat(2,minmax(0,1fr)); }.brand-panel--descriptive a { padding: 1.5rem .75rem; gap: 1rem; min-height: 9rem; }.brand-panel--descriptive .brand-mark { --mark-base: 1.25rem; }.brand-panel__description { font-size: .72rem; }
   .service__facts > div { grid-template-columns: 1fr; gap: .4rem; }
 }

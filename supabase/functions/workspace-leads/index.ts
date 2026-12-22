@@ -5,7 +5,6 @@ declare const Deno: {
   serve(handler: (request: Request) => Promise<Response>): unknown;
 };
 
-// An operator can pin the digest in deployment packaging when secret settings are unavailable.
 const deploymentTokenSha256: string | undefined = undefined;
 
 Deno.serve(createWorkspaceLeadsHandler({

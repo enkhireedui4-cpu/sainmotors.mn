@@ -10,10 +10,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/**
- * Served for any unknown URL (out/404.html in the static export). The
- * language of a broken URL is unknown, so the page speaks both.
- */
 export default function GlobalNotFound() {
   const logo = sainLogos["sain-color"];
   return (

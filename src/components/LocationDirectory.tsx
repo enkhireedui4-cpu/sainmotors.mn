@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { Brand, Location } from "@/content/types";
+import type { Location, Phone } from "@/content/types";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { getNetworkCities } from "@/lib/dealer-network";
 import { filterLocations, getLocationCities, locationMapForBrand, readLocationFilters, updateLocationQuery, type LocationFilters } from "@/lib/locations";
 import { Icon } from "./Icon";
-import { LocationContact } from "./LocationContact";
+import { LocationContact, type DirectoryBrand } from "./LocationContact";
 import { NetworkBrandMark } from "./NetworkBrandMark";
 import { NetworkCountryMap } from "./NetworkCountryMap";
 import { NetworkStreetMap } from "./NetworkStreetMap";
@@ -46,8 +46,7 @@ function subscribeToQuery(onChange: () => void) {
 const getQuery = () => window.location.search + window.location.hash;
 const getServerQuery = () => null;
 
-/** URL state coordinates both maps and the directory; SSR retains every contact. */
-export function LocationDirectory({ locale, locations, brands }: { locale: Locale; locations: Location[]; brands: Brand[] }) {
+export function LocationDirectory({ locale, locations, brands, companyPhone }: { locale: Locale; locations: Location[]; brands: DirectoryBrand[]; companyPhone: Phone }) {
   const snapshot = useSyncExternalStore<string | null>(subscribeToQuery, getQuery, getServerQuery);
   const [search, linkedId] = (snapshot ?? "").split("#", 2);
   const [selection, setSelection] = useState<{ snapshot: string | null; id: Location["id"] | null }>();
@@ -124,7 +123,7 @@ export function LocationDirectory({ locale, locations, brands }: { locale: Local
             const expanded = !ready || selected?.id === location.id;
             return <article className="location-directory__row" id={location.id} key={location.id} aria-labelledby={`directory-${location.id}`} data-status={location.status} data-selected={selected?.id === location.id}>
               <h2 id={`directory-${location.id}`}><button type="button" className="location-directory__toggle" disabled={!ready} aria-expanded={expanded} aria-controls={`contact-${location.id}`} onClick={() => setSelection({ snapshot, id: selected?.id === location.id ? null : location.id })}><span className="location-directory__pin" aria-hidden="true"><Icon name="directions" size={24} /></span><span className="location-directory__identity"><span>{location.name[locale]}</span><small>{location.city[locale]}{location.kind === "service" && ` · ${labels.service[locale]}`}</small></span><span className="location-directory__chevron" aria-hidden="true">⌄</span></button></h2>
-              <div className="location-directory__detail" id={`contact-${location.id}`} hidden={!expanded}><LocationContact location={location} brands={brands} locale={locale} activeBrand={filters.brand} /></div>
+              <div className="location-directory__detail" id={`contact-${location.id}`} hidden={!expanded}><LocationContact location={location} brands={brands} locale={locale} companyPhone={companyPhone} activeBrand={filters.brand} /></div>
             </article>;
           })}
         </div>

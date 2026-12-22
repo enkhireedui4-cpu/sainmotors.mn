@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { afterPageLoad, isSlowConnection, savesData } from "@/lib/connection";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
-export function ModelHeroFilm({ label, locale, className, src, poster, width, height, autoplayOnMobile = false }: {
-  label: string; locale: Locale; className: string; src: string; poster: string; width: number; height: number;
+export function ModelHeroFilm({ label, locale, className, src, mobileSrc, poster, width, height, autoplayOnMobile = false }: {
+  label: string; locale: Locale; className: string; src: string; mobileSrc?: string; poster: string; width: number; height: number;
   autoplayOnMobile?: boolean;
 }) {
   const id = useId();
@@ -18,13 +19,15 @@ export function ModelHeroFilm({ label, locale, className, src, poster, width, he
 
   useEffect(() => {
     const video = videoRef.current;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const playbackPreference = window.matchMedia(autoplayOnMobile
       ? "(prefers-reduced-motion: no-preference)"
       : "(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    if (!video || connection?.saveData || !playbackPreference.matches) return;
+    if (!video) return;
+    if (mobileSrc && window.matchMedia("(max-width: 767px)").matches) video.src = mobileSrc;
+    if (savesData() || isSlowConnection() || !playbackPreference.matches) return;
 
     let visible = false;
+    let pageLoaded = false;
     let resume = true;
     const sync = () => {
       if (!visible || document.hidden || !playbackPreference.matches) {
@@ -32,9 +35,9 @@ export function ModelHeroFilm({ label, locale, className, src, poster, width, he
           resume = true;
           video.pause();
         }
-      } else if (resume) {
+      } else if (resume && pageLoaded) {
         resume = false;
-        void video.play().catch(() => { /* Autoplay is optional. */ });
+        void video.play().catch(() => {});
       }
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -42,21 +45,26 @@ export function ModelHeroFilm({ label, locale, className, src, poster, width, he
       sync();
     }, { threshold: .2 });
     observer.observe(video);
+    const stopWaiting = afterPageLoad(() => {
+      pageLoaded = true;
+      sync();
+    });
     playbackPreference.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
 
     return () => {
+      stopWaiting();
       observer.disconnect();
       playbackPreference.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [autoplayOnMobile]);
+  }, [autoplayOnMobile, mobileSrc]);
 
   function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) void video.play().catch(() => { /* Keep the poster if playback is blocked. */ });
+    if (video.paused) void video.play().catch(() => {});
     else video.pause();
   }
 

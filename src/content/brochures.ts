@@ -31,8 +31,6 @@ export type CatalogModel = {
   specifications?: Partial<Record<"engine" | "drive", string>>;
 };
 
-// The QR catalogue supplies the named trims. The lineup supplements it with
-// models listed in our brand records, brand sites and supplied brochures.
 export const catalogModels: readonly CatalogModel[] = [
   ...bydModels.map(({ id, name, details }) => ({ id: "byd-" + id, brand: "byd", name, details })),
   {
@@ -50,7 +48,6 @@ export const catalogModels: readonly CatalogModel[] = [
   { id: "jetour-x70-plus", brand: "jetour", name: "X70 Plus", officialModel: "x70-plus" },
   { id: "jetour-x1", brand: "jetour", name: "X1", officialModel: "x1" },
   { id: "rely-r8", brand: "rely", name: "R8", details: "brands/rely" },
-  // Engine and drivetrain figures come from Sain Motors' supplied sales sheet.
   { id: "soueast-s06", brand: "soueast", name: "S06", specifications: { engine: "1.5T", drive: "FWD" } },
   { id: "soueast-s07", brand: "soueast", name: "S07", specifications: { engine: "1.6T", drive: "FWD" } },
   { id: "soueast-s08", brand: "soueast", name: "S08" },
@@ -86,10 +83,10 @@ export const catalogModels: readonly CatalogModel[] = [
 
 export const brochureDocuments: Partial<Record<string, string>> = documents;
 export const catalogGalleries: Partial<Record<string, readonly { src: string; width: number; height: number }[]>> = galleries;
-export const catalogPhotographs: Partial<Record<string, CatalogPhoto>> =
+const catalogPhotographs: Partial<Record<string, CatalogPhoto>> =
   photographs as Record<string, CatalogPhoto>;
 
-export function catalogVehiclePhoto(id: string) {
+function catalogVehiclePhoto(id: string) {
   const photo = catalogPhotographs[id];
   return photo?.view === "front-left" && photo.layout === "cutout" ? photo : undefined;
 }
@@ -156,10 +153,6 @@ export function catalogModelHref(locale: Locale, model: CatalogModel): string | 
   return new URL(prefix + "models/" + model.officialModel, official.url).href;
 }
 
-/**
- * The 212 range is sold as four models. Longwind covers the Standard and Full
- * brochures, and the Adventurer covers the T01, so those entries stay off the lists.
- */
 const rangeAliases = new Set(["212-standard", "212-t01-diesel"]);
 export const listedInRange = (model: CatalogModel) => !rangeAliases.has(model.id);
 
@@ -170,7 +163,6 @@ const range212Photos: Partial<Record<string, CatalogPhoto>> = {
   "212-highland": { src: "/212-models/catalogue-highland.webp", width: 1200, height: 629, layout: "cutout" },
 };
 
-/** A catalogue card as the brand page and the catalogue both list it. */
 export function catalogueRangeCard(locale: Locale, model: CatalogModel) {
   const card = catalogCard(locale, model);
   const photo = range212Photos[model.id] ?? card.photo;

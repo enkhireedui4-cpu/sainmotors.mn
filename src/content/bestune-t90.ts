@@ -5,13 +5,12 @@ import media from "./generated/bestune-t90-media.json";
 
 const t90Source = "https://www.fawcar.it/modelli/bestune-t90/";
 
-export const t90Description: Localized = {
+const t90Description: Localized = {
   mn: "Таван суудалтай, 2.0 литрийн турбо хөдөлгүүртэй, урд хөтлөгчтэй SUV.",
   en: "A five-seat SUV with a 2.0-litre turbo engine and front-wheel drive.",
 };
 
-// Figures and trim equipment from the Sain Motors T90 brochure.
-export const t90Performance: readonly BestuneMeasure[] = [
+const t90Performance: readonly BestuneMeasure[] = [
   [{ mn: "Хөдөлгүүр", en: "Engine" }, "2.0T"],
   [{ mn: "Мушгих хүч", en: "Peak torque" }, "380", "nm"],
   [{ mn: "Хурдны хайрцаг", en: "Transmission" }, "8 AT"],
@@ -22,7 +21,7 @@ export const t90Performance: readonly BestuneMeasure[] = [
   [{ mn: "Дугуйн хэмжээ", en: "Tyre size" }, "225/60 R18"],
 ];
 
-export const t90Dimensions: readonly BestuneMeasure[] = [
+const t90Dimensions: readonly BestuneMeasure[] = [
   [{ mn: "Урт", en: "Length" }, "4,718", "mm"],
   [{ mn: "Өргөн", en: "Width" }, "1,880", "mm"],
   [{ mn: "Өндөр", en: "Height" }, "1,710", "mm"],
@@ -32,7 +31,7 @@ export const t90Dimensions: readonly BestuneMeasure[] = [
   [{ mn: "Суудал", en: "Seats" }, "5"],
 ];
 
-export const t90Equipment: readonly BestuneEquipmentRow[] = [
+const t90Equipment: readonly BestuneEquipmentRow[] = [
   [{ mn: "Дууны систем", en: "Audio system" }, { mn: "4 чанга яригч", en: "4 speakers" }, { mn: "6 чанга яригч", en: "6 speakers" }],
   [{ mn: "Урд суудлын халаалт", en: "Heated front seats" }, true, true],
   [{ mn: "Урд суудлын цахилгаан тохируулга", en: "Power-adjustable front seats" }, false, true],
@@ -43,7 +42,7 @@ export const t90Equipment: readonly BestuneEquipmentRow[] = [
   [{ mn: "Жолоочийн ядралт хянах систем", en: "Driver fatigue monitoring" }, false, true],
 ];
 
-export const t90Colours: readonly { name: Localized; hex: string }[] = [
+const t90Colours: readonly { name: Localized; hex: string }[] = [
   { name: { mn: "Сувдан цагаан", en: "Pearl White" }, hex: "#eeebe1" },
   { name: { mn: "Мөнгөлөг", en: "Rich Silver" }, hex: "#9a9b99" },
   { name: { mn: "Улаан", en: "Quantum Red" }, hex: "#9d182a" },

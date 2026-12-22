@@ -109,7 +109,6 @@ test("all brand entry points expose official destinations before JavaScript load
         }
       }
       for (const slug of ["jetour", "chery"]) {
-        // The company timeline contains a JETOUR milestone, but no CHERY milestone.
         if (path === "about/" && slug === "chery") continue;
         assert.ok(await page.locator(`a[href="https://${slug}.mn/"]`).count() > 0, `${locale}/${path}: ${slug}`);
       }
@@ -180,7 +179,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
   const brands = [
     { slug: "maxus", photo: "brand-maxus", showroom: "darkhan", cards: 5, images: 4 },
     { slug: "soueast", photo: "brand-soueast-s08-city", showroom: "jetour-c1", cards: 3, images: 3 },
-    { slug: "212", film: "/video/hero/212-brand.mp4", showroom: "dolgoon-nuur", cards: 4, images: 4 },
+    { slug: "212", film: "/video/hero/212-brand.mp4", phoneFilm: "/video/hero/212-brand-mobile.mp4", showroom: "dolgoon-nuur", cards: 4, images: 4 },
     { slug: "riddara", photo: "brand-riddara-rd6", showroom: "dolgoon-nuur", cards: 3, images: 3 },
   ];
   try {
@@ -192,7 +191,7 @@ test("MAXUS, SOUEAST, 212 and RIDDARA use sourced brand heroes and responsive mo
         const hero = page.locator(`section[aria-labelledby="${brand.slug}-brand-title"]`);
         assert.equal(await hero.getByRole("heading", { level: 1 }).count(), 1);
         if (brand.film) {
-          assert.equal(await hero.locator("video").getAttribute("src"), brand.film);
+          assert.equal(await hero.locator("video").getAttribute("src"), width < 768 ? brand.phoneFilm : brand.film);
           assert.equal(await hero.evaluate(section => getComputedStyle(section.firstElementChild, "::after").display), "none");
         } else {
           assert.match(await hero.locator("img").evaluate(async img => { await img.decode(); return img.currentSrc; }),

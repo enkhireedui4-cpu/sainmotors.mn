@@ -1,7 +1,6 @@
 import { createFeedbackHandler } from "../_shared/feedback-handler.ts";
 import { createFeedbackPersistence } from "../_shared/feedback-persistence.ts";
 
-// Keep the static Next.js typecheck independent of Deno's runtime type package.
 declare const Deno: {
   env: { get(name: string): string | undefined };
   serve(handler: (request: Request) => Promise<Response>): unknown;

@@ -15,8 +15,8 @@
         "url": "/rely-r8/hero-1.webp",
         "width": 2560,
         "height": 1440,
-        "bytes": 213106,
-        "sha256": "f5f00878c7d4905affe8a32be2a14f3d1571c426659c206839ebf838ca006e7f"
+        "bytes": 110396,
+        "sha256": "e302c6ab6d49b8e509e55efa85ffa4cf174e59f5d3d47fccd24c7826321aa262"
       }
     },
     {
@@ -100,8 +100,8 @@
         "url": "/rely-r8/terrain-1.webp",
         "width": 1920,
         "height": 796,
-        "bytes": 164098,
-        "sha256": "a55c502795eb43bd2e9045dd02b29ed2efedcc0158664aefc8f20a9cfe03cd9d"
+        "bytes": 85548,
+        "sha256": "4f22d22b93d806ff6e48de859e362a063514664fc777f7b8b45b4a12e856cc50"
       }
     },
     {
@@ -117,8 +117,8 @@
         "url": "/rely-r8/terrain-1-mobile.webp",
         "width": 1044,
         "height": 800,
-        "bytes": 86216,
-        "sha256": "897e6d48d3ebbf6efcce2d78d11f98c1e4ebb799fd939ad2c83299291948bf69"
+        "bytes": 56072,
+        "sha256": "7b3adbf581dc633924bd34cab65b8f487c47a3da5811e48f37b1db8fea0327a8"
       }
     },
     {
@@ -151,8 +151,8 @@
         "url": "/rely-r8/feature-tough.webp",
         "width": 960,
         "height": 2152,
-        "bytes": 170782,
-        "sha256": "d065aa3ba9cecf056ff8a377596952dae4fff3ec159bc6e28cdd1dd8fae62f9f"
+        "bytes": 110374,
+        "sha256": "abba36102dc2889813b0409eae5f1db9f7c655840788f84dd757eaf2b13dd4ca"
       }
     },
     {
@@ -270,8 +270,8 @@
         "url": "/rely-r8/feature-intelligent-mobile.webp",
         "width": 1125,
         "height": 735,
-        "bytes": 67736,
-        "sha256": "df5f47ac93059ce4fccfbbc4f293bf39f679b91fc57d0445fc97616c30893b61"
+        "bytes": 51680,
+        "sha256": "d13d949e2116bd8bdc9927d2d138adadb3eda141c5d1bd88d3302ec093781607"
       }
     },
     {
@@ -287,8 +287,8 @@
         "url": "/rely-r8/accessories-bg.webp",
         "width": 2560,
         "height": 1435,
-        "bytes": 209300,
-        "sha256": "08373ca9146e2336944ef2e5fbe17bea4e2f9b1e006691cce1e4b00c67463e80"
+        "bytes": 103810,
+        "sha256": "bfc07d4020884e37337691158821018fdde26a36203f6628a67f8391618115cb"
       }
     },
     {
@@ -321,8 +321,8 @@
         "url": "/rely-r8/powertrain-bg.webp",
         "width": 2560,
         "height": 1440,
-        "bytes": 573938,
-        "sha256": "7fea5bebcc975774b6502c9154ab568693dfd5d2e05c9dccc7f20f86280899b3"
+        "bytes": 293242,
+        "sha256": "fba717f3946e0c62e2b41a9880ace632d47d414b9c4676e4acf5f6c61f8c410f"
       }
     },
     {
@@ -338,8 +338,8 @@
         "url": "/rely-r8/powertrain-bg-mobile.webp",
         "width": 1125,
         "height": 2235,
-        "bytes": 301568,
-        "sha256": "46805f79cc88f803f01000eac5fa60d5e30e5949ac75611076f362d905fb9291"
+        "bytes": 235040,
+        "sha256": "a78364b9d02b3c0ac7095501fdd7e7ca2e30a87f68664213f41e0020f73439ff"
       }
     },
     {
@@ -406,8 +406,8 @@
         "url": "/rely-r8/specifications.webp",
         "width": 1920,
         "height": 2795,
-        "bytes": 451118,
-        "sha256": "35dafae67714ddeefa78e3b459bbf73f3db83232d1b1380b597bb2a55fc53fa7"
+        "bytes": 255574,
+        "sha256": "9c03cf8ffefcfac34746f123c12ee3991a637bb310322aebf31677b23caeeabb"
       }
     }
   ]

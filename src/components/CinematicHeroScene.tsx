@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { afterPageLoad, getConnection, isSlowConnection, savesData } from "@/lib/connection";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import "./home-cinematic-hero.css";
 
+const portraitQuery = "(max-width: 47.99rem) and (max-aspect-ratio: 4/7)";
 const mobileQuery = "(max-width: 47.99rem), (max-width: 63.99rem) and (max-height: 32rem)";
 const playbackLabels = {
   en: {
@@ -30,11 +32,14 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     if (!root || !video) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia(mobileQuery);
-    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+    const portrait = window.matchMedia(portraitQuery);
+    const connection = getConnection();
     let visible = false;
     let fontsReady = false;
     let disposed = false;
     let manuallyPaused = false;
+    let pageLoaded = false;
+    let started = false;
 
     const showPoster = () => {
       root.dataset.film = "poster";
@@ -42,7 +47,7 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     };
     const sync = () => {
       if (disposed) return;
-      if (reducedMotion.matches || connection?.saveData) {
+      if (reducedMotion.matches || savesData()) {
         root.dataset.motion = "reduced";
         showPoster();
         if (video.hasAttribute("src")) {
@@ -57,11 +62,14 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
         return;
       }
       root.dataset.motion = "running";
-      if (manuallyPaused) {
+      if (manuallyPaused || (!started && isSlowConnection())) {
         setFilmControl("play");
         return;
       }
-      const filmSource = mobile.matches ? "/video/hero/ayud-tower-mobile.mp4" : "/video/hero/ayud-tower.mp4";
+      if (!pageLoaded) return;
+      started = true;
+      const filmSource = portrait.matches ? "/video/hero/ayud-tower-portrait.mp4"
+        : mobile.matches ? "/video/hero/ayud-tower-mobile.mp4" : "/video/hero/ayud-tower.mp4";
       if (video.getAttribute("src") !== filmSource) {
         root.dataset.film = "poster";
         video.src = filmSource;
@@ -80,6 +88,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       if (video.paused) setFilmControl((control) => control && "play");
     };
     togglePlayback.current = () => {
+      started = true;
+      pageLoaded = true;
       manuallyPaused = !video.paused;
       if (manuallyPaused) video.pause();
       else sync();
@@ -94,15 +104,21 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     video.addEventListener("error", showPoster);
     reducedMotion.addEventListener("change", sync);
     mobile.addEventListener("change", sync);
+    portrait.addEventListener("change", sync);
     connection?.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     void document.fonts.ready.then(() => {
       fontsReady = true;
       sync();
     });
+    const stopWaiting = afterPageLoad(() => {
+      pageLoaded = true;
+      sync();
+    });
     sync();
     return () => {
       disposed = true;
+      stopWaiting();
       togglePlayback.current = null;
       observer.disconnect();
       video.removeEventListener("playing", showFilm);
@@ -111,6 +127,7 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       video.pause();
       reducedMotion.removeEventListener("change", sync);
       mobile.removeEventListener("change", sync);
+      portrait.removeEventListener("change", sync);
       connection?.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
@@ -120,7 +137,7 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     <div ref={rootRef} className="cinematic-hero" data-motion="static" data-film="poster">
       <div className="cinematic-hero__media" aria-hidden="true">
         <picture>
-          <source media="(max-width: 47.99rem) and (max-aspect-ratio: 4/7)"
+          <source media={portraitQuery}
             srcSet="/art/ayud-tower-mobile.webp" width={720} height={900} />
           <img src="/art/ayud-tower.webp" width={1600} height={900} alt="" fetchPriority="high" />
         </picture>

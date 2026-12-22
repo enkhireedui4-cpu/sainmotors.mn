@@ -105,29 +105,11 @@
       ]
     },
     {
-      "source": "/media/:path*",
+      "source": "/((?!_next/).*)\\.(webp|avif|png|jpg|jpeg|svg|mp4|woff2|pdf)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/video/:path*",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/fonts/:path*",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }

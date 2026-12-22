@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 
-// Advances measured from the project's own Zona Pro at 180px, with optical spacing.
 const letters = [
   { value: "A", x: 115.86 }, { value: "I", x: 246.04 }, { value: "N", x: 294.14 },
   { value: "M", x: 477.54 }, { value: "O", x: 630.22 }, { value: "T", x: 777.32 },

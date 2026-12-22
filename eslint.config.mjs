@@ -6,7 +6,6 @@ const eslintConfig = [
   ...nextTypescript,
   {
     rules: {
-      // Images go through our own <Picture> with pre-built srcsets (static export).
       "@next/next/no-img-element": "off",
     },
   },

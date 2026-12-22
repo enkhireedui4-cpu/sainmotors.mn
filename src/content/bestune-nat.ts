@@ -1,7 +1,5 @@
 import type { BestuneMeasure, BestunePhoto, BestuneSuvData } from "./bestune-suv";
 
-// Local specification: /brochures/bestune-nat/brochure.pdf, pp. 1–2.
-// On-road model photography: https://www.uzamobility.com/vehicles/faw-bestune-bestune-nat-2023
 function photo(index: number, mn: string, en: string): BestunePhoto {
   return { src: `/bestune-nat/photo-${index}.webp`, width: 1080, height: 810, alt: { mn, en } };
 }

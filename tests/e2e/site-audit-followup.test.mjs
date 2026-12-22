@@ -17,7 +17,7 @@ test("every catalogue card offers an honest primary destination and only availab
   try {
     await page.goto(base + "/mn/brochures/");
     const cards = page.locator(".brochure-card");
-    assert.equal(await cards.count(), 40);
+    assert.equal(await cards.count(), 38);
     assert.equal(await page.locator("button.brochure-model-link").count(), 0);
     for (const card of await cards.all()) {
       const primary = card.locator("a.brochure-model-link");
@@ -26,10 +26,10 @@ test("every catalogue card offers an honest primary destination and only availab
       assert.equal(await primary.locator("h4").count(), 1);
     }
     const available = page.locator('.brochure-card a[target="_blank"]');
-    assert.equal(await available.count(), 37);
-    assert.equal(await available.getByText("PDF брошур", { exact: true }).count(), 37);
-    const noProfile = cards.filter({ has: page.getByRole("heading", { name: "S08", exact: true }) });
-    assert.equal(await noProfile.locator("a.brochure-model-link").getAttribute("href"), "/mn/contact/?intent=sales&brand=soueast#enquiry-heading");
+    assert.equal(await available.count(), 36);
+    assert.equal(await available.getByText("PDF брошур", { exact: true }).count(), 36);
+    const s08 = cards.filter({ has: page.getByRole("heading", { name: "S08", exact: true }) });
+    assert.equal(await s08.locator("a.brochure-model-link").getAttribute("href"), "/mn/brands/soueast/s08/");
     const x70 = cards.filter({ has: page.getByRole("heading", { name: "X70 Plus", exact: true }) });
     assert.equal(await x70.locator("a.brochure-model-link").getAttribute("href"), "https://jetour.mn/models/x70-plus");
     const ti7 = cards.filter({ has: page.getByRole("heading", { name: "TI 7", exact: true }) });

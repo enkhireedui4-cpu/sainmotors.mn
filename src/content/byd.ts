@@ -51,7 +51,6 @@ export const bydModels: readonly {
   },
 ];
 
-// Technical figures are from Sain Motors' supplied Sealion_6.pdf.
 const metric = (mn: string, en: string, value: string, unit = "") => ({ label: text(mn, en), value, unit });
 const batteryCapacity = metric("Blade Battery багтаамж", "Blade Battery capacity", "18.3", "kWh");
 export const sealionHighlights = [

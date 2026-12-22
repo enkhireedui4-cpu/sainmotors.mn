@@ -5,12 +5,6 @@ const MTD_REPO = "MEGA TEST DRIVE registration sites, github.com/Enhireedui/mega
 const NEWS_COPY = "News copy supplied by the user, 2026-10-22; EN by the web team";
 const MTD6_COPY = "MEGA TEST DRIVE 6 report supplied by the user on 2026-11-17; Mongolian copy edited and translated into English by the web team";
 
-/**
- * MEGA TEST DRIVE editions, newest first. Dates and venues come from the
- * registration sites built for each edition (README at the commit noted) and
- * the ikon.mn report of 2026-06-23; none of these has a registration link,
- * because every listed edition is over. Provenance: docs/content-sources.md.
- */
 export const driveEvents: DriveEvent[] = [
   {
     id: "mega-test-drive-8",
@@ -90,7 +84,6 @@ export const driveEvents: DriveEvent[] = [
   },
 ];
 
-/** Homepage test-drive feature over the edition 7 film. */
 export const testDrive: Block<{ heading: string; body: string; watch: string; request: string; events: string; past: string; editions: string }> = {
   status: "draft",
   source: "ikon.mn 2026-06-23 (MEGA TEST DRIVE: 11 brands, 20+ models to drive); edition numbering of the registration sites",

@@ -11,7 +11,6 @@ import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** Localized content pages and the published brochure documents. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...Object.values(pagePaths),

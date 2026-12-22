@@ -1,12 +1,5 @@
 ﻿import type { Block, ContentStatus, Location, Service } from "./types";
 
-// Sources (details in docs/content-sources.md):
-//  - jetour.mn (repo jetour-sain: src/lib/branches.ts), confirmed there 2026-10-05:
-//    JETOUR showroom and service centre, hours, general phone and email.
-//  - Brand teams' Drive sheets, 2026-10-16: the other showrooms, brand lines,
-//    distributor statements and what each brand is offered with.
-//  - Sain Motors' own CHERY site (Desktop chery, lib/content.ts `site`), read
-//    2026-10-18: CHERY showroom, hours, map point, sales line, warranty, leasing.
 const JETOUR_SITE = "jetour.mn — src/lib/branches.ts";
 const DRIVE = "Drive brand sheets (2026-10-16)";
 const CHERY_SITE = "Sain Motors CHERY site (Desktop chery) — lib/content.ts site";
@@ -42,7 +35,6 @@ export const company = {
       en: "Ayud Tower, Jamyan Gun Street, 1st khoroo, Sukhbaatar district, Ulaanbaatar, Mongolia",
     },
   } satisfies Block,
-  /** Home page introduction. Facts from the distributor statements; wording by the web team. */
   introduction: {
     status: "draft",
     source: "Homepage introduction supplied by the user on 2026-11-17; spelling and English copy edited for consistency",
@@ -51,10 +43,6 @@ export const company = {
       en: "Sain Motors LLC is the official distributor in Mongolia of 11 leading Chinese automotive brands. Visit our showrooms in Ulaanbaatar, Darkhan and Erdenet to find the car that’s right for you.",
     },
   } satisfies Block,
-  /**
-   * The year Sain Motors began selling each brand under official rights,
-   * from the brand sheets (JETOUR's and SOUEAST's from their own sheets, supplied 2026-10-22). CHERY has no year on record.
-   */
   milestones: {
     status: "sourced" as ContentStatus,
     source: DRIVE,
@@ -67,7 +55,6 @@ export const company = {
   },
 };
 
-/** General line and email, as published on jetour.mn. */
 export const contact = {
   phone: { display: "7010-8855", href: "tel:+97670108855" },
   email: "marketing2@esain.mn",
@@ -101,7 +88,6 @@ export const locations: Location[] = [
     ],
     phone: { display: "7010-8855", href: "tel:+97670108855" },
     email: "marketing2@esain.mn",
-    // Supplied short link resolved 2026-11-16; Google place !3d / !4d coordinates.
     map: { url: "https://maps.app.goo.gl/qh4YXME6ZKwLokRQ8", precision: "pin", coordinates: [47.9210074, 106.9015123] },
     photo: {
       key: "showroom-exterior",
@@ -153,7 +139,6 @@ export const locations: Location[] = [
     city: UB,
     address: { mn: "Баянгол дүүрэг, Москвагийн гудамж", en: "Moscow Street, Bayangol district" },
     landmark: { mn: "Цамбагарав төвийн баруун урд", en: "South-west of the Tsambagarav centre" },
-    // Supplied short link resolved 2026-11-16; use the place pin, not the camera center.
     map: { url: "https://maps.app.goo.gl/BkpbhfBnyKxKoxyM8", precision: "pin", coordinates: [47.9112692, 106.8434391] },
     serviceBrands: ["byd"],
     status: "sourced",
@@ -166,7 +151,6 @@ export const locations: Location[] = [
     city: UB,
     address: { mn: "Баянгол дүүрэг, 26-р хороо, Нарны хороолол", en: "Narny Khoroolol, 26th khoroo, Bayangol district" },
     landmark: { mn: "Parko Riveria", en: "Parko Riveria" },
-    // The CHERY site's contact page and footer agree on these hours (its dealer page differs on Saturday).
     hours: [
       { days: { mn: "Даваа – Баасан", en: "Monday – Friday" }, time: { mn: "09:00 – 21:00", en: "09:00 – 21:00" } },
       { days: { mn: "Бямба", en: "Saturday" }, time: { mn: "09:00 – 19:00", en: "09:00 – 19:00" } },
@@ -223,10 +207,6 @@ export const locations: Location[] = [
   },
 ];
 
-/**
- * What each brand is offered with differs, so every service lists only the
- * brands its sources confirm. Wording by the web team.
- */
 export const services: Service[] = [
   {
     id: "sales",

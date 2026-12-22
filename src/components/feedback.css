@@ -29,7 +29,6 @@
 .feedback-comments { grid-area:comments; min-width:0; }
 .feedback-comments textarea { display:block; width:100%; height:288px; min-height:192px; padding:0; border:0; border-radius:0; resize:vertical; background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,var(--sm-line) 47px,transparent 48px); color:var(--sm-ink); font:inherit; line-height:48px; }
 .feedback-section :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--sm-red); outline-offset:4px; }
-.feedback-notice { margin:0 0 18px; font-size:13px; line-height:1.5; color:var(--sm-muted); }
 .feedback-consent { grid-area:consent; }
 .feedback-consent label { display:flex; align-items:flex-start; gap:20px; cursor:pointer; }
 .feedback-consent input { flex:none; width:26px; height:26px; margin:4px 0 0; accent-color:var(--sm-red); }
@@ -37,7 +36,7 @@
 .feedback-action { grid-area:action; display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
 .feedback-submit { display:inline-flex; justify-content:space-between; align-items:center; gap:36px; min-width:min(100%,264px); min-height:56px; padding:16px 26px; border:1px solid var(--sm-red); border-radius:var(--sm-radius-control); background:var(--sm-red); color:var(--sm-white); font:inherit; cursor:pointer; }
 .feedback-submit:hover { background:var(--sm-red-hover); border-color:var(--sm-red-hover); }
-.feedback-contact-links a:hover,.feedback-email-draft:hover { color:var(--sm-red); }
+.feedback-contact-links a:hover { color:var(--sm-red); }
 .feedback-error { margin-top:8px; color:var(--sm-red); font-size:13px; }
 .feedback-submit:disabled { cursor:wait; opacity:.65; }
 .feedback-send-error { max-width:46ch; padding-left:16px; border-left:2px solid var(--sm-red); font-size:14px; }
@@ -53,8 +52,6 @@
 .feedback-spinner { width:18px; height:18px; border:2px solid #ffffff66; border-top-color:var(--sm-white); border-radius:50%; animation:feedback-spin .8s linear infinite; }
 @keyframes feedback-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .feedback-spinner { animation:none; } }
-.feedback-prepared { margin-top:18px; font-size:14px; }
-.feedback-email-draft { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; text-decoration:underline; text-underline-offset:4px; }
 @media (max-width:1100px) {
  .feedback-section { grid-template-columns:minmax(210px,.7fr) minmax(0,1.5fr); gap:32px; }
  .feedback-form { column-gap:24px; }

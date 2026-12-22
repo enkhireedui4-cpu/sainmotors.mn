@@ -3,7 +3,6 @@
 import "@/app/scroll-image.css";
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Ordinary page scroll scales the image and keeps its visible height in the document flow. */
 export function BrandScrollHero({ children, aspectRatio }: { children: ReactNode; aspectRatio: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const space = useRef<HTMLDivElement>(null);

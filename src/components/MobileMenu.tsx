@@ -18,10 +18,6 @@ interface MobileMenuProps {
   email: string;
 }
 
-/**
- * Full-screen navigation for small screens, built on <dialog>: the browser
- * traps focus, closes on Escape and returns focus to the menu button.
- */
 export function MobileMenu({ locale, links, homeHref, logo, labels, phone, email }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);

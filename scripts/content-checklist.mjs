@@ -1,6 +1,4 @@
-﻿// One review record for every status-bearing content object, including nested photos.
-// Node 26 runs the same typed registry used by the release gate.
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import { collectContentReview, contentRegistry } from "../src/content/registry.ts";
 

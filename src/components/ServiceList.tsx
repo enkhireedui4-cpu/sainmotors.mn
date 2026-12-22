@@ -17,7 +17,6 @@ const actions = {
   repair: { intent: "service", label: ui.services.serviceAction },
 } as const;
 
-/** Service-page coverage by brand and location. */
 export function ServiceList({ locale, headingLevel = "h3" }: { locale: Locale; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   const brands = getBrands();

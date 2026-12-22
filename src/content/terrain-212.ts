@@ -13,18 +13,13 @@ export type Model212 = {
   summary: Text;
   hero: SoueastView;
   heroFocus?: string;
-  /** Muted film shown in its own section below the exterior. */
   film?: AitoFilm & { title: Text };
   facts: readonly Fact[];
   specs: readonly Fact[];
   exterior?: readonly Model212Finish[];
-  /** Official cabin photography, each with a short note on what it shows. */
   interior?: readonly Model212Photo[];
-  /** Transparent side profile shown beside the specification table. */
   specPhoto?: { src: string; width: number; height: number };
-  /** Official studio set in the supplied order: full-car angles first, then details. */
   gallery?: readonly Model212GalleryPhoto[];
-  /** Gallery columns on wide screens, so each set of photos fills its own row. */
   galleryColumns?: number;
 };
 
@@ -50,7 +45,6 @@ function photo(file: string, width: number, height: number, mn: string, en: stri
   return { name, image: { src: "/212-models/" + file + ".webp", width, height, alt: name } };
 }
 
-/** One clean three-quarter cutout per paint. */
 const paint = (file: string, mn: string, en: string, color: string): Model212Finish =>
   ({ name: text(mn, en), color, frames: [`/212-models/${file}.webp`] });
 
@@ -123,7 +117,6 @@ export const models212: Readonly<Partial<Record<string, Model212>>> = {
       title: text("212 Adventurer-ийн танилцуулга видео", "212 Adventurer vehicle film"),
     },
     facts: [power(252), torque(410), wading(850), angles("40.3° / 35.5°")],
-    // Ten key rows from the 212 team's Adventurer specification sheet (supplied 2026-12-08), in its order.
     specs: [
       engine("2.0T"), power(252), torque(410), wading(850), angles("40.3° / 35.5°"),
       fact("Газраас тэнхлэг хүртэлх зай", "Ground clearance at the axle", "256 mm"),

@@ -1,10 +1,10 @@
 "use client";
 
 import {useEffect,useRef} from "react";
+import {afterPageLoad,getConnection,isSlowConnection,savesData} from "@/lib/connection";
 
 const MEDIA="/video/about/showroom";
 
-/** Optional motion behind the server-rendered About copy and brand links. */
 export function AboutShowroomFilm(){
  const rootRef=useRef<HTMLDivElement>(null);
  const videoRef=useRef<HTMLVideoElement>(null);
@@ -14,12 +14,12 @@ export function AboutShowroomFilm(){
   if(!root||!video)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile=window.matchMedia("(max-width: 767px)");
-  const connection=(navigator as Navigator&{connection?:EventTarget&{saveData?:boolean}}).connection;
-  let visible=false,failed=false,disposed=false;
+  const connection=getConnection();
+  let pageLoaded=false,visible=false,failed=false,disposed=false;
   const sync=()=>{
    if(disposed)return;
-   const still=reduced.matches||connection?.saveData;
-   const moving=!still&&!failed&&visible&&!document.hidden;
+   const still=reduced.matches||savesData()||(isSlowConnection()&&video.paused);
+   const moving=!still&&!failed&&pageLoaded&&visible&&!document.hidden;
    root.dataset.motion=still?"reduced":failed?"static":moving?"running":"paused";
    if(!moving){video.pause();return;}
    const source=`${MEDIA}-${mobile.matches?"mobile":"desktop"}.mp4`;
@@ -27,7 +27,7 @@ export function AboutShowroomFilm(){
     root.dataset.media="poster";
     video.src=source;video.load();
    }
-   if(video.paused)void video.play().catch(()=>{/* Keep the poster if autoplay is unavailable. */});
+   if(video.paused)void video.play().catch(()=>{});
   };
   const ready=()=>{root.dataset.media="ready";};
   const error=()=>{failed=true;root.dataset.media="fallback";sync();};
@@ -39,9 +39,10 @@ export function AboutShowroomFilm(){
   mobile.addEventListener("change",sync);
   connection?.addEventListener("change",sync);
   document.addEventListener("visibilitychange",sync);
+  const stopWaiting=afterPageLoad(()=>{pageLoaded=true;sync();});
   sync();
   return()=>{
-   disposed=true;observer.disconnect();video.pause();
+   disposed=true;stopWaiting();observer.disconnect();video.pause();
    video.removeEventListener("loadeddata",ready);video.removeEventListener("error",error);
    reduced.removeEventListener("change",sync);mobile.removeEventListener("change",sync);
    connection?.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);

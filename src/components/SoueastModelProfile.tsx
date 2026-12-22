@@ -218,7 +218,7 @@ export function SoueastModelProfile({ id, model, locale, brand }: {
         </div>
         <div className={styles.heroImage}>
           {video
-            ? <ModelHeroFilm className={styles.heroFilm} src={video} poster={poster} label={heroFilm?.name[locale] ?? title}
+            ? <ModelHeroFilm className={styles.heroFilm} src={video} mobileSrc={video === heroFilm?.src ? heroFilm?.mobileSrc : undefined} poster={poster} label={heroFilm?.name[locale] ?? title}
                 locale={locale} width={1920} height={1080} autoplayOnMobile />
             : <Image className={styles.heroPhoto} src={poster} width={model.hero.width} height={model.hero.height}
                 alt={model.hero.alt[locale]} loading="eager" fetchPriority="high" />}

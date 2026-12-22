@@ -1,6 +1,4 @@
-/* Overlay navigation on the opening landscape. */
 body:has(.orbit-home) .site-header { --focus:var(--sm-red); position:fixed; inset:0 0 auto; background:transparent; color:var(--sm-white); border-bottom:1px solid rgb(255 255 255 / .18); transition:background-color .3s ease,color .3s ease,border-color .3s ease; }
-/* Use the supplied white/red artwork while retaining one semantic image. */
 body:has(.orbit-home) .site-logo { background:var(--site-logo-on-dark) left center / 100% auto no-repeat; }
 body:has(.orbit-home) .site-logo img { opacity:0; }
 body:has(.orbit-home) .lang-switch { color:inherit; }
@@ -57,8 +55,6 @@ body[data-orbit-scrolled="true"]:has(.orbit-home) .menu-button { color:var(--sm-
 .home-orbit-hero__showrooms:hover,.home-orbit-hero__phone:hover { background:var(--sm-black); border-color:var(--sm-white); }
 .home-orbit-hero__actions a:focus-visible { outline:2px solid var(--sm-white); outline-offset:3px; }
 .orbit-home #home-company { scroll-margin-top:-1rem; }
-.orbit-home .editorial-photo { border-radius:0; }
-.orbit-home .editorial-split { gap:clamp(2rem,6vw,6rem); }
 
 @media (max-width:47.99rem) and (orientation:portrait) {
   body:has(.orbit-home) { --header-h:calc(3.15rem + env(safe-area-inset-top,0px)); }

@@ -1,5 +1,4 @@
-﻿// Read-only post-upload HTTP smoke check. Explicit origin required; never disables TLS validation.
-const args = process.argv.slice(2);
+﻿const args = process.argv.slice(2);
 const origin = args.find((arg) => !arg.startsWith("--"));
 const release = args.includes("--release");
 if (!origin) { console.error("Usage: npm run health:check -- https://staging.example.mn [--release]"); process.exit(1); }

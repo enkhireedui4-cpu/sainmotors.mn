@@ -143,7 +143,6 @@
   --lead-button-hover: var(--sm-red-hover);
   background: radial-gradient(ellipse at 28% 48%, #fff, transparent 57%), linear-gradient(140deg, #dbe0e3, #edf0f2);
 }
-/* Align the form with the sticky header by cancelling the site's 1rem anchor gap. */
 .r8-lead.byd-lead {
   grid-template-columns: minmax(0, 1fr) var(--byd-lead-form-width);
   scroll-margin-top: -1rem;

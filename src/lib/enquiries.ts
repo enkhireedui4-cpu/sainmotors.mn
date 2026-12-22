@@ -1,7 +1,7 @@
 import type { Brand, Location, Phone } from "@/content/types";
 import type { Locale } from "./i18n";
 
-export const enquiryIntents = ["sales", "test-drive", "finance", "service", "parts", "partnership", "careers", "media"] as const;
+const enquiryIntents = ["sales", "test-drive", "finance", "service", "parts", "partnership", "careers", "media"] as const;
 export type EnquiryIntent = typeof enquiryIntents[number];
 export interface EnquirySelection { intent: EnquiryIntent; brand: string }
 
@@ -21,7 +21,6 @@ export function readEnquirySelection(search: string, brands: readonly string[]):
   };
 }
 
-/** A shared showroom never establishes a shared workshop. */
 export function resolveBrandContact(brand: Brand, intent: EnquiryIntent, locations: readonly Location[]): { phone: Phone; location?: Location } {
   const isService = intent === "service" || intent === "parts";
   const location = isService

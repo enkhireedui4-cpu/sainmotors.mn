@@ -1,6 +1,5 @@
 import type { Photo } from "./types";
 
-/** User-supplied Shiliin Bogd festival photographs from Downloads, 2026-11-17. */
 export const festivalNewsPhotos = ([
   { key: "news-mtd6-lineup", alt: { mn: "Шилийн Богд фестиваль дахь Сайн Моторсын автомашины эгнээ", en: "Sain Motors vehicle lineup at Shiliin Bogd Festival" }, source: "772840129_1735155377410942_5145022850392146152_n.jfif" },
   { key: "news-mtd6-visitors", alt: { mn: "Цэнгэлдэх хүрээлэнгийн талбайд автомашинуудтай танилцаж буй зочид", en: "Visitors exploring the cars on the stadium field" }, source: "771802336_2510379949447675_1282391979658893687_n.jfif" },

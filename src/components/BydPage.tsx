@@ -36,7 +36,6 @@ export function BydPage({ brand, locale }: { brand: InternalBrand; locale: Local
   const featured = links.find(model => model.label === "TI 7");
   const showroom = { href: showroomHref(locale, brand.location, brand.slug), label: catalogCopy[locale].showroom };
   const photoPosition = brand.gallery?.find(photo => photo.key === heroKey)?.focus;
-  // Keep links to the previous model sections working on the new model cards.
   const modelAnchors = Object.fromEntries(models.map(({ id }) => [id, id.slice("byd-".length)]));
 
   return <div className="byd-page">

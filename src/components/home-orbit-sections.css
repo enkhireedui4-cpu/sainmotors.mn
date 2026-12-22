@@ -1,11 +1,11 @@
-/* Open white company introduction, a photographic ribbon and clearly divided figures. */
 .orbit-scroll-scene { --statement-stop:100%; --photo-shift:0px; color:var(--sm-ink); background:var(--sm-white); }
 .orbit-section-container { width:calc(100% - 2 * var(--sm-gutter)); max-width:var(--sm-content-max); margin-inline:auto; }
 .orbit-company { position:relative; isolation:isolate; overflow:clip; padding-block:clamp(4rem,5vw,6rem) clamp(5rem,7vw,8rem); background:var(--sm-white); }
 .orbit-company__road { position:absolute; z-index:-1; inset:0; width:100%; height:100%; opacity:.3; stroke:var(--sm-line); stroke-width:1.5; pointer-events:none; }
 .orbit-company__road circle { fill:#b0b0b0; stroke:none; }
 .orbit-company__introduction { position:relative; isolation:isolate; max-width:61rem; margin-inline:auto; text-align:center; }
-.orbit-company__mountains { position:absolute; z-index:-1; left:50%; top:-2.25rem; width:100vw; height:clamp(14rem,22vw,22rem); transform:translateX(-50%); background:url("/media/brand-212-1920.webp") center top / max(100vw,72rem) auto no-repeat; opacity:.14; filter:grayscale(1); mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 35%,transparent 88%); pointer-events:none; }
+.orbit-company__mountains { position:absolute; z-index:-1; left:50%; top:-2.25rem; width:100vw; height:clamp(14rem,22vw,22rem); transform:translateX(-50%); background:url("/media/brand-212-768.webp") center top / max(100vw,72rem) auto no-repeat; opacity:.14; filter:grayscale(1); mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 35%,transparent 88%); pointer-events:none; }
+@media (min-width:64rem) { .orbit-company__mountains { background-image:url("/media/brand-212-1440.webp"); } }
 .orbit-company__eyebrow { margin-bottom:.9rem; color:var(--sm-red); font-size:.8rem; font-weight:600; line-height:1.4; letter-spacing:.04em; text-transform:uppercase; }
 .orbit-company__introduction h2.orbit-company__eyebrow { margin-bottom:.9rem; color:var(--sm-red); font:600 .8rem/1.4 var(--font-sans); letter-spacing:.04em; }
 .orbit-statement { color:var(--sm-ink); font:400 clamp(.9375rem,1.1vw,1.0625rem)/1.55 var(--font-sans); letter-spacing:-.01em; text-wrap:pretty; }
@@ -33,7 +33,6 @@
 .orbit-brands h2 { max-width:56.25rem; margin-inline:auto; font:400 clamp(2rem,2.61vw,3.125rem)/1.3 var(--font-sans); letter-spacing:-.025em; text-wrap:wrap; }
 .orbit-brands h2, .orbit-services__intro h2 { position:relative; }
 .orbit-brands h2::before, .orbit-services__intro h2::before { content:""; position:absolute; top:-1rem; left:50%; width:2.5rem; height:3px; background:var(--sm-red); transform:translateX(-50%); }
-.orbit-brands__description { max-width:49rem; margin:2rem auto 0; font-size:1.125rem; font-weight:400; line-height:1.4; text-wrap:wrap; }
 .orbit-brands__list { display:flex; flex-wrap:wrap; justify-content:center; gap:1.75rem var(--brand-gap); width:calc(100% - 3rem); max-width:56rem; margin:3.75rem auto 0; }
 .orbit-brands__list > li { flex:0 0 calc((100% - (var(--brand-columns) - 1) * var(--brand-gap)) / var(--brand-columns)); min-width:0; }
 
@@ -174,7 +173,6 @@
   .orbit-brands { --brand-columns:2; min-height:0; padding-block:4rem 4.5rem; scroll-margin-top:4.5rem; }
   .orbit-brands__inner { width:calc(100% - 2.5rem); }
   .orbit-brands h2 { max-width:26ch; font-size:clamp(1.5rem,6.5vw,2rem); line-height:1.3; text-wrap:balance; }
-  .orbit-brands__description { max-width:38ch; margin-top:1.25rem; font-size:.875rem; line-height:1.5; text-wrap:balance; }
   .orbit-brands__list { --brand-gap:.625rem; max-width:28rem; gap:.875rem var(--brand-gap); margin-top:2.5rem; }
   .orbit-brands__list a { height:3.5rem; padding:0 1rem; }
   .orbit-brands__mark { --brand-mark-size:1.9rem; max-width:min(100%,7rem); }

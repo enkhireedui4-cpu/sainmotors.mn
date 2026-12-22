@@ -326,7 +326,6 @@ describe("R8 lead browser transport", () => {
     const endpoint = await serveFixture(handler);
     const browserFetch: typeof fetch = (input, init) => {
       const headers = new Headers(init?.headers);
-      // Browsers add Origin automatically; Node's fetch does not.
       headers.set("origin", productionOrigin);
       return fetch(input, { ...init, headers });
     };

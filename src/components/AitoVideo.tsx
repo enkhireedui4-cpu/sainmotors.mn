@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { AitoFilm } from "@/content/aito";
+import { isSlowConnection, savesData } from "@/lib/connection";
 
 export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?: string; labelledBy?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -9,8 +10,7 @@ export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?:
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) return;
+    if (savesData() || isSlowConnection()) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
@@ -25,7 +25,7 @@ export function AitoVideo({ film, label, labelledBy }: { film: AitoFilm; label?:
           video.pause();
         }
       } else if (shouldPlay && video.paused) {
-        void video.play().catch(() => { /* Native controls remain available. */ });
+        void video.play().catch(() => {});
       }
     }
 

@@ -16,7 +16,7 @@ type Props = {
   photoAlt: string;
   photoPosition?: string;
   strongShade?: boolean;
-  film?: Pick<ComponentProps<typeof ModelHeroFilm>, "locale" | "src" | "poster" | "width" | "height">;
+  film?: Pick<ComponentProps<typeof ModelHeroFilm>, "locale" | "src" | "mobileSrc" | "poster" | "width" | "height">;
   modelLink: HeroLink;
   showroom: HeroLink;
   featured?: HeroLink & { accessibleLabel?: string };

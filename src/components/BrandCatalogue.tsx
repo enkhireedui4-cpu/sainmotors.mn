@@ -55,7 +55,7 @@ export function BrandCatalogue({ brand, locale, introduction, modelsId = "brand-
           intro={brand.statement?.value[locale] ?? brand.teaser.value[locale]}
           photo={getPhoto(photo.key)} photoAlt={photo.alt[locale]} photoPosition={photo.focus} strongShade
           film={brand.slug === "212" ? {
-            locale, src: "/video/hero/212-brand.mp4", poster: "/video/hero/212-brand-poster.webp", width: 1920, height: 824,
+            locale, src: "/video/hero/212-brand.mp4", mobileSrc: "/video/hero/212-brand-mobile.mp4", poster: "/video/hero/212-brand-poster.webp", width: 1920, height: 824,
           } : undefined}
           modelLink={{ href: "#" + modelsId, label: locale === "mn" ? "Загварууд үзэх" : "Explore models" }}
           showroom={showroom} featured={matchingPhoto && photo.caption ? { href: matchingPhoto.href, label: photo.caption } : undefined} />

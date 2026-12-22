@@ -1,5 +1,3 @@
-// Run only after deployment from the authenticated Windows environment.
-// Creates one explicitly synthetic request, then removes only its acknowledged row.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";

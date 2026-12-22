@@ -560,7 +560,7 @@
           "en": "Dimensions diagram"
         },
         "image": {
-          "src": "/soueast-models/s07/source/s07-dimensions-D2T-k6V4.png",
+          "src": "/soueast-models/s07/source/s07-dimensions-D2T-k6V4.webp",
           "width": 1920,
           "height": 629,
           "alt": {
@@ -608,8 +608,8 @@
         },
         "image": {
           "src": "/soueast-models/s07/source/DSC07591(1).jpg",
-          "width": 8640,
-          "height": 5760,
+          "width": 2560,
+          "height": 1707,
           "alt": {
             "mn": "S07 · Хотын зам дээр",
             "en": "S07 · On a city street"
@@ -624,7 +624,7 @@
           "en": "Dual displays"
         },
         "image": {
-          "src": "/soueast-models/s07/source/s07-dual-screen-CaWpxU_G.png",
+          "src": "/soueast-models/s07/source/s07-dual-screen-CaWpxU_G.webp",
           "width": 1920,
           "height": 1080,
           "alt": {
@@ -639,7 +639,7 @@
           "en": "Panoramic roof"
         },
         "image": {
-          "src": "/soueast-models/s07/source/s07-sunroof-CCAvZZe4.png",
+          "src": "/soueast-models/s07/source/s07-sunroof-CCAvZZe4.webp",
           "width": 1920,
           "height": 1080,
           "alt": {
@@ -735,8 +735,8 @@
         },
         "image": {
           "src": "/soueast-models/s07/source/DSC07591(1).jpg",
-          "width": 8640,
-          "height": 5760,
+          "width": 2560,
+          "height": 1707,
           "alt": {
             "mn": "S07 · Зураг 2",
             "en": "S07 · Photo 2"
@@ -1525,6 +1525,7 @@
     "films": [
       {
         "src": "/soueast-models/s08/source/10_MB_38017ec786.mp4",
+        "mobileSrc": "/soueast-models/s08/source/10_MB_38017ec786-mobile.mp4",
         "name": {
           "mn": "S08 DM танилцуулга",
           "en": "S08 DM film"

@@ -16,7 +16,7 @@ describe("publication review registry", () => {
       expect(existsSync(output), "CLI writes the requested review artifact").toBe(true);
       const csv = readFileSync(output, "utf8");
       for (const entry of collectStatuses()) expect(csv, entry.path).toContain(`"${entry.path}"`);
-      expect(csv).toContain('"homeDiscover"');
+      expect(csv).toContain('"corporateHome"');
       const brandPath = (slug: string) => {
         const index = contentRegistry.brands.findIndex(brand => brand.slug === slug);
         expect(index, slug).toBeGreaterThanOrEqual(0);

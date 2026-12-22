@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** One passive scroll subscription for the statement, photo ribbon and header transition. */
 export function OrbitScrollScene({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {

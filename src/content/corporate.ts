@@ -1,6 +1,5 @@
 import type { Block } from "./types";
 
-/** Editorial navigation grounded in existing records, awaiting the same copy review. */
 export const corporateHome: Block<{
   brands: string; brandsNote: string; company: string;
   companyLink: string; service: string; serviceLink: string; news: string;

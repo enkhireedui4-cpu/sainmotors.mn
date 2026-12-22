@@ -1,10 +1,5 @@
 import type { Photo } from "./types";
 
-// Section photography outside the brand pages. The jetour.mn showroom photos
-// came first; Sain Motors' own web photo set (Desktop sainmotorsWebPhotos,
-// 2026-10-20: drone frames, Canon/Sony photographs, Facebook exports) adds the
-// company building, showroom life and the first service-centre photographs.
-// Provenance: docs/content-sources.md. Alt text describes only what is visible.
 export const sitePhotos = {
   homeServiceCards: [
     {
@@ -23,7 +18,6 @@ export const sitePhotos = {
       status: "sourced", source: "User-supplied Downloads image, 2026-11-19", focus: "50% 50%",
     },
   ],
-  /** User-supplied homepage artboards, in the requested order. */
   homeCompany: [
     {
       key: "home-company-g700",
@@ -46,7 +40,6 @@ export const sitePhotos = {
       status: "sourced", source: "User-supplied WeTransfer archive, Artboard 4.png, 2026-11-17", focus: "50% 50%",
     },
   ],
-  /** Contact page: the company's own building with several brands' cars in front; no single brand leads. */
   hero: {
     key: "sain-hq-aerial",
     alt: {
@@ -56,7 +49,6 @@ export const sitePhotos = {
     status: "sourced",
     focus: "62% 50%",
   },
-  /** Home hero: photographs the visitor switches between, led by the company rather than one brand and shown nowhere else. */
   homeHero: [
     {
       key: "sain-front-lineup",
@@ -104,7 +96,6 @@ export const sitePhotos = {
     status: "sourced",
     focus: "40% 60%",
   },
-  /** Home, showroom section: a walk from the street to the driver's seat, shown as a depth gallery. */
   showroomTour: [
     {
       key: "sain-hq-sign",
@@ -158,7 +149,6 @@ export const sitePhotos = {
       focus: "55% 40%",
     },
   ],
-  /** Home, services teaser: opens from a framed view to full width as it scrolls in. */
   servicesTeaser: {
     key: "service-workshop",
     alt: {
@@ -168,7 +158,6 @@ export const sitePhotos = {
     status: "sourced",
     focus: "50% 45%",
   },
-  /** Services page header. */
   servicesHeader: {
     key: "service-lift-hv",
     alt: {
@@ -178,7 +167,6 @@ export const sitePhotos = {
     status: "sourced",
     focus: "55% 49%",
   },
-  /** Services page: the technical team at work and in training. */
   serviceGallery: [
     {
       key: "service-battery",
@@ -241,7 +229,6 @@ export const sitePhotos = {
       focus: "50% 55%",
     },
   ],
-  /** Home, locations: the JETOUR showroom hall (C1 TV building). */
   showroomBand: {
     key: "showroom-hall",
     alt: {

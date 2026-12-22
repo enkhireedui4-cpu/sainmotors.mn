@@ -1,7 +1,6 @@
 import type { Localized } from "@/lib/i18n";
 import media from "./generated/bestune-t77-media.json";
 
-export const t77Reference = "https://kngloo.eu/es/en/brands/bestune/t77/";
 export const t77FilmSrc = "/bestune-t77/film.mp4";
 export const t77Intro = { mn: "Хотын хэрэглээнд зориулсан компакт SUV.", en: "A compact SUV for everyday city driving." };
 export const t77Poster = { src: "/bestune-t77/poster.webp", width: 900, height: 550 };
@@ -71,40 +70,6 @@ export const t77Interior: readonly Feature[] = [
     title: { mn: "Ачааны хэсэг", en: "Luggage space" },
     body: { mn: "Арын суудлыг эвхэж, том оврын ачаанд илүү зай гаргаж болно.", en: "Folding the rear seats frees up room for larger items." },
   },
-];
-
-export const t77SpainVersions = [
-  {
-    id: "petrol",
-    name: { mn: "Premium · Бензин", en: "Premium · Petrol" },
-    fuel: { mn: "Бензин", en: "Petrol" },
-    price: 25390,
-    consumption: "6.8 L/100 km",
-    cycle: "WLTC",
-    tank: "45 L",
-    weight: "1,515 kg",
-    pdf: "https://kngloo.eu/assets/bestune/t77/t77-petrol-specifications.pdf",
-  },
-  {
-    id: "lpg",
-    name: { mn: "Premium · Бензин / LPG", en: "Premium · Petrol / LPG" },
-    fuel: { mn: "Бензин / LPG", en: "Petrol / LPG" },
-    price: 27990,
-    consumption: "7.1 L/100 km",
-    cycle: "NEDC LPG",
-    tank: "44 L",
-    weight: "1,590 kg",
-    pdf: "https://kngloo.eu/assets/bestune/t77/t77-lpg-specifications-nov-2026.pdf",
-  },
-] as const;
-
-export const t77SpainFacts: readonly { label: Localized; value: string }[] = [
-  { label: { mn: "Хөдөлгүүр", en: "Engine" }, value: "1.5 TGDI" },
-  { label: { mn: "Хамгийн их чадал", en: "Maximum power" }, value: "160 CV / 118 kW" },
-  { label: { mn: "Хурдны хайрцаг", en: "Transmission" }, value: "7DCT" },
-  { label: { mn: "Хамгийн их мушгих хүч", en: "Maximum torque" }, value: "258 Nm" },
-  { label: { mn: "Ачааны хэсгийн багтаамж", en: "Boot capacity" }, value: "391 L" },
-  { label: { mn: "Урт × өргөн × өндөр", en: "Length × width × height" }, value: "4,525 × 1,845 × 1,615 mm" },
 ];
 
 export const t77Gallery: readonly Localized[] = [

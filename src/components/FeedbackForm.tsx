@@ -31,7 +31,6 @@ export function FeedbackForm({locale,email,showrooms,context,ready}:{
   event.preventDefault();if(inFlight.current)return;
   const form=event.currentTarget;const data=new FormData(form);
   const comments=String(data.get("comments")??"").trim();
-  // Keep the enquiry context in the message stored by the existing feedback endpoint.
   const result=validateFeedback({audience,name:String(data.get("name")??""),phone:String(data.get("phone")??""),showroom:String(data.get("showroom")??""),message:contextPrefix+comments,consent:data.get("consent")==="yes",locale,website:String(data.get("website")??"")});
   if(!result.ok){
    const localized=Object.fromEntries(Object.keys(result.errors).map(key=>[key,key==="name"?text.required:key==="phone"?text.phoneError:key==="consent"?text.consentError:text.invalid]));

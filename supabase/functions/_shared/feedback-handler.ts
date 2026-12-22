@@ -32,8 +32,7 @@ async function readJsonBody(request: Request): Promise<unknown> {
       if (chunk.done) break;
       length += chunk.value.byteLength;
       if (length > maxBodyBytes) {
-        // Cancellation failure must not disguise the body-size rejection.
-        try { await reader.cancel(); } catch { /* Already rejected. */ }
+        try { await reader.cancel(); } catch {}
         throw new BodyTooLarge();
       }
       chunks.push(chunk.value);

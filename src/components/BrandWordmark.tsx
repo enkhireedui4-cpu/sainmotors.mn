@@ -5,7 +5,6 @@ import type {Locale} from "@/lib/i18n";
 import {BrandMark} from "./BrandMark";
 import "./brand-wordmark.css";
 
-// Crop the supplied combined emblem/wordmark assets to their wordmarks.
 const bounds:Record<string,{x:number;y:number;width:number;height:number}|undefined>={
  bestune:{x:113,y:48,width:525,height:52},
  maxus:{x:188,y:30,width:454,height:46},

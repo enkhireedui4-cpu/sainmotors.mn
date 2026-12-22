@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/** Minimal shell for "/", which only forwards to the default language. */
 export default function RootRedirectLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="mn">

@@ -5,7 +5,6 @@ import { sealionAssets, sealionCabins, sealionColors } from "@/content/byd";
 import { sharkCabin, sharkPaints } from "@/content/byd-profiles";
 import { r8Content } from "@/content/rely-r8";
 
-/** These file names are assembled in the browser, so a text search for them finds nothing. */
 const missing = (sources: string[]) => sources.filter(src => !existsSync(path.join("public", src)));
 
 describe("model viewer images", () => {

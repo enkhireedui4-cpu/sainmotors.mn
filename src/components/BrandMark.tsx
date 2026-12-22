@@ -3,13 +3,7 @@ import { getLogo, ui } from "@/content";
 import type { Brand } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 
-/**
- * Optical size factor for a wordmark. Long, light marks read smaller than
- * short, dense ones at the same height, so height scales with the inverse
- * square root of the aspect ratio and slightly with ink density.
- * Reference: a 5:1 mark at 45% ink coverage renders at the base height.
- */
-export function opticalScale(width: number, height: number, density: number): number {
+function opticalScale(width: number, height: number, density: number): number {
   const aspect = width / height;
   return Math.sqrt(5 / aspect) * Math.pow(0.45 / Math.max(density, 0.05), 0.3);
 }
@@ -17,15 +11,12 @@ export function opticalScale(width: number, height: number, density: number): nu
 interface BrandMarkProps {
   brand: Brand;
   locale: Locale;
-  size?: "small" | "tile" | "large";
-  /** Set when the brand name is already visible next to the mark. */
+  size?: "tile" | "large";
   decorative?: boolean;
   lazy?: boolean;
-  /** Use a sourced dark-background variant when one is available. */
   onDark?: boolean;
 }
 
-/** The supplied logo, or the brand name set in type while a brand's logo is pending. */
 export function BrandMark({ brand, locale, size = "tile", decorative = false, lazy = true, onDark = false }: BrandMarkProps) {
   const regularLogo = getLogo(brand.slug, onDark);
   const logo = regularLogo ?? getLogo(brand.slug, true);

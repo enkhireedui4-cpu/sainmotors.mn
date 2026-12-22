@@ -1,6 +1,3 @@
-// Serves the static export in out/ the way the Apache host will (see
-// public/.htaccess): "/" → /en/, folders → index.html, unknown → 404.html.
-// Run after `npm run build`:  npm run preview   (http://localhost:3300)
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";

@@ -38,7 +38,6 @@ test("R8 accessories intro keeps at least 4.5:1 contrast over the photo", async 
           return { color: getComputedStyle(element).color, lines };
         });
         const foreground = luminance(...color.match(/\d+/g).slice(0, 3).map(Number));
-        // Hide the glyphs while sampling the pixels directly behind each text line.
         const screenshot = await page.screenshot({ scale: "css", style: ".r8-accessories__intro { color: transparent !important; }" });
         const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
         let lowestContrast = Infinity;

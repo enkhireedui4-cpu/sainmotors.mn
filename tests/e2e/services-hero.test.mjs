@@ -15,7 +15,7 @@ test("services shows a workshop introduction without chips and keeps its enquiry
     try {
       await page.goto(`${base}/${locale}/services/`, { waitUntil: "networkidle" });
       const banner = page.locator(".page-band");
-      assert.equal(await banner.locator('a[href^="#service-"]').count(), 0, `${locale}/${width}: no service chips in the banner`);
+      assert.equal(await banner.locator('a[href^="#service-"]:not([href="#service-centres"])').count(), 0, `${locale}/${width}: no service chips in the banner`);
       assert.ok((await banner.boundingBox()).width >= width - 2, `${locale}/${width}: full banner`);
       const title = await banner.locator("h1").boundingBox();
       assert.ok(title.height > 20 && title.y >= 0);

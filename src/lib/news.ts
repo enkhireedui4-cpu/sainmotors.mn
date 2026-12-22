@@ -2,18 +2,10 @@ import type { DriveEvent, NewsArticle, Photo } from "@/content/types";
 import { driveEvents } from "@/content/events";
 import { newsArticles } from "@/content/news-articles";
 import { sitePhotos } from "@/content/photos";
-import { eventDays } from "./events";
 import type { Locale } from "./i18n";
 import { workspaceEntry } from "./workspace-content";
 
-/** Calendar dates, never converted through the visitor's timezone: "2026.10.09–10" in Mongolian as on the posters, "9–10 Oct 2026" in English. */
-export function eventDate(event: DriveEvent, locale: Locale): string {
-  if (locale === "mn") return eventDays(event);
-  const format = new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
-  const [first, last] = event.days.map((value) => new Date(`${value}T12:00:00Z`));
-  return event.days[0] === event.days[1] ? format.format(first) : format.formatRange(first, last);
-}
-export function eventTitle(event: DriveEvent, locale: Locale): string {
+function eventTitle(event: DriveEvent, locale: Locale): string {
   return event.headline?.value[locale] ?? `MEGA TEST DRIVE ${event.edition}${event.title ? ` · ${event.title[locale]}` : ""}`;
 }
 
@@ -36,7 +28,6 @@ export function newsCover(article: NewsArticle, locale: Locale): Photo {
   };
 }
 
-/** General articles and event reports share a template, preserving all existing event URLs. */
 export function getBundledNewsArticles(): NewsArticle[] {
   const events: NewsArticle[] = driveEvents.filter(event => event.published !== false).map(event => {
     const paragraphs = { mn: event.story?.value.mn.split("\n\n") ?? [], en: event.story?.value.en.split("\n\n") ?? [] };

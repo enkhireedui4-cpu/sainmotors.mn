@@ -11,11 +11,6 @@ interface LocationCardProps {
   headingLevel?: "h2" | "h3";
 }
 
-/**
- * One location as a scannable row: where it is, which brands are there and
- * how to reach each, when it is open, and how to get there. Locations with
- * their own line show it once; showrooms without one list each brand's line.
- */
 export function LocationCard({ location: source, locale, headingLevel = "h3" }: LocationCardProps) {
   const location = publishedShowroom(source);
   const Heading = headingLevel;
@@ -47,7 +42,6 @@ export function LocationCard({ location: source, locale, headingLevel = "h3" }: 
                     <BrandLink locale={locale} slug={brand.slug} translate="no">
                       {brand.name}
                     </BrandLink>
-                    {/* The comma closes this item; the flex gap supplies the space after it. */}
                     {i < brands.length - 1 && ","}
                   </span>
                 ))}

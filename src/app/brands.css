@@ -1,5 +1,4 @@
-﻿/* Brand pages: the company's ink and red, with the vehicle as the focal point. */
-.brand-detail{--brand-ink:var(--sm-black);--brand-nav-h:5rem}
+﻿.brand-detail{--brand-ink:var(--sm-black);--brand-nav-h:5rem}
 .brand-title{padding:3rem 0 4.5rem;background:var(--brand-ink);color:#fff}
 .brand-title .breadcrumb{margin:0 0 2.5rem;padding:0;font-size:.875rem;color:#d3dfe3}
 .brand-title .breadcrumb a{min-height:2rem;display:inline-flex;align-items:center}
@@ -8,7 +7,6 @@
 .brand-title h1{min-width:0;font-size:clamp(3.5rem,7.6vw,7.5rem);font-weight:500;line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere}
 .brand-title a:focus-visible{outline-color:#fff}
 
-/* Brands directory */
 .brand-directory {
   --focus: var(--sm-white);
   background: var(--sm-black);
@@ -71,7 +69,6 @@
 }
 
 .discovery-card__identity .wordmark-crop {
-  /* The widest wordmark is about 15:1. Size the entire row to fit it. */
   --catalogue-logo-height: min(1.5rem, calc(100cqw / 15));
   width: calc(var(--catalogue-logo-height) * var(--wordmark-aspect, 6));
   height: var(--catalogue-logo-height);
@@ -123,12 +120,10 @@
   .discovery-card > a { transition: none; }
 }
 
-/* The stage tracks the visible image height so the introduction never sits behind it. */
 .brand-detail .brand-title{padding-bottom:4.5rem}
 .brand-detail .brand-title .breadcrumb{margin-bottom:1.5rem}
 .brand-detail .brand-title h1{font-size:clamp(3.5rem,6.5vw,6.5rem)}
 
-/* The section nav sits immediately below the main site header. */
 .brand-section-nav{position:sticky;top:var(--header-h);z-index:25;height:var(--brand-nav-h);background:#fff;border-bottom:1px solid var(--line)}
 .brand-section-nav__inner{height:100%;display:flex;justify-content:space-between;align-items:center;gap:2rem}
 .brand-section-nav__links{display:flex;align-self:stretch;gap:2.25rem;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:.5rem}
@@ -140,11 +135,9 @@
 .brand-section-nav__links a:focus-visible{outline-offset:-6px}
 .brand-section-nav__phone{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:2.8rem;padding:.5rem 1rem;background:var(--red);color:white;white-space:nowrap;font-size:.85rem;font-weight:600;flex-shrink:0;transition:background-color .2s var(--ease)}
 .brand-section-nav__phone:hover{background:var(--sm-red-hover)}
-/* The document already reserves the main header plus 1rem with scroll-padding. */
 .brand-detail section[id]{scroll-margin-top:calc(var(--brand-nav-h) + 1rem)}
 .brand-detail :focus-visible{scroll-margin-block:calc(var(--header-h) + var(--brand-nav-h) + 1.5rem) 1.5rem}
 
-/* Editorial overview and the original, unmodified mark. */
 .brand-overview{padding:clamp(4rem,7vw,7rem) 0}
 .brand-overview__grid{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:clamp(3rem,7.5vw,9rem)}
 .brand-overview__identity{align-self:start}

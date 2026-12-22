@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brandPhone, getLocation, liveLinks, socials, ui } from "@/content";
+import { hongqiHero } from "@/content/hongqi";
 import type { InternalBrand } from "@/content/types";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageHref } from "@/lib/routes";
@@ -9,17 +10,6 @@ import { BrandMark } from "./BrandMark";
 import { Icon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import styles from "./hongqi-profile.module.css";
-
-// Banner photograph from the Hongqi page at Eurokars Group, supplied as the design reference.
-export const hongqiHero = {
-  src: "/hongqi/e-hs9-tunnel.webp",
-  width: 1425,
-  height: 499,
-  alt: {
-    mn: "Хонгилоор явж буй хоёр цагаан HONGQI E-HS9",
-    en: "Two white Hongqi E-HS9 SUVs driving through a tunnel",
-  },
-};
 
 const copy = {
   mn: {

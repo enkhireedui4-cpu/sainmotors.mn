@@ -1,6 +1,6 @@
-import { BrandLink } from "./BrandLink";
-import { contact } from "@/content/company";
-import type { Brand, Location } from "@/content/types";
+import Link from "next/link";
+import type { LogoAsset } from "@/content";
+import type { Brand, Location, Phone } from "@/content/types";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { getLocationBrands } from "@/lib/locations";
@@ -8,8 +8,9 @@ import { Icon } from "./Icon";
 import { WorkspaceGallery } from "./WorkspaceGallery";
 import { WorkspaceVideo } from "./WorkspaceVideo";
 
-/** Sourced contact details stay in the static HTML, including when the map is unavailable. */
-export function LocationContact({ location, brands, locale, activeBrand }: { location: Location; brands: Brand[]; locale: Locale; activeBrand?: string }) {
+export type DirectoryBrand = Pick<Brand, "slug" | "name" | "published" | "location" | "phone"> & { href: string; logo?: LogoAsset };
+
+export function LocationContact({ location, brands, locale, companyPhone, activeBrand }: { location: Location; brands: DirectoryBrand[]; locale: Locale; companyPhone: Phone; activeBrand?: string }) {
   const members = getLocationBrands(location, brands);
   const selectedBrand = members.find(brand => brand.slug === activeBrand);
   const locationBrands = selectedBrand ? [selectedBrand] : members;
@@ -25,16 +26,16 @@ export function LocationContact({ location, brands, locale, activeBrand }: { loc
       <div className="location-directory__contacts">
         {locationPhone ? (
           <>
-            <div className="location-directory__brand-links">{locationBrands.map(brand => <BrandLink key={brand.slug} locale={locale} slug={brand.slug} translate="no">{brand.name}</BrandLink>)}</div>
+            <div className="location-directory__brand-links">{locationBrands.map(brand => <Link key={brand.slug} href={brand.href} prefetch={false} translate="no">{brand.name}</Link>)}</div>
             <a className="location-directory__phone" href={locationPhone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{locationPhone.display}</a>
           </>
         ) : (
           <dl className="location-directory__brand-lines">{locationBrands.map(brand => {
-            const phone = brand.phone ?? contact.phone;
-            return <div key={brand.slug}><dt><BrandLink locale={locale} slug={brand.slug} translate="no">{brand.name}</BrandLink></dt><dd><a className="location-directory__phone" href={phone.href}><span className="sr-only">{ui.location.call[locale]}: </span>{phone.display}</a></dd></div>;
+            const phone = brand.phone ?? companyPhone;
+            return <div key={brand.slug}><dt><Link href={brand.href} prefetch={false} translate="no">{brand.name}</Link></dt><dd><a className="location-directory__phone" href={phone.href}><span className="sr-only">{ui.location.call[locale]}: </span>{phone.display}</a></dd></div>;
           })}</dl>
         )}
-        {!locationPhone && locationBrands.length === 0 && <a className="location-directory__phone" href={contact.phone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{contact.phone.display}</a>}
+        {!locationPhone && locationBrands.length === 0 && <a className="location-directory__phone" href={companyPhone.href}><Icon name="phone" size={17} /><span className="sr-only">{ui.location.call[locale]}: </span>{companyPhone.display}</a>}
         {location.email && <a className="location-directory__email" href={`mailto:${location.email}`}>{location.email}</a>}
       </div>
       <div className="location-directory__hours">

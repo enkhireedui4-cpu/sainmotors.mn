@@ -89,7 +89,7 @@ export function SoueastRotation({ id, locale, films }: {
     if (!visible || !autoRotate || interacting || document.hidden || player.error || player.seeking || pendingAngle.current !== null) {
       player.pause();
     } else {
-      void player.play().catch(() => { /* Manual rotation remains available. */ });
+      void player.play().catch(() => {});
     }
   }, [autoRotate, interacting, visible]);
 

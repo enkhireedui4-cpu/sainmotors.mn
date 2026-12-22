@@ -1,5 +1,3 @@
-// Run from the user's authenticated terminal, outside the restricted agent shell.
-// This deploys only contact feedback; it does not deploy or modify the R8 function.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";

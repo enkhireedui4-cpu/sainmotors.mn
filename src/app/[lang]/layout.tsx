@@ -37,8 +37,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Review mode for staging: open any page with ?review to outline draft
-// content (dashed) until the tab is closed. Never shipped in release builds.
 const REVIEW_SCRIPT =
   "try{var s=sessionStorage,k='sm-review';if(/[?&]review\\b/.test(location.search))s.setItem(k,'1');if(s.getItem(k)==='1')document.documentElement.setAttribute('data-review','')}catch(e){}";
 

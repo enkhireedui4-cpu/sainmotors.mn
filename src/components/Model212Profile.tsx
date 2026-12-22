@@ -59,7 +59,6 @@ export function Model212Profile({ id, model, brand, locale }: { id: string; mode
   const enquiryId = slug + "-enquiry";
   const initialTrim = id === "212-full" ? "full" : "standard";
   const enquiry = { id: enquiryId, brandName: brand.name, modelName: model.name, locale, phone, showroom: brand.location };
-  // A full sheet that already lists every key figure keeps its own order; shorter lists lead with the key figures.
   const fullSheet = model.facts.every(fact => model.specs.some(item => item.label.en === fact.label.en));
   const specs = fullSheet ? model.specs
     : [...model.facts, ...model.specs.filter(item => !model.facts.some(fact => fact.label.en === item.label.en))];

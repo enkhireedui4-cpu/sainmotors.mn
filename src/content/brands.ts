@@ -1,12 +1,5 @@
 import type { Brand, BrandLink } from "./types";
 
-// Eleven brands in the order of the company banner supplied by the user
-// on 2026-11-17. Facts come from the brand teams' Drive sheets (2026-10-16); see
-// docs/content-sources.md for file IDs and the conflicts still open.
-//
-// Status: sheet text is "sourced" (received, not approved). Where the web team
-// condensed a statement or translated it into English, the block is "draft".
-
 const GRAPHITE = "#1F2125";
 const CHECKED = "2026-10-17";
 
@@ -14,7 +7,6 @@ const DRIVE_212 = "Desktop brands6 / supplied brand-team sheets (also held in Dr
 const DRIVE_BYD = "Desktop 3brand / supplied brand-team sheets (also held in Drive: BYD team)";
 const SOUEAST_SHEET = "SOUEAST BRAND sheet (screenshot supplied by the user, 2026-10-22)";
 
-/** Mongolian Facebook pages confirmed by name ("… Mongolia - Sain Motors") through Facebook's public page plugin. */
 const PAGES_CHECKED = "2026-10-20";
 
 const site = (url: string, live = true, checked = CHECKED): BrandLink => ({ kind: "website", url, live, checked });
@@ -95,10 +87,7 @@ export const brands: Brand[] = [
       },
     },
     factsReview: { status: "sourced", source: `${SOUEAST_SHEET}: models, JETOUR showroom and 7277-8855` },
-    // "SOUEAST Mongolia - Sain Motors", address supplied by the user (2026-10-20).
     links: [facebook("https://www.facebook.com/people/SOUEAST-Mongolia-Sain-Motors/61584232004745/", PAGES_CHECKED)],
-    // The brand sheet places SOUEAST in the JETOUR showroom with its own sales line; it supersedes the
-    // Facebook intro's separate showroom entry and 7299-8866.
     location: "jetour-c1",
     phone: phone("72778855"),
   },
@@ -242,7 +231,6 @@ export const brands: Brand[] = [
         en: "RIDDARA is a Geely Holding brand dedicated to fully electric pickups, led by the RD6 for work, daily driving and leisure. Sain Motors has been its official distributor in Mongolia since 2025.",
       },
     },
-    // "Riddara Mongolia - Sain Motors", address supplied by the user (2026-10-20).
     links: [facebook("https://www.facebook.com/p/Riddara-Mongolia-Sain-Motors-61572981115327/", PAGES_CHECKED)],
     location: "dolgoon-nuur",
     phone: phone("72708855"),
@@ -283,7 +271,6 @@ export const brands: Brand[] = [
         en: "AITO, from Seres in partnership with Huawei, pairs HarmonyOS smart cockpits and intelligent driving with electrified powertrains across the M5, M7 and M9. Sain Motors has been its official distributor since 2025.",
       },
     },
-    // "AITO Mongolia - Sain Motors", address supplied by the user (2026-10-20); its listed phone matches AITO's sales line.
     links: [facebook("https://www.facebook.com/p/AITO-Mongolia-Sain-Motors-61575759152945/", PAGES_CHECKED)],
     location: "sansar",
     phone: phone("72118855"),

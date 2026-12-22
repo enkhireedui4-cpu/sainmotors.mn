@@ -173,7 +173,6 @@ test("T77 opens from the showroom in both languages with local specifications an
         ["t90", "t99", "b70"].map(id => `/${locale}/brands/bestune/${id}/`));
       assert.equal(await profile.locator("#t77-support li").count(), 3);
       assert.ok(await profile.locator("#t77-technology img").count());
-      // Foreign-market prices, versions and specifications are not shown.
       assert.equal(await profile.locator("#t77-versions, #t77-spain-specifications").count(), 0);
       assert.doesNotMatch(await profile.innerText(), /Испани|Spain|Kngloo/);
       const colors = profile.locator("#t77-colors");

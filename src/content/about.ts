@@ -9,7 +9,6 @@ type AboutCopy={
  locations:string;services:string;
 };
 
-/** User-supplied Mongolian company copy and its English translation. */
 export const aboutCopy:Block<AboutCopy>={
  status:"draft",
  source:"Company introduction and motto supplied by management via the user on 2026-11-17, edited for spelling and bilingual consistency. Existing mission, vision, values and development text retained.",
@@ -18,7 +17,6 @@ export const aboutCopy:Block<AboutCopy>={
    statement:"Бидний тухай",
    intro:"Сайн Моторс ХХК нь Сайн Интернешнл ХХК-ийн охин компани болж 2021 онд байгуулагдсан бөгөөд 2023 онд БНХАУ-ын Jetour брэндтэй хамтын ажиллагаагаа эхлүүлснээр идэвхтэй үйл ажиллагаа явуулж эхэлсэн.\n\nҮүнээс хойш нийт 11 брэндийг Монгол Улсад төлөөлөх албан ёсны эрхийг авч, хэрэглэгчдэд өндөр чанартай бүтээгдэхүүн, үйлчилгээг хүргэн ажиллаж байна.\n\nБид дэлхийд тэргүүлэх брэндүүдийн автомашиныг албан ёсны эрхтэйгээр үйлдвэрээс шууд хэрэглэгчдэд хүргэхээс гадна засвар үйлчилгээ, сэлбэг захиалгын цогц үйлчилгээг нэг дороос санал болгож байна.",
    brands:"Манай брэндүүд",pause:"Дэвсгэр бичлэгийг зогсоох",play:"Дэвсгэр бичлэгийг тоглуулах",
-   // The user wants this decorative slogan to remain English in both locales.
    outline:"FORWARD WITH CONFIDENCE",philosophyLabel:"БИДНИЙ УРИА",
    philosophy:"МОНГОЛ ХҮНД ШИНЭ МАШИН",
    philosophyBody:"Сайн Моторс ХХК нь автомашины 11 брэндийн Монгол дахь албан ёсны дистрибьютор юм. Бид шинэ автомашин худалдаалахаас гадна засвар үйлчилгээ, сэлбэг нийлүүлэлт болон мэргэжлийн зөвлөгөөг хэрэглэгчдэдээ тасралтгүй хүргэж байна.",
@@ -56,14 +54,12 @@ export const aboutCopy:Block<AboutCopy>={
  },
 };
 
-/** SAIN-supplied photography, kept beside the replaceable copy. */
 export const aboutPhotos={
  left:{key:"brand-hongqi",status:"sourced",focus:"50% 56%",alt:{mn:"Хотын замаар явж буй HONGQI HS5",en:"HONGQI HS5 on a city road"}},
  right:{key:"brand-aito-m9",status:"sourced",focus:"50% 62%",alt:{mn:"Гэрэлтсэн барилгын дэргэд зогсох AITO 9",en:"AITO 9 beside an illuminated building"}},
  lower:{key:"brand-byd-shark6-top",status:"sourced",focus:"50% 50%",alt:{mn:"Дээрээс нь авсан BYD Shark 6 пикап",en:"BYD Shark 6 pickup viewed from above"}},
 } satisfies Record<string,Photo>;
 
-/** User-supplied replacements from Downloads, 2026-11-17; already optimized WebP originals. */
 export const aboutPurposeImages={
  mission:{
   src:"/about/design-hero.webp",width:1920,height:1080,focus:"50% 50%",status:"sourced",

@@ -48,7 +48,6 @@ export function Model212Exterior({ id, title, model, locale, finishes, additiona
       if (document.fullscreenElement === viewer.current) await document.exitFullscreen();
       else await viewer.current?.requestFullscreen();
     } catch {
-      // The regular angle controls remain available when fullscreen is unavailable.
     }
   }
 

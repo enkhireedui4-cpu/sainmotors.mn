@@ -1,8 +1,5 @@
 ﻿import type { Hero } from "./types";
 
-// The user explicitly requested the already-confirmed eleven-brand distributor
-// statement as the main homepage heading on 2026-10-28. The short supporting lead
-// remains editorial copy for publication review.
 export const hero: Hero = {
   kicker: {
     status: "sourced",

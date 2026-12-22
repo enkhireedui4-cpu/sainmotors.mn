@@ -2,8 +2,8 @@ import type { Locale } from "@/lib/i18n";
 
 export const r8HeroSrc = "/rely-r8/hero-1-clean.webp";
 
-export type R8Metric = { label: string; value: string; unit?: string };
-export type R8Detail = { title: string; text?: string; image: number; metrics?: R8Metric[]; points?: string[] };
+type R8Metric = { label: string; value: string; unit?: string };
+type R8Detail = { title: string; text?: string; image: number; metrics?: R8Metric[]; points?: string[] };
 export type R8Feature = { key: string; name: string; translation: string; details: R8Detail[] };
 type R8Copy = {
   label: string; heroAlt: string; heroTagline: string;
@@ -14,7 +14,6 @@ type R8Copy = {
   powertrainsTitle: string; configuration: string; specifications: string; brochureNote: string; openPdf: string; download: string; page: string;
 };
 
-// Manufacturer's global R8 presentation. This is not a Mongolian stock or equipment list.
 export const r8Content: Record<Locale, R8Copy> = {
   en: {
     label: "RELY R8", heroAlt: "Gold RELY R8 pickup — boundless possibilities", heroTagline: "INTELLIGENTIZE\nTHE WORLD",

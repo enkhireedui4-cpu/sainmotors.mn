@@ -1,7 +1,5 @@
 import type { BestunePhoto, BestuneSuvData } from "./bestune-suv";
 
-// YX and ZX specifications come from Sain Motors' local B70 brochure.
-// Model media comes from https://kngloo.eu/es/en/brands/bestune/b70/.
 function photo(name: string, width: number, height: number, mn: string, en: string): BestunePhoto {
   return { src: `/bestune-b70/${name}.webp`, width, height, alt: { mn, en } };
 }

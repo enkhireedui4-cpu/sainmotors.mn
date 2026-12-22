@@ -2,7 +2,6 @@ import type { Localized } from "@/lib/i18n";
 import type { BestuneEquipmentRow, BestuneMeasure, BestuneSuvData } from "./bestune-suv";
 import media from "./generated/bestune-t99-media.json";
 
-// Measurements and equipment from the Sain Motors T99 brochure.
 const dimensions: readonly BestuneMeasure[] = [
   [{ mn: "Урт", en: "Length" }, "4,800", "mm"],
   [{ mn: "Өргөн", en: "Width" }, "1,915", "mm"],
