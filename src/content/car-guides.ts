@@ -1,6 +1,7 @@
-import type { Localized } from "../lib/i18n";
+import type { Locale, Localized } from "../lib/i18n";
 import type { NewsArticle, OriginalGuide, Photo, PhotoKey } from "./types";
 import { sitePhotos } from "./photos.ts";
+import guideOriginals from "./guide-originals.json" with { type: "json" };
 import mediumOriginals from "./medium-guide-originals.json" with { type: "json" };
 
 const text = (mn: string, en: string): Localized => ({ mn, en });
@@ -34,6 +35,23 @@ const charging = text("Цэнэглэлт", "Charging");
 const range = text("Туулах зай", "Range");
 
 const guides: NewsArticle[] = [
+  {
+    id: "byd-global-brand-story",
+    category: "guide",
+    status: "sourced",
+    source: "Б. Батсүрэн, Дэлхийн үйлдвэр BYD blog.docx (Mongolian and English), supplied 2026-12-14",
+    sourceAuthor,
+    title: text("BYD-ийн түүхэн замнал", "The BYD story"),
+    summary: text(
+      "20 хүнтэй батарейны үйлдвэрээс цахилгаан автомашины тэргүүлэгч болсон BYD-ийн түүх, Tesla-тай өрсөлдсөн стратеги, технологийн шинэчлэл.",
+      "How BYD grew from a 20-person battery workshop into an electric vehicle leader, the strategy behind its rivalry with Tesla, and the technology that followed.",
+    ),
+    date: { value: "2026-12-22", precision: "day" },
+    cover: photo("news-guide-byd-01", "supplied by B. Batsuren, 2026-12-14", text("Шөнийн гэрэлтүүлэгтэй Сайн Моторсын BYD 4S шоурум, үүдэнд нь BYD SHARK 6", "Sain Motors’ BYD 4S showroom lit up at night with a BYD SHARK 6 outside")),
+    sections: [
+      { links: [link("brands/byd", "BYD загварууд", "BYD models")] },
+    ],
+  },
   {
     id: "jetour-t1-t2-g700-212-buying-guide",
     category: "guide",
@@ -209,8 +227,8 @@ const guides: NewsArticle[] = [
       "Батарей, цэнэглэлт, программ хангамж Хятадын автомашиныг хэрхэн өөрчилсөн бэ? Цахилгаан болон залгадаг хайбридын ялгааг Монголд өдөр тутам унах нөхцөлөөр тайлбарлав.",
       "Battery design, charging and software have reshaped China’s car industry. Here’s how to assess those changes when choosing an electric or plug-in hybrid car in Mongolia.",
     ),
-    cover: photo("news-guide-technology-05", technology, text("Технологийн үзүүлбэрийн үеэр усан дотор буй BYD Yangwang U8", "A BYD Yangwang U8 in water during a technology demonstration")),
-    coverNote: text("BYD Yangwang U8-ийн технологийн үзүүлбэр. Эх нийтлэлийн зураг.", "A BYD Yangwang U8 technology demonstration. Image from the original article."),
+    cover: photo("news-guide-technology-09", "supplied by B. Batsuren, 2026-12-14", text("Далайд явж буй BYD Zhengzhou автомашин тээврийн хөлөг онгоц", "The BYD Zhengzhou car carrier sailing at sea")),
+    coverNote: text("BYD Zhengzhou, BYD-ийн автомашин тээврийн хөлөг онгоц", "BYD Zhengzhou, a BYD car carrier"),
     sections: [
       {
         heading: text("Үйлдвэрээс жолоочийн суудал хүртэл", "From the factory to the driver’s seat"),
@@ -226,8 +244,8 @@ const guides: NewsArticle[] = [
       {
         heading: text("Хөдөлгүүрийн технологийн хоёр туршилт", "Two experiments with electric drive"),
         body: text(
-          "Нүүр зурагт буй Yangwang U8 Premium Edition-д BYD онцгой нөхцөлд усан дээр хөвөх горим суурилуулсан. Харин XPENG-ийн салбар XPENG AEROHT цахилгаанаар босоо хөөрч, буудаг X2 загвараа 2022 онд Дубайд анх олон нийтэд нисгэж үзүүлсэн. Аль аль нь цахилгаан мотор ашигласан ч нэг нь бартаат замын автомашины аюулгүйн шийдэл, нөгөө нь нисэх төхөөрөмжийн туршилт юм.",
-          "The Yangwang U8 Premium Edition on the cover uses an emergency flotation system developed by BYD. XPENG’s affiliate XPENG AEROHT took electric propulsion in a different direction with the X2, a vertical take-off and landing aircraft that made its first public flight in Dubai in 2022.",
+          "Yangwang U8 Premium Edition-д BYD онцгой нөхцөлд усан дээр хөвөх горим суурилуулсан. Харин XPENG-ийн салбар XPENG AEROHT цахилгаанаар босоо хөөрч, буудаг X2 загвараа 2022 онд Дубайд анх олон нийтэд нисгэж үзүүлсэн. Аль аль нь цахилгаан мотор ашигласан ч нэг нь бартаат замын автомашины аюулгүйн шийдэл, нөгөө нь нисэх төхөөрөмжийн туршилт юм.",
+          "The Yangwang U8 Premium Edition uses an emergency flotation system developed by BYD. XPENG’s affiliate XPENG AEROHT took electric propulsion in a different direction with the X2, a vertical take-off and landing aircraft that made its first public flight in Dubai in 2022.",
         ),
         photos: [
           photo("news-guide-technology-08", technology, text("Хотын дээгүүр нисэж буй XPENG X2 загварын дүрслэл", "A visual of the XPENG X2 over a city"),
@@ -427,14 +445,17 @@ const guides: NewsArticle[] = [
   },
 ];
 
-const originals = mediumOriginals as Record<string, OriginalGuide>;
+const medium = mediumOriginals as Record<string, OriginalGuide & { publishedAt: string }>;
+const supplied = guideOriginals as Record<Locale, Record<string, OriginalGuide>>;
 
 export const carGuides = guides.map<NewsArticle>(guide => {
-  const source = originals[guide.id];
+  const post = medium[guide.id];
+  const originals = { mn: post ?? supplied.mn[guide.id], en: supplied.en[guide.id] };
   return {
     ...guide,
-    original: source,
-    date: { value: source.publishedAt.slice(0, 10), precision: "day" },
-    title: { ...guide.title, [source.language]: source.title },
+    originals,
+    publishedAt: post?.publishedAt,
+    date: post ? { value: post.publishedAt.slice(0, 10), precision: "day" } : guide.date,
+    title: text(originals.mn.title, originals.en.title),
   };
 });

@@ -26,7 +26,7 @@ export const newsCategoryLabels = {
 
 export function newsCover(article: NewsArticle, locale: Locale): Photo {
   if (article.preferArticleCover) return article.cover;
-  const first = article.original?.language === locale ? article.original.blocks[0] : undefined;
+  const first = article.originals?.[locale]?.blocks[0];
   if (first?.kind !== "photo") return article.cover;
   return {
     key: first.key,
@@ -51,7 +51,7 @@ export function getBundledNewsArticles(): NewsArticle[] {
   });
   return [...newsArticles, ...events]
     .sort((a, b) => (b.date?.value ?? "").localeCompare(a.date?.value ?? "")
-      || (b.original?.publishedAt ?? "").localeCompare(a.original?.publishedAt ?? ""));
+      || (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 }
 
 export function getNewsArticles(): NewsArticle[] {

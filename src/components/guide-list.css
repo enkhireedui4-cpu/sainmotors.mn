@@ -79,7 +79,7 @@
   margin-bottom:.25rem;
   background:var(--sm-red);
 }
-.news-directory[data-category="guide"] [data-guide-lead] h2 { font-size:clamp(1.65rem,3.4vw,3.3rem); }
+.news-directory[data-category="guide"] [data-guide-lead] h2 { font-size:clamp(1.65rem,2.4vw,2.25rem); }
 .news-directory[data-category="guide"] [data-guide-lead] .guide-card__summary { font-size:clamp(1rem,1.4vw,1.16rem); }
 .news-directory[data-category="guide"] [data-guide-lead] .guide-card__read { margin-top:.25rem; }
 

@@ -17,7 +17,7 @@ import "./news-system.css";
 
 export function PhotoNewsArticle({ article, related, locale }: { article: NewsArticle; related: NewsArticle[]; locale: Locale }) {
   const guide = article.category === "guide";
-  const original = article.original?.language === locale ? article.original : undefined;
+  const original = article.originals?.[locale];
   const image = article.publication?.image;
   const galleryOverride = article.publication?.gallery;
   const video = workspaceVideo(article.publication?.video, article.film?.full);
@@ -45,7 +45,7 @@ export function PhotoNewsArticle({ article, related, locale }: { article: NewsAr
         <h1>{article.title[locale]}</h1>
         {article.summary?.[locale] && <p className="news-feature__summary">{article.summary[locale]}</p>}
         {(article.date || article.category !== "news") && <div className="news-feature__meta">
-          {article.date && <time dateTime={article.original?.publishedAt ?? article.date.value}>{newsDate(article, locale)}</time>}
+          {article.date && <time dateTime={article.publishedAt ?? article.date.value}>{newsDate(article, locale)}</time>}
           {article.category !== "news" && <span>{newsCategoryLabels[article.category][locale]}</span>}
           {article.sourceAuthor && <p>{text.author} {article.sourceAuthor[locale]}</p>}
         </div>}

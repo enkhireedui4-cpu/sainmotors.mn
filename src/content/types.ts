@@ -233,7 +233,6 @@ export type OriginalGuideBlock =
 export interface OriginalGuide {
   title: string;
   language: Locale;
-  publishedAt: string;
   blocks: OriginalGuideBlock[];
 }
 
@@ -244,7 +243,10 @@ export interface NewsArticle {
   summary?: Localized;
   sourceAuthor?: Localized;
   sourceUrl?: string;
-  original?: OriginalGuide;
+  /** The author's full article in each language it was supplied in; replaces the adapted sections on that page. */
+  originals?: Partial<Record<Locale, OriginalGuide>>;
+  /** Exact publication time, when the source gives one. */
+  publishedAt?: string;
   /** Display only the precision supplied by the source; never invent a publication day. */
   date?: { value: string; precision: "day" | "month" | "year"; end?: string };
   location?: Localized;

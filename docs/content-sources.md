@@ -186,6 +186,17 @@ These are the dates the registration sites published, i.e. as planned. Edition 7
 its film; please confirm 6 and 8 took place as listed. "8 editions" is read from the numbering.
 No edition has a registration link: all are over (`src/lib/events.ts`, Asia/Ulaanbaatar).
 
+### Car blog texts and images from B. Batsuren (2026-12-14, published 2026-12-22)
+
+- `src/content/guide-originals.json` holds the full English text of the five Medium articles, from the `*_EN.docx`
+  files B. Batsuren supplied. The wording is unchanged; straight quotation marks were made typographic. Photos follow
+  their position in the Mongolian articles.
+- `byd-global-brand-story` is the BYD article from `Дэлхийн үйлдвэр BYD blog.docx`, supplied in both languages. It is
+  not on Medium, so its date is the day it went on this site.
+- `news-guide-technology-09` (BYD Zhengzhou car carrier) replaces the Yangwang U8 photo at the author's request.
+- `news-guide-byd-01` is the BYD 4S showroom image the author supplied for the BYD article. The file is named
+  `Gemini_Generated_Image_…` and shows AI artefacts (the SERVICE sign), so it is captioned as an illustrative image.
+
 ### Car guide illustrations (2026-12-01)
 
 The guide images come from the five Medium posts prepared for Sain Motors by B. Batsuren. The

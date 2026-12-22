@@ -1,0 +1,1497 @@
+{
+  "mn": {
+    "byd-global-brand-story": {
+      "title": "“Дэлхийн үйлдвэр”-ээс Дэлхийн тэргүүлэгч брэнд: BYD-ийн түүхэн замнал ба технологийн хувьсгал",
+      "language": "mn",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-byd-01",
+          "caption": "Сайн Моторсын BYD 4S шоурум. Танилцуулгын дүрслэл.",
+          "alt": "Шөнийн гэрэлтүүлэгтэй Сайн Моторсын BYD 4S шоурум, үүдэнд нь BYD SHARK 6"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Хятад улс олон арван жилийн турш “дэлхийн үйлдвэр” хэмээн нэрлэгдэж ирсэн ч ихэвчлэн өрнөдийн болон бусад орны томоохон брэндүүдийн бүтээгдэхүүнийг угсарч үйлдвэрлэхэд төвлөрч байв. Энэхүү хэвшмэл байдлыг эвдэж, дэлхийн зах зээлд өөрийн гэсэн технологи, үнэ цэнийг бүтээхийг хүссэн хүн бол BYD (Build Your Dreams буюу “Мөрөөдлөө бүтээ”) компанийг үүсгэн байгуулагч Ван Чуанфу юм. Тэрээр өндөр технологи, дээд зэргийн инженерчлэлийг хамгийн боломжит хямд үнээр хослуулсан, дэлхий дахинд танигдах цахилгаан автомашины брэнд бүтээх томоохон зорилго тавьжээ."
+        },
+        {
+          "kind": "paragraph",
+          "text": "BYD-ийн түүх 1995 онд Шэньжэнь хотын нэгэн жижигхэн, хуучин үйлдвэрийн байрнаас эхэлсэн юм. Металлурги, химийн инженер мэргэжилтэй Ван Чуанфу үеэлээсээ 300 мянган ам.доллар зээлж, ердөө 20 хүний бүрэлдэхүүнтэйгээр гар утасны лити-ион батарей үйлдвэрлэж эхэлжээ. Тухайн үед батарей үйлдвэрлэлийн зах зээлийг Японы Sanyo, Sony зэрэг компаниуд бүрэн ноёрхож, өндөр өртөгтэй автоматжуулсан шугам ашигладаг байв. Харин Ван Чуанфу өртөг багатай ажиллах хүч болон ухаалаг инженерийн шийдлийг хослуулан зардлыг эрс бууруулж чадсанаар Motorola, Nokia зэрэг тухайн үеийн гар утасны аваргуудын гол нийлүүлэгч болж, 2000-аад оны эхэн гэхэд дэлхийн хамгийн том батарей үйлдвэрлэгчдийн нэг болсон юм."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Гэвч түүний мөрөөдөл үүгээр зогссонгүй. 2003 онд тэрээр дампуурлын ирмэгт байсан төрийн өмчит автомашины жижиг үйлдвэрийг худалдан авч, автомашины салбарт хөл тавьсан нь хөрөнгө оруулагчдын дунд ихээхэн эргэлзээ төрүүлж байв. Тухайн үед хэн ч батарей үйлдвэрлэгч компанийг автомашины зах зээлд амжилт олно гэж төсөөлөөгүй ч Ван Чуанфу ирээдүй цахилгаан хөдөлгүүрт шилжинэ гэдгийг хэдийнэ олж харсан байлаа. Тэрээр 2008 онд дэлхийн анхны бөөнөөр үйлдвэрлэсэн цэнэглэдэг хосолмол хөдөлгүүртэй (plug-in hybrid) F3DM загварыг танилцуулж, тэр жилдээ домогт хөрөнгө оруулагч Уоррен Баффетын анхаарлыг татан 230 сая ам.долларын хөрөнгө оруулалт авсан нь дэлхий дахинд нэр хүндийг нь огцом өсгөсөн түүхтэй."
+        },
+        {
+          "kind": "heading",
+          "text": "BYD хэрхэн Tesla-г гүйцэж түрүүлэв?",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Олон жилийн турш дэлхийн цахилгаан автомашины зах зээлийн хаан гэгдэж байсан Илон Маскийн Tesla компанийг BYD хэрхэн гүйцэж түрүүлсэн нь бизнесийн сургуулиудын судлах сэдэв болоод байна. Энэхүү амжилтын гол нууц нь босоо интеграцчилал (vertical integration) буюу эцсийн бүтээгдэхүүн үйлдвэрлэх бүх шат дамжлагыг өөрсдөө бүрэн хянах стратеги юм."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Батарейн технологийн ноёрхол: Цахилгаан автомашины нийт өртгийн 30-40 хувийг батарей эзэлдэг. Бусад автомашин үйлдвэрлэгчид батарейгаа гаднаас худалдан авдаг бол BYD өөрсдөө үйлдвэрлэдэг төдийгүй 2020 онд зах зээлд нэвтрүүлсэн Blade Battery нь аюулгүй байдал, эдэлгээний хугацаагаараа салбарт хувьсгал хийсэн.",
+            "Бүх эд ангийг өөрсдөө үйлдвэрлэх чадвар: BYD нь зөвхөн батарей төдийгүй цахилгаан хөдөлгүүр, хагас дамжуулагч чип, тэр ч байтугай автомашинаа тив алгасуулан тээвэрлэх өөрийн гэсэн ачааны хөлөг онгоцнуудтай. Энэ нь нийлүүлэлтийн сүлжээний саатлаас сэргийлж, өрсөлдөгчдөөсөө хамаагүй бага зардлаар автомашин үйлдвэрлэх боломжийг олгодог.",
+            "Өргөн сонголт ба хүртээмжтэй үнэ: Tesla цөөн хэдэн загвар дээр төвлөрч, дундаж болон дээд зэрэглэлийн зах зээлд чиглэдэг бол BYD нь 10,000 ам.доллараас эхлэх хотын авсаархан загвараас авхуулаад тансаг зэрэглэлийн спорт загвар, гэр бүлийн SUV, нийтийн тээврийн автобус хүртэл бүх сегментэд тохирсон өргөн сонголтыг санал болгодог."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Батарейн технологийн ноёрхол:",
+                "strong": true
+              },
+              {
+                "text": " Цахилгаан автомашины нийт өртгийн 30-40 хувийг батарей эзэлдэг. Бусад автомашин үйлдвэрлэгчид батарейгаа гаднаас худалдан авдаг бол BYD өөрсдөө үйлдвэрлэдэг төдийгүй 2020 онд зах зээлд нэвтрүүлсэн Blade Battery нь аюулгүй байдал, эдэлгээний хугацаагаараа салбарт хувьсгал хийсэн."
+              }
+            ],
+            [
+              {
+                "text": "Бүх эд ангийг өөрсдөө үйлдвэрлэх чадвар:",
+                "strong": true
+              },
+              {
+                "text": " BYD нь зөвхөн батарей төдийгүй цахилгаан хөдөлгүүр, хагас дамжуулагч чип, тэр ч байтугай автомашинаа тив алгасуулан тээвэрлэх өөрийн гэсэн ачааны хөлөг онгоцнуудтай. Энэ нь нийлүүлэлтийн сүлжээний саатлаас сэргийлж, өрсөлдөгчдөөсөө хамаагүй бага зардлаар автомашин үйлдвэрлэх боломжийг олгодог."
+              }
+            ],
+            [
+              {
+                "text": "Өргөн сонголт ба хүртээмжтэй үнэ:",
+                "strong": true
+              },
+              {
+                "text": " Tesla цөөн хэдэн загвар дээр төвлөрч, дундаж болон дээд зэрэглэлийн зах зээлд чиглэдэг бол BYD нь 10,000 ам.доллараас эхлэх хотын авсаархан загвараас авхуулаад тансаг зэрэглэлийн спорт загвар, гэр бүлийн SUV, нийтийн тээврийн автобус хүртэл бүх сегментэд тохирсон өргөн сонголтыг санал болгодог."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Энэхүү стратегийн үр дүнд өнгөрсөн онд BYD 4.6 сая автомашин зах зээлд нийлүүлсэн бахдам амжилтаараа жилийн нийт борлуулалтаараа Tesla-г гүйцэж түрүүлэн, дэлхийн №1 цахилгаан автомашин үйлдвэрлэгч боллоо."
+        },
+        {
+          "kind": "heading",
+          "text": "Дэлхий дахины тэлэлт ба ирээдүйн инновац",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Өнөөдөр Ван Чуанфугийн мөрөөдөл бодит биеллээ олж, BYD брэндийн автомашинууд дэлхийн 70 гаруй оронд амжилттай борлуулагдаж байна. Түүнчлэн Бразил, Энэтхэг, Япон, АНУ-ын Калифорни мужид үйлдвэрүүдээ амжилттай ажиллуулж байгаа бол энэ оны сүүлээр Унгар улсад Европын зах зээлд зориулсан шинэ үйлдвэрээ нээхээр зэхэж байна."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Тус компани зөвхөн борлуулалтын тоогоор бус технологийн дэвшлээрээ тэргүүлсээр байна. Саяхан танилцуулсан, ердөө тавхан минутын дотор цэнэглэгдэх чадвартай хувьсгалт шинэ батарейн технологи нь шатахуун түгээх станцаас бензин авахтай ижил хугацаанд машинаа цэнэглэх боломжийг бүрдүүлж, цахилгаан автомашин хэрэглэгчдийн хамгийн том бэрхшээлийг шийдвэрлэлээ. Үүний зэрэгцээ олон улсын зах зээлийн онцлогт тохируулсан авсаархан загвар, суудлын седан, бартаат замын хүчирхэг SUV зэрэг олон шинэ бүтээгдэхүүнээр загварын багцаа тасралтгүй өргөжүүлсээр байна."
+        },
+        {
+          "kind": "paragraph",
+          "text": "“Бид сайн сайхан амьдралын төлөөх технологийн инновацад үргэлж итгэж ирсэн бөгөөд цаашид ч дэлхий даяарх ногоон, тогтвортой хөгжлийг тууштай дэмжсээр байх болно” хэмээн Ван Чуанфу TIME сэтгүүлд өгсөн ярилцлагадаа онцолжээ."
+        },
+        {
+          "kind": "heading",
+          "text": "Монгол дахь албан ёсны төлөөлөгч: Сайн Моторс ХХК",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Дэлхийн цахилгаан автомашины салбарт шинэ стандарт тогтоож, технологийн дэвшлээрээ дэлхийг тэргүүлж буй BYD брэндийн шилдэг загваруудыг Монголын хэрэглэгчдэд албан ёсны эрхтэйгээр хүргэж буй Сайн Моторс ХХК нь эх орондоо ногоон хөдөлгөөний соёлыг түүчээлж байна. Монголын эрс тэс уур амьсгалд төгс зохицох аюулгүй байдал, өндөр гүйцэтгэл, эдийн засгийн хэмнэлтийг нэг дор цогцлоосон BYD-ийн автомашинуудтай танилцаж, ирээдүйн жолоодлогын шинэ мэдрэмжийг мэдрэхийг хүсвэл Сайн Моторс ХХК-ийн үзэсгэлэнгийн танхимаар зочлоорой."
+        }
+      ]
+    }
+  },
+  "en": {
+    "jetour-t1-t2-g700-212-buying-guide": {
+      "title": "Jetour T1, T2, G700 & BAW 212 Comparison: Why Chinese SUVs Make Sense for Mongolia",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-comparison-01",
+          "caption": "",
+          "alt": "Four off-road vehicles lined up on rocky mountain terrain"
+        },
+        {
+          "kind": "heading",
+          "text": "Jetour: The “T” Series Revolution",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jetour is an independent SUV-focused marque launched on January 22, 2018, by Chinese automotive giant Chery. The brand name blends the English words “Jet” and “Tour,” reflecting its Chinese name “Jietu” (捷途), meaning “Path to Victory.”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Parent company Chery was founded in 1997 in Wuhu, Anhui Province, produced its first car in 1999 (built on a licensed SEAT chassis), and began exporting overseas in 2001. Since 2003, Chery has remained China’s #1 passenger-vehicle exporter among domestic brands for over two decades. Thus, while Jetour sounds like a young nameplate, it is backed by more than twenty years of engineering depth and proven experience supplying vehicles to harsh climates worldwide."
+        },
+        {
+          "kind": "paragraph",
+          "text": "According to official figures, Jetour sold 1 million vehicles in just five years, ranking among the fastest-growing brands in automotive history. Its true breakthrough arrived with the Jetour T2. Unveiled at the April 2023 Shanghai Auto Show and launched in September 2023, this boxy off-road SUV surpassed 500,000 global sales in just 33 months—leading boxy SUV sales across nine demanding desert markets including the UAE, Qatar, and Egypt."
+        },
+        {
+          "kind": "heading",
+          "text": "Decoding the “T” and Engineering Innovations",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "For the T1 and T2 lineup, “T” stands for Travel, Terrain, and Technology—a philosophy backed by tangible engineering hardware:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Intelligent XWD System: BorgWarner’s 6th-generation fully automatic all-wheel-drive system reads road surface conditions in milliseconds and distributes torque dynamically across all four wheels.",
+            "“7+X” Off-Road Modes: Drivers can switch effortlessly between 7 terrain modes—including snow, mud, sand, and rock—with a single button, while “X” mode automatically detects surface conditions and calibrates vehicle settings on the fly.",
+            "Armor-Grade Body Rigidity: Up to 80% of the body structure is constructed from high-strength steel, maximizing torsional rigidity for heavy off-road articulation and occupant crash protection.",
+            "“Tank Turn” Capability: Available on PHEV variants, this system brakes the inside rear wheel to shrink the turning radius by roughly 30%, allowing the vehicle to pivot tightly on narrow mountain trails, rocky passes, or tight city dead-ends."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Intelligent XWD System:",
+                "strong": true
+              },
+              {
+                "text": " BorgWarner’s 6th-generation fully automatic all-wheel-drive system reads road surface conditions in milliseconds and distributes torque dynamically across all four wheels."
+              }
+            ],
+            [
+              {
+                "text": "“7+X” Off-Road Modes:",
+                "strong": true
+              },
+              {
+                "text": " Drivers can switch effortlessly between 7 terrain modes—including snow, mud, sand, and rock—with a single button, while “X” mode automatically detects surface conditions and calibrates vehicle settings on the fly."
+              }
+            ],
+            [
+              {
+                "text": "Armor-Grade Body Rigidity:",
+                "strong": true
+              },
+              {
+                "text": " Up to 80% of the body structure is constructed from high-strength steel, maximizing torsional rigidity for heavy off-road articulation and occupant crash protection."
+              }
+            ],
+            [
+              {
+                "text": "“Tank Turn” Capability:",
+                "strong": true
+              },
+              {
+                "text": " Available on PHEV variants, this system brakes the inside rear wheel to shrink the turning radius by roughly 30%, allowing the vehicle to pivot tightly on narrow mountain trails, rocky passes, or tight city dead-ends."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "BAW 212: A Legend Born in Military Barracks",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Beijing Automobile Works (BAW) traces its roots to the late 1950s as an automotive repair and manufacturing base for the Chinese People’s Liberation Army. Designed in 1963–1964 and entering mass production in 1966 as a larger successor to the BJ210—drawing inspiration from the Soviet GAZ-69—the original BJ212 was an unadorned, utilitarian military workhorse. For Mongolians who grew up alongside the Soviet UAZ-469 and could fix it blindfolded, this philosophy is immediately familiar: rugged, simple, unstoppable, and repairable out on the steppe with a hammer and a wrench."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Initially reserved for military officers and mid-level officials, the BJ212 gained Western engineering upgrades in 1983–1984 when BAW formed the Beijing Jeep joint venture with American Motors Corporation (AMC). Over decades of continuous production, roughly 200,000 BJ212 units and over 300,000 updated BJ2020 variants were built."
+        },
+        {
+          "kind": "paragraph",
+          "text": "A fascinating historical footnote: from 2012 onward, the older 212 models were powered by a licensed 2.0-liter gasoline version of Toyota’s legendary 4Y engine—putting a Japanese mechanical heart inside a Chinese military frame."
+        },
+        {
+          "kind": "heading",
+          "text": "A Historic Rebirth After 59 Years",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Now separated from state-owned BAIC Group as an independent automaker, BAW unveiled the all-new generation BAW 212 in June 2024—59 years after the original’s birth. Far more than a cosmetic refresh, it preserves the iconic boxy silhouette while reinventing the engineering beneath:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Classic Architecture & Proportions: A 5-door, 4,705 mm body built on the off-road gold standard of a ladder-frame chassis and solid live axles.",
+            "Modern Powertrain: Replaces legacy engines with a 2.0T turbocharged gasoline engine delivering 185 kW (252 hp) and 410 Nm of torque, paired with an 8-speed automatic transmission.",
+            "Winter & Off-Road Modes: Features push-button part-time 4WD, low-range gearing, dedicated snow/ice driving modes tailored for Mongolian winters, and a 2,500 kg towing capacity."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Classic Architecture & Proportions:",
+                "strong": true
+              },
+              {
+                "text": " A 5-door, 4,705 mm body built on the off-road gold standard of a ladder-frame chassis and solid live axles."
+              }
+            ],
+            [
+              {
+                "text": "Modern Powertrain:",
+                "strong": true
+              },
+              {
+                "text": " Replaces legacy engines with a 2.0T turbocharged gasoline engine delivering 185 kW (252 hp) and 410 Nm of torque, paired with an 8-speed automatic transmission."
+              }
+            ],
+            [
+              {
+                "text": "Winter & Off-Road Modes:",
+                "strong": true
+              },
+              {
+                "text": " Features push-button part-time 4WD, low-range gearing, dedicated snow/ice driving modes tailored for Mongolian winters, and a 2,500 kg towing capacity."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "Why Chinese SUVs Are the Logical Choice for Mongolian Drivers",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The rapid rise of new-generation Chinese SUVs against traditional Japanese imports in Mongolia is no accident. It rests on five practical advantages tailored to Mongolian roads and climate:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Official Provenance & Factory Warranty: Most Japanese cars in Mongolia arrive as used gray-market imports with uncertain accident, flood, or odometer histories. Buying brand-new Jetour or BAW vehicles through an official distributor guarantees 0 km mileage, full factory warranty, and genuine spare parts.",
+            "Factory Winter Package & Standard 4WD: Systems like T1 AWD, T2 4WD, and BAW 212 4WD come standard, alongside factory-installed heated steering wheels, heated seats, heated windshields, and heated washer nozzles—delivering vital comfort on -30°C mornings.",
+            "Left-Hand-Drive Safety: Unlike right-hand-drive Japanese imports, proper left-hand-drive configuration makes highway overtaking safer, allows children to exit safely onto sidewalks rather than traffic lanes, and improves visibility in city traffic.",
+            "Real Capability & Smart Tech: Specs match or exceed global benchmarks: the Jetour T2’s 700 mm wading depth equals the Land Cruiser Prado 250, the Jetour T1 AWD (251 hp) outmuscles the RAV4 Hybrid AWD (236 hp), and PHEV models offer Vehicle-to-Load (V2L) power for countryside camping.",
+            "Proven Global Engineering: Backed by Chery’s Kunpeng C-DM hybrid tech, BorgWarner XWD, and 2.0T + 8AT powertrains tested across over 80 countries from scorching deserts to sub-zero regions—supported locally by Sain Motors’ certified service and parts network."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Official Provenance & Factory Warranty:",
+                "strong": true
+              },
+              {
+                "text": " Most Japanese cars in Mongolia arrive as used gray-market imports with uncertain accident, flood, or odometer histories. Buying brand-new Jetour or BAW vehicles through an official distributor guarantees 0 km mileage, full factory warranty, and genuine spare parts."
+              }
+            ],
+            [
+              {
+                "text": "Factory Winter Package & Standard 4WD:",
+                "strong": true
+              },
+              {
+                "text": " Systems like T1 AWD, T2 4WD, and BAW 212 4WD come standard, alongside factory-installed heated steering wheels, heated seats, heated windshields, and heated washer nozzles—delivering vital comfort on -30°C mornings."
+              }
+            ],
+            [
+              {
+                "text": "Left-Hand-Drive Safety:",
+                "strong": true
+              },
+              {
+                "text": " Unlike right-hand-drive Japanese imports, proper left-hand-drive configuration makes highway overtaking safer, allows children to exit safely onto sidewalks rather than traffic lanes, and improves visibility in city traffic."
+              }
+            ],
+            [
+              {
+                "text": "Real Capability & Smart Tech:",
+                "strong": true
+              },
+              {
+                "text": " Specs match or exceed global benchmarks: the Jetour T2’s 700 mm wading depth equals the Land Cruiser Prado 250, the Jetour T1 AWD (251 hp) outmuscles the RAV4 Hybrid AWD (236 hp), and PHEV models offer Vehicle-to-Load (V2L) power for countryside camping."
+              }
+            ],
+            [
+              {
+                "text": "Proven Global Engineering:",
+                "strong": true
+              },
+              {
+                "text": " Backed by Chery’s Kunpeng C-DM hybrid tech, BorgWarner XWD, and 2.0T + 8AT powertrains tested across over 80 countries from scorching deserts to sub-zero regions—supported locally by Sain Motors’ certified service and parts network."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "China vs. Japan: Head-to-Head by Use Case",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Chinese and Japanese automakers embody two distinct philosophies. A Japanese car is like a well-made wool sweater worn for twenty years—dated in style, yet virtually indestructible. A Chinese car is like the latest flagship smartphone—a spaceship-like cockpit with massaging seats and giant screens, even if the screen takes an extra moment to wake up at -30°C. Here is how they compare across key segments:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Urban & Family Use (Jetour T1 2.0T AWD vs. Toyota RAV4 Hybrid AWD): The RAV4 (236 hp, 206 mm clearance) sips fuel at 5.5–6.2 L/100 km, though its cabin plastics feel utilitarian. The Jetour T1 (251 hp, 200 mm clearance) counters with stronger power and a plush, high-tech interior, trading slightly higher winter fuel consumption if parked outdoors.",
+            "Mixed City & Countryside Touring (Jetour T2 2.0T 4WD vs. Land Cruiser Prado 250): Pitting the T2 (245 hp, 220 mm clearance) against the Prado 250 (204 hp diesel, 210–221 mm clearance), both deliver closely matched off-road capability.",
+            "Luxury & Heavy-Duty Conditions (Jetour G700 PHEV vs. Land Cruiser 300): The LC300 (~304 hp diesel, 245 mm clearance) remains Mongolia’s undisputed highway king with simple, field-serviceable mechanics, while the 904-horsepower Jetour G700 PHEV brings staggering electrified performance.",
+            "Pure Off-Road Trails (BAW 212 2.0T vs. 5-Door Suzuki Jimny): The lightweight Jimny (100 hp, 210 mm clearance) climbs like a mountain goat but struggles with highway crosswinds; the BAW 212 (252 hp, 235 mm clearance) offers vastly greater size, torque, and capability with slightly more cabin road noise."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Urban & Family Use (Jetour T1 2.0T AWD vs. Toyota RAV4 Hybrid AWD):",
+                "strong": true
+              },
+              {
+                "text": " The RAV4 (236 hp, 206 mm clearance) sips fuel at 5.5–6.2 L/100 km, though its cabin plastics feel utilitarian. The Jetour T1 (251 hp, 200 mm clearance) counters with stronger power and a plush, high-tech interior, trading slightly higher winter fuel consumption if parked outdoors."
+              }
+            ],
+            [
+              {
+                "text": "Mixed City & Countryside Touring (Jetour T2 2.0T 4WD vs. Land Cruiser Prado 250):",
+                "strong": true
+              },
+              {
+                "text": " Pitting the T2 (245 hp, 220 mm clearance) against the Prado 250 (204 hp diesel, 210–221 mm clearance), both deliver closely matched off-road capability."
+              }
+            ],
+            [
+              {
+                "text": "Luxury & Heavy-Duty Conditions (Jetour G700 PHEV vs. Land Cruiser 300):",
+                "strong": true
+              },
+              {
+                "text": " The LC300 (~304 hp diesel, 245 mm clearance) remains Mongolia’s undisputed highway king with simple, field-serviceable mechanics, while the 904-horsepower Jetour G700 PHEV brings staggering electrified performance."
+              }
+            ],
+            [
+              {
+                "text": "Pure Off-Road Trails (BAW 212 2.0T vs. 5-Door Suzuki Jimny):",
+                "strong": true
+              },
+              {
+                "text": " The lightweight Jimny (100 hp, 210 mm clearance) climbs like a mountain goat but struggles with highway crosswinds; the BAW 212 (252 hp, 235 mm clearance) offers vastly greater size, torque, and capability with slightly more cabin road noise."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "In short, Japanese brands promise 15 years of trouble-free transport without digital frills, while Chinese brands deliver maximum luxury, spacecraft-grade tech, and power today at an accessible price."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Data sources: Toyota Canada, CarExpert, GoAuto, 4X4 Australia, Suzuki NZ, and official Jetour & BAW specifications. | B. Batsuren, Sain Motors LLC"
+        }
+      ]
+    },
+    "212-4x4-buying-guide": {
+      "title": "BAW 212 Classic 4×4",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-01",
+          "caption": "",
+          "alt": "Longwind promotional image with a black 212 at the foot of a mountain"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The BAW 212 is an old-school, boxy 4×4 off-roader aiming to go head-to-head on several key metrics against formidable rivals such as the Ineos Grenadier, Jeep Wrangler, and Ford Bronco. Yet can it cement its foothold in the market solely on the strength of its aggressive pricing?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Ineos Grenadier arrived at a time when genuine off-roaders were steadily disappearing from Europe—even the iconic Land Rover Defender had undergone a modern reinvention. Consequently, anticipation around the Franco-British off-roader was high, yet more than four years after launch, sales remain sluggish. That is not due to its off-road prowess, but rather its price-to-quality ratio, manufacturing teething issues, and poor customer service from the manufacturer. More recently, the updated Ford Bronco entered this price bracket, and now China’s budget-friendly BAW 212—preserving every bit of its classic retro character—is joining the fray."
+        },
+        {
+          "kind": "paragraph",
+          "text": "In the United States, where the 4×4 segment continues to expand, the Ford Bronco has won strong buyer appeal and battles the Jeep Wrangler for top honors. Meanwhile, the Grenadier trails behind its peers, though it still holds room to grow."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Few ever imagined China competing seriously in the hardcore off-road market. Yet Mercedes has already begun co-developing internal combustion engines with Geely for global markets and with BAIC for China. China is no longer an underdog in automotive technology, and it is now setting its sights on conquering the 4×4 arena. The BAW 212 is a true off-road vehicle that remains practical for daily driving, delivers formidable terrain capability, and—most importantly—carries an accessible price tag of around 145,000,000 MNT."
+        },
+        {
+          "kind": "paragraph",
+          "text": "At that price point, you get an authentic, uncompromising 4×4 machine: a ladder-frame chassis, solid live axles, selectable electronic and mechanical four-wheel drive, and mechanical differential locks on both axles. Paired with its classic, sharp-edged boxy silhouette, the interior cabin is surprisingly comfortable and well-appointed."
+        },
+        {
+          "kind": "paragraph",
+          "text": "From the outside, it is not immediately obvious which icon it takes inspiration from. The shoulder line echoes the Land Rover Defender, while the rear tailgate and tall, full-height doors resemble the Mercedes-Benz G-Class. Up front, the round headlights recall the Jeep Wrangler, whereas the separate front fenders and grille evoke Russia’s UAZ Hunter (UAZ-469). While retaining the slightly melancholic front-end character typical of Soviet-era off-roaders compared to Western rivals, the BAW 212 projects a far more confident, assertive stance."
+        },
+        {
+          "kind": "heading",
+          "text": "Suspension and Off-Road Capability",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "A look underneath reveals clear inspiration from the Jeep Wrangler, signaling serious off-road credentials. Up front, it features a long-travel four-link suspension setup—a configuration currently shared among mainstream market contenders only by the BAW 212, Jeep Wrangler, and Ineos Grenadier."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-02",
+          "caption": "",
+          "alt": "A grey off-road vehicle with its front wheel climbing over a rock"
+        },
+        {
+          "kind": "heading",
+          "text": "Engine and Tire Options",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Power comes from a 2.0-liter turbodiesel engine built by Dongfeng—a longtime partner of Cummins—producing 122 kW (165 hp) and 410 Nm of torque, providing ample muscle to move the 2,255–2,640 kg vehicle. It is mated to a ZF 8-speed automatic transmission and a BorgWarner transfer case with low-range gearing and electronically selectable four-wheel drive. Depending on specification, tire options include 265/70 R17, 265/65 R18, or 275/55 R19 all-terrain (AT) tires from BF Goodrich, Hankook, Kumho, or Falken."
+        },
+        {
+          "kind": "heading",
+          "text": "Under-Hood Layout and Drivetrain Engineering",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Popping the hood reveals an exceptionally tidy layout reminiscent of the Isuzu D-MAX and Toyota Hilux, with every wire and hose neatly routed and secured. However, because space around the BAW 212’s engine bay is relatively tight, reaching certain components during maintenance can require a bit of extra effort."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-03",
+          "caption": "",
+          "alt": "The 212’s engine bay with the bonnet open"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The most critical hardware on any true off-roader is its drivetrain, and BAW has executed the assembly and dimensional tolerances on the 212 to a high standard. Everything feels robust and inspires confidence."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-04",
+          "caption": "",
+          "alt": "Axle linkage and a red spring seen from inside the wheel"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The permanently driven rear axle is fed via a constant-velocity (CV) joint driveshaft and bears a strong resemblance to a Dana axle."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-05",
+          "caption": "",
+          "alt": "Driveshaft, exhaust and a red spring seen from under the vehicle"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Power to the front axle is transmitted through a universal-joint driveshaft, with universal joints at the front wheels as well. Both axles feature electronically actuated, 100% mechanical differential locks. To prevent drivetrain damage when the rear differential is locked, a warning chimes above 40 km/h, while the front locker disengages automatically. The front axle has also been reinforced, and the four-link suspension geometry delivers generous wheel articulation."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-06",
+          "caption": "BAW 212 front axle",
+          "alt": "The 212’s front axle and suspension seen from underneath"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Overall, the undercarriage is remarkably well-organized, though vulnerable areas such as the fuel tank and the underside of the ZF automatic transmission will likely soon be addressed by aftermarket skid-plate specialists."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Alongside legally mandated safety systems, essential off-road driver aids are standard, including traction control, hill-start assist, and hill-descent control."
+        },
+        {
+          "kind": "heading",
+          "text": "Rugged Outside, Refined Inside",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "While some manufacturers rely on cheap faux-leather plastics in the cabin, BAW has wrapped nearly every interior surface in padded synthetic leather with contrast stitching. The digital displays are crisp, bright, and effortless to read."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-07",
+          "caption": "",
+          "alt": "The 212’s steering wheel, instrument panel, centre screen and gear selector"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Interior trim and hardware feature a sturdy stainless-steel-style finish, with exposed fasteners lending a sense of precision craftsmanship. The instrument cluster ahead of the driver is clean and legible, and the gear selector gate mirrors familiar ZF shift patterns."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Clever storage touches abound, including extra trays along the transmission tunnel, front and rear USB ports in the center console, and a conventional 10-amp power outlet."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Core controls—headlights, wipers, heating, air conditioning, windows, and drive modes—are operated via physical buttons and toggle switches placed right at hand, easily usable even while wearing winter gloves. Every switch feels solid and built to last."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-08",
+          "caption": "",
+          "alt": "Climate controls and a row of switches on the centre panel"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Another welcome touch is an uncluttered steering wheel featuring only essential buttons for audio volume, hands-free calling, and menu navigation. Paddle shifters are absent—something drivers might occasionally miss on technical trails, though hardly a major drawback."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-09",
+          "caption": "",
+          "alt": "Close-up of the steering wheel with the 212 badge"
+        },
+        {
+          "kind": "heading",
+          "text": "Rear Cargo Area and 360-Degree Camera",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The side-hinged rear tailgate opens wide to the right, equipped with a lockable gas strut at the bottom—a thoughtful detail that prevents the heavy door from swinging shut unexpectedly."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-10",
+          "caption": "",
+          "alt": "The side-opening tailgate with a storage compartment inside"
+        },
+        {
+          "kind": "paragraph",
+          "text": "With the rear seats upright, cargo capacity stands at 359 liters, expanding to 1,200 liters once the rear bench is folded flat."
+        },
+        {
+          "kind": "paragraph",
+          "text": "One standout feature is the 360-degree surround-view camera system. By stitching together feeds from multiple exterior cameras around a 3D model of the vehicle, it lets you inspect the surroundings from any external angle you choose on screen."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-11",
+          "caption": "",
+          "alt": "Camera display showing an overhead view alongside a 3D model of the vehicle"
+        },
+        {
+          "kind": "heading",
+          "text": "Driving Impressions",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The BAW 212 feels genuinely brisk. Even in Sport mode, acceleration remains smooth and controlled without ever feeling sluggish. The familiar ZF 8-speed gearbox shifts calmly and cleanly, avoiding overly twitchy throttle mapping."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Steering response is direct and initially demands attentiveness. While the tall body leans slightly into corners, the vehicle builds speed effortlessly. Meanwhile, the aftermarket ecosystem is rapidly gaining momentum, with European outfitters like Taubenreuther and horntools already developing dedicated accessories for the model."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-12",
+          "caption": "",
+          "alt": "A perforated accessory panel mounted outside the rear side window"
+        },
+        {
+          "kind": "heading",
+          "text": "Standard Equipment: Winch and Searchlight",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The BAW 212 Longwind trim comes factory-equipped with a 4.3-ton synthetic-rope winch, complete with a vital emergency-stop power cutoff switch. Its remote controller even comes in a neat storage pouch so everything stays tidy."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-13",
+          "caption": "",
+          "alt": "A winch fitted to the front bumper of a 212"
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-14",
+          "caption": "The winch power and emergency-stop switch.",
+          "alt": "The winch switch and a red cable in the engine bay"
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-15",
+          "caption": "",
+          "alt": "A rotating LED light mounted beside the bonnet"
+        },
+        {
+          "kind": "paragraph",
+          "text": "An automatic 360-degree rotating LED searchlight mounted on the fender may catch brush on tight trails, though it serves as a nostalgic nod to the military UAZ-469 heritage—where manuals still refer to it as an “anti-aircraft spotlight.”"
+        },
+        {
+          "kind": "heading",
+          "text": "BAW 212 and the UAZ-469 Heritage",
+          "level": 3
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-17",
+          "caption": "BAW 212 & UAZ-469",
+          "alt": "A green 212 parked next to a UAZ-469"
+        },
+        {
+          "kind": "paragraph",
+          "text": "When Sino-Soviet relations deteriorated in the early 1960s, China set out to develop a domestic replacement for the Soviet GAZ-69 (the predecessor to the UAZ-469)."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-baw-18",
+          "caption": "BJ 212",
+          "alt": "A BJ 212 with a green top and round headlights parked in front of a building"
+        },
+        {
+          "kind": "paragraph",
+          "text": "In 1965, following the BJ 210 and BJ 211 prototypes, series production of the BJ 212 (Beijing 212) began. Although the UAZ-469 was still in prototype testing at the time, the visual kinship between the two vehicles became unmistakable once the UAZ entered production a few years later. Subsequent American Jeep influence is also evident in today’s BAW 212 TD01. Early BJ 212 units used Soviet-derived components such as the GAZ-21 engine before BAW (formerly Beijing Automobile Works / Beijing Jeep) reverse-engineered and manufactured them domestically."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Between 1965 and the debut of the all-new BAW 212 in 2024, numerous variants were produced, and the new model officially went on sale in Germany in the summer of 2025. Back in 1983, BAW formed a historic joint venture with American Motors Corporation (AMC, then producer of the Jeep CJ-7 and CJ-8), enabling BAW to equip the BJ 212 with a 2.5-liter engine and transmission—a major modernization milestone for the aging platform."
+        },
+        {
+          "kind": "heading",
+          "text": "Conclusion",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Currently, no other brand-new vehicle on the market matches the equipment, driving feel, and build quality that the BAW 212 delivers for under 145,000,000 MNT."
+        },
+        {
+          "kind": "paragraph",
+          "text": "If the BAW 212 maintains its initial build quality three to five years down the road, established off-road brands will have every reason to take notice. Backed by reliable after-sales service and spare-parts availability, it has the potential to become a dominant new force in the segment."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ultimately, all that remains is for the vehicle to prove its long-term durability in real-world ownership. It carries decades of off-road heritage, matches the technical hardware of the Grenadier, Wrangler, and Bronco at roughly half the price, and fills the exact market gap between 280+ million MNT luxury off-roaders and the ~110 million MNT Suzuki Jimny—a sweet spot whose strong demand has already been proven by the Jimny’s popularity."
+        },
+        {
+          "kind": "paragraph",
+          "text": "B. Batsuren — Sain Motors LLC, Official Distributor of BAW 212 in Mongolia"
+        }
+      ]
+    },
+    "ev-and-phev-guide": {
+      "title": "China’s Technological Leap That Rewrote the Rules of the Auto Industry",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-09",
+          "caption": "BYD Zhengzhou, a BYD car carrier",
+          "alt": "The BYD Zhengzhou car carrier sailing at sea"
+        },
+        {
+          "kind": "paragraph",
+          "text": "For decades, “Japanese car” was shorthand for reliability, efficiency, and engineering excellence. Today, that benchmark is no longer being set in Tokyo or Stuttgart—it is unfolding in Beijing, Hefei, and Shenzhen."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-01",
+          "caption": "Deng Xiaoping, Beijing, 1984.",
+          "alt": "A historical photograph of Deng Xiaoping standing in a black car in Beijing"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Admissions from legacy automakers are no longer diplomatic. After touring a highly automated factory in Shanghai, Honda CEO Toshihiro Mibe told Japanese media, “We cannot compete right now.” Ford CEO Jim Farley warned that Western automakers are locked in an “existential struggle” as Chinese rivals expand globally. These are not the remarks of confident incumbents, but sober assessments of an industry transformation."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-02",
+          "caption": "",
+          "alt": "A historic black saloon passing Tiananmen in Beijing"
+        },
+        {
+          "kind": "heading",
+          "text": "China’s Playbook: Automation, Software, and Speed",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "What the BBC observed on factory floors in Beijing and Hefei was not incremental improvement, but an entirely new manufacturing paradigm. At Xiaomi’s EV plant outside Beijing, a finished car rolls off the assembly line roughly every 76 seconds. Having unveiled its first EV only in 2024, Xiaomi has rapidly become one of China’s top-selling brands by integrating vehicles seamlessly into its smartphone, app, and smart-home ecosystem."
+        },
+        {
+          "kind": "paragraph",
+          "text": "At Nio’s Hefei plant, sections of the production line are nearly 100% automated. BYD has engineered an ultra-fast charging system capable of adding 400 km of range in roughly five minutes—matching the time required to refuel a gasoline car. Meanwhile, XPeng founder and CEO He Xiaopeng told the BBC that the company is prioritizing humanoid robots and flying cars alongside EVs, stating: “Over the next decade, every car company will also be a robotics company.”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "As Shanghai-based automotive analyst Bill Russo noted, “The biggest mistake in the developed world is thinking this transition is merely about electric cars. It is about who leads the next generation of mobility technology.”"
+        },
+        {
+          "kind": "paragraph",
+          "text": "China’s dominance extends well beyond finished vehicles. According to a Rhodium Group report, China is now the top global exporter in over 315 product categories, up from 163 in 2016—many tied directly to the EV supply chain, including batteries, components, and manufacturing machinery. The International Energy Agency estimates that building a small electric SUV in China costs at least 30% less than in advanced economies, underpinned by lower battery costs and tightly integrated supply chains."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Domestic hyper-competition has further accelerated innovation. Tech giants such as Xiaomi, Huawei, and Alibaba are building EVs or supplying automotive software, bringing consumer-electronics speed to vehicle development. “They caught up with the West; now they are outpacing each other,” Russo said."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-03",
+          "caption": "",
+          "alt": "A person standing beside a red SUV at a motor show"
+        },
+        {
+          "kind": "heading",
+          "text": "The Retreat of Legacy Foreign Automakers",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "While foreign automakers increasingly rely on China as an export hub—Tesla ships Shanghai-built Model 3 sedans to Europe, and BMW exports Chinese-built electric Minis—many are losing ground inside China itself. Consultancy Automobility reports that foreign brands’ share of China’s auto market fell from 64% in 2020 to 32% this year, battering profits at General Motors and German automakers. Even luxury segments face intense pressure: Huawei’s Maextro S800 luxury sedan has topped China’s $100,000-plus segment, outselling long-dominant imports like the Porsche Panamera and BMW 7 Series."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Historically, foreign brands brought technology while Chinese partners supplied factories and market access; today, that dynamic has reversed. Stellantis invested €1 billion ($1.16 billion) in state-backed Dongfeng to build Peugeot and Jeep models in China for domestic and export markets, bring Dongfeng’s Voyah EV brand to Europe, and explore building Chinese-designed cars at its French plants. Volkswagen invested $700 million for access to XPeng’s software architecture and autonomous driving systems—acknowledging it could not develop them fast enough in-house."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Toyota, Hyundai, Ford, and Nissan are similarly expanding R&D in China or exploring Chinese-engineered platforms for overseas plants. Yet not every strategy has succeeded: Audi has had to heavily discount its China-specific E5 model amid slow sales, GM wrote down billions on its China operations after Q1 sales fell over 21%, and Japanese automakers’ slow pivot to full EVs has left them vulnerable both in China and across Southeast Asia."
+        },
+        {
+          "kind": "paragraph",
+          "text": "At the same time, cooling domestic demand, overcapacity, and fierce price wars at home are pushing Chinese automakers to expand abroad. Despite EU tariffs of up to 45%, brands like BYD, Chery, and SAIC are surging into Europe and emerging markets—Chery’s Jaecoo 7 became one of the UK’s best-selling new models within 14 months of launch—even as tariffs exceeding 100% have effectively closed off the U.S. market."
+        },
+        {
+          "kind": "paragraph",
+          "text": "As consultant James Pearson warned, “If you block them from one market, they will find another.” Bill Russo echoed that the industry’s center of gravity has already shifted: companies willing to partner stand to benefit, while those trying to hold back China’s rise risk being left behind."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-04",
+          "caption": "Sain Motors 4S Showroom",
+          "alt": "Sain Motors’ illuminated BYD 4S showroom at night"
+        },
+        {
+          "kind": "heading",
+          "text": "Sain Motors: Mongolia’s Gateway to Chinese Automotive Innovation",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Against this global backdrop, Sain Motors—operating under the Sain International Group—has established itself as Mongolia’s most trusted Chinese automotive distributor, curating a portfolio of roughly eleven leading Chinese brands including BYD, Hongqi, Jetour, FAW Bestune, BAW, Riddara, and SAIC Maxus."
+        },
+        {
+          "kind": "paragraph",
+          "text": "In October 2025, Sain Motors signed an official distributorship agreement with global EV leader BYD to open Mongolia’s first international-standard Chinese 4S showroom center (Sales, Service, Spare Parts, and Survey). Having entered Mongolia in 2019, BYD now commands 87% of the nation’s new-energy vehicle market and 58% of its pure battery-electric vehicle market. Alongside BYD, Sain Motors distributes heritage luxury marque Hongqi (offering models like the HS5 and HS3 well below traditional luxury imports), award-winning SUV brand Jetour, as well as Bestune, BAW, Riddara, and Maxus across passenger cars, SUVs, and pickups."
+        },
+        {
+          "kind": "heading",
+          "text": "Five Structural Advantages of Sain Motors’ Portfolio Over Japanese Imports",
+          "level": 3
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Unmatched Price-to-Specification Value: Chinese manufacturers deliver flagship luxury features and advanced driver-assistance systems at prices far below comparable Western or Japanese imports—letting Ulaanbaatar buyers acquire a premium Hongqi SUV for significantly less than a similarly equipped Japanese rival.",
+            "Software-First Vehicle Architecture: Smart cockpits, over-the-air (OTA) updates, voice control, 360-degree cameras, and smartphone app integration come standard, outpacing legacy automakers whose software cycles remain comparatively slow.",
+            "Electrification Leadership in BEVs and PHEVs: BYD’s ultra-fast charging, vertical battery integration, and plug-in hybrid models like the Sealion 6 eliminate range anxiety across Mongolia’s vast distances and developing charging infrastructure.",
+            "Rapid Iteration and Digital Upgrades: Unlike traditional five-to-seven-year model cycles where a car remains static after purchase, Chinese vehicles evolve continuously through digital updates.",
+            "Vertical Integration and Supply Chain Mastery: Backed by tens of billions of dollars in industrial ecosystem investment, Chinese manufacturers control battery production, components, and tooling at a scale rivals struggle to replicate."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Unmatched Price-to-Specification Value:",
+                "strong": true
+              },
+              {
+                "text": " Chinese manufacturers deliver flagship luxury features and advanced driver-assistance systems at prices far below comparable Western or Japanese imports—letting Ulaanbaatar buyers acquire a premium Hongqi SUV for significantly less than a similarly equipped Japanese rival."
+              }
+            ],
+            [
+              {
+                "text": "Software-First Vehicle Architecture:",
+                "strong": true
+              },
+              {
+                "text": " Smart cockpits, over-the-air (OTA) updates, voice control, 360-degree cameras, and smartphone app integration come standard, outpacing legacy automakers whose software cycles remain comparatively slow."
+              }
+            ],
+            [
+              {
+                "text": "Electrification Leadership in BEVs and PHEVs:",
+                "strong": true
+              },
+              {
+                "text": " BYD’s ultra-fast charging, vertical battery integration, and plug-in hybrid models like the Sealion 6 eliminate range anxiety across Mongolia’s vast distances and developing charging infrastructure."
+              }
+            ],
+            [
+              {
+                "text": "Rapid Iteration and Digital Upgrades:",
+                "strong": true
+              },
+              {
+                "text": " Unlike traditional five-to-seven-year model cycles where a car remains static after purchase, Chinese vehicles evolve continuously through digital updates."
+              }
+            ],
+            [
+              {
+                "text": "Vertical Integration and Supply Chain Mastery:",
+                "strong": true
+              },
+              {
+                "text": " Backed by tens of billions of dollars in industrial ecosystem investment, Chinese manufacturers control battery production, components, and tooling at a scale rivals struggle to replicate."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-06",
+          "caption": "",
+          "alt": "A person standing in front of a white car on a city street"
+        },
+        {
+          "kind": "heading",
+          "text": "Japan’s Dilemma and the Inevitable Shift",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Japanese cars remain reliable, efficient, and well-engineered—but mechanical durability has become merely the baseline expectation. Modern vehicles are evolving into “smartphones on wheels,” and after experiencing a Hongqi cabin, BYD charging speeds, or a Jetour connected cockpit, traditional imports can feel dated."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-07",
+          "caption": "BMW Isetta",
+          "alt": "A yellow and a blue BMW Isetta side by side on a tree-lined road"
+        },
+        {
+          "kind": "paragraph",
+          "text": "While Western tariffs may act as speed bumps rather than walls, Chinese automakers are expanding decisively across Europe, Southeast Asia, Latin America, Africa, and Mongolia. By bringing together 11 top brands—led by BYD, Hongqi, and Jetour—under one roof with full after-sales infrastructure, Sain Motors offers Mongolian drivers direct, reliable access to the technologies reshaping the global auto industry."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-technology-08",
+          "caption": "XPENG X2",
+          "alt": "A visual of the XPENG X2 flying over a city"
+        },
+        {
+          "kind": "paragraph",
+          "text": "B. Batsuren — Sain Motors LLC"
+        }
+      ]
+    },
+    "chinese-car-brands-guide": {
+      "title": "History of the Chinese Automotive Industry & Sain Motors’ 11-Brand Ecosystem",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-01",
+          "caption": "AITO M9",
+          "alt": "An AITO M9 against a city skyline at dusk"
+        },
+        {
+          "kind": "paragraph",
+          "text": "In the 1990s, China’s passenger-car market sold only around 500,000 vehicles annually, fragmented across more than 130 small, technologically outdated factories scattered across nearly every province."
+        },
+        {
+          "kind": "paragraph",
+          "text": "To consolidate the sector, Beijing introduced the “Three Majors, Three Minors” policy backing select state-owned enterprises. Yet local governments, private entrepreneurs, and capital markets found creative ways around those restrictions—giving birth to today’s automotive powerhouses, including Chery, Geely, and BYD."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-02",
+          "caption": "Hongqi CA773 in Switzerland",
+          "alt": "A black Hongqi CA773 parked beside a building with red window frames",
+          "captionHref": "https://chinacarhistory.com/2026/07/21/a-hongqi-ca773-in-switzerland-tells-the-story-of-chinas-automotive-industry/"
+        },
+        {
+          "kind": "heading",
+          "text": "Chery: The Wuhu Miracle",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Chery’s journey is the foundational story of China’s independent auto industry. Starting from a modest municipal plant in Wuhu, Anhui Province, without initial central-government approval, the company began assembling vehicles using Korean components before acquiring a Ford engine production line from the UK. Its inaugural model was reverse-engineered from the SEAT Toledo platform to compete with the Volkswagen Jetta."
+        },
+        {
+          "kind": "paragraph",
+          "text": "From selling cars exclusively within Anhui Province in its early years, Chery has grown into China’s largest passenger-car exporter, expanding aggressively across Europe, Australia, and Latin America with world-class safety, interior refinement, and powertrain engineering."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-03",
+          "caption": "FAW Factory in 1956",
+          "alt": "A black-and-white photograph of a crowd outside the FAW plant"
+        },
+        {
+          "kind": "heading",
+          "text": "Geely: Capital Market Strategy",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "When founder Li Shufu entered the automotive business, he recognized the transformative power of global capital markets early on. After recruiting Brilliance Auto’s CFO in the 2000s and listing Geely on the Hong Kong Stock Exchange, he orchestrated the landmark 2010 acquisition of Volvo Cars from Ford—a “snake swallowing an elephant” deal made possible by coordinating municipal governments, banks, and investment funds."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Integrating Volvo’s safety culture, engineering, and quality standards propelled Geely’s portfolio—spanning Geely, Zeekr, Lynk & Co, and Riddara—onto the global stage."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-04",
+          "caption": "Peugeot 504 — 1985",
+          "alt": "A black-and-white photograph of white cars lined up in a factory hall"
+        },
+        {
+          "kind": "heading",
+          "text": "BYD: From Battery Maker to Global Leader",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Founded in 1995 as a manufacturer of batteries for toys and consumer electronics, BYD entered the automotive industry in 2003. Its in-house battery expertise became a decisive competitive advantage as the world pivoted toward electrification."
+        },
+        {
+          "kind": "paragraph",
+          "text": "A key catalyst behind BYD’s rise was close partnership with municipal governments. Under China’s “Ten Cities, Thousand Vehicles” program, Shenzhen replaced its entire taxi fleet with BYD electric vehicles, followed by cities such as Changsha and Taiyuan—giving BYD massive production scale, real-world fleet validation, and institutional backing."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Today, BYD is the world’s largest new-energy vehicle (NEV) manufacturer, mastering full vertical integration across batteries, semiconductors, and electric powertrains. Partnering with Sain Motors to launch Mongolia’s first Chinese 4S showroom further strengthens its regional ecosystem."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-05",
+          "caption": "HiPhi A",
+          "alt": "A HiPhi A on display in a hall with orange lighting"
+        },
+        {
+          "kind": "heading",
+          "text": "The New EV Startups",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "When China eased restrictions on private EV startups in 2014–2015, newcomers such as NIO, XPeng, and Li Auto surged onto the scene. Between 60 and 70 EV startups were founded, though most eventually folded due to funding shortages. Hefei’s 7-billion-yuan investment in NIO became famous as the “Hefei Model,” even as it contributed to broader industry overcapacity."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Financial struggles at firms like HiPhi and Neta strained local budgets, prompting Beijing to tighten approvals for new factories and encourage consolidation—a process still slowed by competing regional interests."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-06",
+          "caption": "2002 — BYD’s first electric vehicle",
+          "alt": "An early green-and-white BYD electric car on display"
+        },
+        {
+          "kind": "heading",
+          "text": "Sain Motors’ 11-Brand Portfolio",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sain Motors’ lineup represents a comprehensive, multi-segment strategy covering every corner of the Mongolian market:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "BYD — Global leader in pure electric and plug-in hybrid technology.",
+            "Chery — China’s premier export powerhouse offering proven value and reliability.",
+            "Jetour — Adventure- and family-oriented SUVs built for travel and terrain.",
+            "Rely — Practical pickups and commercial utility vehicles.",
+            "Hongqi — FAW’s historic flagship luxury marque.",
+            "Bestune — FAW’s accessible, feature-rich passenger vehicle brand.",
+            "Aito — Intelligent electric SUVs powered by Huawei smart-cockpit and driving tech.",
+            "Maxus — Versatile vans, MPVs, and pickup trucks.",
+            "Soueast — Historic Fujian-Taiwan joint-venture marque now integrated into Chery Group.",
+            "BAW 212 — Iconic military-bred 4×4 off-roader tracing its lineage to 1965.",
+            "Riddara — Geely’s dedicated all-electric pickup truck brand."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "BYD",
+                "strong": true
+              },
+              {
+                "text": " — Global leader in pure electric and plug-in hybrid technology."
+              }
+            ],
+            [
+              {
+                "text": "Chery",
+                "strong": true
+              },
+              {
+                "text": " — China’s premier export powerhouse offering proven value and reliability."
+              }
+            ],
+            [
+              {
+                "text": "Jetour",
+                "strong": true
+              },
+              {
+                "text": " — Adventure- and family-oriented SUVs built for travel and terrain."
+              }
+            ],
+            [
+              {
+                "text": "Rely",
+                "strong": true
+              },
+              {
+                "text": " — Practical pickups and commercial utility vehicles."
+              }
+            ],
+            [
+              {
+                "text": "Hongqi",
+                "strong": true
+              },
+              {
+                "text": " — FAW’s historic flagship luxury marque."
+              }
+            ],
+            [
+              {
+                "text": "Bestune",
+                "strong": true
+              },
+              {
+                "text": " — FAW’s accessible, feature-rich passenger vehicle brand."
+              }
+            ],
+            [
+              {
+                "text": "Aito",
+                "strong": true
+              },
+              {
+                "text": " — Intelligent electric SUVs powered by Huawei smart-cockpit and driving tech."
+              }
+            ],
+            [
+              {
+                "text": "Maxus",
+                "strong": true
+              },
+              {
+                "text": " — Versatile vans, MPVs, and pickup trucks."
+              }
+            ],
+            [
+              {
+                "text": "Soueast",
+                "strong": true
+              },
+              {
+                "text": " — Historic Fujian-Taiwan joint-venture marque now integrated into Chery Group."
+              }
+            ],
+            [
+              {
+                "text": "BAW 212",
+                "strong": true
+              },
+              {
+                "text": " — Iconic military-bred 4×4 off-roader tracing its lineage to 1965."
+              }
+            ],
+            [
+              {
+                "text": "Riddara",
+                "strong": true
+              },
+              {
+                "text": " — Geely’s dedicated all-electric pickup truck brand."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Beyond importing vehicles, Sain Motors differentiates itself by providing factory-backed warranty service, genuine spare-parts inventory, technical training, and flexible financing."
+        },
+        {
+          "kind": "photo",
+          "key": "news-guide-manufacturers-07",
+          "caption": "Renault automobiles in 1920s China",
+          "alt": "Early Renault cars parked in open country with people gathered beside them"
+        },
+        {
+          "kind": "heading",
+          "text": "Quality, Ecosystem, and Conclusion",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "The outdated stereotype of Chinese cars as “cheap and low quality” has been thoroughly left behind, with leading marques excelling in safety, design, materials, and software. However, because industry overcapacity means smaller, unstable brands still exist, choosing an authorized distributor is essential."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sain Motors’ official 4S showroom model eliminates gray-market risks—ensuring certified service, guaranteed parts availability, and trained technicians tailored to Mongolia’s vast distances and harsh winters. By uniting 11 leading Chinese automotive brands under a single reliable ecosystem, Sain Motors is setting a new standard for vehicle ownership in Mongolia."
+        },
+        {
+          "kind": "paragraph",
+          "text": "B. Batsuren — Sain Motors LLC"
+        }
+      ]
+    },
+    "vehicle-purchase-checklist": {
+      "title": "China’s Automotive “Gray Market”: How Account Loopholes Became Extortion",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-purchase-01",
+          "caption": "",
+          "alt": "An overhead view of cars parked in rows across a large lot"
+        },
+        {
+          "kind": "heading",
+          "text": "Locked Out of Your Own Car: How Account Loopholes Turned Into Extortion",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "When Chinese original equipment manufacturers (OEMs) delayed official market entry into certain overseas regions during 2024–2025, buyers were left without authorized dealerships, official service centers, or local mobile app support. Gray-market importers quickly stepped into the vacuum."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Because official companion apps required a mainland Chinese phone number for registration, overseas owners were forced to rely on workarounds:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Purchasing a mainland Chinese SIM card directly or through brokers;",
+            "Renting a Chinese virtual phone number (which deactivates if renewal fees lapse);",
+            "Buying vehicles pre-bound to a Chinese phone number supplied by gray-market dealers."
+          ],
+          "ordered": false
+        },
+        {
+          "kind": "paragraph",
+          "text": "This issue spans multiple brands. According to Russian outlet Gazeta.Ru, gray-market imports from Zeekr, Li Auto (Lixiang), Avatr, Xiaomi, and Hongqi have faced widespread problems because the vehicle’s master account remains registered under a Chinese citizen’s name. Compounding the crisis, Russia’s State Duma passed a bill in its second reading in July 2025 banning the transfer of SIM cards to third parties—threatening thousands of owners with sudden loss of vehicle access."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The master account serves as the primary digital key controlling doors, windows, climate control, engine start/stop, GPS tracking, over-the-air (OTA) updates, and user permissions. Whoever controls the phone number controls the master account—and therefore the vehicle itself. When a virtual number expires, gets reassigned, or remains in a broker’s hands, legitimate owners are locked out and frequently face extortion demands to regain access."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Although not a conventional malware attack, the real-world impact is identical: drivers stranded on the road, ransom demands, and a structural “backdoor” embedded in connected-car ownership."
+        },
+        {
+          "kind": "heading",
+          "text": "Real-World Automotive Cyber Risks",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Past security incidents demonstrate how critical connected-vehicle access controls are. In 2015, cybersecurity researchers Charlie Miller and Chris Valasek remotely infiltrated a 2015 Jeep Cherokee via its Uconnect infotainment system, shutting down the engine from 10 miles away while the vehicle traveled at 70 mph (112 km/h), prompting Fiat Chrysler to recall 1.4 million vehicles."
+        },
+        {
+          "kind": "paragraph",
+          "text": "In 2024, researcher Sam Curry and his team uncovered a vulnerability in Kia’s dealer portal API allowing attackers to unlock, start, and track millions of vehicles built since 2013 using only a license plate number. Later in 2024, a flaw in Subaru Starlink’s “resetPassword.json” API endpoint allowed account takeovers across the U.S., Canada, and Japan using minimal owner details."
+        },
+        {
+          "kind": "paragraph",
+          "text": "By contrast, the gray-market crisis stems not from malicious code, but from weak identity governance and account-transfer loopholes—proving that APIs, mobile apps, and identity management systems are just as critical as vehicle hardware."
+        },
+        {
+          "kind": "heading",
+          "text": "Industry Trends: Surge in API and Account-Takeover Attacks",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "According to Upstream’s 2025 Global Automotive Cybersecurity Report:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Rising Black-Hat Remote Control: Illicit remote vehicle-control incidents climbed 19% between 2023 and 2024 and continued rising in 2025.",
+            "APIs Are the #1 Attack Vector: API-related breaches accounted for 17% of all incidents, overtaking infotainment systems as the primary target. Fully 92% of automotive cyberattacks were executed remotely, and 60% impacted anywhere from thousands to millions of vehicles—matching the prior year’s total API attack volume four months before 2025 ended.",
+            "Weak App and Identity Flows: Attackers increasingly exploit companion apps and authentication flows not merely to steal data, but to unlock doors, start engines, and lock out rightful owners."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Rising Black-Hat Remote Control:",
+                "strong": true
+              },
+              {
+                "text": " Illicit remote vehicle-control incidents climbed 19% between 2023 and 2024 and continued rising in 2025."
+              }
+            ],
+            [
+              {
+                "text": "APIs Are the #1 Attack Vector:",
+                "strong": true
+              },
+              {
+                "text": " API-related breaches accounted for 17% of all incidents, overtaking infotainment systems as the primary target. Fully 92% of automotive cyberattacks were executed remotely, and 60% impacted anywhere from thousands to millions of vehicles—matching the prior year’s total API attack volume four months before 2025 ended."
+              }
+            ],
+            [
+              {
+                "text": "Weak App and Identity Flows:",
+                "strong": true
+              },
+              {
+                "text": " Attackers increasingly exploit companion apps and authentication flows not merely to steal data, but to unlock doors, start engines, and lock out rightful owners."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "The “Zero-Kilometer” Used-Car Scheme",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "As Reuters has reported, China’s automotive export boom has been partially fueled by a locally backed gray-market practice in which brand-new vehicles are registered domestically immediately upon leaving the factory and then exported overseas classified as “used” cars."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Known as “zero-kilometer” vehicles, these unused cars are shipped primarily to Russia, Central Asia, and the Middle East, enabling automakers to clear excess domestic inventory amid fierce price wars."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The practice drew national scrutiny in China in May after Great Wall Motor’s chairman publicly criticized domestic zero-kilometer sales, followed on June 10 by a People’s Daily editorial condemning fake used-car sales and calling for strict enforcement against artificial price distortion. Nevertheless, many regional governments continue supporting the exports to meet local GDP, employment, and revenue targets."
+        },
+        {
+          "kind": "paragraph",
+          "text": "After China legalized used-car exports in 2019 and overtook Japan in 2023 as the world’s largest auto exporter, roughly 6% of the 6.41 million vehicles China exported in 2024 consisted of zero-kilometer cars—mostly slow-selling gasoline models alongside subsidized EVs."
+        },
+        {
+          "kind": "heading",
+          "text": "Next Steps: Mitigating Cyber and Ownership Risks",
+          "level": 3
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Treat Identity as a Safety System: Enforce multi-factor authentication (MFA), secure ownership re-binding, and strict credential governance in line with ISO/SAE 21434 standards.",
+            "Close Gray-Market Re-Registration Gaps: Establish controlled, auditable account-transfer workflows for imported vehicles and clarify dealer accountability.",
+            "Secure the Entire Ecosystem: Protect every link from OEM backend servers to dealer portals and companion mobile apps.",
+            "Monitor Fleet-Wide Patterns: Deploy Vehicle Security Operations Centers (vSOC) to detect anomalous API requests and account-takeover attempts across regions.",
+            "Collaborate Across the Industry: Leverage platforms such as Auto-ISAC—representing 99% of global automakers—to share threat intelligence and close systemic loopholes."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Treat Identity as a Safety System:",
+                "strong": true
+              },
+              {
+                "text": " Enforce multi-factor authentication (MFA), secure ownership re-binding, and strict credential governance in line with ISO/SAE 21434 standards."
+              }
+            ],
+            [
+              {
+                "text": "Close Gray-Market Re-Registration Gaps:",
+                "strong": true
+              },
+              {
+                "text": " Establish controlled, auditable account-transfer workflows for imported vehicles and clarify dealer accountability."
+              }
+            ],
+            [
+              {
+                "text": "Secure the Entire Ecosystem:",
+                "strong": true
+              },
+              {
+                "text": " Protect every link from OEM backend servers to dealer portals and companion mobile apps."
+              }
+            ],
+            [
+              {
+                "text": "Monitor Fleet-Wide Patterns:",
+                "strong": true
+              },
+              {
+                "text": " Deploy Vehicle Security Operations Centers (vSOC) to detect anomalous API requests and account-takeover attempts across regions."
+              }
+            ],
+            [
+              {
+                "text": "Collaborate Across the Industry:",
+                "strong": true
+              },
+              {
+                "text": " Leverage platforms such as Auto-ISAC—representing 99% of global automakers—to share threat intelligence and close systemic loopholes."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "Conclusion",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "In today’s software-defined vehicles, digital identity and API security are as vital as brakes and airbags. Left unguarded, account loopholes can lock individual drivers out of their cars or expose entire fleets to extortion."
+        },
+        {
+          "kind": "paragraph",
+          "text": "If you are planning to purchase a vehicle from China, verify master-account transfer rights and official re-registration procedures in advance, and always buy through an authorized distributor or accredited dealer."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sources: Kun.uz, Russia Post, The Conversation, ABC News, News.com.au | B. Batsuren, Sain Motors LLC",
+          "runs": [
+            {
+              "text": "Sources: "
+            },
+            {
+              "text": "Kun.uz",
+              "href": "https://kun.uz/en/news/2025/06/25/the-grey-market-loophole-how-chinas-zero-kilometer-cars-reach-central-asia"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Russia Post",
+              "href": "https://russiapost.info/articles/chinese_cars"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "The Conversation",
+              "href": "https://theconversation.com/worried-about-your-car-being-hacked-you-should-be-no-matter-where-it-was-made-292607"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "ABC News",
+              "href": "https://www.abc.net.au/news/2026-09-21/byd-hacked-by-cybersecurity-expert-vehicle-sabotage-surveillance/107139482"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "News.com.au",
+              "href": "https://www.news.com.au/technology/motoring/motoring-news/byd-to-fix-cars-after-hacking-potential-exposed/news-story/bc43f0a983c7df65353066a77f9b546d"
+            },
+            {
+              "text": " | B. Batsuren, Sain Motors LLC"
+            }
+          ]
+        }
+      ]
+    },
+    "byd-global-brand-story": {
+      "title": "From the “World’s Factory” to a Global Leading Brand: BYD’s Historic Journey and Technological Revolution",
+      "language": "en",
+      "blocks": [
+        {
+          "kind": "photo",
+          "key": "news-guide-byd-01",
+          "caption": "Sain Motors’ BYD 4S showroom. Illustrative image.",
+          "alt": "Sain Motors’ BYD 4S showroom lit up at night with a BYD SHARK 6 outside"
+        },
+        {
+          "kind": "paragraph",
+          "text": "For decades, China was widely known as the “world’s factory,” focusing primarily on assembling and manufacturing products for major Western and international brands. The man determined to break this mold and create proprietary technology and value for the global market is Wang Chuanfu, founder of BYD (“Build Your Dreams”). He set an ambitious goal: to build a globally recognized electric vehicle brand that combines cutting-edge technology and superior engineering at the most accessible price point possible."
+        },
+        {
+          "kind": "heading",
+          "text": "A Historic Journey from Assembly Plant to Global Giant",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "BYD’s story began in 1995 in a small, aging factory building in Shenzhen. Trained as a metallurgist and chemist, Wang Chuanfu borrowed $300,000 from his cousin and started manufacturing lithium-ion mobile phone batteries with a team of just 20 people. At the time, the battery market was completely dominated by Japanese giants such as Sanyo and Sony, which relied on high-cost automated production lines. By combining cost-effective labor with ingenious engineering solutions to drastically reduce production expenses, Wang became a primary supplier to mobile phone titans like Motorola and Nokia. By the early 2000s, BYD had emerged as one of the world’s largest battery manufacturers."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Yet Wang’s ambitions did not stop there. In 2003, he acquired a small, state-owned automaker teetering on the brink of bankruptcy—a move that sparked widespread skepticism among investors. Back then, few could imagine a battery manufacturer succeeding in the automotive industry, yet Wang had already foreseen that the future of mobility belonged to electric powertrains. In 2008, BYD unveiled the F3DM, the world’s first mass-produced plug-in hybrid vehicle. That same year, the company attracted a landmark $230 million investment from legendary investor Warren Buffett, catapulting BYD onto the global stage."
+        },
+        {
+          "kind": "heading",
+          "text": "How BYD Overtook Tesla",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "How BYD managed to surpass Elon Musk’s Tesla—long regarded as the undisputed king of the global electric vehicle market—has become a premier case study for business schools worldwide. The core secret behind this triumph lies in vertical integration: a strategy of controlling every stage of the supply chain and manufacturing process in-house."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Dominance in Battery Technology: The battery accounts for 30% to 40% of an electric vehicle’s total cost. While rival automakers procure batteries from external suppliers, BYD manufactures its own. Furthermore, the Blade Battery, introduced in 2020, revolutionized the industry with its unmatched safety profile and lifespan.",
+            "In-House Manufacturing Across All Components: Beyond batteries, BYD produces its own electric motors, semiconductor chips, and even operates its own fleet of ocean-going roll-on/roll-off cargo vessels to transport vehicles across continents. This insulates the company from supply chain disruptions and enables it to manufacture vehicles at a fraction of its competitors’ costs.",
+            "Broad Portfolio and Accessible Pricing: Whereas Tesla focuses on a handful of models targeting the mid-to-upper market segments, BYD offers an expansive lineup spanning every category—from compact urban EVs starting around $10,000 to luxury sports cars, family SUVs, and electric public transit buses."
+          ],
+          "ordered": false,
+          "itemRuns": [
+            [
+              {
+                "text": "Dominance in Battery Technology:",
+                "strong": true
+              },
+              {
+                "text": " The battery accounts for 30% to 40% of an electric vehicle’s total cost. While rival automakers procure batteries from external suppliers, BYD manufactures its own. Furthermore, the Blade Battery, introduced in 2020, revolutionized the industry with its unmatched safety profile and lifespan."
+              }
+            ],
+            [
+              {
+                "text": "In-House Manufacturing Across All Components:",
+                "strong": true
+              },
+              {
+                "text": " Beyond batteries, BYD produces its own electric motors, semiconductor chips, and even operates its own fleet of ocean-going roll-on/roll-off cargo vessels to transport vehicles across continents. This insulates the company from supply chain disruptions and enables it to manufacture vehicles at a fraction of its competitors’ costs."
+              }
+            ],
+            [
+              {
+                "text": "Broad Portfolio and Accessible Pricing:",
+                "strong": true
+              },
+              {
+                "text": " Whereas Tesla focuses on a handful of models targeting the mid-to-upper market segments, BYD offers an expansive lineup spanning every category—from compact urban EVs starting around $10,000 to luxury sports cars, family SUVs, and electric public transit buses."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Driven by this strategy, BYD delivered an impressive 4.6 million vehicles last year, overtaking Tesla in total annual sales to become the world’s #1 electric vehicle manufacturer."
+        },
+        {
+          "kind": "heading",
+          "text": "Global Expansion and Future Innovation",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "Today, Wang Chuanfu’s dream has become a reality, with BYD vehicles sold across more than 70 countries worldwide. Alongside thriving manufacturing facilities in Brazil, India, Japan, and California in the United States, the company is preparing to open a new factory in Hungary later this year to serve the European market."
+        },
+        {
+          "kind": "paragraph",
+          "text": "BYD continues to lead not only in sales volume, but also in technological breakthroughs. Its recently unveiled, revolutionary battery technology capable of charging in just five minutes allows drivers to recharge their vehicles in roughly the same time it takes to refuel at a gas station—solving one of the biggest barriers to EV adoption. Simultaneously, BYD is continuously expanding its product portfolio with new models tailored to international markets, ranging from agile compacts and sleek sedans to rugged, capable SUVs."
+        },
+        {
+          "kind": "paragraph",
+          "text": "“We have always believed in technological innovation for a better life, and we will continue to support green and sustainable development worldwide,” Wang emphasized in an interview with TIME."
+        },
+        {
+          "kind": "heading",
+          "text": "Official Representative in Mongolia: Sain Motors LLC",
+          "level": 3
+        },
+        {
+          "kind": "paragraph",
+          "text": "As the official authorized distributor bringing BYD’s industry-leading models and advanced technologies to Mongolian consumers, Sain Motors LLC is spearheading the transition toward green mobility across the nation. Engineered to excel in Mongolia’s extreme climate while delivering uncompromising safety, high performance, and economic efficiency, BYD vehicles represent the future of driving. International partners and customers are warmly invited to visit the Sain Motors LLC showroom to experience the next generation of automotive innovation firsthand."
+        }
+      ]
+    }
+  }
+}
