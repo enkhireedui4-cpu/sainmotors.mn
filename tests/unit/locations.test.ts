@@ -4,6 +4,7 @@ import {
   filterLocations,
   getLocationBrands,
   getLocationCities,
+  locationMapForBrand,
   readLocationFilters,
   updateLocationQuery,
 } from "@/lib/locations";
@@ -50,6 +51,24 @@ describe("location directory", () => {
     expect(updateLocationQuery("?review=1&city=darkhan&brand=maxus", { brand: "", city: "" }))
       .toBe("?review=1");
     expect(updateLocationQuery("?brand=jetour", { brand: "", city: "" })).toBe("");
+  });
+
+  it("sends every brand's customers to the showroom point the company confirmed", () => {
+    const confirmed = {
+      jetour: [47.9210074, 106.9015123],
+      chery: [47.904448, 106.902714],
+      byd: [47.9117408, 106.8434762],
+      hongqi: [47.9281446, 106.9359515],
+      bestune: [47.9279431, 106.9359527],
+      "212": [47.9287372, 106.9107335],
+      riddara: [47.9286682, 106.9105674],
+    };
+    const published = Object.keys(confirmed).map((slug) => {
+      const brand = brands.find((item) => item.slug === slug)!;
+      const map = locationMapForBrand(locations.find((location) => location.id === brand.location)!, slug);
+      return [slug, map.precision === "pin" ? map.coordinates : map.url];
+    });
+    expect(Object.fromEntries(published)).toEqual(confirmed);
   });
 
   it("lists only published brands at a location and does not mutate supplied data", () => {

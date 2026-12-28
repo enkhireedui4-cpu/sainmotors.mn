@@ -7,6 +7,12 @@ const CHERY_SITE = "Sain Motors CHERY site (Desktop chery) — lib/content.ts si
 const mapSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
+const mapListing = (placeId: string, latitude: number, longitude: number): Location["map"] => ({
+  url: `${mapSearch(`${latitude},${longitude}`)}&query_place_id=${placeId}`,
+  precision: "pin",
+  coordinates: [latitude, longitude],
+});
+
 export const company = {
   name: "Sain Motors",
   fourSShowrooms: {
@@ -106,11 +112,14 @@ export const locations: Location[] = [
     kind: "showroom",
     name: { mn: "Дөлгөөн нуур шоурум", en: "Dolgoon Nuur showroom" },
     city: UB,
-    address: { mn: "Чингэлтэй дүүрэг, Дөлгөөн нуур", en: "Dolgoon Nuur, Chingeltei district" },
+    address: { mn: "Сүхбаатар дүүрэг, 9-р хороо, Дөлгөөн нуур", en: "Dolgoon Nuur, 9th khoroo, Sukhbaatar district" },
     landmark: { mn: "Computer Mall-ын чанх урд", en: "Directly opposite Computer Mall" },
-    map: { url: mapSearch("Computer Mall, Dolgoon Nuur, Ulaanbaatar"), precision: "search" },
+    map: mapListing("ChIJO1_oeQCTll0RdPMIYh2EVxk", 47.9287372, 106.9107335),
+    brandMaps: {
+      riddara: mapListing("ChIJMTR_IQCTll0RhE3Y3XJnnUk", 47.9286682, 106.9105674),
+    },
     status: "sourced",
-    source: `${DRIVE}: 212, CHERY RELY, Riddara`,
+    source: `${DRIVE}: 212, CHERY RELY, Riddara; 212 and RIDDARA Google Maps listings supplied by the user on 2026-12-28, which also give the district and khoroo`,
   },
   {
     id: "sansar",
@@ -125,12 +134,13 @@ export const locations: Location[] = [
       mn: "Сансарын Петровис шатахуун түгээх станцын баруун талд",
       en: "West of the Petrovis filling station in Sansar",
     },
-    map: { url: mapSearch("Petrovis, Sansar, Ulaanbaatar"), precision: "search" },
+    map: mapListing("ChIJs3bQAACTll0R2AGdd8s8tVk", 47.9281446, 106.9359515),
     brandMaps: {
+      bestune: mapListing("ChIJmYZUbQCTll0Rp61iEkxi5zg", 47.9279431, 106.9359527),
       aito: { url: "https://maps.app.goo.gl/gaA9bbEakpvoLXQo7", precision: "pin", coordinates: [47.9280586, 106.9359297] },
     },
     status: "sourced",
-    source: `${DRIVE}: FAW HONGQI, FAW BESTUNE, AITO; AITO Google Maps listing supplied by the user on 2026-12-02`,
+    source: `${DRIVE}: FAW HONGQI, FAW BESTUNE, AITO; AITO Google Maps listing supplied by the user on 2026-12-02, HONGQI and BESTUNE listings on 2026-12-28`,
   },
   {
     id: "byd-4s",
@@ -139,10 +149,10 @@ export const locations: Location[] = [
     city: UB,
     address: { mn: "Баянгол дүүрэг, Москвагийн гудамж", en: "Moscow Street, Bayangol district" },
     landmark: { mn: "Цамбагарав төвийн баруун урд", en: "South-west of the Tsambagarav centre" },
-    map: { url: "https://maps.app.goo.gl/BkpbhfBnyKxKoxyM8", precision: "pin", coordinates: [47.9112692, 106.8434391] },
+    map: { url: "https://maps.app.goo.gl/BkpbhfBnyKxKoxyM8", precision: "pin", coordinates: [47.9117408, 106.8434762] },
     serviceBrands: ["byd"],
     status: "sourced",
-    source: `${DRIVE}: BYD; user-confirmed BYD 4S map, 2026-10-28`,
+    source: `${DRIVE}: BYD; user-confirmed BYD 4S map, 2026-10-28; point updated from the same listing, 2026-12-28`,
   },
   {
     id: "chery-narny",

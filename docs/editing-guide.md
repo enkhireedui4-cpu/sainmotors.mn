@@ -8,7 +8,7 @@ run `npm run dev` and check http://localhost:3200/mn/ and /en/.
 |---|---|---|
 | Corporate hero (title, statement, navigation) | `src/content/hero.ts` | Hero image comes from `sitePhotos.hero`; approved distributor statement references `company.distributorClaim`. |
 | Company introduction, brand-history years | `src/content/company.ts` → `company` | `milestones` must match each brand's `since`. |
-| Showrooms, service centre, hours, phones, maps | `src/content/company.ts` → `locations` | Omit `hours` if unconfirmed: the site then asks visitors to call. `map.precision: "pin"` only for verified coordinates. |
+| Showrooms, service centre, hours, phones, maps | `src/content/company.ts` → `locations` | Omit `hours` if unconfirmed: the site then asks visitors to call. `map.precision: "pin"` only for verified coordinates. Brands that share a showroom can each have their own Google listing in `brandMaps`. |
 | Services and which brands they cover | `src/content/company.ts` → `services` | List only brands the sources confirm. |
 | A brand's text, headline, year, phone, showroom, links, photos | `src/content/brands.ts` | A link shows only with `live: true` (check it opens first). |
 | Section headings and page introductions, SEO titles/descriptions | `src/content/pages.ts` | Descriptions: 50–170 characters (a test checks this). |

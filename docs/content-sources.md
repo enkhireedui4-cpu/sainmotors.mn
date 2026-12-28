@@ -54,7 +54,9 @@ logo and distributor statement. HONGQI is the "eleventh brand" in the brief.
 4. **JETOUR phone**: 7010-8855 (jetour.mn contact data) vs 7277-8855 (jetour.mn news posts).
 5. **Showroom-3 exterior** (garage doors, gravel yard) is labelled the JETOUR showroom since the
    jetour.mn build; confirm it is not the service centre.
-6. **Dolgoon Nuur vs C1 TV building**: both are in Chingeltei; confirm they are separate showrooms.
+6. **Dolgoon Nuur district**: the RIDDARA sheet says Chingeltei. The site follows the 212 and RIDDARA Google Maps
+   listings supplied by the user on 2026-12-28 (Sükhbaatar district, 9th khoroo); OpenStreetMap agrees. It is a
+   separate showroom from the C1 TV building (Chingeltei, 5th khoroo).
 7. **RIDDARA intro** says it is "the export name of Riddara" (probably Geely Radar): reworded to "a Geely
    Holding brand"; please confirm the intended wording.
 8. **RIDDARA statement** calls it a "luxury electric" brand (same words as the AITO statement); left out as a
@@ -316,7 +318,7 @@ The R8 hero uses the vehicle artwork with the title and tagline rendered as loca
 - BESTUNE B70 and T77 media: [kngloo.eu](https://kngloo.eu/es/en/brands/bestune/b70/). B70 YX and ZX specifications come from the Sain Motors brochure.
 - BESTUNE NAT road photographs: [UZA Mobility](https://www.uzamobility.com/vehicles/faw-bestune-bestune-nat-2023). Specifications come from pages 1–2 of the supplied brochure.
 - Country outline and city centres: public-domain [Natural Earth](https://github.com/nvkelso/natural-earth-vector) 110m countries and 10m populated places. City centres are never dealer pins.
-- JETOUR, BYD 4S and other showroom pins: the supplied Google Maps short links, resolved on 2026-11-16.
+- Showroom pins: the Google Maps listings supplied by the user on 2026-12-28 (JETOUR, CHERY, BYD, HONGQI, BESTUNE, 212, RIDDARA), each opened and compared that day; AITO supplied on 2026-12-02. RELY uses the 212 listing because the two share a showroom.
 - CHERY showroom hours: the CHERY site's contact page and footer; its dealer page differs on Saturday.
 
 ## 5. Still needed
@@ -329,6 +331,6 @@ The R8 hero uses the vehicle artwork with the title and tagline rendered as loca
 - Service-centre photographs: supplied 2026-10-20 (above). Confirm which site the workshop frames show
   before captions name a place.
 - MEGA TEST DRIVE: confirm editions 6 and 8 as held; photographs or a film of other editions, if wanted on the site.
-- Opening hours for Dolgoon Nuur, Sansar, BYD 4S, Darkhan and Erdenet; precise pins for Dolgoon Nuur, Sansar, Darkhan and Erdenet. The user supplied BYD 4S and JETOUR pins on 2026-10-28.
+- Opening hours for Dolgoon Nuur, Sansar, BYD 4S, Darkhan and Erdenet; precise pins for Darkhan and Erdenet.
 - Erdenet showroom brand coverage.
 - English review of web-team translations of the distributor statements (`draft`).

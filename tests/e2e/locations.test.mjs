@@ -128,10 +128,35 @@ test("location actions retain supplied phones, verified directions and honest se
     assert.equal(await page.locator("#jetour-c1 .location-directory__map").getAttribute("href"), "https://maps.app.goo.gl/qh4YXME6ZKwLokRQ8");
     assert.match(await page.locator("#jetour-c1 .location-directory__map").innerText(), /Get directions/);
     await page.locator("#sansar .location-directory__toggle").click();
-    assert.match(await page.locator("#sansar .location-directory__map").getAttribute("href"), /^https:\/\/www\.google\.com\/maps\/search\//);
-    assert.match(await page.locator("#sansar .location-directory__map").innerText(), /Search map/);
+    assert.match(await page.locator("#sansar .location-directory__map").innerText(), /Get directions/);
     assert.match(await page.locator("#sansar").innerText(), /Call ahead for opening hours/);
     assert.equal(await page.locator("#sansar .location-directory__hours dl").count(), 0);
+  } finally { await context.close(); }
+});
+
+test("map links open the showroom's own Google listing for every brand at a shared showroom", async () => {
+  const context = await reviewContext();
+  try {
+    const page = await context.newPage();
+    const listing = async selector => new URL(await page.locator(selector).first().getAttribute("href")).searchParams.get("query_place_id");
+    for (const [brand, showroom, placeId] of [
+      ["hongqi", "sansar", "ChIJs3bQAACTll0R2AGdd8s8tVk"],
+      ["bestune", "sansar", "ChIJmYZUbQCTll0Rp61iEkxi5zg"],
+      ["212", "dolgoon-nuur", "ChIJO1_oeQCTll0RdPMIYh2EVxk"],
+      ["rely", "dolgoon-nuur", "ChIJO1_oeQCTll0RdPMIYh2EVxk"],
+      ["riddara", "dolgoon-nuur", "ChIJMTR_IQCTll0RhE3Y3XJnnUk"],
+    ]) {
+      await page.goto(`${BASE}/mn/locations/?brand=${brand}`);
+      await page.waitForFunction(() => document.querySelectorAll(".location-directory__row").length === 1);
+      assert.equal(await listing(`#${showroom} .location-directory__map`), placeId, brand);
+      await page.goto(`${BASE}/mn/contact/?brand=${brand}`);
+      await page.locator("[data-enquiry-contact] a[href*='google.com/maps']").waitFor();
+      assert.equal(await listing("[data-enquiry-contact] a[href*='google.com/maps']"), placeId, brand);
+    }
+    for (const [brand, placeId] of [["hongqi", "ChIJs3bQAACTll0R2AGdd8s8tVk"], ["rely", "ChIJO1_oeQCTll0RdPMIYh2EVxk"]]) {
+      await page.goto(`${BASE}/mn/brands/${brand}/`);
+      assert.equal(await listing("main a[href*='google.com/maps']"), placeId, brand);
+    }
   } finally { await context.close(); }
 });
 

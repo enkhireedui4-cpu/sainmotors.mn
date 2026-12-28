@@ -42,13 +42,16 @@ test("verified pins, city areas and contact accordions remain synchronized", asy
     await page.goto(`${BASE}/en/locations/`);
     await page.locator(".network-map").scrollIntoViewIfNeeded();
     await page.locator(".network-map[data-loaded=true]").waitFor();
-    assert.equal(await page.locator(".network-pin--exact").count(), 4);
-    assert.equal(await page.locator(".network-pin--city").count(), 3);
+    assert.equal(await page.locator(".network-pin--exact").count(), 6);
+    assert.equal(await page.locator(".network-pin--city").count(), 2);
     await page.locator("#chery-narny .location-directory__toggle").click();
     assert.equal(await page.locator("#chery-narny .location-directory__toggle").getAttribute("aria-expanded"), "true");
     assert.equal(await page.locator(".network-map").getAttribute("data-selected"), "chery-narny");
     await page.locator("#sansar .location-directory__toggle").click();
     assert.equal(await page.locator("#chery-narny .location-directory__toggle").getAttribute("aria-expanded"), "false");
+    assert.equal(await page.locator(".network-map").getAttribute("data-selected"), "sansar");
+    assert.equal(await page.locator(".network-map__area-note").count(), 0);
+    await page.locator("#darkhan .location-directory__toggle").click();
     await page.locator(".network-map__area-note").waitFor();
     assert.match(await page.locator(".network-map__area-note").innerText(), /City area/);
     await page.locator('.network-map__reset').click();

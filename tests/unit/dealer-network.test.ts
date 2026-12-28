@@ -16,15 +16,15 @@ describe("dealer network geography", () => {
     expect(getNetworkCities([])).toEqual([]);
   });
 
-  it("plots only the four confirmed dealer pins and accounts for all remaining records as city areas", () => {
+  it("plots the six confirmed pins and leaves only Darkhan and Erdenet as city areas", () => {
     const points = getNetworkMapPoints(locations);
     expect(points.filter(point => point.precision === "pin").map(point => point.locationIds[0]).sort())
-      .toEqual(["byd-4s", "chery-narny", "jetour-c1", "service-centre"]);
+      .toEqual(["byd-4s", "chery-narny", "dolgoon-nuur", "jetour-c1", "sansar", "service-centre"]);
     expect(points.filter(point => point.precision === "city").map(point => point.locationIds))
-      .toEqual([["dolgoon-nuur", "sansar"], ["darkhan"], ["erdenet"]]);
+      .toEqual([["darkhan"], ["erdenet"]]);
     expect(points.flatMap(point => point.locationIds).sort()).toEqual(locations.map(location => location.id).sort());
     const byd = points.find(point => point.id === "byd-4s")!;
-    expect(byd.coordinates).toEqual([47.9112692, 106.8434391]);
+    expect(byd.coordinates).toEqual([47.9117408, 106.8434762]);
     expect(getNetworkMapPoints([])).toEqual([]);
   });
 });
