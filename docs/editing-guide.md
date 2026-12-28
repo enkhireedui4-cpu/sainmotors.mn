@@ -27,6 +27,7 @@ run `npm run dev` and check http://localhost:3200/mn/ and /en/.
 The code carries no comments, so the reasons live here.
 
 - `src/components/CinematicWordmark.tsx`: the letters are drawn last to first, so each one slides out from behind the one before it.
+- `src/components/CinematicHeroScene.tsx`: upright screens, tablets included, get their own film, framed so that each showroom sign stands above the logo. The picture is therefore held at its top edge, and that film carries no shading. The showroom changes are part of the film, so the page loads one file and needs no script for them. Visitors keep films and pictures for a week: give a changed file a new name.
 - `src/components/BrandScrollHero.tsx`: a `#section` link can position the page before the hero shrinks, so it scrolls, resizes the hero and scrolls again in the same frame.
 - `src/components/Image.tsx`: the phone widths in `sizes` are understated on purpose, so 3x screens stop at the 400, 800 and 1200px files.
 - `src/content/registry.ts`: `factsReview` controls its parent brand record and is not listed as a second item.

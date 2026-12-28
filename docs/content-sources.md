@@ -156,6 +156,31 @@ sources untouched. Alt text describes only what is visible; no location is claim
 Not used: the two participation-certificate scans (708155250…, 708155742…) show individuals' names; the
 `SAIN | BYD` group banner (708919196…) is a designed graphic. Folder 2 repeats most of folder 1.
 
+### Homepage showroom film (drone films supplied 2026-12-28)
+
+One silent film of seven shots, a new one every 3 s with a 0.9 s change, starts over after 21 s:
+`public/video/hero/showrooms.mp4` (1920×1080), `showrooms-mobile.mp4` (1280×720, phones held sideways) and
+`showrooms-portrait.mp4` (720×1008, upright screens). `public/art/showrooms.webp` and `showrooms-portrait.webp`
+are its first shot. The drone files came in the two WeTransfer archives of 2026-12-28 in Downloads
+(`…0828_d-mp4_2026-12-28_0308.zip`, `…0850_d-mp4_2026-12-28_0313.zip`); the tower film is Downloads
+`Ayud Tower Sain Motors_Back.mp4`.
+
+| Shot | Source | SHA-256 | From | Speed | Place (drone GPS checked against `company.ts`) |
+|---|---|---|---|---|---|
+| Ayud Tower | `Ayud Tower Sain Motors_Back.mp4` | `0aa4fb89325d` | 1.0 s | 1× | Head office, no GPS in the file |
+| BYD | `DJI_20261215163707_0850_D.MP4` | `fc35b6f9304a` | 7.0 s | 2× | BYD 4S showroom |
+| JETOUR | `DJI_20261215150602_0840_D.MP4` | `af4649f9ac13` | 9.8 s | 1× | JETOUR showroom |
+| BESTUNE, HONGQI | `DJI_20261215134752_0823_D.MP4` | `ce1d20fb8ea2` | 15.5 s | 1.5× | Sansar showroom |
+| GEELY, RIDDARA | `DJI_20261215143910_0830_D.MP4` | `fb9a111261f6` | 24.3 s, backwards | 0.5× | Dolgoon Nuur showroom |
+| CHERY | `DJI_20261216104440_0856_D.MP4` | `f489f92d02a4` | 5.2 s | 0.5× | CHERY showroom |
+| 212 | `DJI_20261215143549_0827_D.MP4` | `8a461ba30108` | 17.5 s, backwards | 2× | Dolgoon Nuur showroom |
+
+Retouching: the daylight films are graded to an evening look and the buildings' own signs are lit. On the CHERY
+building another company's rent notice with its phone number and a neighbour's sign are removed and the
+neighbour's blue shop edge is darkened. Number plates are blurred or removed. In the upright film the HONGQI
+wordmark on the wall is removed, because it sat behind the site logo (the crest stays), and wall, glass and
+ground below the signs are stretched upwards so that every sign stands above the logo. No generated imagery.
+
 ### MEGA TEST DRIVE film and events (2026-10-20)
 
 - **Film:** Desktop `SnapSave_App_1366867448896240_1080p.mp4` (supplied by the user; Facebook video

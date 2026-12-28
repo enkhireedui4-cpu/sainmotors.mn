@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import "./home-cinematic-hero.css";
 
-const portraitQuery = "(max-width: 47.99rem) and (max-aspect-ratio: 4/7)";
+const portraitQuery = "(orientation: portrait)";
 const mobileQuery = "(max-width: 47.99rem), (max-width: 63.99rem) and (max-height: 32rem)";
 const playbackLabels = {
   en: {
@@ -67,8 +67,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       }
       if (!pageLoaded) return;
       started = true;
-      const filmSource = portrait.matches ? "/video/hero/ayud-tower-portrait.mp4"
-        : mobile.matches ? "/video/hero/ayud-tower-mobile.mp4" : "/video/hero/ayud-tower.mp4";
+      const filmSource = portrait.matches ? "/video/hero/showrooms-portrait.mp4"
+        : mobile.matches ? "/video/hero/showrooms-mobile.mp4" : "/video/hero/showrooms.mp4";
       if (video.getAttribute("src") !== filmSource) {
         root.dataset.film = "poster";
         video.src = filmSource;
@@ -133,8 +133,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       <div className="cinematic-hero__media" aria-hidden="true">
         <picture>
           <source media={portraitQuery}
-            srcSet="/art/ayud-tower-mobile.webp" width={720} height={900} />
-          <img src="/art/ayud-tower.webp" width={1600} height={900} alt="" fetchPriority="high" />
+            srcSet="/art/showrooms-portrait.webp" width={720} height={1008} />
+          <img src="/art/showrooms.webp" width={1600} height={900} alt="" fetchPriority="high" />
         </picture>
         <video ref={videoRef} id={filmId} className="cinematic-hero__film" preload="none" muted playsInline loop
           disablePictureInPicture tabIndex={-1} />
