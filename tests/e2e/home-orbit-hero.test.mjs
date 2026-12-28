@@ -122,10 +122,10 @@ test("a touch phone plays the showroom film in portrait and landscape", async ()
       await img.decode();
       return new URL(img.currentSrc).pathname;
     });
-    assert.equal(artwork,"/art/showrooms-portrait.webp");
-    assert.equal(requests.has("/art/showrooms.webp"), false);
-    await waitForPlayingFilm(page, "/video/hero/showrooms-portrait.mp4");
-    assert.equal(requests.has("/video/hero/showrooms.mp4"), false);
+    assert.equal(artwork,"/art/showroom-film-portrait.webp");
+    assert.equal(requests.has("/art/showroom-film.webp"), false);
+    await waitForPlayingFilm(page, "/video/hero/showroom-film-portrait.mp4");
+    assert.equal(requests.has("/video/hero/showroom-film.mp4"), false);
     assert.equal(await page.getByRole("heading",{level:1,name:"Sain Motors",exact:true}).count(),1);
     const pauseVideo = page.getByRole("button", { name: "Видеог түр зогсоох", exact: true });
     assert.equal(await pauseVideo.isVisible(), true);
@@ -135,16 +135,16 @@ test("a touch phone plays the showroom film in portrait and landscape", async ()
     const playVideo = page.getByRole("button", { name: "Видеог тоглуулах", exact: true });
     assert.equal(await playVideo.innerText(), "Тоглуулах");
     await playVideo.tap();
-    await waitForPlayingFilm(page, "/video/hero/showrooms-portrait.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film-portrait.mp4");
     await page.getByRole("button",{name:"Цэс",exact:true}).click();
     assert.equal(await page.locator("#mobile-menu").isVisible(),true);
     await page.keyboard.press("Escape");
     await page.setViewportSize({ width: 844, height: 390 });
     await page.waitForFunction(() => {
       const poster = document.querySelector(".cinematic-hero__media img");
-      return poster.currentSrc.endsWith("/art/showrooms.webp") && poster.complete;
+      return poster.currentSrc.endsWith("/art/showroom-film.webp") && poster.complete;
     });
-    await waitForPlayingFilm(page, "/video/hero/showrooms-mobile.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film-mobile.mp4");
     assert.equal([...requests].some(path => /sain-earth|home-automotive-studio/.test(path)), false);
   }finally{await page.close();}
 });
@@ -187,7 +187,7 @@ test("the desktop hero exposes its motto and brand link during the wordmark anim
   try {
     await page.goto(base + "/en/",{waitUntil:"domcontentloaded"});
     const image = page.locator(".cinematic-hero__media img");
-    assert.equal(await image.getAttribute("src"),"/art/showrooms.webp");
+    assert.equal(await image.getAttribute("src"),"/art/showroom-film.webp");
     const identity = page.locator(".home-orbit-hero__identity");
     await page.waitForFunction(() => document.querySelector(".cinematic-hero")?.dataset.motion === "running");
     assert.ok(await identity.locator(".cinematic-wordmark").evaluate(el => el.getAnimations({ subtree: true }).length > 0));
@@ -215,7 +215,7 @@ test("the desktop hero exposes its motto and brand link during the wordmark anim
     assert.ok(Math.abs(heading.x + heading.width / 2 - 720) < 1);
     assert.ok(Math.abs(link.x + link.width / 2 - 720) < 1 && link.y > heading.y + heading.height);
     await image.evaluate(img=>img.decode());
-    await waitForPlayingFilm(page, "/video/hero/showrooms.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film.mp4");
     const film = page.locator(".cinematic-hero__film");
     assert.ok(await film.evaluate(el => el.muted && el.playsInline && el.loop && !el.controls));
   } finally {await page.close();}
@@ -269,7 +269,7 @@ test("a phone with data saving enabled shows the poster without downloading a fi
     assert.equal(await poster.evaluate(async img => {
       await img.decode();
       return new URL(img.currentSrc).pathname;
-    }), "/art/showrooms-portrait.webp");
+    }), "/art/showroom-film-portrait.webp");
     assert.deepEqual(films, []);
   } finally { await page.close(); }
 });
@@ -290,7 +290,7 @@ test("a phone on a slow connection keeps the poster until the visitor asks for t
     await playVideo.waitFor();
     assert.deepEqual(films, []);
     await playVideo.tap();
-    await waitForPlayingFilm(page, "/video/hero/showrooms-portrait.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film-portrait.mp4");
   } finally { await page.close(); }
 });
 
@@ -371,12 +371,12 @@ test("the hero film only autoplays on screen and respects a manual pause", async
   const page = await browser.newPage({ viewport: {width:1440,height:1000}, reducedMotion:"no-preference" });
   try {
     await page.goto(base + "/en/", {waitUntil:"networkidle"});
-    await waitForPlayingFilm(page, "/video/hero/showrooms.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film.mp4");
     await page.locator("#home-company").evaluate(el => el.scrollIntoView({block:"start"}));
     await page.waitForFunction(() => document.querySelector(".cinematic-hero")?.dataset.motion === "paused");
     assert.ok(await page.locator(".cinematic-hero__film").evaluate(film => film.paused));
     await page.evaluate(() => window.scrollTo(0,0));
-    await waitForPlayingFilm(page, "/video/hero/showrooms.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film.mp4");
     const pauseVideo = page.getByRole("button", { name: "Pause video", exact: true });
     assert.equal(await pauseVideo.isVisible(), true);
     await pauseVideo.press("Enter");
@@ -397,7 +397,7 @@ test("the hero film only autoplays on screen and respects a manual pause", async
     await playVideo.waitFor({ timeout: 2_000 });
     assert.ok(await film.evaluate(video => video.paused));
     await playVideo.press("Enter");
-    await waitForPlayingFilm(page, "/video/hero/showrooms.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film.mp4");
   } finally { await page.close(); }
 });
 
@@ -408,8 +408,8 @@ test("a tablet held upright plays the upright film", async () => {
     assert.equal(await page.locator(".cinematic-hero__media img").evaluate(async img => {
       await img.decode();
       return new URL(img.currentSrc).pathname;
-    }), "/art/showrooms-portrait.webp");
-    await waitForPlayingFilm(page, "/video/hero/showrooms-portrait.mp4");
+    }), "/art/showroom-film-portrait.webp");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film-portrait.mp4");
   } finally { await page.close(); }
 });
 
@@ -417,7 +417,7 @@ test("the showroom film starts over by itself and only stops when the visitor st
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
   try {
     await page.goto(base + "/mn/", { waitUntil: "domcontentloaded" });
-    await waitForPlayingFilm(page, "/video/hero/showrooms.mp4");
+    await waitForPlayingFilm(page, "/video/hero/showroom-film.mp4");
     const film = page.locator(".cinematic-hero__film");
     for (let round = 0; round < 2; round++) {
       await film.evaluate(video => { video.currentTime = video.duration - .3; });

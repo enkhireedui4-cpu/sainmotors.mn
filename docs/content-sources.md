@@ -158,9 +158,10 @@ Not used: the two participation-certificate scans (708155250…, 708155742…) s
 
 ### Homepage showroom film (drone films supplied 2026-12-28)
 
-One silent film of seven shots, a new one every 3 s with a 0.9 s change, starts over after 21 s:
-`public/video/hero/showrooms.mp4` (1920×1080), `showrooms-mobile.mp4` (1280×720, phones held sideways) and
-`showrooms-portrait.mp4` (720×1008, upright screens). `public/art/showrooms.webp` and `showrooms-portrait.webp`
+One silent film of seven shots, 4 s for the first and 3 s for each of the others with a 0.9 s change, starts over
+after 22 s:
+`public/video/hero/showroom-film.mp4` (1920×1080), `showroom-film-mobile.mp4` (1280×720, phones held sideways) and
+`showroom-film-portrait.mp4` (720×1008, upright screens). `public/art/showroom-film.webp` and `showroom-film-portrait.webp`
 are its first shot. The drone files came in the two WeTransfer archives of 2026-12-28 in Downloads
 (`…0828_d-mp4_2026-12-28_0308.zip`, `…0850_d-mp4_2026-12-28_0313.zip`); the tower film is Downloads
 `Ayud Tower Sain Motors_Back.mp4`.

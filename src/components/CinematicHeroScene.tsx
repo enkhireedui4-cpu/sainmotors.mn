@@ -67,8 +67,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       }
       if (!pageLoaded) return;
       started = true;
-      const filmSource = portrait.matches ? "/video/hero/showrooms-portrait.mp4"
-        : mobile.matches ? "/video/hero/showrooms-mobile.mp4" : "/video/hero/showrooms.mp4";
+      const filmSource = portrait.matches ? "/video/hero/showroom-film-portrait.mp4"
+        : mobile.matches ? "/video/hero/showroom-film-mobile.mp4" : "/video/hero/showroom-film.mp4";
       if (video.getAttribute("src") !== filmSource) {
         root.dataset.film = "poster";
         video.src = filmSource;
@@ -133,8 +133,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
       <div className="cinematic-hero__media" aria-hidden="true">
         <picture>
           <source media={portraitQuery}
-            srcSet="/art/showrooms-portrait.webp" width={720} height={1008} />
-          <img src="/art/showrooms.webp" width={1600} height={900} alt="" fetchPriority="high" />
+            srcSet="/art/showroom-film-portrait.webp" width={720} height={1008} />
+          <img src="/art/showroom-film.webp" width={1600} height={900} alt="" fetchPriority="high" />
         </picture>
         <video ref={videoRef} id={filmId} className="cinematic-hero__film" preload="none" muted playsInline loop
           disablePictureInPicture tabIndex={-1} />
