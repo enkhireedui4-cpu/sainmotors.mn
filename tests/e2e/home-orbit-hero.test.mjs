@@ -59,6 +59,14 @@ test("the opening logo is the supplied Sain Motors artwork, still and after its 
   }
 });
 
+test("the homepage heading carries the company name as text for search engines", async () => {
+  for (const lang of ["mn", "en"]) {
+    const html = await (await fetch(`${base}/${lang}/`)).text();
+    const heading = html.match(/<h1[\s\S]*?<\/h1>/)[0];
+    assert.equal(heading.replace(/<[^>]+>/g, "").trim(), "Sain Motors", lang);
+  }
+});
+
 test("the opening logo plays while a slow connection is still waiting for the scripts", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
   try {

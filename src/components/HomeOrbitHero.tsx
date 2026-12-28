@@ -29,7 +29,8 @@ export function HomeOrbitHero({ locale }: { locale: Locale }) {
       <CinematicHeroScene locale={locale}>
         <div className="home-orbit-hero__foot">
           <div className="home-orbit-hero__identity">
-            <h1 id="home-orbit-title" className="home-orbit-hero__title" aria-label={company.name}>
+            <h1 id="home-orbit-title" className="home-orbit-hero__title">
+              <span className="sr-only">{company.name}</span>
               <CinematicWordmark />
             </h1>
             <p className="home-orbit-hero__motto">{text.motto}</p>
