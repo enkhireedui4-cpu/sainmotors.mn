@@ -40,8 +40,6 @@ export function BrandScrollHero({ children, aspectRatio }: { children: ReactNode
         try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
         const destination = id ? document.getElementById(id) : null;
         if (!destination) return;
-        // Native fragments may position before the hero contracts. Size it at
-        // the destination, then align once more before this frame is painted.
         destination.scrollIntoView({ block: "start", behavior: "instant" });
         update();
         destination.scrollIntoView({ block: "start", behavior: "instant" });

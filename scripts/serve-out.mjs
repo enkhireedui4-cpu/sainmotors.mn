@@ -38,7 +38,6 @@ function send(req, res, status, file) {
   };
   let start = 0;
   let end = size - 1;
-  // Video playback and native PDF viewers seek using byte ranges.
   if ([".mp4", ".pdf"].includes(path.extname(file)) && status === 200) {
     headers["Accept-Ranges"] = "bytes";
     if (req.headers.range) {

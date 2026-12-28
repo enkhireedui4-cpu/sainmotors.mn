@@ -67,7 +67,6 @@ export function collectContentReview(): ContentReviewRecord[] {
       });
     }
     for (const [key, value] of Object.entries(item)) {
-      // factsReview controls the parent brand record, not a second visible item.
       if (key !== "factsReview") walk(value, path ? `${path}.${key}` : key, source);
     }
   };

@@ -12,7 +12,6 @@ if (!cli) throw new Error("Pass the authenticated Supabase CLI executable path."
 await fs.mkdir(scratch, { recursive: true });
 const sqlPath = path.join(scratch, "r8-deployment-check.sql");
 const receiptPath = path.join(scratch, "r8-deployment-verification.json");
-// An old successful receipt must not survive a failed fresh verification.
 await fs.rm(receiptPath, { force: true });
 const quote = value => `'${value.replaceAll("'", "''")}'`;
 async function query(sql) {

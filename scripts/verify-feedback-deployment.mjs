@@ -13,7 +13,6 @@ if (!cli) throw new Error("Pass the authenticated Supabase CLI executable path."
 await fs.mkdir(scratch, { recursive: true });
 const sqlPath = path.join(scratch, `feedback-deployment-check-${randomUUID()}.sql`);
 const receiptPath = path.join(scratch, "feedback-deployment-verification.json");
-// A failed fresh verification must not leave an earlier success receipt behind.
 await fs.rm(receiptPath, { force: true });
 const quote = value => `'${value.replaceAll("'", "''")}'`;
 async function query(sql) {
@@ -23,7 +22,6 @@ async function query(sql) {
       cwd: root, stdio: ["ignore", "pipe", "pipe"], windowsHide: true, timeout: 45_000,
     });
   } catch {
-    // Do not print CLI output, database contents, credentials, or SQL values.
     throw new Error("Feedback deployment database verification failed.");
   }
 }

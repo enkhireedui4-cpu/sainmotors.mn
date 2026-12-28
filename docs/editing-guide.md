@@ -22,6 +22,20 @@ run `npm run dev` and check http://localhost:3200/mn/ and /en/.
 3. Reference the key from the content file and write an honest `alt` in both languages.
 4. Record the source in `docs/content-sources.md`. Use approved photographs of the vehicle or location being described.
 
+## Why some code looks the way it does
+
+The code carries no comments, so the reasons live here.
+
+- `src/components/CinematicWordmark.tsx`: the letters are drawn last to first, so each one slides out from behind the one before it.
+- `src/components/BrandScrollHero.tsx`: a `#section` link can position the page before the hero shrinks, so it scrolls, resizes the hero and scrolls again in the same frame.
+- `src/components/Image.tsx`: the phone widths in `sizes` are understated on purpose, so 3x screens stop at the 400, 800 and 1200px files.
+- `src/content/registry.ts`: `factsReview` controls its parent brand record and is not listed as a second item.
+- `src/lib/site.ts`: a Vercel preview can share the live address, so indexing opens only for a production deployment on the real domain.
+- `scripts/fix-export-segments.mjs`: on Windows the Next.js 16 export nests segment files that the router requests by flat names. Without the rename, prefetches return 404 and links fall back to full page loads.
+- `scripts/package-export.mjs`: paths reach PowerShell as environment values, never as command text.
+- `scripts/serve-out.mjs`: video and PDF viewers seek with byte ranges.
+- `scripts/verify-*-deployment.mjs`: the old receipt is deleted first, so a failed check cannot leave an earlier success behind. Never print CLI output, database contents, credentials or SQL values.
+
 ## Approval status
 
 Every block has `status`: `draft` (web team), `sourced` (from Sain Motors' own material, not yet

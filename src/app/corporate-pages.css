@@ -1,11 +1,8 @@
 :root {
   --ob-ink: var(--sm-black);
   --ob-paper: var(--sm-white);
-  --ob-panel: var(--sm-surface);
   --ob-hair: var(--sm-on-dark-line);
-  --ob-overlay: rgba(0, 0, 0, .45);
   --ob-gutter: var(--sm-gutter);
-  --ob-radius: var(--sm-radius-card);
 }
 
 .page-band { display: flex; flex-direction: column; align-items: center; padding: clamp(24px, 4.01vw, 57.75px) var(--ob-gutter); background: #000; color: #fff; text-align: center; }

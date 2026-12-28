@@ -1,9 +1,5 @@
 ﻿.brand-detail{--brand-ink:var(--sm-black);--brand-nav-h:5rem}
 .brand-title{padding:3rem 0 4.5rem;background:var(--brand-ink);color:#fff}
-.brand-title .breadcrumb{margin:0 0 2.5rem;padding:0;font-size:.875rem;color:#d3dfe3}
-.brand-title .breadcrumb a{min-height:2rem;display:inline-flex;align-items:center}
-.brand-title .breadcrumb a:hover{color:#fff}
-.brand-title .breadcrumb span{color:#f45e68}
 .brand-title h1{min-width:0;font-size:clamp(3.5rem,7.6vw,7.5rem);font-weight:500;line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere}
 .brand-title a:focus-visible{outline-color:#fff}
 
@@ -121,7 +117,6 @@
 }
 
 .brand-detail .brand-title{padding-bottom:4.5rem}
-.brand-detail .brand-title .breadcrumb{margin-bottom:1.5rem}
 .brand-detail .brand-title h1{font-size:clamp(3.5rem,6.5vw,6.5rem)}
 
 .brand-section-nav{position:sticky;top:var(--header-h);z-index:25;height:var(--brand-nav-h);background:#fff;border-bottom:1px solid var(--line)}
@@ -197,7 +192,6 @@
 @media(max-width:639px){
   .brand-detail{--brand-nav-h:4.25rem}
   .brand-title{padding:1.75rem 0 2.5rem}
-  .brand-title .breadcrumb{margin-bottom:1.75rem;font-size:.75rem}
   .brand-title h1{font-size:clamp(2.8rem,11vw,4.25rem);line-height:1.06}
   .brand-detail .brand-title{padding-block:1.5rem 2rem}
   .brand-detail .brand-title h1{font-size:3rem;line-height:1}

@@ -2,16 +2,14 @@
 :focus-visible { scroll-margin-block: calc(var(--header-h) + 1.5rem) 2rem; }
 .site-header { box-shadow: 0 2px 16px rgb(16 36 45 / .035); }
 .site-nav__link { font-size: .84rem; }
-.corporate-home .home-brands { padding-block: 4.5rem 5.5rem; }
 .brand-panel--descriptive { grid-template-columns: repeat(4, minmax(0,1fr)); box-shadow: none; border: 1px solid var(--line-soft); border-radius: .25rem; }
 .brand-panel--descriptive a { aspect-ratio: auto; min-height: 10rem; gap: 1.25rem; padding: 2rem 1.25rem; align-content: center; }
 .brand-panel--descriptive .brand-mark { --mark-base: 1.6rem; max-width: 78%; }
 .brand-panel__description { font-size: .78rem; color: var(--text-2); line-height: 1.55; text-align: center; max-width: 25ch; }.corporate-home .section-head--split > .text-link { flex-shrink: 0; }
-.contact-invitation { background: var(--sm-black); color: #fff; --focus: #fff; }.contact-invitation p { color: #d6e1e6; }.contact-invitation .button--outline { color: #fff; border-color: #8a9ba3; }.contact-invitation .button--outline:hover { background: #fff; color: var(--sm-black); }
 .brand-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem; }.brand-actions .button { font-size: .8rem; }.brand-actions .text-link { font-size: .85rem; }.brand-title .brand-actions .button--outline { color: #fff; border-color: #8c8c8c; }.brand-title .brand-actions .button--outline:hover { background: #fff; color: var(--sm-black); }.brand-title .brand-actions .text-link { color: #fff; }
-.service__brands { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }.service__brands a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }.service__brands a:hover,.service__place:hover { color: var(--red); }.service__place { text-decoration: underline; text-underline-offset: .25em; }.service__action { margin-top: 1rem; }.contact-more__photo img { border-radius: .25rem; }.contact-more__lists a { overflow-wrap: anywhere; }
+.service__brands { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }.service__brands a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: .25rem .4rem; border-bottom: 1px solid var(--line); }.service__brands a:hover,.service__place:hover { color: var(--red); }.service__place { text-decoration: underline; text-underline-offset: .25em; }.service__action { margin-top: 1rem; }
 @media (max-width: 74.99rem) { .site-nav__link { font-size: .75rem; }.brand-panel--descriptive { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 39.99rem) {.brand-actions .button { font-size: .75rem; padding-inline: .8rem; }
-  .corporate-home .home-brands { padding-block: 3.5rem; }.brand-panel--descriptive { grid-template-columns: repeat(2,minmax(0,1fr)); }.brand-panel--descriptive a { padding: 1.5rem .75rem; gap: 1rem; min-height: 9rem; }.brand-panel--descriptive .brand-mark { --mark-base: 1.25rem; }.brand-panel__description { font-size: .72rem; }
+  .brand-panel--descriptive { grid-template-columns: repeat(2,minmax(0,1fr)); }.brand-panel--descriptive a { padding: 1.5rem .75rem; gap: 1rem; min-height: 9rem; }.brand-panel--descriptive .brand-mark { --mark-base: 1.25rem; }.brand-panel__description { font-size: .72rem; }
   .service__facts > div { grid-template-columns: 1fr; gap: .4rem; }
 }

@@ -6,8 +6,6 @@ export const IS_RELEASE = process.env.SITE_RELEASE === "1";
 
 const IS_PRODUCTION_ORIGIN = SITE_URL === PRODUCTION_ORIGIN;
 
-// Vercel previews can share the live canonical origin. Check the deployment
-// environment and the project's production domain before opening crawling.
 const vercelEnvironment = process.env.VERCEL_ENV;
 const isHostedProduction = vercelEnvironment === "production"
   && process.env.VERCEL_PROJECT_PRODUCTION_URL === PRODUCTION_HOST;

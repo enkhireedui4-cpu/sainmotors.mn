@@ -10,7 +10,6 @@ type Props = ComponentProps<"img"> & {
   tile?: boolean;
 };
 
-// The phone widths are understated so that 3x screens stop at the 400, 800 and 1200px files.
 export function Image({ src, alt, width = 0, height, fill, tile, sizes, style, loading, fetchPriority, ...props }: Props) {
   const main = fetchPriority === "high";
   const smaller = hasResized(src) ? (tile ? [400, 800] as const : [800, 1200] as const).filter(size => size < width) : [];

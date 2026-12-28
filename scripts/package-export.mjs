@@ -39,7 +39,6 @@ walk(staged);
 fs.writeFileSync(path.join(staged, "SHA256SUMS.txt"), hashes.join("\n") + "\n");
 const archive = path.join(output, `${name}.zip`);
 if (process.platform !== "win32") throw new Error("This packaging workflow requires Windows PowerShell/.NET; static folder and checksums are ready.");
-// Paths cross the process boundary as environment values, never executable text.
 const result = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory($env:SAIN_PACKAGE_SOURCE, $env:SAIN_PACKAGE_ZIP, [System.IO.Compression.CompressionLevel]::Optimal, $false)"], { stdio: "inherit", env: { ...process.env, SAIN_PACKAGE_SOURCE: staged, SAIN_PACKAGE_ZIP: archive } });
 if (result.status !== 0) process.exit(result.status ?? 1);
 const checksum = crypto.createHash("sha256").update(fs.readFileSync(archive)).digest("hex");

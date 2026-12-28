@@ -1,5 +1,3 @@
-// On Windows the Next.js 16 exporter nests segment files the router requests by flat, dot-joined names.
-// Without this rename those prefetches 404 and navigation falls back to full page loads.
 import fs from "node:fs/promises";
 import path from "node:path";
 
