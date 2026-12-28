@@ -35,7 +35,6 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     const portrait = window.matchMedia(portraitQuery);
     const connection = getConnection();
     let visible = false;
-    let fontsReady = false;
     let disposed = false;
     let manuallyPaused = false;
     let pageLoaded = false;
@@ -56,8 +55,8 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
         }
         return;
       }
-      if (!visible || document.hidden || !fontsReady) {
-        root.dataset.motion = fontsReady ? "paused" : "static";
+      if (!visible || document.hidden) {
+        root.dataset.motion = "paused";
         video.pause();
         return;
       }
@@ -107,10 +106,6 @@ export function CinematicHeroScene({ children, locale }: { children: ReactNode; 
     portrait.addEventListener("change", sync);
     connection?.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
-    void document.fonts.ready.then(() => {
-      fontsReady = true;
-      sync();
-    });
     const stopWaiting = afterPageLoad(() => {
       pageLoaded = true;
       sync();

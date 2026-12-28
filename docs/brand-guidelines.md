@@ -1,6 +1,6 @@
 # Sain Motors website brand guide
 
-The source company guide specifies UI red **#E20A17**, Zona lettering and black/red, white/red or white logos. The latest user preference keeps the system/Inter typeface for interface text; Zona is retained in the S/name artwork. Supplied logo geometry and its original red remain untouched.
+The source company guide specifies UI red **#E20A17**, Zona lettering and black/red, white/red or white logos. The latest user preference keeps the system/Inter typeface for interface text. The home opening animates the supplied white/red logo itself, so the site loads no Zona webfont. Supplied logo geometry and its original red remain untouched.
 
 ## Palette and roles
 

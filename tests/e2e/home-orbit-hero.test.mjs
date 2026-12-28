@@ -1,5 +1,6 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://localhost:3300";
@@ -18,16 +19,65 @@ async function waitForPlayingFilm(page, path) {
   }, path);
 }
 
+async function waitForFinishedLogo(page) {
+  await page.waitForFunction(() => {
+    const animations = document.querySelector(".cinematic-wordmark")?.getAnimations({ subtree: true });
+    return animations?.length && animations.every(animation => animation.playState === "finished");
+  }, null, { timeout: 8_000 });
+}
+
+test("the opening logo is the supplied Sain Motors artwork, still and after its animation", async () => {
+  const supplied = readFileSync(new URL("../../assets/logos/sain-on-dark.svg", import.meta.url), "utf8");
+  for (const reducedMotion of ["reduce", "no-preference"]) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion });
+    try {
+      await page.goto(base + "/en/", { waitUntil: "domcontentloaded" });
+      if (reducedMotion === "no-preference") await waitForFinishedLogo(page);
+      const logos = await page.evaluate(source => {
+        const shown = document.querySelector(".cinematic-wordmark");
+        const holder = document.createElement("div");
+        holder.innerHTML = source.slice(source.indexOf("<svg"));
+        const artwork = holder.firstElementChild;
+        const { left, top, width, height } = shown.getBoundingClientRect();
+        artwork.setAttribute("viewBox", shown.getAttribute("viewBox"));
+        artwork.style.cssText = `position:fixed;left:${left}px;top:${top}px;width:${width}px;height:${height}px;overflow:visible`;
+        document.body.append(artwork);
+        const parts = svg => Array.from(svg.querySelectorAll("path, polygon"), part => {
+          const box = part.getBoundingClientRect();
+          const style = getComputedStyle(part);
+          return {
+            fill: style.fill, opacity: style.opacity, fillOpacity: style.fillOpacity,
+            outlined: style.stroke !== "none" && style.strokeOpacity !== "0",
+            box: [box.x, box.y, box.width, box.height].map(value => Math.round(value)).join(" "),
+          };
+        }).sort((a, b) => a.box.localeCompare(b.box));
+        return { shown: parts(shown), artwork: parts(artwork) };
+      }, supplied);
+      assert.equal(logos.artwork.length, 10);
+      assert.deepEqual(logos.shown, logos.artwork, reducedMotion);
+    } finally { await page.close(); }
+  }
+});
+
+test("the opening logo plays while a slow connection is still waiting for the scripts", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+  try {
+    await page.route("**/*.js", () => {});
+    await page.goto(base + "/mn/", { waitUntil: "commit" });
+    await waitForFinishedLogo(page);
+  } finally { await page.close(); }
+});
+
 test("mobile portrait and landscape keep the hero copy and touch controls inside the opening screen", async () => {
   const page=await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:"reduce"});
   try {
-    for(const locale of ["mn","en"]) for(const [width,height] of [[320,568],[375,667],[393,700],[393,852],[430,932],[667,375],[844,390]]) {
+    for(const locale of ["mn","en"]) for(const [width,height] of [[320,460],[320,568],[375,667],[393,700],[393,852],[430,932],[640,280],[667,375],[844,390]]) {
       await page.setViewportSize({width,height});
       await page.goto(base+"/"+locale+"/",{waitUntil:"networkidle"});
       const layout=await page.evaluate(()=>{
         const box=s=>document.querySelector(s).getBoundingClientRect().toJSON();
         return {
-          hero:box(".home-orbit-hero"),title:box(".home-orbit-hero__title"),motto:box(".home-orbit-hero__motto"),link:box(".home-orbit-hero__discover"),
+          header:box(".site-header"),hero:box(".home-orbit-hero"),title:box(".home-orbit-hero__title"),motto:box(".home-orbit-hero__motto"),link:box(".home-orbit-hero__discover"),
           media:box(".cinematic-hero__media"),fit:getComputedStyle(document.querySelector(".cinematic-hero__film")).objectFit,
           filmFilter:getComputedStyle(document.querySelector(".cinematic-hero__film")).filter,
           mottoAlignment:getComputedStyle(document.querySelector(".home-orbit-hero__motto")).textAlign,
@@ -42,6 +92,7 @@ test("mobile portrait and landscape keep the hero copy and touch controls inside
         assert.ok(layout.title.width <= 300 && layout.title.x >= 24);
       }
       assert.equal(layout.media.height,layout.hero.height);
+      assert.ok(layout.title.top >= layout.header.bottom + 4, `${width}×${height}: logo ${layout.title.top}, header ${layout.header.bottom}`);
       assert.ok(layout.motto.top >= layout.title.bottom);
       assert.ok(layout.link.top >= layout.motto.bottom);
       assert.ok(Math.abs(layout.title.x + layout.title.width / 2 - width / 2) < 1);
@@ -130,10 +181,8 @@ test("the desktop Ayud Tower hero exposes its motto and brand link during the wo
     const image = page.locator(".cinematic-hero__media img");
     assert.equal(await image.getAttribute("src"),"/art/ayud-tower.webp");
     const identity = page.locator(".home-orbit-hero__identity");
-    const trace = identity.locator(".cinematic-wordmark__trace");
-    assert.equal(await trace.textContent(), "S");
     await page.waitForFunction(() => document.querySelector(".cinematic-hero")?.dataset.motion === "running");
-    assert.equal(await trace.evaluate(el => getComputedStyle(el).animationName), "cinematic-s-draw");
+    assert.ok(await identity.locator(".cinematic-wordmark").evaluate(el => el.getAnimations({ subtree: true }).length > 0));
     const foot = page.locator(".home-orbit-hero__foot");
     const copyAtStart = await foot.evaluate(el => {
       for (const animation of el.getAnimations({ subtree: true })) {
@@ -153,9 +202,6 @@ test("the desktop Ayud Tower hero exposes its motto and brand link during the wo
       await Promise.all(animations.map(animation => animation.finished));
     });
     assert.ok(await identity.getByText("A new car for Mongolians", { exact:true }).isVisible());
-    assert.equal(await trace.evaluate(el => parseFloat(getComputedStyle(el).strokeDashoffset)), 0);
-    assert.ok(await identity.locator(".cinematic-wordmark__letter").evaluateAll(letters =>
-      letters.length === 9 && letters.every(el => getComputedStyle(el).opacity === "1")));
     const heading = await page.getByRole("heading",{level:1,name:"Sain Motors",exact:true}).boundingBox();
     const link = await page.locator(".home-orbit-hero__discover").boundingBox();
     assert.ok(Math.abs(heading.x + heading.width / 2 - 720) < 1);
@@ -183,7 +229,7 @@ test("the Sain Motors opening shows the static wordmark and links to the localiz
       assert.equal(await page.locator(".home-orbit-hero button").count(), 0);
       assert.ok(await page.getByRole("heading",{level:1,name:"Sain Motors",exact:true}).isVisible());
       assert.equal(await page.locator(".home-orbit-hero").getByText(/car sales and|автомашины худалдаа/i).count(), 0);
-      assert.equal(await page.locator(".cinematic-wordmark__initial").evaluate(el => getComputedStyle(el).animationName), "none");
+      assert.equal(await page.locator(".cinematic-wordmark").evaluate(el => el.getAnimations({ subtree: true }).length), 0);
       assert.doesNotMatch(await page.locator(".home-orbit-hero").innerText(), /distributor|дистрибьютор/i);
       assert.match(await page.locator("#home-company .orbit-statement").innerText(), /11/);
       const discover = page.locator(".home-orbit-hero__discover");
@@ -210,6 +256,7 @@ test("a phone with data saving enabled shows the Ayud Tower poster without downl
     });
     await page.goto(base + "/en/", { waitUntil: "networkidle" });
     await page.waitForFunction(() => document.querySelector(".cinematic-hero")?.dataset.motion === "reduced");
+    await waitForFinishedLogo(page);
     const poster = page.locator(".cinematic-hero__media img");
     assert.equal(await poster.evaluate(async img => {
       await img.decode();

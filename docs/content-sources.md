@@ -183,7 +183,7 @@ Not used: the two participation-certificate scans (708155250…, 708155742…) s
 
 These are the dates the registration sites published, i.e. as planned. Edition 7 is confirmed held by
 its film; please confirm 6 and 8 took place as listed. "8 editions" is read from the numbering.
-No edition has a registration link: all are over (`src/lib/events.ts`, Asia/Ulaanbaatar).
+No edition has a registration link: all are over.
 
 ### Car blog texts and images from B. Batsuren (2026-12-14, published 2026-12-22)
 
@@ -224,7 +224,7 @@ G700 and 212 photos alongside it.
 | BYD, RIDDARA | variant 2 (black) / variant 1 wordmark of the supplied SVG sheet | Drive Logo folders |
 | JETOUR, CHERY | banner-derived files | company brand banner, 2026-10-15 |
 | AITO | black/white wordmark band from its SVG sheet | Desktop `3brand/Aito/Logo/AITO_logo 1.svg` |
-| Sain Motors | `sain-color.svg` (black/red), `sain-on-dark.svg` (white/red), `sain-white.svg` | Company brand assets, 2026-10-22 |
+| Sain Motors | `sain-color.svg` (black/red), `sain-on-dark.svg` (white/red; its paths are also drawn inline in the home opening, `CinematicWordmark.tsx`), `sain-white.svg` | Company brand assets, 2026-10-22 |
 | SOUEAST | Official black wordmark on light surfaces (`brand-soueast.png`); official white wordmark on dark surfaces | SOUEAST global site header: `img/header_logo.png` (its light-header logo) and S09 `header_logo_w.png`, 2026-10-22 |
 
 Dark surfaces use the supplied white marks. The BYD, RIDDARA and AITO marks come from the company’s presentation sheets. Original logo geometry and colours are preserved.

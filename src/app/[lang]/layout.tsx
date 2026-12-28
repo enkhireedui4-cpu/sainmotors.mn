@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationGraph } from "@/lib/structured-data";
 import { QueryNavigationSync } from "@/components/QueryNavigationSync";
 import { ui } from "@/content";
-import { inter, zona } from "@/lib/fonts";
+import { inter } from "@/lib/fonts";
 import { isLocale, locales } from "@/lib/i18n";
 import { assertReleasable } from "@/lib/release";
 import { IS_INDEXABLE, IS_RELEASE, SITE_URL } from "@/lib/site";
@@ -52,7 +52,7 @@ export default async function LangLayout({
   if (IS_RELEASE) assertReleasable();
 
   return (
-    <html lang={lang} className={`${zona.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={inter.variable} suppressHydrationWarning>
       <head>{!IS_RELEASE && <script dangerouslySetInnerHTML={{ __html: REVIEW_SCRIPT }} />}</head>
       <body id="top">
         <Suspense fallback={null}><QueryNavigationSync /></Suspense>
